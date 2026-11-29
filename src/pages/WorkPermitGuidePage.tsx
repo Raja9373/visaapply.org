@@ -46,8 +46,8 @@ const TOP_HIRING_REGIONS = [
   {
     region: 'Gulf Countries (Zero Income Tax)',
     countries: '🇦🇪 UAE (Dubai) • 🇶🇦 Qatar • 🇸🇦 Saudi Arabia',
-    badge: 'Fastest Processing (7–21 Days)',
-    desc: 'High demand in IT, Nursing, Heavy Truck/Bus Driving, Civil Construction, and Hospitality with 100% tax-free salaries and employer-funded work residency.'
+    badge: 'Employer-Sponsored Pathways',
+    desc: 'High demand in IT, Nursing, Heavy Truck/Bus Driving, Civil Construction, and Hospitality with 0% personal income tax and employer-funded work residency.'
   },
   {
     region: 'Europe (Schengen Work Permits)',
@@ -74,8 +74,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
     UAE: {
       IT: {
         visaType: 'UAE Employment Visa / Green Visa (5-Year Self-Sponsored)',
-        salaryRange: 'AED 15,000 – AED 32,000/mo (~₹3.4L – ₹7.3L/mo Tax-Free)',
-        processingTime: '7–14 Working Days',
+        salaryRange: 'AED 15,000 – AED 32,000/mo (Tax-Free, Indicative Local Range)',
+        processingTime: '7–14 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Employer MoHRE Work Permit — Or No for Green/Freelance Visa)',
         keyRequirements: [
           'Attested Bachelor’s Degree in Computer Science / Engineering',
@@ -86,8 +86,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Nurse: {
         visaType: 'UAE Healthcare Employment Visa (DHA / DOH / MOH)',
-        salaryRange: 'AED 8,500 – AED 16,000/mo (~₹1.9L – ₹3.6L/mo Tax-Free)',
-        processingTime: '10–20 Working Days',
+        salaryRange: 'AED 8,500 – AED 16,000/mo (Tax-Free, Indicative Local Range)',
+        processingTime: '10–20 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Hospital / Clinic Employer Sponsorship)',
         keyRequirements: [
           'B.Sc Nursing / GNM + DataFlow Primary Source Verification',
@@ -98,8 +98,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Driver: {
         visaType: 'UAE Standard Work Permit (RTA Light / Heavy Commercial)',
-        salaryRange: 'AED 4,000 – AED 7,500/mo (~₹90,000 – ₹1.7L/mo + Overtime)',
-        processingTime: '10–15 Working Days',
+        salaryRange: 'AED 4,000 – AED 7,500/mo (+ Overtime, Indicative Local Range)',
+        processingTime: '10–15 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Logistics / Transport Company Sponsor)',
         keyRequirements: [
           'Valid Passport & Home Country Driving License',
@@ -110,8 +110,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Construction: {
         visaType: 'UAE MoHRE Skilled Construction / Engineer Work Visa',
-        salaryRange: 'AED 3,500 – AED 18,000/mo (~₹80,000 – ₹4.1L/mo by role)',
-        processingTime: '10–15 Working Days',
+        salaryRange: 'AED 3,500 – AED 18,000/mo (By Role, Indicative Local Range)',
+        processingTime: '10–15 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (100% Employer Paid Under UAE Labor Law)',
         keyRequirements: [
           'Trade Skill Certificate or Civil/MEP Engineering Degree (Attested)',
@@ -122,8 +122,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Agriculture: {
         visaType: 'UAE AgTech & Greenhouse Employment Visa',
-        salaryRange: 'AED 3,200 – AED 9,500/mo (~₹73,000 – ₹2.15L/mo)',
-        processingTime: '10–15 Working Days',
+        salaryRange: 'AED 3,200 – AED 9,500/mo (Indicative Local Range)',
+        processingTime: '10–15 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Employer Sponsored)',
         keyRequirements: [
           'Valid Passport (6+ Months Validity)',
@@ -136,8 +136,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
     Qatar: {
       IT: {
         visaType: 'Qatar Work Residence Permit (RP)',
-        salaryRange: 'QAR 14,000 – QAR 28,000/mo (~₹3.2L – ₹6.4L/mo Tax-Free)',
-        processingTime: '14–21 Working Days',
+        salaryRange: 'QAR 14,000 – QAR 28,000/mo (Tax-Free, Indicative Local Range)',
+        processingTime: '14–21 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Qatar Employer Block Visa / QID Sponsor)',
         keyRequirements: [
           'MOFA Attested University Degree & Police Clearance Certificate',
@@ -148,8 +148,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Nurse: {
         visaType: 'Qatar DHP Licensed Healthcare Work Visa',
-        salaryRange: 'QAR 9,000 – QAR 15,500/mo (~₹2.05L – ₹3.5L/mo Tax-Free)',
-        processingTime: '15–25 Working Days',
+        salaryRange: 'QAR 9,000 – QAR 15,500/mo (Tax-Free, Indicative Local Range)',
+        processingTime: '15–25 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Hamad Medical Corp / Private Hospital Sponsor)',
         keyRequirements: [
           'QCHP / DHP Prometric Exam & DataFlow Verification',
@@ -160,8 +160,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Driver: {
         visaType: 'Qatar Heavy / Light Driver Work Visa',
-        salaryRange: 'QAR 3,800 – QAR 6,800/mo (~₹86,000 – ₹1.55L/mo)',
-        processingTime: '14–21 Working Days',
+        salaryRange: 'QAR 3,800 – QAR 6,800/mo (Indicative Local Range)',
+        processingTime: '14–21 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Transport / Logistics Company Sponsor)',
         keyRequirements: [
           'Valid Heavy/Light Driving License (GCC license holders get direct test)',
@@ -172,8 +172,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Construction: {
         visaType: 'Qatar EPC & Infrastructure Work Permit',
-        salaryRange: 'QAR 3,500 – QAR 16,500/mo (~₹80,000 – ₹3.75L/mo)',
-        processingTime: '14–21 Working Days',
+        salaryRange: 'QAR 3,500 – QAR 16,500/mo (Indicative Local Range)',
+        processingTime: '14–21 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Employer Pays 100% of Visa & Flight)',
         keyRequirements: [
           'Trade Test Certificate or UPDA/MMUP Engineering Certification',
@@ -184,8 +184,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Agriculture: {
         visaType: 'Qatar Agricultural & Landscaping Work Visa',
-        salaryRange: 'QAR 3,000 – QAR 8,000/mo (~₹68,000 – ₹1.8L/mo)',
-        processingTime: '14–21 Working Days',
+        salaryRange: 'QAR 3,000 – QAR 8,000/mo (Indicative Local Range)',
+        processingTime: '14–21 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Employer Sponsored)',
         keyRequirements: [
           'QVC Biometrics & Medical Fitness',
@@ -198,8 +198,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
     'Saudi Arabia': {
       IT: {
         visaType: 'Saudi Iqama Work Visa / Premium Residency (Qiwa)',
-        salaryRange: 'SAR 16,000 – SAR 35,000/mo (~₹3.5L – ₹7.8L/mo Tax-Free)',
-        processingTime: '14–21 Working Days',
+        salaryRange: 'SAR 16,000 – SAR 35,000/mo (Tax-Free, Indicative Local Range)',
+        processingTime: '14–21 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Qiwa Verified Employer Sponsorship)',
         keyRequirements: [
           'Saudi Culture & Embassy Attested Degree + SCE/Saudi Council Registration',
@@ -210,8 +210,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Nurse: {
         visaType: 'Saudi SCFHS Healthcare Work Visa',
-        salaryRange: 'SAR 8,500 – SAR 16,000/mo (~₹1.9L – ₹3.55L/mo Tax-Free)',
-        processingTime: '15–25 Working Days',
+        salaryRange: 'SAR 8,500 – SAR 16,000/mo (Tax-Free, Indicative Local Range)',
+        processingTime: '15–25 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (MOH Saudi Arabia / Private Hospital Sponsor)',
         keyRequirements: [
           'Saudi Commission for Health Specialties (SCFHS) Prometric Pass',
@@ -222,8 +222,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Driver: {
         visaType: 'Saudi Commercial Heavy / Fleet Driver Work Visa',
-        salaryRange: 'SAR 3,500 – SAR 6,500/mo (~₹78,000 – ₹1.45L/mo + Trip Bonus)',
-        processingTime: '15–21 Working Days',
+        salaryRange: 'SAR 3,500 – SAR 6,500/mo (+ Trip Bonus, Indicative Local Range)',
+        processingTime: '15–21 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Company Sponsorship — Avoid Individual Azad Visas)',
         keyRequirements: [
           'Valid Heavy Commercial Driving License',
@@ -234,8 +234,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Construction: {
         visaType: 'Saudi Mega-Projects (NEOM / Red Sea) Work Visa',
-        salaryRange: 'SAR 4,000 – SAR 22,000/mo (~₹90,000 – ₹4.9L/mo)',
-        processingTime: '14–21 Working Days',
+        salaryRange: 'SAR 4,000 – SAR 22,000/mo (Indicative Local Range)',
+        processingTime: '14–21 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Employer Sponsored)',
         keyRequirements: [
           'Saudi Council of Engineers (SCE) Registration for Engineers / SVP Trade Test for Technicians',
@@ -246,8 +246,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Agriculture: {
         visaType: 'Saudi Agribusiness & Food Security Work Visa',
-        salaryRange: 'SAR 3,200 – SAR 9,000/mo (~₹71,000 – ₹2.0L/mo)',
-        processingTime: '15–21 Working Days',
+        salaryRange: 'SAR 3,200 – SAR 9,000/mo (Indicative Local Range)',
+        processingTime: '15–21 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Employer Sponsored)',
         keyRequirements: [
           'SVP Skill Verification (if applicable) & Wafid Medical',
@@ -260,11 +260,11 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
     Germany: {
       IT: {
         visaType: 'Germany EU Blue Card (§18g) / Opportunity Card (Chancenkarte)',
-        salaryRange: '€55,000 – €92,000/year (~₹4.1L – ₹6.9L/mo)',
-        processingTime: '15–30 Working Days',
+        salaryRange: '€55,000 – €92,000/year (Indicative EUR Gross Range)',
+        processingTime: '15–30 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes for EU Blue Card (Job Offer) / No for Opportunity Card (Points-Based)',
         keyRequirements: [
-          'Minimum Gross Salary of €41,041.80/yr (Shortage IT Role) or 3 Years IT Experience',
+          'Verify current EU Blue Card shortage-IT salary threshold on make-it-in-germany.com (or qualify via 3+ Years IT Experience track)',
           'Anabin H+ Recognized Degree (or IT Specialist Track without degree)',
           'Zero German Language required for English-speaking EU Blue Card IT roles'
         ],
@@ -272,8 +272,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Nurse: {
         visaType: 'Germany Skilled Healthcare Worker Visa (§18a / Triple Win)',
-        salaryRange: '€36,000 – €48,000/year (~₹2.7L – ₹3.6L/mo)',
-        processingTime: '20–35 Working Days',
+        salaryRange: '€36,000 – €48,000/year (Indicative EUR Gross Range)',
+        processingTime: '20–35 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (German Hospital / Care Home Job Offer)',
         keyRequirements: [
           'B.Sc Nursing / GNM + Professional Recognition (Anerkennung)',
@@ -284,8 +284,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Driver: {
         visaType: 'Germany Professional EU Driver Visa (§24a BeschV)',
-        salaryRange: '€32,000 – €42,000/year (~₹2.4L – ₹3.15L/mo)',
-        processingTime: '25–40 Working Days',
+        salaryRange: '€32,000 – €42,000/year (Indicative EUR Gross Range)',
+        processingTime: '25–40 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (German Logistics / Bus Employer Offer)',
         keyRequirements: [
           'Heavy Truck (CE) or Bus (DE) License + EU Code 95 Qualification Plan',
@@ -296,8 +296,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Construction: {
         visaType: 'Germany Skilled Trades / Civil Engineer Visa (§18a / §18b)',
-        salaryRange: '€42,000 – €68,000/year (~₹3.15L – ₹5.1L/mo)',
-        processingTime: '20–35 Working Days',
+        salaryRange: '€42,000 – €68,000/year (Indicative EUR Gross Range)',
+        processingTime: '20–35 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Job Offer) or No (via Opportunity Card to find job in Germany)',
         keyRequirements: [
           'Recognized Vocational Diploma (IHK FOSA) or Civil Engineering Degree',
@@ -308,8 +308,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Agriculture: {
         visaType: 'Germany Agronomy & Agricultural Specialist Visa',
-        salaryRange: '€30,000 – €46,000/year (~₹2.25L – ₹3.45L/mo)',
-        processingTime: '20–35 Working Days',
+        salaryRange: '€30,000 – €46,000/year (Indicative EUR Gross Range)',
+        processingTime: '20–35 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Employer Contract + BA Approval)',
         keyRequirements: [
           'Vocational Agriculture / Agronomy Qualification',
@@ -322,8 +322,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
     Poland: {
       IT: {
         visaType: 'Poland EU Blue Card / National Type D Work Visa',
-        salaryRange: 'PLN 14,000 – PLN 26,000/mo (~₹2.9L – ₹5.4L/mo)',
-        processingTime: '15–30 Working Days',
+        salaryRange: 'PLN 14,000 – PLN 26,000/mo (Indicative PLN Gross Range)',
+        processingTime: '15–30 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Voivodeship Work Permit Type A from Polish Employer)',
         keyRequirements: [
           'University Degree or 5+ Years Software Engineering Experience',
@@ -334,8 +334,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Nurse: {
         visaType: 'Poland Healthcare National Work Visa (Type D)',
-        salaryRange: 'PLN 7,500 – PLN 12,000/mo (~₹1.55L – ₹2.5L/mo)',
-        processingTime: '20–35 Working Days',
+        salaryRange: 'PLN 7,500 – PLN 12,000/mo (Indicative PLN Gross Range)',
+        processingTime: '20–35 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Hospital Work Permit)',
         keyRequirements: [
           'Ministry of Health Conditional Right to Practice Approval',
@@ -346,8 +346,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Driver: {
         visaType: 'Poland International TIR / C+E Truck Driver Work Visa',
-        salaryRange: 'PLN 8,500 – PLN 13,500/mo (~₹1.75L – ₹2.8L/mo)',
-        processingTime: '20–35 Working Days',
+        salaryRange: 'PLN 8,500 – PLN 13,500/mo (Indicative PLN Gross Range)',
+        processingTime: '20–35 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Polish Transport Company Work Permit + Driver Attestation)',
         keyRequirements: [
           'Heavy Commercial C+E Driving License + Code 95 Course',
@@ -358,8 +358,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Construction: {
         visaType: 'Poland National Type D Work Visa (Voivodeship Permit)',
-        salaryRange: 'PLN 6,500 – PLN 12,500/mo (~₹1.35L – ₹2.6L/mo)',
-        processingTime: '20–35 Working Days',
+        salaryRange: 'PLN 6,500 – PLN 12,500/mo (Indicative PLN Gross Range)',
+        processingTime: '20–35 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Employer Voivodeship Work Permit)',
         keyRequirements: [
           'Original Work Permit issued by the regional Voivode in Poland',
@@ -370,8 +370,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Agriculture: {
         visaType: 'Poland Seasonal (Type S) / National Type D Agricultural Visa',
-        salaryRange: 'PLN 5,500 – PLN 8,500/mo (~₹1.15L – ₹1.75L/mo)',
-        processingTime: '15–25 Working Days',
+        salaryRange: 'PLN 5,500 – PLN 8,500/mo (Indicative PLN Gross Range)',
+        processingTime: '15–25 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Employer Permit)',
         keyRequirements: [
           'Registered Agricultural Work Permit from County Labour Office (Powiatowy Urząd Pracy)',
@@ -384,8 +384,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
     Portugal: {
       IT: {
         visaType: 'Portugal D3 Highly Qualified Tech Visa / Job Seeker Visa',
-        salaryRange: '€32,000 – €65,000/year (~₹2.4L – ₹4.85L/mo)',
-        processingTime: '30–45 Working Days',
+        salaryRange: '€32,000 – €65,000/year (Indicative EUR Gross Range)',
+        processingTime: '30–45 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes for D3 Tech Visa / No for 120-Day Portugal Job Seeker Visa',
         keyRequirements: [
           'Tech Visa Certified Company Contract (or Job Seeker Declaration of Expression of Interest)',
@@ -396,8 +396,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Nurse: {
         visaType: 'Portugal D1 Subordinate Work Visa (Healthcare)',
-        salaryRange: '€22,000 – €36,000/year (~₹1.65L – ₹2.7L/mo)',
-        processingTime: '35–50 Working Days',
+        salaryRange: '€22,000 – €36,000/year (Indicative EUR Gross Range)',
+        processingTime: '35–50 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Hospital / Clinic Contract)',
         keyRequirements: [
           'Ordem dos Enfermeiros Equivalence & Portuguese Language Proficiency',
@@ -408,8 +408,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Driver: {
         visaType: 'Portugal D1 Commercial Transport Work Visa',
-        salaryRange: '€20,000 – €32,000/year (~₹1.5L – ₹2.4L/mo)',
-        processingTime: '35–50 Working Days',
+        salaryRange: '€20,000 – €32,000/year (Indicative EUR Gross Range)',
+        processingTime: '35–50 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Employer Contract)',
         keyRequirements: [
           'IMT Portugal License Exchange Eligibility + CAM (Code 95)',
@@ -420,8 +420,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Construction: {
         visaType: 'Portugal D1 Construction & Civil Trades Work Visa',
-        salaryRange: '€18,000 – €34,000/year (~₹1.35L – ₹2.55L/mo)',
-        processingTime: '35–50 Working Days',
+        salaryRange: '€18,000 – €34,000/year (Indicative EUR Gross Range)',
+        processingTime: '35–50 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (D1 Contract) or Apply via 120-Day Job Seeker Visa',
         keyRequirements: [
           'Signed Employment Contract or Job Seeker Registration with IEFP',
@@ -432,8 +432,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Agriculture: {
         visaType: 'Portugal Seasonal (E6) / D1 Agricultural Work Visa',
-        salaryRange: '€15,000 – €24,000/year (~₹1.1L – ₹1.8L/mo)',
-        processingTime: '25–40 Working Days',
+        salaryRange: '€15,000 – €24,000/year (Indicative EUR Gross Range)',
+        processingTime: '25–40 Working Days (Typical Reference — Verify on Portal)',
         sponsorshipNeeded: 'Yes (Agricultural Employer Contract)',
         keyRequirements: [
           'Registered Employment Contract in Agriculture / Livestock / Forestry',
@@ -446,8 +446,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
     Canada: {
       IT: {
         visaType: 'Canada Global Talent Stream (GTS) / Express Entry STEM',
-        salaryRange: 'CAD $90,000 – $155,000/year (~₹4.6L – ₹7.9L/mo)',
-        processingTime: '10–14 Working Days (GTS Fast-Track)',
+        salaryRange: 'CAD $90,000 – $155,000/year (Indicative CAD Gross Range)',
+        processingTime: 'Verify Live IRCC Processing Times (GTS Priority Stream)',
         sponsorshipNeeded: 'Yes for GTS Work Permit (No for Express Entry FSW Direct PR)',
         keyRequirements: [
           'Positive Global Talent Stream LMIA from Designated Canadian Tech Employer',
@@ -458,8 +458,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Nurse: {
         visaType: 'Canada Healthcare PNP / Express Entry Category-Based PR & Work Permit',
-        salaryRange: 'CAD $75,000 – $110,000/year (~₹3.8L – ₹5.6L/mo)',
-        processingTime: '20–45 Working Days',
+        salaryRange: 'CAD $75,000 – $110,000/year (Indicative CAD Gross Range)',
+        processingTime: 'Verify Live IRCC Processing Times',
         sponsorshipNeeded: 'Yes for Work Permit (Or Direct PR via Express Entry Healthcare Draw)',
         keyRequirements: [
           'NNAS Credential Assessment + Provincial Nursing College Registration (CNO / BCCNM)',
@@ -470,8 +470,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Driver: {
         visaType: 'Canada Long-Haul Truck Driver LMIA Work Permit + PNP',
-        salaryRange: 'CAD $60,000 – $85,000/year (~₹3.05L – ₹4.3L/mo)',
-        processingTime: '30–60 Working Days',
+        salaryRange: 'CAD $60,000 – $85,000/year (Indicative CAD Gross Range)',
+        processingTime: 'Verify Live IRCC Processing Times',
         sponsorshipNeeded: 'Yes (Positive Transport LMIA from Canadian Carrier)',
         keyRequirements: [
           'Canadian Class 1 / AZ Mandatory Entry-Level Training (MELT) Compliance',
@@ -482,8 +482,8 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Construction: {
         visaType: 'Canada Skilled Trades LMIA / Express Entry Trade Occupation Draw',
-        salaryRange: 'CAD $65,000 – $105,000/year (~₹3.3L – ₹5.35L/mo)',
-        processingTime: '30–45 Working Days',
+        salaryRange: 'CAD $65,000 – $105,000/year (Indicative CAD Gross Range)',
+        processingTime: 'Verify Live IRCC Processing Times',
         sponsorshipNeeded: 'Yes (LMIA Employer Offer or Provincial Red Seal Certification)',
         keyRequirements: [
           '2+ Years Full-Time Experience in NOC Skilled Trade or Civil Engineering',
@@ -493,9 +493,9 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
         officialPortalUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada.html'
       },
       Agriculture: {
-        visaType: 'Canada Agricultural Stream LMIAWork Permit',
-        salaryRange: 'CAD $45,000 – $68,000/year (~₹2.3L – ₹3.45L/mo)',
-        processingTime: '25–45 Working Days',
+        visaType: 'Canada Agricultural Stream LMIA Work Permit',
+        salaryRange: 'CAD $45,000 – $68,000/year (Indicative CAD Gross Range)',
+        processingTime: 'Verify Live IRCC Processing Times',
         sponsorshipNeeded: 'Yes (Agricultural LMIA Employer Offer)',
         keyRequirements: [
           'Positive Agricultural LMIA from Canadian Farm / Food Processor',
@@ -508,20 +508,20 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
     Australia: {
       IT: {
         visaType: 'Australia Skills in Demand (SID Subclass 482) / Skilled Independent 189',
-        salaryRange: 'AUD $110,000 – $175,000/year (~₹5.0L – ₹8.0L/mo)',
-        processingTime: '7–21 Working Days (SID 482 Priority)',
+        salaryRange: 'AUD $110,000 – $175,000/year (Indicative AUD Gross Range)',
+        processingTime: 'Verify Live Home Affairs Global Processing Times',
         sponsorshipNeeded: 'Yes for Subclass 482/186 (No for Points-Tested Subclass 189/190 PR)',
         keyRequirements: [
-          'Nomination by Accredited Australian Sponsor (e.g. Atlassian, Canva, Xero)',
-          '1+ Year Relevant Experience (SID 482) & ACS Skills Assessment (for PR)',
-          'IELTS 5.0–6.0+ / PTE Academic Equivalent'
+          'Nomination by Accredited Australian Sponsor meeting current TSMIT salary floor (verify on homeaffairs.gov.au)',
+          'Relevant Work Experience (SID 482) & ACS Skills Assessment (for PR)',
+          'IELTS / PTE Academic English Proficiency'
         ],
         officialPortalUrl: 'https://immi.homeaffairs.gov.au/visas/working-in-australia'
       },
       Nurse: {
         visaType: 'Australia Healthcare Subclass 482 (SID) / Direct PR Subclass 186 & 189',
-        salaryRange: 'AUD $85,000 – $125,000/year (~₹3.9L – ₹5.7L/mo)',
-        processingTime: '7–14 Working Days (Healthcare Priority Processing)',
+        salaryRange: 'AUD $85,000 – $125,000/year (Indicative AUD Gross Range)',
+        processingTime: 'Verify Live Home Affairs Global Processing Times',
         sponsorshipNeeded: 'Yes for 482/186 (Or No via Subclass 189 Direct PR Invitation)',
         keyRequirements: [
           'AHPRA Registration (NCLEX-RN + OSCE) & ANMAC Skills Assessment',
@@ -532,37 +532,37 @@ function getWorkPermitDetails(country: HiringCountry, job: JobRoleCategory): Wor
       },
       Driver: {
         visaType: 'Australia Regional DAMA (Subclass 482 / 494) Heavy Truck Driver',
-        salaryRange: 'AUD $75,000 – $105,000/year (~₹3.45L – ₹4.8L/mo)',
-        processingTime: '25–45 Working Days',
+        salaryRange: 'AUD $75,000 – $105,000/year (Indicative AUD Gross Range)',
+        processingTime: 'Verify Live Home Affairs Global Processing Times',
         sponsorshipNeeded: 'Yes (Regional Designated Area Migration Agreement DAMA Employer)',
         keyRequirements: [
           'Sponsorship under an Approved Regional DAMA (WA, SA, NT, FNQ)',
           '3+ Years Heavy Articulated Truck Driving Experience',
-          'IELTS 5.0 (DAMA English Concession Applies)'
+          'DAMA English & Salary Rules (Verify current agreement terms)'
         ],
         officialPortalUrl: 'https://immi.homeaffairs.gov.au/visas/working-in-australia'
       },
       Construction: {
         visaType: 'Australia Subclass 482 (SID) / 494 Regional Construction & Civil',
-        salaryRange: 'AUD $82,000 – $140,000/year (~₹3.75L – ₹6.4L/mo)',
-        processingTime: '14–30 Working Days',
+        salaryRange: 'AUD $82,000 – $140,000/year (Indicative AUD Gross Range)',
+        processingTime: 'Verify Live Home Affairs Global Processing Times',
         sponsorshipNeeded: 'Yes (Approved Australian Construction Sponsor)',
         keyRequirements: [
           'TRA (Trades Recognition Australia) or Engineers Australia Assessment',
-          'Salary above TSMIT Floor (AUD $73,150+/year)',
-          'IELTS 5.0+ & Police/Medical Clearances'
+          'Salary meeting current TSMIT Floor (verify on homeaffairs.gov.au)',
+          'English Proficiency & Police/Medical Clearances'
         ],
         officialPortalUrl: 'https://immi.homeaffairs.gov.au/visas/working-in-australia'
       },
       Agriculture: {
         visaType: 'Australia Regional Sponsored (Subclass 494 / 482 AgTech & Farming)',
-        salaryRange: 'AUD $73,150 – $98,000/year (~₹3.35L – ₹4.5L/mo)',
-        processingTime: '21–35 Working Days',
+        salaryRange: 'AUD $73,150 – $98,000/year (Indicative AUD Gross Range)',
+        processingTime: 'Verify Live Home Affairs Global Processing Times',
         sponsorshipNeeded: 'Yes (Regional Agribusiness Employer Nomination)',
         keyRequirements: [
           'Qualification or 3+ Years Experience in Agronomy, Dairy, or Horticulture',
           'Employer Nomination in Regional Postcode (Pathway to Subclass 191 PR)',
-          'Competent English (IELTS 5.0 / PTE 36)'
+          'Required English Level & Skills Verification'
         ],
         officialPortalUrl: 'https://immi.homeaffairs.gov.au/visas/working-in-australia'
       }
@@ -601,8 +601,8 @@ export const WorkPermitGuidePage: React.FC<WorkPermitGuidePageProps> = ({
       a: 'Use our 100% Free Visa Sponsorship Finder at /sponsorship-finder to browse over 90+ government-verified employers across the USA, UK, Canada, Australia, and Germany with direct links to their official careers portals.'
     },
     {
-      q: 'Which region has the fastest work visa processing time in 2026?',
-      a: 'Gulf countries (UAE, Qatar, and Saudi Arabia) process employment visas in 7 to 21 working days with 0% personal income tax. For Western countries, Canada’s Global Talent Stream (10–14 days) and Australia’s Skills in Demand Subclass 482 (7–21 days) are the fastest.'
+      q: 'What affects overseas work visa processing times?',
+      a: 'Work visa timelines depend on employer quota approvals, labor market testing (such as LMIA in Canada or BA approval in Germany), degree/trade credential verification, and embassy backlog. Always check live processing times directly on the official destination government portal before booking travel.'
     }
   ];
 
@@ -641,7 +641,7 @@ export const WorkPermitGuidePage: React.FC<WorkPermitGuidePageProps> = ({
             Work Permit Guide - Jobs Abroad with Visa Sponsorship
           </h1>
           <p className="text-sm sm:text-lg text-blue-100 max-w-3xl mx-auto leading-relaxed">
-            Explore official work visa categories, real 2026 salary ranges, processing times, and sponsorship rules across the Gulf (UAE, Qatar, Saudi Arabia), Europe (Germany, Poland, Portugal), Canada, and Australia.
+            Explore official work visa categories, indicative gross compensation ranges (in local currencies), reference processing windows, and sponsorship rules across the Gulf (UAE, Qatar, Saudi Arabia), Europe (Germany, Poland, Portugal), Canada, and Australia.
           </p>
         </div>
       </div>
@@ -769,7 +769,7 @@ export const WorkPermitGuidePage: React.FC<WorkPermitGuidePageProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="bg-white p-4 rounded-xl border border-slate-200">
                 <div className="text-xs font-extrabold uppercase text-slate-500">
-                  Average Salary Range (2026)
+                  Indicative Salary Range (Local Currency — Verify Offer)
                 </div>
                 <div className="text-base sm:text-lg font-black text-emerald-700 mt-1 tabular-nums">
                   {detail.salaryRange}
@@ -778,7 +778,7 @@ export const WorkPermitGuidePage: React.FC<WorkPermitGuidePageProps> = ({
 
               <div className="bg-white p-4 rounded-xl border border-slate-200">
                 <div className="text-xs font-extrabold uppercase text-slate-500">
-                  Official Processing Time
+                  Reference Processing Window (Verify Official Portal)
                 </div>
                 <div className="text-base sm:text-lg font-black text-[#0B3D91] mt-1 tabular-nums">
                   {detail.processingTime}

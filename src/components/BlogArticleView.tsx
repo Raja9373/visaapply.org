@@ -14,6 +14,7 @@ import {
   Lock,
 } from 'lucide-react';
 import { applySeoMetadataToDom, resolveValidOgImageUrl } from '../utils/seoMetadataManager';
+import { CANONICAL_PUBLISHED_EDITORIAL_GUIDES } from '../data/canonicalSsrCatalog';
 import { sanitizeHtml, sanitizeUrl } from '../utils/htmlSanitizer';
 import {
   isStaticCatalogEnabled,
@@ -291,21 +292,33 @@ export function BlogArticleView({
   useEffect(() => {
     if (typeof window === 'undefined' || loading) return;
     if (status === 'ok' && (staticChunk || legacyArticle)) {
-      const titleText = staticChunk?.title || legacyArticle?.title || 'Verified Visa Guide';
+      const cleanCanonicalSlug = (staticChunk?.slug || slug || '').replace(/^\/+|\/+$/g, '').toLowerCase();
+      const publishedEditorial = CANONICAL_PUBLISHED_EDITORIAL_GUIDES[cleanCanonicalSlug];
+      const titleText = publishedEditorial?.title || staticChunk?.title || legacyArticle?.title || 'Verified Visa Guide';
       const descText =
+        publishedEditorial?.description ||
         staticChunk?.description ||
         legacyArticle?.excerpt ||
         `Verified editorial visa guide for ${fromCountry.name} to ${toCountry.name}.`;
-      const fullTitle = titleText.includes('VisaApply.org')
-        ? titleText
-        : `${titleText} | VisaApply.org`;
-      const canonicalSlugPath = staticChunk ? `/${staticChunk.slug}` : `/${slug}`;
+      const fullTitle = publishedEditorial
+        ? `${publishedEditorial.title} (2026) | VisaApply.org`
+        : titleText.includes('VisaApply.org')
+          ? titleText
+          : `${titleText} | VisaApply.org`;
+      const canonicalSlugPath =
+        typeof window !== 'undefined' && window.location.pathname
+          ? window.location.pathname
+          : publishedEditorial
+            ? `/${publishedEditorial.slug}`
+            : staticChunk
+              ? `/${staticChunk.slug}`
+              : `/${slug}`;
       applySeoMetadataToDom(
         {
           title: fullTitle,
           description: descText,
           ogType: 'article',
-          ogImage: resolveValidOgImageUrl(toCode.toLowerCase()),
+          ogImage: resolveValidOgImageUrl((publishedEditorial?.destinationIso || toCode).toLowerCase()),
           ogImageAlt: fullTitle,
           noindex: false,
         },

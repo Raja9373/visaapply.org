@@ -645,7 +645,7 @@ export function AuditPage({ navigate }: { navigate?: (path: string) => void }) {
             type="text"
             value={filterQuery}
             onChange={(e) => setFilterQuery(e.target.value)}
-            placeholder="Search 945+ URLs (e.g. ukv-std, ukw-swk, gb, tourist)..."
+            placeholder={`Search ${totalCount}+ records (e.g. ukv-std, ukw-swk, gb, tourist)...`}
             className="w-full sm:w-64 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-blue-600"
           />
         </div>
@@ -672,15 +672,14 @@ export function AuditPage({ navigate }: { navigate?: (path: string) => void }) {
 
       {/* Verification Instructions */}
       <div className="p-6 bg-blue-50 border border-blue-200 rounded-2xl text-xs sm:text-sm text-slate-800 space-y-3">
-        <h3 className="font-bold text-[#0B3D91] text-base">How to Verify 540+ Visas are Live:</h3>
+        <h3 className="font-bold text-[#0B3D91] text-base">How to Verify Live &amp; Quarantined Records:</h3>
         <ol className="list-decimal ml-5 space-y-1.5 leading-relaxed text-slate-700">
-          <li>This page shows real-time count from database: <strong className="text-slate-900">{totalCount}+ visas</strong>.</li>
-          <li>Check the <button onClick={() => navigate?.('/sitemap')} className="text-blue-600 font-bold underline cursor-pointer">/sitemap</button> page to see all 540+ links grouped by country.</li>
-          <li>Random test: Open <a href="/in-to-us-tourist" className="text-blue-600 underline">/in-to-us-tourist</a> (shows 5 sub-type boxes), or <a href="/in-to-us-tourist-b1b2" className="text-blue-600 underline">/in-to-us-tourist-b1b2</a> (shows full guide with mandatory documents).</li>
-          <li>Check <a href="/jp-to-in-tourist" className="text-blue-600 underline">/jp-to-in-tourist</a> - shows Japan to India visas in Japanese + India Embassy Tokyo info.</li>
-          <li>Check <a href="/in-to-us-student-f1" className="text-blue-600 underline">/in-to-us-student-f1</a> - shows Offer Letter + I-20 + full checklist.</li>
-          <li>Check <a href="/in-to-us-business-b1" className="text-blue-600 underline">/in-to-us-business-b1</a> - shows Business Invitation + Sponsor + Indian Company Letter.</li>
-          <li>Footer includes official contact <strong className="text-slate-900">contact@visaapply.org</strong> and AdSense pub ID <strong className="text-slate-900">pub-9048615701580913</strong>.</li>
+          <li>This page shows live catalog inventory plus quarantined U.S. legacy entries (<strong className="text-slate-900">{totalCount}+ indexed records</strong>).</li>
+          <li>Check the <button onClick={() => navigate?.('/sitemap')} className="text-blue-600 font-bold underline cursor-pointer">/sitemap</button> page to see all indexed links grouped by verification tier.</li>
+          <li>Verified U.S. statutory catalog: Open <a href="/immigration/us" className="text-blue-600 underline">/immigration/us</a> (7 Canonical Verified U.S. Programs) or <a href="/ae-to-us" className="text-blue-600 underline">/ae-to-us</a>, <a href="/us-to-ae" className="text-blue-600 underline">/us-to-ae</a>, and <a href="/us-to-in" className="text-blue-600 underline">/us-to-in</a>.</li>
+          <li>Published editorial guides: Open <a href="/in-to-ca-tourist" className="text-blue-600 underline">/in-to-ca-tourist</a> or <a href="/us-to-uk-tourist" className="text-blue-600 underline">/us-to-uk-tourist</a>.</li>
+          <li>Unverified corridor safeguards: Opening <a href="/in-to-us" className="text-blue-600 underline">/in-to-us</a> or <a href="/in-to-us-tourist" className="text-blue-600 underline">/in-to-us-tourist</a> must serve honest unverified corridor status (<code>noindex, follow</code>).</li>
+          <li>Footer includes official contact <strong className="text-slate-900">contact@visaapply.org</strong>.</li>
         </ol>
       </div>
     </div>

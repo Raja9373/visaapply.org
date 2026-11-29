@@ -53,63 +53,46 @@ export const Esim249Page: React.FC<Esim249PageProps> = ({
   }, [countries249, selectedCountryCode]);
 
   const esimPlans = useMemo(() => {
-    const baseDataPricesUsd: Record<string, { airalo: number; holafly: number; nomad: number }> = {
-      '1GB': { airalo: 4.5, holafly: 19.0, nomad: 5.0 },
-      '5GB': { airalo: 11.5, holafly: 29.0, nomad: 12.0 },
-      '10GB': { airalo: 18.0, holafly: 39.0, nomad: 17.0 },
-      Unlimited: { airalo: 32.0, holafly: 47.0, nomad: 35.0 }
-    };
-
-    const daysMultiplier = selectedDays === '7' ? 0.85 : selectedDays === '15' ? 1 : 1.35;
-    const base = baseDataPricesUsd[selectedData] || baseDataPricesUsd['10GB'];
-
-    const airaloUsd = Number((base.airalo * daysMultiplier).toFixed(2));
-    const holaflyUsd = Number((base.holafly * daysMultiplier).toFixed(2));
-    const nomadUsd = Number((base.nomad * daysMultiplier).toFixed(2));
-
     return [
       {
         provider: 'Airalo',
-        badge: 'Best Value • 200+ Countries',
-        planTitle: `${selectedCountry.name} Local 5G/LTE eSIM`,
-        priceUsd: airaloUsd,
-        priceInr: Math.round(airaloUsd * 84),
-        dataLabel: selectedData === 'Unlimited' ? '20GB High-Speed + Unlimited 1Mbps' : selectedData,
+        badge: '200+ Destinations • Fixed Data',
+        planTitle: `${selectedCountry.name} Local / Regional eSIM`,
+        pricingNote: 'Live price varies by destination & FX rate — check Airalo',
+        dataLabel: selectedData === 'Unlimited' ? 'Unlimited / High-Data Options' : selectedData,
         validity: `${selectedDays} Days`,
         features: [
-          `Instant QR activation on top local 5G network in ${selectedCountry.name}`,
-          'Mobile Hotspot & Tethering 100% Supported',
+          `App/QR installation supporting local networks in ${selectedCountry.name} (verify coverage)`,
+          'Mobile Hotspot & Tethering generally supported (check plan terms)',
           'Keep your existing mobile number & primary SIM active'
         ],
         buyUrl: 'https://www.airalo.com'
       },
       {
         provider: 'Holafly',
-        badge: 'Best True Unlimited Data',
+        badge: 'Unlimited Data Option',
         planTitle: `${selectedCountry.name} Unlimited Travel eSIM`,
-        priceUsd: holaflyUsd,
-        priceInr: Math.round(holaflyUsd * 84),
-        dataLabel: 'Unlimited High-Speed Data',
+        pricingNote: 'Live price varies by destination & days — check Holafly',
+        dataLabel: 'Unlimited Data (Fair Use Applies)',
         validity: `${selectedDays} Days`,
         features: [
-          `Truly Unlimited 5G/4G LTE data across ${selectedCountry.name}`,
-          'Up to 500MB–1GB/day Hotspot sharing included',
-          '24/7 Live Chat Support & Instant Email QR Delivery'
+          `Fixed-duration travel data plans for ${selectedCountry.name} (check speed/FUP terms)`,
+          'Hotspot sharing limits vary by destination plan',
+          '24/7 online support & email QR delivery'
         ],
         buyUrl: 'https://esim.holafly.com'
       },
       {
         provider: 'Nomad',
-        badge: 'Lowest Per-GB Rate',
-        planTitle: `${selectedCountry.name} High-Speed Data Pack`,
-        priceUsd: nomadUsd,
-        priceInr: Math.round(nomadUsd * 84),
+        badge: 'Multi-Carrier Option',
+        planTitle: `${selectedCountry.name} Travel Data Pack`,
+        pricingNote: 'Live price varies by destination & FX rate — check Nomad',
         dataLabel: selectedData,
         validity: `${selectedDays} Days`,
         features: [
-          `Multi-network auto-switching across ${selectedCountry.name} carriers`,
-          'Full Hotspot & Tethering with zero speed throttling',
-          'Easy in-app data top-up without reinstalling eSIM'
+          `Partner carrier roaming across ${selectedCountry.name} (verify networks)`,
+          'Hotspot & tethering support per selected plan',
+          'In-app data top-up options without reinstalling eSIM'
         ],
         buyUrl: 'https://www.getnomad.app'
       }
@@ -179,7 +162,7 @@ export const Esim249Page: React.FC<Esim249PageProps> = ({
             eSIM for 249 Countries - Buy eSIM for Your Trip
           </h1>
           <p className="text-sm sm:text-lg text-blue-100 max-w-3xl mx-auto leading-relaxed">
-            Skip expensive airport SIM queues and ₹3,999 roaming packs. Compare Airalo, Holafly, and Nomad 5G travel eSIMs across all 249 destinations in USD &amp; INR.
+            Compare international travel eSIM providers (Airalo, Holafly, and Nomad) across 249 destinations and verify live plan pricing directly on provider portals.
           </p>
         </div>
       </div>
@@ -298,16 +281,13 @@ export const Esim249Page: React.FC<Esim249PageProps> = ({
                       <p className="text-xs font-bold text-slate-500 mt-0.5">{plan.planTitle}</p>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                    <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
                       <div>
                         <div className="text-[11px] font-extrabold uppercase text-slate-500">
-                          Price (USD + INR)
+                          Plan Pricing
                         </div>
-                        <div className="text-2xl font-black text-[#0B3D91] tabular-nums">
-                          ${plan.priceUsd}{' '}
-                          <span className="text-sm font-extrabold text-emerald-700">
-                            (~₹{plan.priceInr.toLocaleString('en-IN')})
-                          </span>
+                        <div className="text-sm font-black text-[#0B3D91] mt-0.5">
+                          {plan.pricingNote}
                         </div>
                       </div>
                       <div className="text-right">

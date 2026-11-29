@@ -21,15 +21,32 @@ export interface AlternativeCountrySuggestion {
   reason: string;
 }
 
+export type EligibilityReadinessVerdict =
+  | 'Meets Baseline Reference Criteria'
+  | 'Additional Documentation Advised'
+  | 'Prerequisite Action Required';
+
+export interface AiEligibilityCheckItem {
+  label: string;
+  status: 'Verified Ready' | 'Attention Needed' | 'Action Required';
+  detail: string;
+}
+
 export interface AiEligibilityResult {
-  score: number;
-  verdict: 'High Chance' | 'Medium Chance' | 'Low Chance';
+  verdict: EligibilityReadinessVerdict;
   source: 'gemini-ai' | 'rule-based';
   why: string;
+  readinessChecks: AiEligibilityCheckItem[];
   whatToFix: string[];
   alternativeCountries: AlternativeCountrySuggestion[];
   documentsNeeded: string[];
 }
+
+const VALID_READINESS_VERDICTS: ReadonlySet<string> = new Set<EligibilityReadinessVerdict>([
+  'Meets Baseline Reference Criteria',
+  'Additional Documentation Advised',
+  'Prerequisite Action Required'
+]);
 
 const STRICT_DESTINATIONS = new Set([
   'us', 'usa', 'united states',
@@ -83,17 +100,34 @@ export function computeRuleBasedEligibility(input: AiEligibilityInput): AiEligib
   const isStrict = STRICT_DESTINATIONS.has(toKey) || STRICT_DESTINATIONS.has(toName.toLowerCase());
   const isEasy = EASY_DESTINATIONS.has(toKey) || EASY_DESTINATIONS.has(toName.toLowerCase());
   const isPassportInvalid = (input.passportValidity || '').toLowerCase().includes('less than 6');
+  const cleanVisaType = (input.visaType || 'Tourist').replace(/^[^\w]+/, '').trim();
 
   if (isPassportInvalid) {
     return {
-      score: 15,
-      verdict: 'Low Chance',
+      verdict: 'Prerequisite Action Required',
       source: 'rule-based',
       why: `Your passport currently has less than 6 months validity. Many destinations and airlines serving ${toName} require valid travel document validity (often 6+ months beyond planned travel, subject to destination-specific treaty exemptions) before issuing a visa or allowing boarding.`,
+      readinessChecks: [
+        {
+          label: 'Passport Validity',
+          status: 'Action Required',
+          detail: 'Less than 6 months remaining — renew passport before filing.'
+        },
+        {
+          label: 'Financial & Bank Records',
+          status: input.bankBalance === '< Rs 1L' ? 'Attention Needed' : 'Verified Ready',
+          detail: `Declared balance bracket (${input.bankBalance}) should be supported by transparent multi-month statements.`
+        },
+        {
+          label: 'Employment / Home-Country Ties',
+          status: input.jobType === 'Unemployed' ? 'Attention Needed' : 'Verified Ready',
+          detail: `Profile type (${input.jobType}) requires documented ties or sponsorship records.`
+        }
+      ],
       whatToFix: [
         'Renew your passport via Passport Seva (check current Normal and Tatkal processing timelines on passportindia.gov.in).',
         input.bankBalance === '< Rs 1L'
-          ? 'Increase your savings bank balance to at least Rs 3L+ with steady monthly credits before applying.'
+          ? 'Maintain transparent, documented savings and income records with regular account activity before applying.'
           : 'Maintain your current bank balance steadily without sudden lump-sum cash deposits.',
         'Check the official destination mission website for financial and employment document rules while waiting for your new passport.'
       ],
@@ -122,122 +156,108 @@ export function computeRuleBasedEligibility(input: AiEligibilityInput): AiEligib
     };
   }
 
-  let score = isEasy ? 72 : isStrict ? 44 : 58;
+  const lowBalance =
+    input.bankBalance === '< Rs 1L' || (isStrict && input.bankBalance === 'Rs 1L-3L');
+  const lowIncome =
+    input.monthlyIncome === '< Rs 30k' || (isStrict && input.monthlyIncome === 'Rs 30k-60k');
+  const weakTies = input.jobType === 'Unemployed' || (input.jobType === 'Student' && isStrict);
+  const freshTravelerStrict = input.travelHistory === 'No Travel' && isStrict;
 
-  // 1. Bank Balance scoring
-  if (input.bankBalance === 'Rs 5L+') {
-    score += 20;
-  } else if (input.bankBalance === 'Rs 3L-5L') {
-    score += 14;
-  } else if (input.bankBalance === 'Rs 1L-3L') {
-    score += isEasy ? 10 : 3;
-  } else {
-    // < Rs 1L
-    score -= isStrict ? 18 : isEasy ? 4 : 10;
-  }
+  const readinessChecks: AiEligibilityCheckItem[] = [
+    {
+      label: 'Passport Validity',
+      status: 'Verified Ready',
+      detail: '6+ months validity meets general international boarding & consular baseline rules.'
+    },
+    {
+      label: 'Financial Means & Bank Statements',
+      status:
+        input.bankBalance === '< Rs 1L' && isStrict
+          ? 'Action Required'
+          : lowBalance || lowIncome
+            ? 'Attention Needed'
+            : 'Verified Ready',
+      detail: `Declared balance (${input.bankBalance}) and income (${input.monthlyIncome}) should align with intended stay costs.`
+    },
+    {
+      label: 'Employment & Home-Country Ties',
+      status: weakTies ? 'Attention Needed' : 'Verified Ready',
+      detail: `Category (${input.jobType}) evaluated for employer leave letters, tax records, or sponsor affidavits.`
+    },
+    {
+      label: 'Travel History Context',
+      status: freshTravelerStrict ? 'Attention Needed' : 'Verified Ready',
+      detail: `Prior history (${input.travelHistory}) reviewed alongside destination documentation standards.`
+    }
+  ];
 
-  // 2. Monthly Income scoring
-  if (input.monthlyIncome === 'Rs 1L+') {
-    score += 14;
-  } else if (input.monthlyIncome === 'Rs 60k-1L') {
-    score += 10;
-  } else if (input.monthlyIncome === 'Rs 30k-60k') {
-    score += isEasy ? 8 : 3;
-  } else {
-    // < Rs 30k
-    score -= isStrict ? 10 : 3;
-  }
+  const hasActionRequired = readinessChecks.some((c) => c.status === 'Action Required');
+  const attentionCount = readinessChecks.filter((c) => c.status === 'Attention Needed').length;
 
-  // 3. Travel History scoring
-  if (input.travelHistory === '3+ Countries') {
-    score += 14;
-  } else if (input.travelHistory === '1-2 Countries') {
-    score += 7;
-  } else {
-    // No Travel
-    score -= isStrict ? 8 : 0;
-  }
+  const verdict: EligibilityReadinessVerdict = hasActionRequired
+    ? 'Prerequisite Action Required'
+    : attentionCount > 0 || (!isEasy && (lowBalance || lowIncome))
+      ? 'Additional Documentation Advised'
+      : 'Meets Baseline Reference Criteria';
 
-  // 4. Job Type scoring
-  if (input.jobType === 'Salaried') {
-    score += 8;
-  } else if (input.jobType === 'Business') {
-    score += 7;
-  } else if (input.jobType === 'Student') {
-    score += 4;
-  } else if (input.jobType === 'Unemployed') {
-    score -= isStrict ? 14 : 6;
-  }
-
-  score = Math.max(12, Math.min(98, Math.round(score)));
-
-  const verdict: 'High Chance' | 'Medium Chance' | 'Low Chance' =
-    score >= 80 ? 'High Chance' : score >= 50 ? 'Medium Chance' : 'Low Chance';
-
-  const cleanVisaType = (input.visaType || 'Tourist').replace(/^[^\w]+/, '').trim();
-
-  // Build "Why?" explanation in 2-3 simple English lines
   const whyParts: string[] = [];
-  if (verdict === 'High Chance') {
+  if (verdict === 'Meets Baseline Reference Criteria') {
     whyParts.push(
-      `Your profile shows strong eligibility for a ${toName} ${cleanVisaType} Visa with a ${input.bankBalance} bank balance, ${input.monthlyIncome} monthly income, and ${input.jobType.toLowerCase()} status.`
+      `Your profile meets general baseline preparation benchmarks for a ${toName} ${cleanVisaType} Visa, including 6+ months passport validity, ${input.bankBalance} savings, ${input.monthlyIncome} monthly income, and ${input.jobType.toLowerCase()} status.`
     );
     whyParts.push(
-      input.travelHistory === 'No Travel'
-        ? `Even as a first-time international traveler from ${fromName}, your financial stability meets official consular benchmarks for ${toName}.`
-        : `Your prior travel history (${input.travelHistory}) combined with a valid passport gives visa officers high confidence in your genuine travel intent.`
+      `Consular officers still review each application individually on official criteria; ensure every supporting record on the ${toName} mission checklist is current and consistent.`
     );
-  } else if (verdict === 'Medium Chance') {
+  } else if (verdict === 'Additional Documentation Advised') {
     whyParts.push(
-      `You have a moderate chance for a ${toName} ${cleanVisaType} Visa based on your ${input.bankBalance} bank balance, ${input.monthlyIncome} monthly income, and ${input.travelHistory.toLowerCase()} background.`
+      `Your profile (${input.bankBalance} bank balance, ${input.monthlyIncome} income, ${input.travelHistory.toLowerCase()}, ${input.jobType}) includes standard baseline elements, and additional supporting documentation is advised for a ${toName} ${cleanVisaType} Visa.`
     );
     whyParts.push(
-      `Consular officers for ${toName} look closely at steady 6-month savings and strong home-country ties (${input.jobType}), so strengthening your financial and employment proofs will significantly boost approval.`
+      `Officers reviewing ${toName} applications closely examine steady multi-month savings and verifiable ties to ${fromName}; preparing complete financial, tax, and employment records helps address common consular inquiries.`
     );
   } else {
     whyParts.push(
-      `Your current profile (${input.bankBalance} balance, ${input.monthlyIncome} income, ${input.travelHistory}, ${input.jobType}) faces a higher risk of refusal under ${toName}'s strict financial and home-ties assessment.`
+      `Your current profile (${input.bankBalance} balance, ${input.monthlyIncome} income, ${input.travelHistory}, ${input.jobType}) indicates prerequisite financial or documentation gaps relative to typical ${toName} ${cleanVisaType} Visa expectations.`
     );
     whyParts.push(
-      `Embassy officers for ${toName} typically require higher liquid savings, verifiable regular income, or prior international travel history before granting a ${cleanVisaType} visa.`
+      `Before submitting a formal application, review official ${toName} government criteria and ensure liquid funds, sponsor records, or travel documentation are thoroughly established.`
     );
   }
 
-  // Build "What to Fix?" (2-3 actionable tips)
   const whatToFix: string[] = [];
-  if (input.bankBalance === '< Rs 1L' || (isStrict && input.bankBalance === 'Rs 1L-3L')) {
+  if (lowBalance) {
     whatToFix.push(
       isStrict
-        ? `Increase your closing bank balance to at least Rs 3,00,000 – Rs 5,00,000 gradually over 3–6 months (never deposit a sudden lump sum before applying).`
-        : `Increase your bank balance to at least Rs 1,50,000 – Rs 3,00,000 with steady monthly transactions.`
+        ? 'Build and document transparent liquid savings with steady multi-month transactions (avoid unexplained sudden cash deposits before filing).'
+        : 'Maintain steady multi-month bank statements showing sufficient funds to cover flights, lodging, and daily trip expenses.'
     );
   }
-  if (input.travelHistory === 'No Travel' && isStrict) {
+  if (freshTravelerStrict) {
     whatToFix.push(
-      `Build international travel history first by visiting 1–2 easy visa/e-Visa countries such as Thailand, Dubai (UAE), Singapore, or Vietnam before applying to ${toName}.`
+      `Prepare thorough itinerary clarity and verifiable home-country ties, as first-time travelers to ${toName} are typically asked for clear proof of return intent.`
     );
   }
   if (input.jobType === 'Unemployed') {
     whatToFix.push(
-      `Include a strong Financial Sponsorship Affidavit from an immediate family member (parent/spouse) along with their 6-month bank statement and 3-year ITR.`
+      'Include a formal Financial Sponsorship Affidavit from an immediate family member (parent/spouse) along with their 6-month bank statement and tax returns.'
     );
   } else if (input.jobType === 'Student') {
     whatToFix.push(
-      `Attach your Bona Fide Student Certificate, parent/guardian sponsorship letter, and parent's 6-month bank statements + ITR.`
+      'Attach your Bona Fide Student Certificate, parent/guardian sponsorship letter, and sponsor 6-month bank statements + ITR.'
     );
   } else if (input.jobType === 'Business') {
     whatToFix.push(
-      `Attach GST registration / MSME certificate, last 3 years company + personal ITR, and a current account bank statement.`
+      'Attach business registration / MSME or incorporation proof, company + personal tax returns (ITR), and business account statements.'
     );
   } else {
     whatToFix.push(
-      `Attach an official Employer Leave Approval (NOC) letter on company letterhead, last 3 months salary slips, and Form-16 / ITR.`
+      'Attach an official Employer Leave Approval (NOC) letter on company letterhead, recent salary slips, and tax returns (Form-16 / ITR).'
     );
   }
   if (whatToFix.length < 3) {
     whatToFix.push(
       isUsDest
-        ? `Be ready to clearly explain your trip purpose, funding source, and home-country ties under INA § 214(b) (U.S. State Dept advises against non-refundable bookings before visa issuance).`
+        ? `Be prepared to explain your trip purpose, funding source, and home-country ties clearly under INA § 214(b) (U.S. State Dept advises against non-refundable bookings before visa issuance).`
         : `Prepare a clear travel plan and verifiable supporting evidence of ties to ${fromName} matching the official ${toName} embassy checklist.`
     );
   }
@@ -329,10 +349,10 @@ export function computeRuleBasedEligibility(input: AiEligibilityInput): AiEligib
   }
 
   return {
-    score,
     verdict,
     source: 'rule-based',
     why: whyParts.join(' '),
+    readinessChecks,
     whatToFix: whatToFix.slice(0, 3),
     alternativeCountries,
     documentsNeeded
@@ -404,7 +424,7 @@ async function executeAiEligibility(req: any, res: any) {
       }
     });
 
-    const prompt = `Evaluate visa eligibility for this applicant profile in simple Pure English:
+    const prompt = `Provide a non-probabilistic documentation and eligibility readiness review for this applicant profile in clear Pure English:
 - Citizen / Passport: ${body.fromCountry}
 - Destination Country: ${body.toCountry} (${body.toCode?.toUpperCase()})
 - Visa Type: ${body.visaType}
@@ -416,11 +436,11 @@ async function executeAiEligibility(req: any, res: any) {
 - Job Type: ${body.jobType}
 
 Instructions:
-1. Calculate a realistic visa approval score from 0 to 100. (If passport validity is less than 6 months, score must be under 25).
-2. Set verdict to "High Chance" (80-100), "Medium Chance" (50-79), or "Low Chance" (0-49).
-3. Write "why" in 2-3 clear sentences in simple Pure English explaining why they got this score based on their exact financial, job, and travel history profile.
-4. Provide 3 specific actionable tips in "whatToFix" (e.g., "Increase bank balance to Rs 3L+", "Build travel history with Thailand or Dubai first").
-5. Provide 2 streamlined-entry alternative countries in "alternativeCountries" (such as Thailand or UAE) with 2-letter lowercase ISO code, flag emoji, a qualitative entry-channel label (e.g. "Visa-Free / Streamlined Entry" or "Online e-Visa" — NEVER invent or output approval percentages like "99%" or "95%"), and 1-sentence reason.
+1. Set "verdict" strictly to one of: "Meets Baseline Reference Criteria", "Additional Documentation Advised", or "Prerequisite Action Required". (If passport validity is less than 6 months, verdict MUST be "Prerequisite Action Required").
+2. NEVER output any numeric approval score, percentage, probability rating, or tiered chance verdict.
+3. Write "why" in 2-3 clear sentences in simple Pure English explaining the qualitative readiness assessment based on their passport, financial records, employment ties, and destination rules.
+4. Provide 3 specific documentation & preparation tips in "whatToFix" (e.g., bank statement consistency, employer NOC, home-country ties).
+5. Provide 2 streamlined-entry alternative countries in "alternativeCountries" (such as Thailand or UAE) with 2-letter lowercase ISO code, flag emoji, a qualitative entry-channel label (e.g. "Visa-Free / Streamlined Entry" or "Online e-Visa" — NEVER output percentages like "99%"), and 1-sentence reason.
 6. Provide 5 tailored "documentsNeeded" specific to ${body.toCountry} rules, ${body.jobType} status, and ${body.visaType} visa. Tag each item as [Officially Required], [Conditional], or [Recommended / Not Mandatory]. NEVER tell U.S. B1/B2 applicants that prepaid flights, hotel bookings, or travel insurance are mandatory.`;
 
     const response = await ai.models.generateContent({
@@ -428,25 +448,25 @@ Instructions:
       contents: prompt,
       config: {
         systemInstruction:
-          'You are a senior consular visa eligibility analyst. Respond strictly in Pure English JSON matching the schema.',
+          'You are a senior consular documentation analyst providing non-probabilistic preparation guidance. Respond strictly in Pure English JSON matching the schema without numeric approval scores or percentages.',
         thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
         responseMimeType: 'application/json',
         responseSchema: {
           type: Type.OBJECT,
           properties: {
-            score: { type: Type.INTEGER, description: 'Eligibility score between 0 and 100' },
             verdict: {
               type: Type.STRING,
-              description: 'Must be High Chance, Medium Chance, or Low Chance'
+              description:
+                'Must be one of: Meets Baseline Reference Criteria, Additional Documentation Advised, Prerequisite Action Required'
             },
             why: {
               type: Type.STRING,
-              description: '2-3 lines in simple Pure English explaining the score'
+              description: '2-3 lines in simple Pure English summarizing qualitative readiness'
             },
             whatToFix: {
               type: Type.ARRAY,
               items: { type: Type.STRING },
-              description: '2-3 actionable tips to improve visa approval chances'
+              description: '2-3 actionable documentation preparation steps'
             },
             alternativeCountries: {
               type: Type.ARRAY,
@@ -468,7 +488,7 @@ Instructions:
               description: 'Tailored destination- and category-specific document checklist with status tags'
             }
           },
-          required: ['score', 'verdict', 'why', 'whatToFix', 'alternativeCountries', 'documentsNeeded']
+          required: ['verdict', 'why', 'whatToFix', 'alternativeCountries', 'documentsNeeded']
         }
       }
     });
@@ -479,15 +499,16 @@ Instructions:
     }
 
     const parsed = JSON.parse(rawText);
-    const numScore = Math.max(0, Math.min(100, Number(parsed.score) || fallbackResult.score));
-    const computedVerdict: 'High Chance' | 'Medium Chance' | 'Low Chance' =
-      numScore >= 80 ? 'High Chance' : numScore >= 50 ? 'Medium Chance' : 'Low Chance';
+    const rawVerdict = String(parsed.verdict || '').trim();
+    const safeVerdict: EligibilityReadinessVerdict = VALID_READINESS_VERDICTS.has(rawVerdict)
+      ? (rawVerdict as EligibilityReadinessVerdict)
+      : fallbackResult.verdict;
 
     const result: AiEligibilityResult = {
-      score: numScore,
-      verdict: computedVerdict,
+      verdict: safeVerdict,
       source: 'gemini-ai',
       why: String(parsed.why || fallbackResult.why),
+      readinessChecks: fallbackResult.readinessChecks,
       whatToFix:
         Array.isArray(parsed.whatToFix) && parsed.whatToFix.length > 0
           ? parsed.whatToFix.slice(0, 3).map(String)

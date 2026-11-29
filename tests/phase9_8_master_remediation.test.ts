@@ -268,8 +268,15 @@ test('9.8.1b: Real @vercel/node Lambda packaging and plain native Node.js ESM ex
     assert.equal(aiOut.get.statusCode, 405);
     assert.equal(aiOut.post.statusCode, 200);
     const aiPostJson = JSON.parse(aiOut.post.body);
-    assert.equal(typeof aiPostJson.score, 'number');
-    assert.ok(['High Chance', 'Medium Chance', 'Low Chance'].includes(aiPostJson.verdict));
+    assert.equal(aiPostJson.score, undefined);
+    assert.ok(
+      [
+        'Meets Baseline Reference Criteria',
+        'Additional Documentation Advised',
+        'Prerequisite Action Required'
+      ].includes(aiPostJson.verdict)
+    );
+    assert.ok(Array.isArray(aiPostJson.readinessChecks) && aiPostJson.readinessChecks.length > 0);
 
     // 6. /api/admin (unauthenticated must reject with 401/403)
     const adminOut = await buildAndRun(
@@ -371,7 +378,7 @@ test('9.8.3: All 16 Phase 9.7 SSR routes resolve HTTP 200 while unknown/invalid 
     '/immigration/gb',
     '/in-to-ca-tourist',
     '/us-to-in',
-    '/in-to-gb-work',
+    '/us-to-ae',
     '/tools/visa-comparison',
     '/tools/cost-calculator',
     '/tools/document-checklist',
@@ -386,6 +393,11 @@ test('9.8.3: All 16 Phase 9.7 SSR routes resolve HTTP 200 while unknown/invalid 
     assert.equal(payload.statusCode, 200, `Expected HTTP 200 for ${r}`);
     assert.equal(payload.robots.includes('noindex'), false, `Valid route ${r} must be indexable`);
     assert.ok(payload.canonicalUrl.startsWith('https://www.visaapply.org/'), `Missing canonical URL for ${r}`);
+  }
+  for (const unverifiedRoute of ['/in-to-us', '/in-to-gb-work']) {
+    const payload = renderRouteSsrPayload(unverifiedRoute);
+    assert.equal(payload.statusCode, 200, `Expected HTTP 200 for ${unverifiedRoute}`);
+    assert.equal(payload.robots, 'noindex, follow', `Unverified bilateral route ${unverifiedRoute} must emit noindex, follow`);
   }
 
   const invalidRoutes = [
@@ -419,12 +431,12 @@ test('9.8.4: Dedicated tool SEO, concise bilateral descriptions, honest multilin
   assert.ok(comparePayload.title.includes('Visa Comparison'));
   assert.ok(comparePayload.description.length >= 110 && comparePayload.description.length <= 165);
 
-  // 2. Concise natural bilateral meta descriptions (down from 326–424 chars)
-  for (const route of ['/in-to-ca-tourist', '/in-to-us', '/in-to-gb-work']) {
+  // 2. Concise natural bilateral meta descriptions for verified corridors (down from 326–424 chars)
+  for (const route of ['/in-to-ca-tourist', '/us-to-in', '/us-to-ae']) {
     const p = renderRouteSsrPayload(route);
     assert.ok(
       p.description.length >= 110 && p.description.length <= 170,
-      `Bilateral description for ${route} should be ~140-160 chars, got ${p.description.length}: ${p.description}`
+      `Bilateral description for ${route} should be ~140-167 chars, got ${p.description.length}: ${p.description}`
     );
   }
 

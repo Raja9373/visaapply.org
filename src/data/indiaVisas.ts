@@ -1,10 +1,10 @@
 import type { VisaItem, CountryVisas } from './fullVisaDatabase';
 
 function getIndiaMicroDetails(code: string, cat: string, name: string) {
-  let fundsMin = "India Inbound Visa requires proof of sufficient financial resources (Bank statements for past 3–6 months showing regular balance; approx. USD $1,000–$2,000 / ₹1–2 Lakhs for Tourist/Business, USD $25,000/year minimum salary for Employment Visa E-1 to E-9, and ₹10 Lakhs + university tuition fees for Student Visas).";
+  let fundsMin = "India Inbound Visa requires proof of sufficient financial resources (bank statements for past 3–6 months showing regular balance; USD $25,000/year minimum salary for standard Employment Visa E-1 to E-9, and university tuition + living proof for Student Visas — verify current thresholds on indianvisaonline.gov.in).";
   let fundsBankMonths = "Last 3 to 6 months bank statements with bank branch stamp, signature, and balance certificate.";
   let fundsSudden = "❌ Sudden 1-day cash lump sum deposits made right before visa or e-Visa submission are flagged by Indian Consulates and Bureau of Immigration. Statements must show genuine 3–6 months history.";
-  let fundsEx = "✅ Sahi: Regular salary credits or seasoned liquid balance over 3–6 months. ❌ Galat: Borrowed cash deposited 24 hours prior to application.";
+  let fundsEx = "Recommended: Regular salary credits or seasoned liquid balance over 3–6 months. Avoid: Unexplained lump-sum cash deposited shortly prior to application.";
 
   let itrYears = "Income Tax Returns (ITR) or foreign tax assessment filings for past 2–3 years for business, employment, and long-term entry visa applicants.";
   let itrMatch = "Reported income must align with employment contract salary or corporate financial statements.";
@@ -17,30 +17,30 @@ function getIndiaMicroDetails(code: string, cat: string, name: string) {
 
   const lowerCode = code.toLowerCase();
   if (cat === 'work' || lowerCode.includes('emp') || lowerCode.includes('prj') || lowerCode.includes('work')) {
-    fundsMin = "Employment Visa (E-1 to E-9) requires a minimum salary threshold of USD $25,000 per year (approx ₹21 Lakhs/year) EXCEPT for ethnic cooks, language teachers, NGO workers, and honorarium staff + Signed employment contract with Indian company registered under MCA (CIN). Project Visas (P-1 to P-9) require Ministry/Sectoral project approval.";
+    fundsMin = "Employment Visa (E-1 to E-9) requires a minimum salary threshold of USD $25,000 per year (or INR equivalent per MHA rules) EXCEPT for ethnic cooks, language teachers, NGO workers, and honorarium staff + Signed employment contract with Indian company registered under MCA (CIN). Project Visas (P-1 to P-9) require Ministry/Sectoral project approval.";
     fundsBankMonths = "Indian hiring company registration certificate (CIN), corporate tax filings, and 6 months company bank statements.";
     fundsSudden = "Employment contract must clearly specify salary, designation, tax liability (PAN/TAN), and Provident Fund terms.";
-    fundsEx = "✅ Sahi: Signed employment contract meeting USD $25k threshold + Indian company CIN + PF/Tax registration. ❌ Galat: Salary below USD $25,000 for standard skilled roles.";
+    fundsEx = "Recommended: Signed employment contract meeting USD $25,000/year threshold + Indian company CIN + PF/Tax registration. Avoid: Salary below USD $25,000 for standard skilled roles.";
   } else if (cat === 'student' || lowerCode.includes('stu') || lowerCode.includes('rsh')) {
-    fundsMin = "Official admission offer letter from an AICTE/UGC/Ministry of Education recognized Indian university/institution + S-Form registration + Financial proof covering 1 year living expenses (approx ₹2–3 Lakhs) + total university tuition fees.";
+    fundsMin = "Official admission offer letter from an AICTE/UGC/Ministry of Education recognized Indian university/institution + S-Form registration + Financial proof covering living expenses + total university tuition fees (verify exact amount with your university and mission).";
     fundsBankMonths = "3–6 months bank statements of student or financial sponsor (parent/guardian).";
     fundsSudden = "Sponsor affidavit of support and income tax returns must be verifiable.";
-    fundsEx = "✅ Sahi: University admission letter + S-Form compliance + ₹5-10 Lakhs bank proof. ❌ Galat: Unrecognized institute or unverified funding.";
+    fundsEx = "Recommended: University admission letter + S-Form compliance + 3–6 months bank proof covering tuition and living costs. Avoid: Unrecognized institute or unverified funding.";
   } else if (cat === 'family' || lowerCode.includes('fam') || lowerCode.includes('entry') || lowerCode.includes('x-')) {
     fundsMin = "Entry Visa (X-1 to X-10) for foreign spouses/dependents of Indian citizens, OCI holders, or Employment Visa holders. Requires attested marriage/birth certificates, sponsor Indian passport/OCI card, and sponsor financial guarantee.";
     fundsBankMonths = "3–6 months sponsor bank statements and income proof.";
     fundsSudden = "Civil status certificates (Marriage/Birth) must be apostilled or attested by Ministry of External Affairs (MEA) and Indian Embassy.";
-    fundsEx = "✅ Sahi: Attested marriage certificate + Indian spouse passport/OCI + sponsor bank proof. ❌ Galat: Unattested marriage certificate.";
+    fundsEx = "Recommended: Attested marriage certificate + Indian spouse passport/OCI + sponsor bank proof. Avoid: Unattested marriage certificate.";
   } else if (cat === 'business' || lowerCode.includes('bus') || lowerCode.includes('cnf')) {
     fundsMin = "Business Visa (B-1 to B-10 / e-Business) requires an invitation letter from an Indian company with CIN registration + Support letter from foreign employer + Proof of financial standing (bank statements 3–6 months). Conference Visa requires MHA, MEA, and Nodal Ministry clearances.";
     fundsBankMonths = "3–6 months corporate and personal bank statements.";
     fundsSudden = "Business invitation letter must detail purpose, duration, and financial responsibility.";
-    fundsEx = "✅ Sahi: Indian company invitation + Indian CIN registration + Foreign company recommendation letter. ❌ Galat: Missing Indian company CIN or vague business purpose.";
+    fundsEx = "Recommended: Indian company invitation + Indian CIN registration + Foreign company recommendation letter. Avoid: Missing Indian company CIN or vague business purpose.";
   } else if (cat === 'pr' || lowerCode.includes('pr') || lowerCode.includes('oci') || lowerCode.includes('med') || lowerCode.includes('spc')) {
     fundsMin = "OCI Card (Lifetime Multiple Entry) for foreign citizens of Indian origin or foreign spouses (married 2+ years). Medical Visa (M/MX/Ayush) requires invitation/appointment letter from accredited Indian hospital/Ayush center. FRRO registration mandatory within 14 days if stay exceeds 180 days.";
     fundsBankMonths = "Tax returns (ITR/PAN) for long-term residents and hospital financial estimates for medical cases.";
     fundsSudden = "Overstaying without FRRO extension results in financial penalties and exit permit requirement.";
-    fundsEx = "✅ Sahi: OCI card / Accredited hospital letter + FRRO registration within 14 days. ❌ Galat: Overstaying without FRRO extension.";
+    fundsEx = "Recommended: OCI card / Accredited hospital letter + FRRO registration within 14 days. Avoid: Overstaying without FRRO extension.";
   }
 
   return {
@@ -57,11 +57,11 @@ export const INDIA_130_VISAS: CountryVisas = {
       name: "Tourist Visa - 30 Days (Regular Paper Visa)",
       officialCode: "IN-TOU-001",
       categoryCode: "tourist",
-      fee: "USD 100 + BLS/VFS service fee (approx. ₹9,000)",
+      fee: "USD 100 statutory visa fee + authorized outsourcing service fee (verify mission schedule)",
       validity: "30 days single/double entry",
       stay: "Up to 30 days",
       purpose: "Tourism, sightseeing, casual visits to friends and relatives in India",
-      eligibility: "Foreign passport holders, passport valid 6+ months with 2 blank pages, 2x2 inch white background photo, confirmed return flight ticket, hotel booking or host invitation letter, 3 months bank statements ⭐",
+      eligibility: "Foreign passport holders, passport valid 6+ months with 2 blank pages, 2x2 inch white background photo, return/onward travel itinerary (verify rules before buying non-refundable tickets), hotel booking or host invitation letter, 3 months bank statements ⭐",
       popular: true,
       highlight: true,
       isActive: true,
@@ -71,7 +71,7 @@ export const INDIA_130_VISAS: CountryVisas = {
       docs: [
         "Valid Foreign Passport (minimum 6 months validity, 2 blank pages) ⭐",
         "Recent 2x2 inch Photograph with white background ⭐",
-        "Confirmed Return Air Ticket & Hotel Booking or Host Invitation Letter ⭐",
+        "Return / Onward Travel Itinerary & Hotel Booking or Host Invitation Letter (verify mission rules before purchasing non-refundable tickets) ⭐",
         "Bank Statements for past 3 months & Cover Letter detailing itinerary ⭐"
       ]
     },
@@ -129,7 +129,7 @@ export const INDIA_130_VISAS: CountryVisas = {
       docs: [
         "Passport Bio Page Scan PDF (10KB to 300KB) ⭐",
         "Digital Photo JPG (10KB to 1MB white background) ⭐",
-        "Confirmed Return Air Ticket & Hotel Booking ⭐",
+        "Return / Onward Travel Itinerary & Accommodation Proof (required at immigration entry; verify rules before booking) ⭐",
         "Printed e-Visa Electronic Travel Authorization (ETA) Copy ⭐"
       ]
     },
@@ -326,42 +326,42 @@ export const INDIA_130_VISAS: CountryVisas = {
       name: "Visa on Arrival (VOA) - Japan Nationals (60 Days Double Entry)",
       officialCode: "IN-TRN-004",
       categoryCode: "tourist",
-      fee: "₹2,000 / USD $25 equivalent at airport counter",
+      fee: "INR ₹2,000 (or foreign currency equivalent at airport counter rate)",
       validity: "60 days double entry from date of arrival",
       stay: "Up to 60 days",
       purpose: "On-arrival visa facility for Japanese passport holders for tourism, business, or medical visits",
-      eligibility: "Japanese citizens only, arriving at designated 6 airports (Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad), completed VOA form, return ticket ⭐",
+      eligibility: "Japanese citizens only, arriving at designated 6 airports (Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad), completed VOA form, return/onward ticket ⭐",
       popular: true,
       highlight: true,
       isActive: true,
       record_type: "VISA_ON_ARRIVAL",
       officialSource: "https://indianvisaonline.gov.in/",
       ...getIndiaMicroDetails("IN", "tourist", "VOA Japan Nationals"),
-      docs: ["Japanese Passport valid 6+ months ⭐", "Completed Visa on Arrival Application Form ⭐", "Confirmed Return Air Ticket & ₹2,000 VOA Fee ⭐"]
+      docs: ["Japanese Passport valid 6+ months ⭐", "Completed Visa on Arrival Application Form ⭐", "Return / Onward Travel Ticket & INR ₹2,000 VOA Fee ⭐"]
     },
     {
       id: "xx-to-in-tourist-IN-TRN-005",
       name: "Visa on Arrival (VOA) - South Korea Nationals (60 Days Double Entry)",
       officialCode: "IN-TRN-005",
       categoryCode: "tourist",
-      fee: "₹2,000 / USD $25 equivalent at airport counter",
+      fee: "INR ₹2,000 (or foreign currency equivalent at airport counter rate)",
       validity: "60 days double entry from date of arrival",
       stay: "Up to 60 days",
       purpose: "On-arrival visa facility for South Korean passport holders for tourism, business, or medical visits",
-      eligibility: "South Korean citizens only, arriving at 6 designated Indian international airports, completed VOA form, return ticket ⭐",
+      eligibility: "South Korean citizens only, arriving at 6 designated Indian international airports, completed VOA form, return/onward ticket ⭐",
       popular: true,
       isActive: true,
       record_type: "VISA_ON_ARRIVAL",
       officialSource: "https://indianvisaonline.gov.in/",
       ...getIndiaMicroDetails("IN", "tourist", "VOA South Korea Nationals"),
-      docs: ["South Korean Passport valid 6+ months ⭐", "Completed VOA Application Form ⭐", "Confirmed Return Air Ticket & ₹2,000 VOA Fee ⭐"]
+      docs: ["South Korean Passport valid 6+ months ⭐", "Completed VOA Application Form ⭐", "Return / Onward Travel Ticket & INR ₹2,000 VOA Fee ⭐"]
     },
     {
       id: "xx-to-in-tourist-IN-TRN-006",
       name: "Visa on Arrival (VOA) - UAE Eligible Nationals (60 Days Double Entry)",
       officialCode: "IN-TRN-006",
       categoryCode: "tourist",
-      fee: "₹2,000 / USD $25 equivalent at airport counter",
+      fee: "INR ₹2,000 (or foreign currency equivalent at airport counter rate)",
       validity: "60 days double entry from date of arrival",
       stay: "Up to 60 days",
       purpose: "On-arrival visa facility for eligible UAE nationals who previously obtained an e-Visa or paper visa for India",
@@ -418,7 +418,7 @@ export const INDIA_130_VISAS: CountryVisas = {
       validity: "1 year to 5 years multiple entry (Renewable in India via e-FRRO)",
       stay: "Up to 1 year renewable annually",
       purpose: "Employment of highly skilled foreign professionals by Indian companies, MNCs, or foreign corporate entities in India",
-      eligibility: "Minimum gross annual salary of USD $25,000 (approx ₹21 Lakhs/year) EXCEPT for ethnic cooks, language teachers, NGO staff; employment contract; Indian hiring company registration (CIN/PAN); proof that role cannot be filled locally ⭐",
+      eligibility: "Minimum gross annual salary of USD $25,000 (or INR equivalent per MHA rules) EXCEPT for ethnic cooks, language teachers, NGO staff; employment contract; Indian hiring company registration (CIN/PAN); proof that role cannot be filled locally ⭐",
       popular: true,
       highlight: true,
       isActive: true,
@@ -852,7 +852,7 @@ export const INDIA_130_VISAS: CountryVisas = {
       validity: "Duration of course or up to 5 years (Renewable annually in India)",
       stay: "Course duration",
       purpose: "Full-time undergraduate, postgraduate, or doctoral studies at recognized Indian universities",
-      eligibility: "Unconditional admission offer letter from UGC/AICTE/Ministry of Education recognized university in India, proof of financial means (₹2–3 Lakhs/year living cost + tuition), academic transcripts, S-Form portal university compliance ⭐",
+      eligibility: "Unconditional admission offer letter from UGC/AICTE/Ministry of Education recognized university in India, proof of financial means covering tuition and living costs, academic transcripts, S-Form portal university compliance ⭐",
       popular: true,
       highlight: true,
       isActive: true,
@@ -862,7 +862,7 @@ export const INDIA_130_VISAS: CountryVisas = {
       docs: [
         "Unconditional Admission Offer Letter from Indian University ⭐",
         "S-Form Compliance Confirmation from Educational Institution ⭐",
-        "Proof of Financial Support (3-6 Months Bank Statements ₹5-10L) ⭐",
+        "Proof of Financial Support (3-6 Months Bank Statements covering tuition + living expenses) ⭐",
         "Academic Credentials, Transcripts & Passport 6M ⭐"
       ]
     },
@@ -2210,7 +2210,7 @@ export const INDIA_130_VISAS: CountryVisas = {
       name: "Overseas Citizen of India (OCI) Card - Foreign Citizens of Indian Origin",
       officialCode: "IN-OCI-001",
       categoryCode: "pr",
-      fee: "USD 275 + BLS/VFS service fee (approx ₹25,000)",
+      fee: "USD $275 statutory fee + authorized outsourcing service fee (verify mission schedule)",
       validity: "LIFETIME Multiple Entry & Permanent Residence Rights in India",
       stay: "LIFETIME (No FRRO registration ever required)",
       purpose: "Lifetime multiple-entry visa and permanent residency status for foreign citizens of Indian origin (Golden status equivalent in India)",

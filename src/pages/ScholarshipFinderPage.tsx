@@ -295,7 +295,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Does a scholarship guarantee Student Visa approval?',
-    a: 'While embassy visa officers still verify background and security clearances, holding an official government or university scholarship certificate serves as the strongest possible proof of financial sufficiency and academic merit, resulting in a 98%+ visa approval rate.'
+    a: 'No. Holding an official government or university scholarship award letter helps establish documented funding, while consular officers independently verify admissibility, academic bona fides, and ties to home country.'
   },
   {
     q: 'Do I need a separate Statement of Purpose (SOP) for scholarship applications?',
@@ -403,7 +403,7 @@ export const ScholarshipFinderPage: React.FC<ScholarshipFinderPageProps> = ({ on
             <div className="space-y-1">
               <div className="inline-flex items-center gap-1.5 bg-rose-100 text-rose-800 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider">
                 <Clock className="w-3.5 h-3.5" />
-                <span>Live Deadline Calendar — 2026/2027 Intake</span>
+                <span>Reference Deadline Calendar — Verify Current Dates on Official Portals</span>
               </div>
               <h2 className="text-lg sm:text-xl font-black text-slate-900">
                 Which Scholarship Deadline is Near? ({urgentDeadlinesList.length} Closing Soon)

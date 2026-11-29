@@ -28,8 +28,12 @@ import {
 import { isStaticCatalogEnabled, staticCatalogClient } from './services/staticCatalogClient';
 import {
   CANONICAL_ACTIVE_COUNTRY_PORTALS,
+  CANONICAL_ACTIVE_COUNTRY_SET,
   CANONICAL_BILATERAL_ROUTE_OVERRIDES,
+  CANONICAL_DRAFT_EDITORIAL_SLUGS,
+  CANONICAL_PUBLISHED_EDITORIAL_GUIDES,
   getCanonicalBilateralRouteOverride,
+  getCanonicalStaticCatalogProgramsForDestinationCategory,
   isCanonicalVerifiedBilateralRoute
 } from './data/canonicalSsrCatalog';
 import {
@@ -116,7 +120,7 @@ import { CountryPAAFaqSection } from './components/CountryPAAFaqSection';
 import { TopFreeToolsStrip } from './components/TopFreeToolsStrip';
 import { BottomFreeToolsSection } from './components/BottomFreeToolsSection';
 import { getVisaCount, calculateVisaCount, getBilateralProcessingTime, isVisaFree } from './data/anyToAnyLight';
-import { SUPPORTED_LANGUAGES_15, SupportedLangCode, COUNTRY_TO_LANG_15 } from './i18n/config';
+import { SUPPORTED_LANGUAGES_15, SupportedLangCode, COUNTRY_TO_LANG_15, UI_TRANSLATIONS_15 } from './i18n/config';
 import { detectUserCountryAndLanguage, getLangFromUrlPath, buildLocalizedUrl, getSavedLanguage, setSavedLanguage, getUIString, getLocalizedCountryName, getLanguageOption, injectLocaleHreflangTags, applyDocumentLangAttributes, getCanonicalBaseOrigin } from './utils/autoLanguage';
 import {
   DEFAULT_PUBLISHED_GUIDES,
@@ -485,8 +489,17 @@ function dedupeVisaNameSingleCountry(rawVisaName: string, toCountryName: string,
 }
 
 function generateMetadata(rawPath: string, countries: Country[], article?: Article | null) {
-  const { strippedPath: path } = getLangFromUrlPath(rawPath);
+  const { lang: routeLang, strippedPath: path } = getLangFromUrlPath(rawPath);
   injectLocaleHreflangTags(rawPath);
+  const cleanNoQueryPath = path.split('?')[0].split('#')[0].replace(/\/+$/, '').toLowerCase() || '/';
+  const cleanPathKey = cleanNoQueryPath.replace(/^\/+/, '');
+  const editorialSlugCandidate = cleanPathKey.replace(/^(?:blog|blogs)\//, '');
+  const publishedEditorialEntry =
+    editorialSlugCandidate &&
+    !CANONICAL_DRAFT_EDITORIAL_SLUGS.has(editorialSlugCandidate) &&
+    CANONICAL_PUBLISHED_EDITORIAL_GUIDES[editorialSlugCandidate]
+      ? CANONICAL_PUBLISHED_EDITORIAL_GUIDES[editorialSlugCandidate]
+      : undefined;
 
   const isAdmin = path === '/admin';
   const isAdminLogin = path === '/admin/login' || path === '/admin/login/';
@@ -535,11 +548,17 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
   const isAdminSlotAlert = path === '/admin/slot-alert' || path === '/admin/slot-alert/';
   const staticRouteEntry = resolveStaticRouteSeoMetadata(rawPath);
   const interviewMatch = path.match(/^\/interview-prep\/([a-z]{2,3})$/i);
-  const articleMatch = path.match(/^\/([a-z]{2,3})-to-([a-z]{2,3})-(tourist|work|student|family|business|pr)$/i);
-  const level3DetailMatch =
-    path.match(/^\/([a-z]{2,3})-to-([a-z]{2,3})-(tourist|work|student|family|business|pr)-([a-z0-9-]+)$/i) ||
-    (!articleMatch && path.match(/^\/([a-z]{2,3})-to-([a-z]{2,3})-([a-z0-9-]+)$/i));
-  const quizMatch = path.match(/^\/([a-z]{2,3})-to-([a-z]{2,3})$/) || path.match(/^\/()([a-z]{2,3})-visa$/i);
+  const articleMatch = !publishedEditorialEntry
+    ? path.match(/^\/([a-z]{2,3})-to-([a-z]{2,3})-(tourist|work|student|family|business|pr)$/i)
+    : null;
+  const level3DetailMatch = !publishedEditorialEntry
+    ? path.match(/^\/([a-z]{2,3})-to-([a-z]{2,3})-(tourist|work|student|family|business|pr)-([a-z0-9-]+)$/i) ||
+      (!articleMatch && path.match(/^\/([a-z]{2,3})-to-([a-z]{2,3})-([a-z0-9-]+)$/i))
+    : null;
+  const rawShortVisaMatch = !publishedEditorialEntry ? path.match(/^\/()([a-z]{2,3})-visa$/i) : null;
+  const quizMatch = !publishedEditorialEntry
+    ? path.match(/^\/([a-z]{2,3})-to-([a-z]{2,3})$/) || rawShortVisaMatch
+    : null;
 
   const bilateralFromCode = quizMatch
     ? (quizMatch[1] || 'IN').toLowerCase()
@@ -556,8 +575,22 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
         ? level3DetailMatch[2].toLowerCase()
         : '';
   const isBilateralRoute = Boolean(quizMatch || articleMatch || level3DetailMatch);
-  const isVerifiedBilateralRoute =
-    isBilateralRoute && isCanonicalVerifiedBilateralRoute(bilateralFromCode, bilateralToCode);
+  const isVerifiedBilateralRoute = Boolean(
+    isBilateralRoute &&
+      (articleMatch
+        ? isCanonicalVerifiedBilateralRoute(bilateralFromCode, bilateralToCode) &&
+          CANONICAL_ACTIVE_COUNTRY_SET.has(bilateralFromCode) &&
+          CANONICAL_ACTIVE_COUNTRY_SET.has(bilateralToCode) &&
+          getCanonicalStaticCatalogProgramsForDestinationCategory(
+            bilateralToCode,
+            articleMatch[3].toLowerCase()
+          ).length > 0
+        : level3DetailMatch
+          ? false
+          : quizMatch
+            ? isCanonicalVerifiedBilateralRoute(bilateralFromCode, bilateralToCode) && !rawShortVisaMatch
+            : false)
+  );
   const isUnverifiedBilateralCorridor = isBilateralRoute && !isVerifiedBilateralRoute;
 
   const totalCountryCount = Math.max(countries?.length || 0, 249);
@@ -571,8 +604,20 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
   if (staticRouteEntry) {
     title = staticRouteEntry.title;
     description = staticRouteEntry.description;
+    if (cleanNoQueryPath === '/' && routeLang && routeLang !== 'en') {
+      const localizedUi = UI_TRANSLATIONS_15[routeLang];
+      if (localizedUi) {
+        title = `${localizedUi.heroTitle} – ${localizedUi.allDestinations} (2026) | VisaApply.org`;
+        description = `${localizedUi.heroTitle} — ${localizedUi.heroSubtitle}. ${localizedUi.allDestinationsSub} (${localizedUi.nonGovDisclaimer})`;
+      }
+    }
     if (staticRouteEntry.ogImage) ogImageUrl = staticRouteEntry.ogImage;
     if (staticRouteEntry.ogImageAlt) ogImageAlt = staticRouteEntry.ogImageAlt;
+  } else if (publishedEditorialEntry) {
+    title = `${publishedEditorialEntry.title} (2026) | VisaApply.org`;
+    description = publishedEditorialEntry.description;
+    ogImageUrl = resolveValidOgImageUrl(publishedEditorialEntry.destinationIso);
+    ogImageAlt = publishedEditorialEntry.title;
   } else if (isAdminLogin) {
     title = 'Admin Login – VisaApply.org';
     description = 'Restricted administrator login for VisaApply.org.';
@@ -716,34 +761,34 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
       : `${article.title} [2026 Fees & Checklist] | VisaApply.org`;
     description = article.excerpt || `Complete 2026 visa guide for ${article.title}. Find official fees, mandatory documents, processing time, and FAQs.`;
   } else if (articleMatch) {
-    const from = articleMatch[1].toUpperCase();
-    const to = articleMatch[2].toUpperCase();
-    const toLower = to.toLowerCase();
-    const type = articleMatch[3];
-    const fromName = from === 'IN' ? 'Indians' : getCountryDisplayName(from);
-    const toName = to === 'US' ? 'USA' : getCountryDisplayName(to);
-    const meta = getCountryMeta(to);
-    const vCount = calculateVisaCount(from, to);
-    const proc = getBilateralProcessingTime(from, to);
-    ogImageUrl = resolveValidOgImageUrl(toLower);
-    ogImageAlt = `${toName} ${type} Visa Guide for ${fromName} - VisaApply.org`;
+    const from = articleMatch[1].toLowerCase();
+    const to = articleMatch[2].toLowerCase();
+    const type = articleMatch[3].toLowerCase();
+    const fromName = getCountryDisplayName(from);
+    const toName = getCountryDisplayName(to);
+    const catShort = type === 'pr' ? 'Permanent Residency (PR)' : `${type.charAt(0).toUpperCase() + type.slice(1)} Visa`;
+    const verifiedCatPrograms = getCanonicalStaticCatalogProgramsForDestinationCategory(to, type);
+    ogImageUrl = resolveValidOgImageUrl(to);
+    ogImageAlt = `${toName} ${catShort} for ${fromName} Citizens - VisaApply.org`;
     if (article && article.title) {
       title = `${article.title} | VisaApply.org`;
       description = article.excerpt || `Official immigration and visa pathway reference for ${fromName} applying for a ${type} visa to ${toName}. Direct official government portal references.`;
     } else {
-      title = `${toName} ${type.charAt(0).toUpperCase() + type.slice(1)} Visa Guide for ${fromName} | VisaApply.org`;
-      description = `${toName} ${type} visa reference for ${fromName} — official government portal links, documentation overview, and travel reference. Not affiliated with any government agency.`;
+      title = `${toName} ${catShort} for ${fromName} Citizens (2026) – Requirements & Guide | VisaApply.org`;
+      description =
+        verifiedCatPrograms.length > 0
+          ? `2026 ${toName} ${catShort} guide for ${fromName} citizens: verified ${verifiedCatPrograms[0].name} requirements, document checklist, and official portal links.`
+          : `2026 ${toName} ${catShort} guide for ${fromName} citizens: official government portal links and document checklist.`;
     }
   } else if (quizMatch) {
-    const from = (quizMatch[1] || 'IN').toUpperCase();
-    const to = quizMatch[2].toUpperCase();
-    const toLower = to.toLowerCase();
-    const fromLabel = from === 'IN' ? 'Indians' : getCountryDisplayName(from);
-    const toName = to === 'US' ? 'USA' : getCountryDisplayName(to);
-    ogImageUrl = resolveValidOgImageUrl(toLower);
-    ogImageAlt = `${toName} Visa & Official Portal Guide for ${fromLabel} - VisaApply.org`;
-    title = `${toName} Visa & Official Portal Guide for ${fromLabel} | VisaApply.org`;
-    description = `Official immigration and visa pathway reference for ${fromLabel} traveling to ${toName}. Direct links to sovereign government portals and document checklists. Not affiliated with any government agency.`;
+    const from = (quizMatch[1] || 'in').toLowerCase();
+    const to = quizMatch[2].toLowerCase();
+    const fromLabel = getCountryDisplayName(from);
+    const toName = getCountryDisplayName(to);
+    ogImageUrl = resolveValidOgImageUrl(to);
+    ogImageAlt = `${toName} Visa for ${fromLabel} Citizens - VisaApply.org`;
+    title = `${toName} Visa for ${fromLabel} Citizens – 2026 Requirements & Official Guide | VisaApply.org`;
+    description = `Check 2026 ${toName} visa requirements for ${fromLabel} citizens. Review tourist, work, student, family, and residency pathways with official portal links.`;
   } else if (path !== '/' && path.includes('-to-')) {
     const clean = path.replace(/^\//, '').replace(/-/g, ' ');
     const formatted = clean.charAt(0).toUpperCase() + clean.slice(1);
@@ -766,6 +811,7 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
   const isUnregisteredUnknownRoute =
     path !== '/' &&
     !article &&
+    !publishedEditorialEntry &&
     !isStaticProgramPath &&
     !isCanonicalPathwayPath &&
     !isRouteRegisteredInSeoManager(rawPath).registered;
@@ -780,7 +826,12 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
   const isArticleView =
     !isUnverifiedBilateralCorridor &&
     Boolean(
-      isCanonicalPathwayPath || isStaticProgramPath || level3DetailMatch || articleMatch || (article && article.title)
+      publishedEditorialEntry ||
+        isCanonicalPathwayPath ||
+        isStaticProgramPath ||
+        level3DetailMatch ||
+        articleMatch ||
+        (article && article.title)
     );
 
   // For /visa/:country/:slug canonical pathways, CanonicalPathwayPage lazily resolves exact verified
@@ -1878,7 +1929,11 @@ function VisaCategoryListView({ match, countries, navigate, uiLang, onChangeLang
   const fromCode = match[1].toUpperCase();
   const toCode = match[2].toUpperCase();
   const category = match[3].toLowerCase() as keyof CountryVisas;
-  const isVerifiedBilateral = isCanonicalVerifiedBilateralRoute(fromCode, toCode);
+  const isVerifiedBilateral =
+    isCanonicalVerifiedBilateralRoute(fromCode, toCode) &&
+    CANONICAL_ACTIVE_COUNTRY_SET.has(fromCode.toLowerCase()) &&
+    CANONICAL_ACTIVE_COUNTRY_SET.has(toCode.toLowerCase()) &&
+    getCanonicalStaticCatalogProgramsForDestinationCategory(toCode, String(category)).length > 0;
 
   const initialLang = uiLang || LANGUAGE_MAP[fromCode] || 'en';
   const [currentLang, setCurrentLang] = useState<SupportedLangCode>(initialLang);
@@ -1918,6 +1973,10 @@ function VisaCategoryListView({ match, countries, navigate, uiLang, onChangeLang
     setCaTypeFilter('all');
     setSpecialFilter('all');
   }, [toCode, category]);
+
+  useEffect(() => {
+    generateMetadata(window.location.pathname, countries);
+  }, [fromCode, toCode, category, countries]);
 
   if (!isVerifiedBilateral) {
     return (
@@ -2324,7 +2383,7 @@ function VisaCategoryListView({ match, countries, navigate, uiLang, onChangeLang
                   </h3>
                 </div>
                 <p className="text-[11px] text-slate-700 leading-relaxed">
-                  <strong>Clarification:</strong> USA mein Australia jaisa Regional Migration, Designated Regional Areas/Postcodes ya DAMA visa system nahi hai. Ye Australian programmes hain. USA mein iske closest concepts <strong>EB-5 Targeted Employment Area (TEA: Rural / High-Unemployment / Infrastructure)</strong>, <strong>H-2A/H-2B labour certification areas</strong>, aur <strong>EB-5 Regional Center Programme</strong> hain — ye alag visa subclasses nahi hain, balki investment set-aside, geographical designation, ya programme hain.
+                  <strong>Clarification:</strong> Unlike Australia&apos;s Regional Migration, Designated Regional Areas/Postcodes, or DAMA subclasses, the United States does not have a regional visa subclass system. The closest U.S. equivalents are <strong>EB-5 Targeted Employment Areas (TEA: Rural / High-Unemployment / Infrastructure)</strong>, <strong>H-2A/H-2B labor certification areas</strong>, and the <strong>EB-5 Regional Center Program</strong> — these are investment set-asides, geographical designations, or statutory programs rather than separate visa subclasses.
                 </p>
               </div>
             </div>
@@ -3294,17 +3353,27 @@ export default function App() {
     (rawLevel1Pair && isValidIso2Code(rawLevel1Pair[1]) && isValidIso2Code(rawLevel1Pair[2]) ? rawLevel1Pair : null) ||
     (shortCountryMatch ? [shortCountryMatch[0], 'in', shortCountryMatch[1]] : null);
 
-  // 2. Level 2: /in-to-us-tourist, /ae-to-us-work, etc.
-  const rawLevel2Match = routePath.match(/^\/([a-z]{2,3})-to-([a-z]{2,3})-(tourist|work|student|family|business|pr)$/i);
+  const cleanRouteSlug = routePath.replace(/^\/+|\/+$/g, '').toLowerCase();
+  const isPublishedEditorialSlug = Boolean(
+    cleanRouteSlug &&
+      !CANONICAL_DRAFT_EDITORIAL_SLUGS.has(cleanRouteSlug) &&
+      CANONICAL_PUBLISHED_EDITORIAL_GUIDES[cleanRouteSlug]
+  );
+
+  // 2. Level 2: /in-to-us-tourist, /ae-to-us-work, etc. (defer to published editorial guides when applicable)
+  const rawLevel2Match = !isPublishedEditorialSlug
+    ? routePath.match(/^\/([a-z]{2,3})-to-([a-z]{2,3})-(tourist|work|student|family|business|pr)$/i)
+    : null;
   const isLevel2Match =
     rawLevel2Match && isValidIso2Code(rawLevel2Match[1]) && isValidIso2Code(rawLevel2Match[2])
       ? rawLevel2Match
       : null;
 
   // 3. Level 3: /in-to-us-tourist-b1b2 or /in-to-us-student
-  const rawLevel3Match =
-    routePath.match(/^\/([a-z]{2,3})-to-([a-z]{2,3})-(tourist|work|student|family|business|pr)-([a-z0-9-]+)$/i) ||
-    (!isLevel2Match && routePath.match(/^\/([a-z]{2,3})-to-([a-z]{2,3})-([a-z0-9-]+)$/i));
+  const rawLevel3Match = !isPublishedEditorialSlug
+    ? routePath.match(/^\/([a-z]{2,3})-to-([a-z]{2,3})-(tourist|work|student|family|business|pr)-([a-z0-9-]+)$/i) ||
+      (!isLevel2Match && routePath.match(/^\/([a-z]{2,3})-to-([a-z]{2,3})-([a-z0-9-]+)$/i))
+    : null;
   const isLevel3Match =
     rawLevel3Match && isValidIso2Code(rawLevel3Match[1]) && isValidIso2Code(rawLevel3Match[2])
       ? rawLevel3Match
@@ -4393,11 +4462,8 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
     if (meta.capital.toLowerCase().includes(q)) {
       return { matched: true, reason: `Capital: ${meta.capital}` };
     }
-    if (q.includes('schengen') && (isSchengen || meta.processing.toLowerCase().includes('schengen'))) {
-      return { matched: true, reason: `Schengen Zone • ${meta.processing}` };
-    }
-    if (meta.processing.toLowerCase().includes(q)) {
-      return { matched: true, reason: `Processing: ${meta.processing}` };
+    if (q.includes('schengen') && isSchengen) {
+      return { matched: true, reason: 'Schengen Area Member' };
     }
     if (meta.language.toLowerCase().includes(q)) {
       return { matched: true, reason: `Language: ${meta.language}` };
@@ -4442,21 +4508,26 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
       const matchesContinent = isCountryInContinent(c.code, activeContinent);
       if (!matchesContinent) return false;
 
-      const meta = getCountryMeta(c.code);
-      const procLower = meta.processing.toLowerCase();
       const isSchengen = CONTINENT_MAP_249.europe?.subregions?.schengen?.includes(c.code.toLowerCase());
+      const verifiedOverride = getCanonicalBilateralRouteOverride(activeOriginCode, c.code);
+      const entryTypeLower = (verifiedOverride?.entryType || '').toLowerCase();
 
-      // Visa Type Smart Filter
-      if (visaTypeFilter === 'e-Visa Only' && !procLower.includes('e-visa') && !procLower.includes('e-voa')) {
+      // Visa Type Smart Filter (uses only verified Schengen membership & verified bilateral overrides)
+      if (
+        visaTypeFilter === 'e-Visa Only' &&
+        !entryTypeLower.includes('evisa') &&
+        !entryTypeLower.includes('e-visa') &&
+        !entryTypeLower.includes('e-voa')
+      ) {
         return false;
       }
-      if (visaTypeFilter === 'Visa Free' && !procLower.includes('free') && !procLower.includes('instant')) {
+      if (visaTypeFilter === 'Visa Free' && !entryTypeLower.includes('free')) {
         return false;
       }
-      if (visaTypeFilter === 'VOA' && !procLower.includes('voa') && !procLower.includes('arrival')) {
+      if (visaTypeFilter === 'VOA' && !entryTypeLower.includes('voa') && !entryTypeLower.includes('arrival')) {
         return false;
       }
-      if (visaTypeFilter === 'Schengen' && !isSchengen && !procLower.includes('schengen')) {
+      if (visaTypeFilter === 'Schengen' && !isSchengen) {
         return false;
       }
 
@@ -5590,15 +5661,7 @@ function ArticleView({ match, articles = [], navigate }: any) {
   useEffect(() => {
     setLoading(false);
     if (!isVerifiedBilateral) {
-      applySeoMetadataToDom(
-        {
-          title: `${fromCountry.name} to ${toCountry.name} Visa & Immigration Overview | VisaApply.org`,
-          description: `Unverified bilateral corridor overview for ${fromCountry.name} to ${toCountry.name}. Explore verified destination portals and official government sources.`,
-          noindex: true,
-          robotsDirective: 'noindex, follow'
-        },
-        window.location.pathname
-      );
+      generateMetadata(window.location.pathname, []);
       return;
     }
     generateMetadata(window.location.pathname, [], {
@@ -6014,7 +6077,7 @@ function ArticleView({ match, articles = [], navigate }: any) {
             )}
 
             <div className="pt-2 border-t border-current/15 text-[11px] text-slate-700 leading-relaxed">
-              <strong>Clarification on Regional Migration:</strong> USA mein Australia jaisa Regional Migration, Designated Regional Areas/Postcodes ya DAMA visa system nahi hai. Ye Australian programmes hain. USA mein iske closest concepts <strong>EB-5 Targeted Employment Area (TEA: Rural / High-Unemployment / Infrastructure)</strong>, <strong>H-2A/H-2B labour certification areas</strong>, aur <strong>EB-5 Regional Center Programme</strong> hain — ye alag visa subclasses nahi hain.
+              <strong>Clarification on Regional Migration:</strong> Unlike Australia&apos;s Regional Migration, Designated Regional Areas/Postcodes, or DAMA subclasses, the United States does not have a regional visa subclass system. The closest U.S. equivalents are <strong>EB-5 Targeted Employment Areas (TEA: Rural / High-Unemployment / Infrastructure)</strong>, <strong>H-2A/H-2B labor certification areas</strong>, and the <strong>EB-5 Regional Center Program</strong> — these are investment set-asides, geographical designations, or statutory programs rather than separate visa subclasses.
             </div>
           </div>
         )}

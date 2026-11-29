@@ -31,7 +31,8 @@ interface BalanceResult {
   baseReserveInr: number;
   perDayInr: number;
   totalRecommendedInr: number;
-  totalRecommendedUsd: number;
+  headlineAmountDisplay: string;
+  headlineSubDisplay: string;
   headlineFormula: string;
   embassyRuleNote: string;
   statementMonthsRequired: string;
@@ -126,39 +127,31 @@ function calculateBalanceRequirement(
   if (visaType === 'Student') {
     const studentMap: Record<
       SupportedCountry,
-      { baseInr: number; perDayInr: number; totalInr: number; totalUsd: number; formula: string; note: string }
+      { amountDisplay: string; subDisplay: string; formula: string; note: string }
     > = {
       Schengen: {
-        baseInr: 1050000,
-        perDayInr: 0,
-        totalInr: 1050000,
-        totalUsd: 12500,
-        formula: 'Rs 10,50,000 (~€11,904 Blocked Account / 1-Year Living Proof) + First-Year Tuition Fee',
-        note: 'Schengen Student Visas (such as Germany Sperrkonto or France Campus France) require proof of €992/month (€11,904/year = ~Rs 10.5 Lakhs) in a Blocked Account or liquid sponsor savings.'
+        amountDisplay: '€11,904 EUR / yr',
+        subDisplay: 'Statutory German Blocked Account benchmark + Tuition (Verify embassy portal)',
+        formula: '€11,904 EUR/year (€992/month statutory blocked account / living proof) + First-Year Tuition Fee',
+        note: 'Verify exact subsistence thresholds on your destination mission portal (for example, Germany publishes a statutory Sperrkonto benchmark of €992/month or €11,904/year; convert to INR using live bank FX rates at application time).'
       },
       USA: {
-        baseInr: 2500000,
-        perDayInr: 0,
-        totalInr: 2500000,
-        totalUsd: 30000,
-        formula: 'Rs 25,00,000 to Rs 40,00,000 (100% of 1st-Year I-20 Tuition + Living Expenses)',
-        note: 'For US F-1 Student Visas, liquid bank balance + sanctioned education loan must cover at least 100% of the first-year total cost stated on your university Form I-20.'
+        amountDisplay: '100% of Form I-20',
+        subDisplay: 'Total 1st-year tuition + living expenses in USD as printed on your Form I-20',
+        formula: '100% of 1st-Year Form I-20 Tuition + Living Expenses (in USD)',
+        note: 'For US F-1 Student Visas, liquid bank balance + sanctioned education loan must cover at least 100% of the first-year total cost stated in USD on your university Form I-20.'
       },
       UK: {
-        baseInr: 1350000,
-        perDayInr: 0,
-        totalInr: 1350000,
-        totalUsd: 16000,
-        formula: 'Rs 13,50,000 (£1,334/month London or £1,023/month Outside London for 9 Months) + Unpaid Tuition',
-        note: 'UKVI Student Visa rules strictly require the exact maintenance funds plus remaining 1st-year course fees to be held continuously for at least 28 consecutive days before application.'
+        amountDisplay: '£1,334 / £1,023 mo',
+        subDisplay: 'UKVI 9-month maintenance proof (London / Outside London) + Unpaid Tuition',
+        formula: '£1,334 GBP/month (London) or £1,023 GBP/month (Outside London) for 9 Months + Unpaid Tuition',
+        note: 'UKVI Student Visa rules require statutory maintenance funds in GBP (for up to 9 months) plus remaining 1st-year course fees to be held continuously for at least 28 consecutive days before application.'
       },
       Canada: {
-        baseInr: 1300000,
-        perDayInr: 0,
-        totalInr: 1300000,
-        totalUsd: 15500,
-        formula: 'Rs 13,00,000 (CAD $20,635 GIC / Living Proof) + First-Year Tuition Fee Receipt',
-        note: 'IRCC Canada Study Permit requires CAD $20,635 (~Rs 13,00,000) for living expenses (via GIC or 4–6 months bank statements) on top of first-year tuition.'
+        amountDisplay: 'CAD $20,635 + Tuition',
+        subDisplay: 'IRCC statutory living-expense benchmark in CAD + First-Year Tuition',
+        formula: 'CAD $20,635 (Living Proof / GIC outside Quebec) + First-Year Tuition Fee Receipt',
+        note: 'IRCC Canada Study Permit rules set living-expense benchmarks in CAD (such as CAD $20,635 outside Quebec) on top of first-year tuition; check canada.ca for current annual updates.'
       }
     };
 
@@ -167,10 +160,11 @@ function calculateBalanceRequirement(
       country,
       visaType,
       days,
-      baseReserveInr: st.baseInr,
-      perDayInr: st.perDayInr,
-      totalRecommendedInr: st.totalInr,
-      totalRecommendedUsd: st.totalUsd,
+      baseReserveInr: 0,
+      perDayInr: 0,
+      totalRecommendedInr: 0,
+      headlineAmountDisplay: st.amountDisplay,
+      headlineSubDisplay: st.subDisplay,
       headlineFormula: st.formula,
       embassyRuleNote: st.note,
       statementMonthsRequired: 'Last 6 Months Stamped Bank Statement + 28-Day Continuous Holding Rule'
@@ -185,7 +179,7 @@ function calculateBalanceRequirement(
     Schengen: {
       baseReserveInr: 300000,
       perDayInr: 15000,
-      note: 'Illustrative planning benchmark only. Statutory daily means-of-subsistence reference amounts vary by Schengen member state — verify the exact official figure published by your destination embassy.'
+      note: 'Illustrative planning benchmark only. Statutory daily means-of-subsistence reference amounts vary by Schengen member state (in EUR) — verify the exact official figure published by your destination embassy.'
     },
     USA: {
       baseReserveInr: 400000,
@@ -206,7 +200,6 @@ function calculateBalanceRequirement(
 
   const cfg = touristConfig[country];
   const totalInr = cfg.baseReserveInr + cfg.perDayInr * days;
-  const totalUsd = Math.round(totalInr / 84);
 
   return {
     country,
@@ -215,8 +208,9 @@ function calculateBalanceRequirement(
     baseReserveInr: cfg.baseReserveInr,
     perDayInr: cfg.perDayInr,
     totalRecommendedInr: totalInr,
-    totalRecommendedUsd: totalUsd,
-    headlineFormula: `Rs ${cfg.baseReserveInr.toLocaleString('en-IN')} + Rs ${cfg.perDayInr.toLocaleString('en-IN')} per day (For ${country} ${visaType} ${days} Days = Rs ${totalInr.toLocaleString('en-IN')})`,
+    headlineAmountDisplay: `INR ${totalInr.toLocaleString('en-IN')}`,
+    headlineSubDisplay: 'Illustrative INR planning figure only — verify official consular currency & live FX rates',
+    headlineFormula: `INR ${cfg.baseReserveInr.toLocaleString('en-IN')} + INR ${cfg.perDayInr.toLocaleString('en-IN')} per day (${country} ${visaType} ${days} Days = INR ${totalInr.toLocaleString('en-IN')})`,
     embassyRuleNote: cfg.note,
     statementMonthsRequired: 'Last 6 Months Stamped & Signed Bank Statement + 3 Years ITR'
   };
@@ -296,7 +290,7 @@ export const BankStatementGuidePage: React.FC<BankStatementGuidePageProps> = ({
     doc.setTextColor(15, 23, 42);
     doc.text(`Formula: ${result.headlineFormula}`, margin + 4, y + 9);
     doc.text(
-      `Total Recommended Closing Balance: Rs ${result.totalRecommendedInr.toLocaleString('en-IN')} (~$${result.totalRecommendedUsd.toLocaleString('en-US')} USD)`,
+      `Reference Target: ${result.headlineAmountDisplay} (${result.headlineSubDisplay})`,
       margin + 4,
       y + 15.5
     );
@@ -532,15 +526,15 @@ export const BankStatementGuidePage: React.FC<BankStatementGuidePageProps> = ({
               </h3>
             </div>
 
-            <div className="bg-emerald-50 border border-emerald-200 rounded-2xl px-5 py-3.5 text-left md:text-right shrink-0">
+            <div className="bg-emerald-50 border border-emerald-200 rounded-2xl px-5 py-3.5 text-left md:text-right shrink-0 max-w-xs">
               <div className="text-xs font-extrabold uppercase text-emerald-800">
-                Illustrative Planning Target
+                Reference Planning Target
               </div>
               <div className="text-2xl sm:text-3xl font-black text-emerald-700 tabular-nums">
-                Rs {result.totalRecommendedInr.toLocaleString('en-IN')}
+                {result.headlineAmountDisplay}
               </div>
-              <div className="text-xs font-bold text-slate-600 tabular-nums">
-                Illustrative ref (~${result.totalRecommendedUsd.toLocaleString('en-US')} USD, not live FX)
+              <div className="text-xs font-bold text-slate-600">
+                {result.headlineSubDisplay}
               </div>
             </div>
           </div>

@@ -396,9 +396,9 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
     breadcrumbName: 'Multi-Country Trip Planner',
   },
   '/bank-statement-guide': {
-    title: 'Bank Statement Guide for Visa - How Much Balance Do You Need? – VisaApply.org',
+    title: 'Bank Statement Guide for Visa - Financial Preparation Guide – VisaApply.org',
     description:
-      'Calculate required bank balance for USA, Schengen, UK & Canada Tourist or Student visas. View 6-month statement sample, 5 tips, and download free Bank Statement Checklist PDF.',
+      'Learn how consulates evaluate bank statements for tourist and student visas. View 6-month statement formatting examples, key tips, and verify official financial thresholds.',
     breadcrumbName: 'Bank Statement Guide for Visa',
   },
   '/travel-insurance-compare': {

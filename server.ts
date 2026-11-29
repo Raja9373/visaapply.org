@@ -2100,85 +2100,6 @@ app.get(['/og-image.jpg', '/og/:slug.jpg'], (req, res) => {
   res.status(404).end();
 });
 
-// Helper to compute dynamic OG tags for server-rendered HTML (so social crawlers see exact OG tags without needing JS)
-const TOP_VISA_COUNTS_SSR: Record<string, number> = {
-  us: 278, gb: 222, uk: 222, ca: 151, de: 138, au: 135, ae: 135, sg: 109, fr: 112, jp: 109, th: 98, ch: 94, vn: 82
-};
-
-function getServerSideOgMeta(pathname: string) {
-  const clean = (pathname || '/').split('?')[0].replace(/\/+$/, '') || '/';
-  const langStripped = clean.replace(/^\/(en|hi|ar|fr|de|es|pl|ru|zh|ja|pt|it|nl|tr|ko)(\/|$)/i, '/') || '/';
-
-  let ogTitle = "VisaApply.org – Global Visa Guides, Immigration Pathways & Official Links (249 Countries)";
-  let ogDesc = "Independent global visa and immigration guide across 249 ISO countries & territories, 61,752 bilateral routes, and 15 interface languages.";
-  let ogImage = "https://www.visaapply.org/og-image.jpg";
-  const ogUrl = normalizeCanonicalUrl(clean, 'https://www.visaapply.org');
-
-  const staticEntry = resolveStaticRouteSeoMetadata(langStripped);
-  const interviewMatch = langStripped.match(/^\/interview-prep\/([a-z]{2,3})$/i);
-
-  if (staticEntry) {
-    ogTitle = staticEntry.title;
-    ogDesc = staticEntry.description;
-    ogImage = resolveValidOgImageUrl(staticEntry.ogImage);
-  } else if (interviewMatch) {
-    const code = interviewMatch[1].toLowerCase();
-    const countryObj = COUNTRIES.find((c) => c.code.toLowerCase() === code);
-    const cName = countryObj?.name || code.toUpperCase();
-    ogTitle = `${cName} Visa Interview Questions & Preparation Guide [2026] – VisaApply.org`;
-    ogDesc = `Review common ${cName} consular interview questions, preparation guidance, dress code, and document folder order.`;
-    ogImage = resolveValidOgImageUrl(code);
-  } else {
-    const level3Match = langStripped.match(/^\/([a-z]{2,3})-to-([a-z]{2,3})-(tourist|work|student|family|business|pr)-([a-z0-9-]+)$/i);
-    const routeMatch = langStripped.match(/^\/([a-z]{2,3})-to-([a-z]{2,3})(?:-([a-z]+))?$/i);
-    if (level3Match) {
-      const fromCode = level3Match[1].toLowerCase();
-      const toCode = level3Match[2].toLowerCase();
-      const cat = level3Match[3].toLowerCase();
-      const sub = level3Match[4];
-      const fromCountryObj = COUNTRIES.find((c) => c.code.toLowerCase() === fromCode);
-      const toCountryObj = COUNTRIES.find((c) => c.code.toLowerCase() === toCode);
-      const fromName = fromCountryObj?.name || fromCode.toUpperCase();
-      const toName = toCountryObj?.name || toCode.toUpperCase();
-      const catLabel = cat.charAt(0).toUpperCase() + cat.slice(1);
-      const numMatch = sub.match(/(\d+)$/);
-      const numSuffix = numMatch ? ` ${parseInt(numMatch[1], 10)}` : '';
-      ogTitle = `${fromName} to ${toName} ${catLabel} Visa${numSuffix} (2026 Guide)`;
-      ogDesc = `Independent 2026 guide, official fee links, and document checklist for ${ogTitle}.`;
-      ogImage = resolveValidOgImageUrl(toCode);
-    } else if (routeMatch) {
-      const fromCode = routeMatch[1].toLowerCase();
-      const toCode = routeMatch[2].toLowerCase();
-      const fromCountryObj = COUNTRIES.find((c) => c.code.toLowerCase() === fromCode);
-      const toCountryObj = COUNTRIES.find((c) => c.code.toLowerCase() === toCode);
-      const fromLabel = fromCode === 'in' ? 'Indians' : (fromCountryObj?.name || fromCode.toUpperCase());
-      const toName = toCode === 'us' ? 'USA' : toCode === 'gb' || toCode === 'uk' ? 'UK' : toCode === 'ae' ? 'UAE' : (toCountryObj?.name || toCode.toUpperCase());
-
-      ogTitle = `${toName} Visa Requirements for ${fromLabel} 2026 – VisaApply.org`;
-      ogDesc = `${toName} visa guide for ${fromLabel}: official categories, consular fee schedules, processing times, and document checklists with government links.`;
-      ogImage = resolveValidOgImageUrl(toCode);
-    }
-  }
-
-  const { metadata } = validateAndSanitizeSeoMetadata(
-    {
-      title: ogTitle,
-      description: ogDesc,
-      canonical: ogUrl,
-      ogImage
-    },
-    clean
-  );
-
-  return {
-    ogTitle: metadata.title,
-    ogDesc: metadata.description,
-    ogImage: metadata.ogImage,
-    ogUrl: metadata.canonical,
-    twitterTitle: metadata.twitterTitle,
-    twitterDesc: metadata.twitterDescription
-  };
-}
 
 // Vite middleware for development
 import { createServer as createViteServer } from 'vite';
@@ -2231,13 +2152,8 @@ app.use(async (req, res, next) => {
     transformed = transformed.replace(/<head>/i, `<head>\n    ${impactTag}`);
 
     const isNotFound = ssrPayload.statusCode === 404;
-    const og = isNotFound ? { ogTitle: '', ogDesc: '', ogImage: '' } : getServerSideOgMeta(req.path);
     const mergedPayload = {
       ...ssrPayload,
-      title: !isNotFound && og.ogTitle && !og.ogTitle.startsWith('VisaApply.org – Global Visa') ? og.ogTitle : ssrPayload.title,
-      description: !isNotFound && og.ogDesc && !og.ogDesc.startsWith('Check bilateral visa requirements for any passport') ? og.ogDesc : ssrPayload.description,
-      canonicalUrl: ssrPayload.canonicalUrl,
-      ogImage: (!isNotFound && og.ogImage) || ssrPayload.ogImage,
       robots: (isAdminPageReq || isAuditPageReq || isNotFound) ? 'noindex, nofollow' : ssrPayload.robots,
     };
 

@@ -425,10 +425,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       const fromName = ISO2_COUNTRY_NAMES[fromCode] || fromCode.toUpperCase();
       const toName = ISO2_COUNTRY_NAMES[toCode] || toCode.toUpperCase();
       const title = `${publishedEditorial.title} (2026) | VisaApply.org`;
-      const description =
-        rawCorridorSlug === 'in-to-ca-tourist'
-          ? '2026 India to Canada Visitor Visa (TRV) guide with IRCC references: CAD $100 fee + $85 biometrics, document checklist, and VFS application steps.'
-          : '2026 United States to United Kingdom Standard Visitor Visa & ETA guide with GOV.UK references: £115 visitor fee, required documents, and application steps.';
+      const description = publishedEditorial.description;
       const ogImage = resolveValidOgImageUrl(toCode);
       const metrics = getDeterministicCorridorMetrics(fromCode, toCode);
 
@@ -489,21 +486,25 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
     const metrics = getDeterministicCorridorMetrics(fromCode, toCode);
 
     // 2c. Level-2 Category Route: /:from-to-:to-(tourist|work|student|family|business|pr)
-    //     Only indexable when both countries are canonical ACTIVE and destination has AVAILABLE_VERIFIED static catalog program(s) in that category (and slug is not a draft).
+    //     Only indexable when an exact canonical bilateral route override exists, both countries are canonical ACTIVE,
+    //     and destination has AVAILABLE_VERIFIED static catalog program(s) in that category.
     if (['tourist', 'work', 'student', 'family', 'business', 'pr'].includes(restSlug)) {
+      const hasBilateralOverride = Boolean(CANONICAL_BILATERAL_ROUTE_OVERRIDES[`${fromCode}-to-${toCode}`]);
       const verifiedCatPrograms =
-        CANONICAL_ACTIVE_COUNTRY_SET.has(fromCode) && CANONICAL_ACTIVE_COUNTRY_SET.has(toCode)
+        hasBilateralOverride &&
+        CANONICAL_ACTIVE_COUNTRY_SET.has(fromCode) &&
+        CANONICAL_ACTIVE_COUNTRY_SET.has(toCode)
           ? getCanonicalStaticCatalogProgramsForDestinationCategory(toCode, restSlug)
           : [];
-      const isVerifiedCategoryCorridor = verifiedCatPrograms.length > 0;
+      const isVerifiedCategoryCorridor = hasBilateralOverride && verifiedCatPrograms.length > 0;
       const catLabel = CATEGORY_LABELS[restSlug] || `${restSlug.toUpperCase()} Visa`;
       const catShort = restSlug === 'pr' ? 'Permanent Residency (PR)' : `${restSlug.charAt(0).toUpperCase() + restSlug.slice(1)} Visa`;
       const title = isVerifiedCategoryCorridor
-        ? `${toName} ${catShort} for ${fromName} Citizens (2026) – Requirements & Fees | VisaApply.org`
-        : `${toName} ${catShort} for ${fromName} Citizens (2026 Overview) – VisaApply.org`;
+        ? `${toName} ${catShort} for ${fromName} Citizens (2026) – Requirements & Guide | VisaApply.org`
+        : `${fromName} to ${toName} Visa & Immigration Route Overview (Unverified Corridor) | VisaApply.org`;
       const description = isVerifiedCategoryCorridor
         ? `2026 ${toName} ${catShort} guide for ${fromName} citizens: verified ${verifiedCatPrograms[0].name} requirements, document checklist, and official portal links.`
-        : `2026 ${toName} ${catShort} overview for ${fromName} citizens. Review general category requirements, required documents, and official embassy portal links.`;
+        : `Bilateral route status for ${fromName} to ${toName}. This corridor is not yet verified in the canonical bilateral dataset; consult official ${toName} government immigration portals.`;
       const ogImage = resolveValidOgImageUrl(toCode);
 
       const jsonLdGraph = buildBilateralJsonLd({
@@ -573,8 +574,8 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
     const subtypeRemainder = CATEGORY_LABELS[firstToken] && tokens.length > 1 ? tokens.slice(1).join('-') : restSlug;
     const visaTitleReadable = humanizeSlug(subtypeRemainder, toCode);
 
-    const title = `${toName} ${visaTitleReadable} Visa for ${fromName} Citizens (2026) – VisaApply.org`;
-    const description = `2026 ${toName} ${visaTitleReadable} overview for ${fromName} citizens. Check eligibility rules, required documents, and official government portal links.`;
+    const title = `${fromName} to ${toName} Visa & Immigration Route Overview (Unverified Corridor) | VisaApply.org`;
+    const description = `Bilateral route status for ${fromName} to ${toName}. This corridor is not yet verified in the canonical bilateral dataset; consult official ${toName} government immigration portals.`;
     const ogImage = resolveValidOgImageUrl(toCode);
 
     const parentCategory = ['tourist', 'work', 'student', 'family', 'business', 'pr'].includes(firstToken)
@@ -670,10 +671,10 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
 
     const title = isVerifiedCorridor
       ? `${toName} Visa for ${fromName} Citizens – 2026 Requirements & Official Guide | VisaApply.org`
-      : `${toName} Visa Information for ${fromName} Citizens (2026 Corridor Overview) | VisaApply.org`;
+      : `${fromName} to ${toName} Visa & Immigration Route Overview (Unverified Corridor) | VisaApply.org`;
     const description = isVerifiedCorridor
       ? `Check 2026 ${toName} visa requirements for ${fromName} citizens. Review tourist, work, student, family, and residency pathways with official portal links.`
-      : `2026 ${toName} travel and visa overview for ${fromName} citizens. Bilateral requirements for this corridor await official verification; confirm on the embassy portal.`;
+      : `Bilateral route status for ${fromName} to ${toName}. This corridor is not yet verified in the canonical bilateral dataset; consult official ${toName} government immigration portals.`;
     const ogImage = resolveValidOgImageUrl(toCode);
     const bilateralRobots = isVerifiedCorridor ? indexableRobots : 'noindex, follow';
 
@@ -1116,7 +1117,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       const toCode = publishedGuide.destinationIso;
       const fromName = ISO2_COUNTRY_NAMES[fromCode] || fromCode.toUpperCase();
       const toName = ISO2_COUNTRY_NAMES[toCode] || toCode.toUpperCase();
-      const title = `${publishedGuide.title} – Official Visa Guide | VisaApply.org`;
+      const title = `${publishedGuide.title} (2026) | VisaApply.org`;
       const description = publishedGuide.description;
       const ogImage = resolveValidOgImageUrl(toCode);
       const metrics = getDeterministicCorridorMetrics(fromCode, toCode);

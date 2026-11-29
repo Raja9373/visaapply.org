@@ -44,7 +44,7 @@ const UNIVERSITY_DATABASE: Record<StudyCountry, UniversityRecord[]> = {
       name: 'Technical University of Munich (TUM)',
       city: 'Munich, Bavaria',
       country: 'Germany',
-      tuitionAnnualDisplay: '€0 – €6,000/yr (~₹1.5L – ₹5.4L/yr + Living)',
+      tuitionAnnualDisplay: '€0 – €6,000 EUR/yr (+ Semester Fee & Living — Verify University Portal)',
       budgetTier: ['10L', '20L', '40L'],
       ieltsRequirement: 'IELTS 6.5 OR English Medium of Instruction (MOI) for select programs',
       withoutIeltsAllowed: true,
@@ -57,7 +57,7 @@ const UNIVERSITY_DATABASE: Record<StudyCountry, UniversityRecord[]> = {
       name: 'RWTH Aachen University',
       city: 'Aachen, North Rhine-Westphalia',
       country: 'Germany',
-      tuitionAnnualDisplay: '€0 Tuition (~€650/yr Semester Fee = ₹60,000/yr)',
+      tuitionAnnualDisplay: '€0 Tuition (~€650 EUR/yr Semester Contribution — Verify University Portal)',
       budgetTier: ['10L', '20L', '40L'],
       ieltsRequirement: 'IELTS 6.0–6.5 / TOEFL 90',
       withoutIeltsAllowed: false,
@@ -70,7 +70,7 @@ const UNIVERSITY_DATABASE: Record<StudyCountry, UniversityRecord[]> = {
       name: 'University of Siegen',
       city: 'Siegen, North Rhine-Westphalia',
       country: 'Germany',
-      tuitionAnnualDisplay: '€0 Tuition (~€640/yr Semester Contribution)',
+      tuitionAnnualDisplay: '€0 Tuition (~€640 EUR/yr Semester Contribution — Verify University Portal)',
       budgetTier: ['10L', '20L', '40L'],
       ieltsRequirement: 'Without IELTS Accepted (English MOI Certificate from Previous Degree)',
       withoutIeltsAllowed: true,
@@ -83,7 +83,7 @@ const UNIVERSITY_DATABASE: Record<StudyCountry, UniversityRecord[]> = {
       name: 'Freie Universität Berlin (FU Berlin)',
       city: 'Berlin',
       country: 'Germany',
-      tuitionAnnualDisplay: '€0 Tuition (~€630/yr Semester Ticket incl. Transit)',
+      tuitionAnnualDisplay: '€0 Tuition (~€630 EUR/yr Semester Ticket — Verify University Portal)',
       budgetTier: ['10L', '20L', '40L'],
       ieltsRequirement: 'IELTS 6.5 OR English Degree Proof (Without IELTS on select tracks)',
       withoutIeltsAllowed: true,
@@ -96,7 +96,7 @@ const UNIVERSITY_DATABASE: Record<StudyCountry, UniversityRecord[]> = {
       name: 'Frankfurt School of Finance & Management',
       city: 'Frankfurt am Main',
       country: 'Germany',
-      tuitionAnnualDisplay: '€16,500 – €39,000/yr (~₹14.8L – ₹35L/yr)',
+      tuitionAnnualDisplay: '€16,500 – €39,000 EUR/yr (Indicative — Verify University Portal)',
       budgetTier: ['20L', '40L'],
       ieltsRequirement: 'IELTS 7.0 OR Duolingo / MOI Waiver for English Graduates',
       withoutIeltsAllowed: true,
@@ -111,7 +111,7 @@ const UNIVERSITY_DATABASE: Record<StudyCountry, UniversityRecord[]> = {
       name: 'University of Hertfordshire',
       city: 'Hatfield (25 Mins from London)',
       country: 'UK',
-      tuitionAnnualDisplay: '£15,500/yr (~₹16.5L/yr — ₹10L–₹12L after Scholarship)',
+      tuitionAnnualDisplay: '£15,500 GBP/yr (Indicative — Verify Current Fee on University Portal)',
       budgetTier: ['10L', '20L', '40L'],
       ieltsRequirement: 'Without IELTS Accepted (70%+ in Class 12 English or English MOI)',
       withoutIeltsAllowed: true,
@@ -124,7 +124,7 @@ const UNIVERSITY_DATABASE: Record<StudyCountry, UniversityRecord[]> = {
       name: 'Coventry University',
       city: 'Coventry & London Campus',
       country: 'UK',
-      tuitionAnnualDisplay: '£16,800 – £20,050/yr (~₹17.8L – ₹21.5L/yr)',
+      tuitionAnnualDisplay: '£16,800 – £20,050 GBP/yr (Indicative — Verify University Portal)',
       budgetTier: ['10L', '20L', '40L'],
       ieltsRequirement: 'Without IELTS Accepted (65%+ in Class 12 English / Internal Test)',
       withoutIeltsAllowed: true,
@@ -137,7 +137,7 @@ const UNIVERSITY_DATABASE: Record<StudyCountry, UniversityRecord[]> = {
       name: 'University of Portsmouth',
       city: 'Portsmouth, South Coast',
       country: 'UK',
-      tuitionAnnualDisplay: '£16,200 – £19,200/yr (~₹17.2L – ₹20.5L/yr)',
+      tuitionAnnualDisplay: '£16,200 – £19,200 GBP/yr (Indicative — Verify University Portal)',
       budgetTier: ['20L', '40L'],
       ieltsRequirement: 'Without IELTS Accepted (MOI / CBSE & ICSE 70%+ English Waiver)',
       withoutIeltsAllowed: true,
@@ -150,7 +150,7 @@ const UNIVERSITY_DATABASE: Record<StudyCountry, UniversityRecord[]> = {
       name: 'University of Birmingham (Russell Group)',
       city: 'Birmingham',
       country: 'UK',
-      tuitionAnnualDisplay: '£24,000 – £31,500/yr (~₹25.5L – ₹33.5L/yr)',
+      tuitionAnnualDisplay: '£24,000 – £31,500 GBP/yr (Indicative — Verify University Portal)',
       budgetTier: ['20L', '40L'],
       ieltsRequirement: 'IELTS 6.5 OR CBSE/ICSE 80%+ in Class 12 English (Without IELTS)',
       withoutIeltsAllowed: true,
@@ -163,7 +163,7 @@ const UNIVERSITY_DATABASE: Record<StudyCountry, UniversityRecord[]> = {
       name: 'University of Manchester (Russell Group)',
       city: 'Manchester',
       country: 'UK',
-      tuitionAnnualDisplay: '£26,500 – £36,000/yr (~₹28.2L – ₹38.5L/yr)',
+      tuitionAnnualDisplay: '£26,500 – £36,000 GBP/yr (Indicative — Verify University Portal)',
       budgetTier: ['40L'],
       ieltsRequirement: 'IELTS 6.5–7.0 Overall',
       withoutIeltsAllowed: false,
@@ -178,20 +178,20 @@ const UNIVERSITY_DATABASE: Record<StudyCountry, UniversityRecord[]> = {
       name: 'Memorial University of Newfoundland (MUN)',
       city: 'St. John’s, Newfoundland',
       country: 'Canada',
-      tuitionAnnualDisplay: 'CAD $11,460 – $20,000/yr (~₹7.1L – ₹12.4L/yr)',
+      tuitionAnnualDisplay: 'CAD $11,460 – $20,000/yr (Indicative — Verify University Portal)',
       budgetTier: ['10L', '20L', '40L'],
       ieltsRequirement: 'IELTS 6.5 OR Duolingo / 4-Year English MOI Waiver',
       withoutIeltsAllowed: true,
       postStudyWorkVisa: 'Canada Up to 3 Years PGWP (Post-Graduation Work Permit)',
       visaSubclassName: 'Canada Study Permit (PAL + LOA)',
-      scholarshipNote: 'Lowest Public University Tuition in Canada + Atlantic PR Pathway',
+      scholarshipNote: 'Low Public University Tuition in Canada + Atlantic PR Pathway',
       officialUrl: 'https://www.mun.ca/become/'
     },
     {
       name: 'University of Regina',
       city: 'Regina, Saskatchewan',
       country: 'Canada',
-      tuitionAnnualDisplay: 'CAD $18,500 – $24,500/yr (~₹11.5L – ₹15.2L/yr)',
+      tuitionAnnualDisplay: 'CAD $18,500 – $24,500/yr (Indicative — Verify University Portal)',
       budgetTier: ['10L', '20L', '40L'],
       ieltsRequirement: 'IELTS 6.5 OR Duolingo 120 (MOI accepted for select institutions)',
       withoutIeltsAllowed: true,
@@ -204,33 +204,33 @@ const UNIVERSITY_DATABASE: Record<StudyCountry, UniversityRecord[]> = {
       name: 'University of Winnipeg',
       city: 'Winnipeg, Manitoba',
       country: 'Canada',
-      tuitionAnnualDisplay: 'CAD $17,500 – $22,000/yr (~₹10.8L – ₹13.6L/yr)',
+      tuitionAnnualDisplay: 'CAD $17,500 – $22,000/yr (Indicative — Verify University Portal)',
       budgetTier: ['10L', '20L', '40L'],
       ieltsRequirement: 'Duolingo / English MOI Waiver / IELTS 6.5',
       withoutIeltsAllowed: true,
       postStudyWorkVisa: 'Canada Up to 3 Years PGWP + Manitoba MPNP Career Pathway',
       visaSubclassName: 'Canada Study Permit',
-      scholarshipNote: 'President’s Scholarship for World Leaders ($5,000)',
+      scholarshipNote: 'President’s Scholarship for World Leaders ($5,000 CAD)',
       officialUrl: 'https://www.uwinnipeg.ca/future-student/international/'
     },
     {
       name: 'University of Waterloo',
       city: 'Waterloo, Ontario',
       country: 'Canada',
-      tuitionAnnualDisplay: 'CAD $28,000 – $48,000/yr (~₹17.4L – ₹29.8L/yr)',
+      tuitionAnnualDisplay: 'CAD $28,000 – $48,000/yr (Indicative — Verify University Portal)',
       budgetTier: ['20L', '40L'],
       ieltsRequirement: 'IELTS 6.5–7.0 / TOEFL 90',
       withoutIeltsAllowed: false,
-      postStudyWorkVisa: 'Canada 3 Years PGWP + Paid Co-op Terms ($4,500/mo)',
+      postStudyWorkVisa: 'Canada 3 Years PGWP + Paid Co-op Terms',
       visaSubclassName: 'Canada Study Permit',
-      scholarshipNote: '$10,000 International Master’s Award of Excellence',
+      scholarshipNote: '$10,000 CAD International Master’s Award of Excellence',
       officialUrl: 'https://uwaterloo.ca/future-students/'
     },
     {
       name: 'University of British Columbia (UBC)',
       city: 'Vancouver & Kelowna, BC',
       country: 'Canada',
-      tuitionAnnualDisplay: 'CAD $34,000 – $54,000/yr (~₹21.1L – ₹33.5L/yr)',
+      tuitionAnnualDisplay: 'CAD $34,000 – $54,000/yr (Indicative — Verify University Portal)',
       budgetTier: ['20L', '40L'],
       ieltsRequirement: 'IELTS 6.5 OR 4 Years English-Medium Degree in Recognized Country',
       withoutIeltsAllowed: true,
@@ -245,7 +245,7 @@ const UNIVERSITY_DATABASE: Record<StudyCountry, UniversityRecord[]> = {
       name: 'California State University, Long Beach (CSULB)',
       city: 'Long Beach, California',
       country: 'USA',
-      tuitionAnnualDisplay: '$16,800 – $19,500/yr (~₹14.1L – ₹16.4L/yr)',
+      tuitionAnnualDisplay: 'USD $16,800 – $19,500/yr (Indicative — Verify University Portal)',
       budgetTier: ['10L', '20L', '40L'],
       ieltsRequirement: 'Duolingo 105 / TOEFL 80 / IELTS 6.0',
       withoutIeltsAllowed: true,
@@ -258,37 +258,37 @@ const UNIVERSITY_DATABASE: Record<StudyCountry, UniversityRecord[]> = {
       name: 'University of Texas at Arlington (UTA)',
       city: 'Arlington (Dallas-Fort Worth), Texas',
       country: 'USA',
-      tuitionAnnualDisplay: '$19,200 – $23,500/yr (~₹16.1L – ₹19.7L/yr)',
+      tuitionAnnualDisplay: 'USD $19,200 – $23,500/yr (Indicative — Verify University Portal)',
       budgetTier: ['20L', '40L'],
       ieltsRequirement: 'TOEFL / Duolingo / IELTS 6.5 (GRE Waived on select MS programs)',
       withoutIeltsAllowed: true,
       postStudyWorkVisa: 'USA 3 Years STEM OPT Work Authorization',
       visaSubclassName: 'US F-1 Student Visa (Form I-20)',
-      scholarshipNote: '$1,000 Competitive Scholarship grants In-State Tuition (~50% off!)',
+      scholarshipNote: 'USD $1,000+ Competitive Scholarship (check in-state waiver rules)',
       officialUrl: 'https://www.uta.edu/admissions/international'
     },
     {
       name: 'Arizona State University (ASU)',
       city: 'Tempe (Phoenix Metro), Arizona',
       country: 'USA',
-      tuitionAnnualDisplay: '$26,500 – $36,000/yr (~₹22.2L – ₹30.2L/yr)',
+      tuitionAnnualDisplay: 'USD $26,500 – $36,000/yr (Indicative — Verify University Portal)',
       budgetTier: ['20L', '40L'],
       ieltsRequirement: 'Duolingo 105 / IELTS 6.5 / ASU English Waiver',
       withoutIeltsAllowed: true,
       postStudyWorkVisa: 'USA 3 Years STEM OPT',
       visaSubclassName: 'US F-1 Student Visa (Form I-20)',
-      scholarshipNote: '$3,000 – $15,500 New American University Scholarship',
+      scholarshipNote: 'USD $3,000 – $15,500 New American University Scholarship',
       officialUrl: 'https://admission.asu.edu/international'
     },
     {
       name: 'Northeastern University',
       city: 'Boston, MA & Seattle, WA',
       country: 'USA',
-      tuitionAnnualDisplay: '$28,500 – $42,000/yr (~₹23.9L – ₹35.2L/yr)',
+      tuitionAnnualDisplay: 'USD $28,500 – $42,000/yr (Indicative — Verify University Portal)',
       budgetTier: ['20L', '40L'],
       ieltsRequirement: 'Duolingo / IELTS 6.5 / English Medium Degree Waiver',
       withoutIeltsAllowed: true,
-      postStudyWorkVisa: 'USA 3 Years STEM OPT + 8-Month Paid Co-op ($35–$55/hr)',
+      postStudyWorkVisa: 'USA 3 Years STEM OPT + Co-op Program Options',
       visaSubclassName: 'US F-1 Student Visa (Form I-20)',
       scholarshipNote: '10%–25% Dean’s Scholarship on Tuition',
       officialUrl: 'https://admissions.northeastern.edu/'
@@ -297,13 +297,13 @@ const UNIVERSITY_DATABASE: Record<StudyCountry, UniversityRecord[]> = {
       name: 'Georgia Institute of Technology (Georgia Tech)',
       city: 'Atlanta, Georgia',
       country: 'USA',
-      tuitionAnnualDisplay: '$31,000 – $41,500/yr (~₹26.0L – ₹34.8L/yr)',
+      tuitionAnnualDisplay: 'USD $31,000 – $41,500/yr (Indicative — Verify University Portal)',
       budgetTier: ['40L'],
       ieltsRequirement: 'IELTS 7.0 / TOEFL 95',
       withoutIeltsAllowed: false,
       postStudyWorkVisa: 'USA 3 Years STEM OPT',
       visaSubclassName: 'US F-1 Student Visa (Form I-20)',
-      scholarshipNote: 'GRA / GTA Research Assistantships (Full Tuition Waiver + Stipend)',
+      scholarshipNote: 'GRA / GTA Research Assistantships (Tuition Waiver + Stipend)',
       officialUrl: 'https://www.gatech.edu/academics/admissions'
     }
   ],
@@ -312,20 +312,20 @@ const UNIVERSITY_DATABASE: Record<StudyCountry, UniversityRecord[]> = {
       name: 'Charles Darwin University (CDU)',
       city: 'Darwin, Northern Territory (Regional Bonus)',
       country: 'Australia',
-      tuitionAnnualDisplay: 'AUD $26,000 – $31,000/yr (~₹14.5L – ₹17.3L/yr)',
+      tuitionAnnualDisplay: 'AUD $26,000 – $31,000/yr (Indicative — Verify University Portal)',
       budgetTier: ['10L', '20L', '40L'],
       ieltsRequirement: 'IELTS 6.0 / PTE 50 / CBSE & ICSE English Waiver on select degrees',
       withoutIeltsAllowed: true,
       postStudyWorkVisa: 'Australia 3 to 4 Years Post-Study Work (Subclass 485 + Regional Extension)',
       visaSubclassName: 'Australia Student Visa (Subclass 500)',
-      scholarshipNote: '30% CDU Global Merit Scholarship + 5 Extra Regional PR Points',
+      scholarshipNote: '30% CDU Global Merit Scholarship + Regional PR Points',
       officialUrl: 'https://www.cdu.edu.au/international'
     },
     {
       name: 'Edith Cowan University (ECU)',
       city: 'Perth, Western Australia (Regional Category 2)',
       country: 'Australia',
-      tuitionAnnualDisplay: 'AUD $31,500 – $36,500/yr (~₹17.6L – ₹20.4L/yr)',
+      tuitionAnnualDisplay: 'AUD $31,500 – $36,500/yr (Indicative — Verify University Portal)',
       budgetTier: ['20L', '40L'],
       ieltsRequirement: 'Without IELTS Accepted for University Admission (70%+ Class 12 English / PTE)',
       withoutIeltsAllowed: true,
@@ -338,20 +338,20 @@ const UNIVERSITY_DATABASE: Record<StudyCountry, UniversityRecord[]> = {
       name: 'Deakin University',
       city: 'Melbourne & Geelong (Regional), Victoria',
       country: 'Australia',
-      tuitionAnnualDisplay: 'AUD $34,000 – $40,000/yr (~₹19.0L – ₹22.4L/yr)',
+      tuitionAnnualDisplay: 'AUD $34,000 – $40,000/yr (Indicative — Verify University Portal)',
       budgetTier: ['20L', '40L'],
       ieltsRequirement: 'IELTS 6.0–6.5 / PTE Academic 50–58',
       withoutIeltsAllowed: false,
       postStudyWorkVisa: 'Australia 2 to 3 Years Post-Study Work (Subclass 485)',
       visaSubclassName: 'Australia Student Visa (Subclass 500)',
-      scholarshipNote: '25% Deakin India Merit Scholarship (100% Vice-Chancellor Award available)',
+      scholarshipNote: '25% Deakin India Merit Scholarship',
       officialUrl: 'https://www.deakin.edu.au/international-students'
     },
     {
       name: 'RMIT University',
       city: 'Melbourne, Victoria',
       country: 'Australia',
-      tuitionAnnualDisplay: 'AUD $35,500 – $43,000/yr (~₹19.8L – ₹24.0L/yr)',
+      tuitionAnnualDisplay: 'AUD $35,500 – $43,000/yr (Indicative — Verify University Portal)',
       budgetTier: ['20L', '40L'],
       ieltsRequirement: 'IELTS 6.5 / PTE 58 / English MOI Waiver for select prior qualifications',
       withoutIeltsAllowed: true,
@@ -364,13 +364,13 @@ const UNIVERSITY_DATABASE: Record<StudyCountry, UniversityRecord[]> = {
       name: 'University of New South Wales (UNSW Sydney — Go8)',
       city: 'Sydney, NSW',
       country: 'Australia',
-      tuitionAnnualDisplay: 'AUD $47,000 – $54,000/yr (~₹26.3L – ₹30.2L/yr)',
+      tuitionAnnualDisplay: 'AUD $47,000 – $54,000/yr (Indicative — Verify University Portal)',
       budgetTier: ['40L'],
       ieltsRequirement: 'IELTS 6.5–7.0 / PTE 64',
       withoutIeltsAllowed: false,
       postStudyWorkVisa: 'Australia 2 to 3 Years Post-Study Work (Subclass 485)',
       visaSubclassName: 'Australia Student Visa (Subclass 500)',
-      scholarshipNote: 'AUD $10,000 – Full Tuition Future of Change India Scholarship',
+      scholarshipNote: 'AUD $10,000 – Future of Change India Scholarship',
       officialUrl: 'https://www.unsw.edu.au/study/international-students'
     }
   ]
@@ -409,7 +409,7 @@ export const StudentVisaUniversityPage: React.FC<StudentVisaUniversityPageProps>
     },
     {
       q: 'Which country has the lowest tuition fee for Indian and international students?',
-      a: 'Germany is the most affordable destination because public universities (like RWTH Aachen, TUM, FU Berlin, and University of Siegen) charge €0 to very low tuition fees, requiring only a semester administrative contribution of €300–€650 per year plus your personal blocked account (€11,904/year ~Rs 10.5 Lakhs) for living costs.'
+      a: 'Public universities in Germany (such as RWTH Aachen, TUM, FU Berlin, and University of Siegen) charge €0 or low statutory tuition fees for many programs, requiring a semester administrative contribution plus your personal blocked account (€11,904 EUR/year statutory benchmark — verify current DAAD/embassy figures) for living expenses.'
     },
     {
       q: 'How do I write a winning Statement of Purpose (SOP) for my university and student visa application?',
@@ -452,7 +452,7 @@ export const StudentVisaUniversityPage: React.FC<StudentVisaUniversityPageProps>
             Student Visa + University Finder
           </h1>
           <p className="text-sm sm:text-lg text-blue-100 max-w-3xl mx-auto leading-relaxed">
-            Compare top universities across the USA, UK, Canada, Australia, and Germany by Course (Bachelors, Masters, MBA), Budget (Rs 10L / 20L / 40L), and IELTS / Without IELTS eligibility.
+            Compare indicative university options across the USA, UK, Canada, Australia, and Germany by Course (Bachelors, Masters, MBA), Illustrative INR Planning Budget Tier (10L / 20L / 40L), and IELTS / Without IELTS options.
           </p>
         </div>
       </div>
@@ -537,9 +537,9 @@ export const StudentVisaUniversityPage: React.FC<StudentVisaUniversityPageProps>
                 onChange={(e) => setSelectedBudget(e.target.value as StudyBudget)}
                 className="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3D91] cursor-pointer"
               >
-                <option value="10L">Rs 10L (Low-Tuition / Public Track)</option>
-                <option value="20L">Rs 20L (Standard International Budget)</option>
-                <option value="40L">Rs 40L (Top Global / Ivy / Russell / Go8)</option>
+                <option value="10L">Low-Tuition / Public Track (Illustrative INR 10L Tier)</option>
+                <option value="20L">Standard International Tier (Illustrative INR 20L Tier)</option>
+                <option value="40L">Top Global / Ivy / Russell / Go8 (Illustrative INR 40L Tier)</option>
               </select>
             </div>
 

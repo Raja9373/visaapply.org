@@ -54,7 +54,7 @@ const GOLDEN_VISA_PROGRAMS: GoldenVisaProgram[] = [
     flag: '🇦🇪',
     programName: 'UAE 10-Year Golden Residency Visa',
     minInvestment: 'AED 2,000,000',
-    minInvestmentUSD: '~$545,000 USD',
+    minInvestmentUSD: 'Verify live AED→USD rate with authorized bank',
     currency: 'AED',
     type: 'Real Estate',
     region: 'Middle East',
@@ -80,7 +80,7 @@ const GOLDEN_VISA_PROGRAMS: GoldenVisaProgram[] = [
     flag: '🇵🇹',
     programName: 'Portugal Golden Residence Permit (ARI)',
     minInvestment: '€500,000',
-    minInvestmentUSD: '~$545,000 USD',
+    minInvestmentUSD: 'Verify live EUR→USD rate with authorized bank',
     currency: 'EUR',
     type: 'Funds / Capital',
     region: 'Europe',
@@ -106,7 +106,7 @@ const GOLDEN_VISA_PROGRAMS: GoldenVisaProgram[] = [
     flag: '🇬🇷',
     programName: 'Greece Permanent Residency by Investment',
     minInvestment: '€250,000 – €800,000',
-    minInvestmentUSD: '~$270k – $870k USD',
+    minInvestmentUSD: 'Verify live EUR→USD rate with authorized bank',
     currency: 'EUR',
     type: 'Real Estate',
     region: 'Europe',
@@ -132,7 +132,7 @@ const GOLDEN_VISA_PROGRAMS: GoldenVisaProgram[] = [
     flag: '🇮🇹',
     programName: 'Italy Investor Visa (Visa Investitore D)',
     minInvestment: '€250,000 – €2,000,000',
-    minInvestmentUSD: '~$270k – $2.18M USD',
+    minInvestmentUSD: 'Verify live EUR→USD rate with authorized bank',
     currency: 'EUR',
     type: 'Funds / Capital',
     region: 'Europe',
@@ -184,7 +184,7 @@ const GOLDEN_VISA_PROGRAMS: GoldenVisaProgram[] = [
     flag: '🇲🇹',
     programName: 'Malta Permanent Residence Programme (MPRP)',
     minInvestment: '€300,000 Property + Fees',
-    minInvestmentUSD: '~$330,000 USD total outlay',
+    minInvestmentUSD: 'Verify live EUR→USD total on Residency Malta Agency',
     currency: 'EUR',
     type: 'Hybrid',
     region: 'Europe',
@@ -210,7 +210,7 @@ const GOLDEN_VISA_PROGRAMS: GoldenVisaProgram[] = [
     flag: '🇨🇾',
     programName: 'Cyprus Permanent Residence (Regulation 6(2))',
     minInvestment: '€300,000 + VAT',
-    minInvestmentUSD: '~$325,000 USD',
+    minInvestmentUSD: 'Verify live EUR→USD rate with authorized bank',
     currency: 'EUR',
     type: 'Real Estate',
     region: 'Europe',
@@ -288,7 +288,7 @@ const GOLDEN_VISA_PROGRAMS: GoldenVisaProgram[] = [
     flag: '🇹🇭',
     programName: 'Thailand Privilege Visa (Elite Residence)',
     minInvestment: '900,000 – 5,000,000 THB',
-    minInvestmentUSD: '~$25,000 – $140,000 USD',
+    minInvestmentUSD: 'Verify live THB→USD rate on thailandprivilege.co.th',
     currency: 'THB',
     type: 'Donation',
     region: 'Asia-Pacific',
@@ -344,7 +344,7 @@ export const GoldenVisaPage: React.FC<GoldenVisaPageProps> = ({ onNavigate }) =>
     },
     {
       q: 'How does the RBI Liberalised Remittance Scheme (LRS) work for Indian investors?',
-      a: 'Under the Reserve Bank of India (RBI) LRS regulations, an individual Indian resident is permitted to remit up to $250,000 USD per financial year (April 1 to March 31) abroad for permissible capital and current account transactions. Multiple family members (e.g., husband, wife, adult children) can pool their individual $250,000 allowances to fund investments like the UAE Golden Visa (AED 2M / ~$545k) or Greece/Portugal funds (€500k). Remittances above ₹7 Lakhs attract 20% Tax Collected at Source (TCS), which is fully refundable or adjustable against the applicant’s annual Income Tax Return (ITR).'
+      a: 'Under the Reserve Bank of India (RBI) LRS regulations, an individual Indian resident is permitted to remit up to $250,000 USD per financial year (April 1 to March 31) abroad for permissible capital and current account transactions. Multiple family members (e.g., husband, wife, adult children) may pool their individual $250,000 allowances subject to FEMA and AD Category I bank compliance for investments such as the UAE Golden Visa (AED 2M) or Portugal funds (€500k). Verify current Tax Collected at Source (TCS) thresholds and rates on the Income Tax Department portal.'
     },
     {
       q: 'Is real estate investment still allowed for European Golden Visas in 2026?',
@@ -415,14 +415,14 @@ export const GoldenVisaPage: React.FC<GoldenVisaPageProps> = ({ onNavigate }) =>
             &amp; Residency by Investment Directory
           </h1>
           <p className="mt-4 text-slate-300 text-sm sm:text-base max-w-3xl mx-auto leading-relaxed">
-            Compare official requirements, minimum investment thresholds, physical stay rules, and citizenship pathways across 18+ sovereign programs worldwide. 100% free informational resource.
+            Compare official requirements, minimum investment thresholds, physical stay rules, and citizenship pathways across {GOLDEN_VISA_PROGRAMS.length} documented sovereign programs (including Spain's closed route notice). 100% free informational resource.
           </p>
 
           {/* Key Metric Highlights */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto mt-8 text-left">
             <div className="bg-white/10 backdrop-blur-md p-3.5 rounded-xl border border-white/15">
-              <span className="text-[11px] text-amber-300 font-bold block">SOVEREIGN PROGRAMS</span>
-              <span className="text-xl sm:text-2xl font-black text-white">18+ Nations</span>
+              <span className="text-[11px] text-amber-300 font-bold block">DOCUMENTED PROGRAMS</span>
+              <span className="text-xl sm:text-2xl font-black text-white">{GOLDEN_VISA_PROGRAMS.length} Programs</span>
             </div>
             <div className="bg-white/10 backdrop-blur-md p-3.5 rounded-xl border border-white/15">
               <span className="text-[11px] text-emerald-300 font-bold block">MINIMUM THRESHOLD</span>
@@ -447,7 +447,7 @@ export const GoldenVisaPage: React.FC<GoldenVisaPageProps> = ({ onNavigate }) =>
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
               className="golden-visa-premium-btn px-6 sm:px-8 py-3 text-sm sm:text-base shadow-xl"
-              title="Explore 18+ Sovereign Golden Visa Programs"
+              title="Explore Sovereign Golden Visa Programs"
             >
               <span>✨</span>
               <span>Golden Visa Directory &amp; Comparison</span>
@@ -576,7 +576,7 @@ export const GoldenVisaPage: React.FC<GoldenVisaPageProps> = ({ onNavigate }) =>
                     </div>
                     <div className="text-right">
                       <span className="text-[10px] text-slate-500 font-bold block uppercase tracking-wider">
-                        Est. USD Equivalent
+                        Currency / FX Notice
                       </span>
                       <span className="text-xs font-bold text-emerald-700">
                         {prog.minInvestmentUSD}

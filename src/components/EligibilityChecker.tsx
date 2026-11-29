@@ -27,6 +27,17 @@ interface EligibilityCheckerProps {
   uiLang?: SupportedLangCode;
 }
 
+type EligibilityReadinessVerdict =
+  | 'Meets Baseline Reference Criteria'
+  | 'Additional Documentation Advised'
+  | 'Prerequisite Action Required';
+
+interface ReadinessCheckItem {
+  label: string;
+  status: 'Verified Ready' | 'Attention Needed' | 'Action Required';
+  detail: string;
+}
+
 interface AlternativeCountryItem {
   name: string;
   code: string;
@@ -36,10 +47,10 @@ interface AlternativeCountryItem {
 }
 
 interface AiEligibilityReport {
-  score: number;
-  verdict: 'High Chance' | 'Medium Chance' | 'Low Chance';
+  verdict: EligibilityReadinessVerdict;
   source: 'gemini-ai' | 'rule-based';
   why: string;
+  readinessChecks: ReadinessCheckItem[];
   whatToFix: string[];
   alternativeCountries: AlternativeCountryItem[];
   documentsNeeded: string[];
@@ -79,10 +90,26 @@ function buildClientRuleFallback(params: {
 
   if (isPassportInvalid) {
     return {
-      score: 15,
-      verdict: 'Low Chance',
+      verdict: 'Prerequisite Action Required',
       source: 'rule-based',
       why: `Your passport has less than 6 months validity. Many destinations and airlines serving ${params.toCountryName} require sufficient passport validity beyond your stay (often 6+ months, subject to destination-specific treaty exemptions) before issuing a visa or allowing boarding.`,
+      readinessChecks: [
+        {
+          label: 'Passport Validity',
+          status: 'Action Required',
+          detail: 'Less than 6 months remaining — renew passport before filing.'
+        },
+        {
+          label: 'Financial & Bank Records',
+          status: params.bankBalance === '< Rs 1L' ? 'Attention Needed' : 'Verified Ready',
+          detail: `Declared balance bracket (${params.bankBalance}) should be supported by steady multi-month statements.`
+        },
+        {
+          label: 'Employment / Home-Country Ties',
+          status: params.jobType === 'Unemployed' ? 'Attention Needed' : 'Verified Ready',
+          detail: `Profile category (${params.jobType}) evaluated for documented ties or sponsorship records.`
+        }
+      ],
       whatToFix: [
         'Apply for Passport Renewal first via Passport Seva (check current Normal and Tatkal timelines on passportindia.gov.in).',
         params.bankBalance === '< Rs 1L'
@@ -103,7 +130,7 @@ function buildClientRuleFallback(params: {
           code: 'ae',
           flag: '🇦🇪',
           chance: 'Online e-Visa Channel (Once Renewed)',
-          reason: 'Online e-Visa channel via official UAE ICP/GDRFA or authorized airlines once your passport is renewed.'
+          reason: 'Online e-Visa channel via official ICP/GDRFA or authorized airlines once your passport is renewed.'
         }
       ],
       documentsNeeded: [
@@ -115,56 +142,75 @@ function buildClientRuleFallback(params: {
     };
   }
 
-  let score = isEasy ? 72 : isStrict ? 44 : 58;
+  const lowBalance =
+    params.bankBalance === '< Rs 1L' || (isStrict && params.bankBalance === 'Rs 1L-3L');
+  const lowIncome =
+    params.monthlyIncome === '< Rs 30k' || (isStrict && params.monthlyIncome === 'Rs 30k-60k');
+  const weakTies = params.jobType === 'Unemployed' || (params.jobType === 'Student' && isStrict);
+  const freshTravelerStrict = params.travelHistory === 'No Travel' && isStrict;
 
-  if (params.bankBalance === 'Rs 5L+') score += 20;
-  else if (params.bankBalance === 'Rs 3L-5L') score += 14;
-  else if (params.bankBalance === 'Rs 1L-3L') score += isEasy ? 10 : 3;
-  else score -= isStrict ? 18 : isEasy ? 4 : 10;
+  const readinessChecks: ReadinessCheckItem[] = [
+    {
+      label: 'Passport Validity',
+      status: 'Verified Ready',
+      detail: '6+ months validity meets general international boarding & consular baseline rules.'
+    },
+    {
+      label: 'Financial Means & Bank Statements',
+      status:
+        params.bankBalance === '< Rs 1L' && isStrict
+          ? 'Action Required'
+          : lowBalance || lowIncome
+            ? 'Attention Needed'
+            : 'Verified Ready',
+      detail: `Declared balance (${params.bankBalance}) and income (${params.monthlyIncome}) should align with intended stay costs.`
+    },
+    {
+      label: 'Employment & Home-Country Ties',
+      status: weakTies ? 'Attention Needed' : 'Verified Ready',
+      detail: `Category (${params.jobType}) evaluated for employer leave letters, tax records, or sponsor affidavits.`
+    },
+    {
+      label: 'Travel History Context',
+      status: freshTravelerStrict ? 'Attention Needed' : 'Verified Ready',
+      detail: `Prior history (${params.travelHistory}) reviewed alongside destination documentation standards.`
+    }
+  ];
 
-  if (params.monthlyIncome === 'Rs 1L+') score += 14;
-  else if (params.monthlyIncome === 'Rs 60k-1L') score += 10;
-  else if (params.monthlyIncome === 'Rs 30k-60k') score += isEasy ? 8 : 3;
-  else score -= isStrict ? 10 : 3;
+  const hasActionRequired = readinessChecks.some((c) => c.status === 'Action Required');
+  const attentionCount = readinessChecks.filter((c) => c.status === 'Attention Needed').length;
 
-  if (params.travelHistory === '3+ Countries') score += 14;
-  else if (params.travelHistory === '1-2 Countries') score += 7;
-  else score -= isStrict ? 8 : 0;
-
-  if (params.jobType === 'Salaried') score += 8;
-  else if (params.jobType === 'Business') score += 7;
-  else if (params.jobType === 'Student') score += 4;
-  else if (params.jobType === 'Unemployed') score -= isStrict ? 14 : 6;
-
-  score = Math.max(12, Math.min(98, Math.round(score)));
-  const verdict: 'High Chance' | 'Medium Chance' | 'Low Chance' =
-    score >= 80 ? 'High Chance' : score >= 50 ? 'Medium Chance' : 'Low Chance';
+  const verdict: EligibilityReadinessVerdict = hasActionRequired
+    ? 'Prerequisite Action Required'
+    : attentionCount > 0 || (!isEasy && (lowBalance || lowIncome))
+      ? 'Additional Documentation Advised'
+      : 'Meets Baseline Reference Criteria';
 
   let why = '';
-  if (verdict === 'High Chance') {
-    why = `Your profile demonstrates strong financial stability (${params.bankBalance} balance, ${params.monthlyIncome} monthly income) and clear home-country ties (${params.jobType}) for a ${params.toCountryName} ${cleanVisaType} Visa. Combined with ${params.travelHistory.toLowerCase()} travel history and 6+ months passport validity, your application meets key consular benchmarks.`;
-  } else if (verdict === 'Medium Chance') {
-    why = `You have a moderate approval chance for a ${params.toCountryName} ${cleanVisaType} Visa with your current ${params.bankBalance} bank balance, ${params.monthlyIncome} income, and ${params.travelHistory.toLowerCase()} background. Strengthening your liquid bank balance and submitting a strong cover letter with ${params.jobType.toLowerCase()} ties will improve your approval odds.`;
+  if (verdict === 'Meets Baseline Reference Criteria') {
+    why = `Your profile meets general baseline preparation benchmarks (${params.bankBalance} balance, ${params.monthlyIncome} monthly income, ${params.jobType} ties, and 6+ months passport validity) for a ${params.toCountryName} ${cleanVisaType} Visa. Always verify exact mission checklists before submitting.`;
+  } else if (verdict === 'Additional Documentation Advised') {
+    why = `Your profile (${params.bankBalance} balance, ${params.monthlyIncome} income, ${params.travelHistory.toLowerCase()}) covers baseline elements, and additional documentation is advised for a ${params.toCountryName} ${cleanVisaType} Visa. Preparing transparent multi-month statements and verifiable ${params.jobType.toLowerCase()} ties helps address standard consular review points.`;
   } else {
-    why = `Your current profile (${params.bankBalance} bank balance, ${params.monthlyIncome} monthly income, ${params.travelHistory}, ${params.jobType}) is below the typical consular threshold for ${params.toCountryName}. Visa officers for ${params.toCountryName} closely scrutinize financial reserves and prior international travel history before approving a ${cleanVisaType} visa.`;
+    why = `Your current profile (${params.bankBalance} balance, ${params.monthlyIncome} income, ${params.travelHistory}, ${params.jobType}) shows prerequisite financial or documentation gaps relative to typical ${params.toCountryName} ${cleanVisaType} Visa expectations. Strengthen documented reserves or sponsorship records and check official mission criteria before applying.`;
   }
 
   const whatToFix: string[] = [];
-  if (params.bankBalance === '< Rs 1L' || (isStrict && params.bankBalance === 'Rs 1L-3L')) {
+  if (lowBalance) {
     whatToFix.push(
       isStrict
-        ? 'Increase your bank balance to Rs 3L–5L+ steadily over 3–6 months (avoid sudden lump-sum cash deposits).'
-        : 'Increase your closing bank balance to at least Rs 1.5L–3L with regular monthly account activity.'
+        ? 'Build and document transparent liquid savings steadily over 3–6 months (avoid unexplained sudden lump-sum cash deposits).'
+        : 'Maintain steady multi-month bank statements showing sufficient funds to cover flights, lodging, and daily travel expenses.'
     );
   }
-  if (params.travelHistory === 'No Travel' && isStrict) {
+  if (freshTravelerStrict) {
     whatToFix.push(
-      `Build travel history with Thailand, Dubai (UAE), or Singapore first before applying for ${params.toCountryName}.`
+      `Prepare thorough itinerary clarity and verifiable home-country ties, as first-time travelers to ${params.toCountryName} are commonly asked for clear proof of return intent.`
     );
   }
   if (params.jobType === 'Unemployed') {
     whatToFix.push(
-      'Add a notarized Financial Sponsorship Affidavit from a parent or spouse along with their 6-month bank statement and ITR.'
+      'Add a formal Financial Sponsorship Affidavit from a parent or spouse along with their 6-month bank statement and tax returns (ITR).'
     );
   } else if (params.jobType === 'Student') {
     whatToFix.push(
@@ -253,10 +299,10 @@ function buildClientRuleFallback(params: {
   }
 
   return {
-    score,
     verdict,
     source: 'rule-based',
     why,
+    readinessChecks,
     whatToFix: whatToFix.slice(0, 3),
     alternativeCountries,
     documentsNeeded
@@ -351,8 +397,14 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
       });
       if (res.ok) {
         const data = await res.json();
-        if (data && typeof data.score === 'number') {
-          setAiReport(data as AiEligibilityReport);
+        if (data && typeof data.verdict === 'string' && Array.isArray(data.documentsNeeded)) {
+          setAiReport({
+            ...localFallback,
+            ...data,
+            readinessChecks: Array.isArray(data.readinessChecks) && data.readinessChecks.length > 0
+              ? data.readinessChecks
+              : localFallback.readinessChecks
+          } as AiEligibilityReport);
           setLoadingAi(false);
           return;
         }
@@ -400,7 +452,7 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(18);
-    doc.text('VisaApply.org — AI Visa Eligibility Report', 40, 36);
+    doc.text('VisaApply.org — Visa Readiness & Document Checklist', 40, 36);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
     doc.text(
@@ -411,11 +463,11 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
 
     y = 108;
 
-    // Score & Verdict Box
-    if (report.verdict === 'High Chance') {
+    // Readiness Status Box
+    if (report.verdict === 'Meets Baseline Reference Criteria') {
       doc.setFillColor(220, 252, 231);
       doc.setTextColor(6, 95, 70);
-    } else if (report.verdict === 'Medium Chance') {
+    } else if (report.verdict === 'Additional Documentation Advised') {
       doc.setFillColor(254, 243, 199);
       doc.setTextColor(146, 64, 14);
     } else {
@@ -424,12 +476,8 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
     }
     doc.roundedRect(40, y, pageW - 80, 56, 8, 8, 'F');
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(16);
-    doc.text(
-      `AI Eligibility Score: ${report.score}/100  —  Verdict: ${report.verdict}`,
-      56,
-      y + 26
-    );
+    doc.setFontSize(15);
+    doc.text(`Readiness Status: ${report.verdict}`, 56, y + 26);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9.5);
     doc.text(
@@ -440,11 +488,11 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
 
     y += 78;
 
-    // Why Section
+    // Assessment Summary Section
     doc.setTextColor(15, 23, 42);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(12);
-    doc.text('1. Why You Received This Score:', 40, y);
+    doc.text('1. Readiness Assessment Summary:', 40, y);
     y += 16;
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
@@ -452,10 +500,10 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
     doc.text(whyLines, 40, y);
     y += whyLines.length * 14 + 14;
 
-    // What to Fix Section
+    // Preparation Steps Section
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(12);
-    doc.text('2. What to Fix / How to Improve Approval Odds:', 40, y);
+    doc.text('2. Recommended Preparation & Documentation Steps:', 40, y);
     y += 16;
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
@@ -502,13 +550,13 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
     doc.setFontSize(8.5);
     doc.setTextColor(100, 116, 139);
     doc.text(
-      "Disclaimer: AI Score is an estimate based on common consular patterns, not a guarantee. Final decision is the embassy's. Portal: https://www.visaapply.org",
+      "Disclaimer: Non-probabilistic preparation guidance only, not a prediction or guarantee of approval. Final decisions rest solely with the embassy/consulate. Portal: https://www.visaapply.org",
       40,
       doc.internal.pageSize.getHeight() - 30
     );
 
     const safeDest = rawEnglishName.replace(/[^a-zA-Z0-9]+/g, '_');
-    doc.save(`VisaApply_AI_Eligibility_Report_${safeDest}.pdf`);
+    doc.save(`VisaApply_Readiness_Checklist_${safeDest}.pdf`);
   };
 
   const allCountryCodes = Object.keys(NAME_MAP_249).sort((a, b) =>
@@ -530,35 +578,29 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
       jobType
     });
 
-  const isHigh = activeReport.verdict === 'High Chance';
-  const isMedium = activeReport.verdict === 'Medium Chance';
+  const isBaselineMet = activeReport.verdict === 'Meets Baseline Reference Criteria';
+  const isDocsAdvised = activeReport.verdict === 'Additional Documentation Advised';
 
-  const circleColor = isHigh ? '#10b981' : isMedium ? '#f59e0b' : '#ef4444';
-  const verdictBadgeClass = isHigh
+  const verdictBadgeClass = isBaselineMet
     ? 'bg-emerald-500 text-slate-950'
-    : isMedium
+    : isDocsAdvised
     ? 'bg-amber-400 text-slate-950'
     : 'bg-rose-600 text-white';
-  const verdictContainerClass = isHigh
+  const verdictContainerClass = isBaselineMet
     ? 'bg-emerald-950/80 border-emerald-500/60'
-    : isMedium
+    : isDocsAdvised
     ? 'bg-amber-950/80 border-amber-500/60'
     : 'bg-rose-950/80 border-rose-500/60';
 
-  const radius = 42;
-  const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset =
-    circumference - (Math.max(0, Math.min(100, activeReport.score)) / 100) * circumference;
-
   return (
     <div className="bg-gradient-to-br from-[#0f172a] to-[#1e293b] rounded-[20px] p-5 sm:p-6 text-white mb-6 border border-slate-700/80 shadow-lg">
-      {/* Header Row with Powered by AI Badge */}
+      {/* Header Row */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-1.5">
             <span className="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Powered by AI</span>
+              <span>Evidence Readiness Check</span>
             </span>
             <span className="inline-flex items-center gap-1 bg-blue-500/20 text-blue-200 border border-blue-400/30 px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider">
               100% FREE • No Login
@@ -568,7 +610,7 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
             <span>{ui.eligibility}</span>
           </h2>
           <p className="text-[#94a3b8] text-[13px] mt-1">
-            {ui.eligibilitySub.replace('{country}', `${resolvedFlag} ${resolvedName}`)} ({count} {isUsDest ? 'verified programs' : ui.visas}) — Get your personalized AI Score (0–100), fix tips &amp; PDF report.
+            {ui.eligibilitySub.replace('{country}', `${resolvedFlag} ${resolvedName}`)} ({count} {isUsDest ? 'verified programs' : ui.visas}) — Check baseline criteria readiness, documentation gaps &amp; PDF checklist.
           </p>
         </div>
 
@@ -677,11 +719,11 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
         </div>
       </div>
 
-      {/* Row 2: 4 New AI Score Profile Fields */}
+      {/* Row 2: 4 Profile Context Fields */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3 pt-3 border-t border-slate-700/70">
         <div>
           <label htmlFor="elig-income" className="block text-[11px] font-bold text-emerald-300 uppercase tracking-wider mb-1">
-            5. Monthly Income (For AI Score)
+            5. Monthly Income (Readiness Check)
           </label>
           <select
             id="elig-income"
@@ -699,7 +741,7 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
 
         <div>
           <label htmlFor="elig-balance" className="block text-[11px] font-bold text-emerald-300 uppercase tracking-wider mb-1">
-            6. Bank Balance (For AI Score)
+            6. Bank Balance (Readiness Check)
           </label>
           <select
             id="elig-balance"
@@ -717,7 +759,7 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
 
         <div>
           <label htmlFor="elig-travel" className="block text-[11px] font-bold text-emerald-300 uppercase tracking-wider mb-1">
-            7. Travel History (For AI Score)
+            7. Travel History (Readiness Check)
           </label>
           <select
             id="elig-travel"
@@ -734,7 +776,7 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
 
         <div>
           <label htmlFor="elig-job" className="block text-[11px] font-bold text-emerald-300 uppercase tracking-wider mb-1">
-            8. Job Type (For AI Score)
+            8. Job Type (Readiness Check)
           </label>
           <select
             id="elig-job"
@@ -761,101 +803,82 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
         {loadingAi ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin" />
-            <span>Calculating Your AI Eligibility Score...</span>
+            <span>Reviewing Document &amp; Eligibility Criteria...</span>
           </>
         ) : (
           <>
             <Sparkles className="w-4 h-4 text-amber-300" />
-            <span>Check Eligibility Now →</span>
+            <span>Check Readiness &amp; Documents →</span>
           </>
         )}
       </button>
 
-      {/* AI Result Container */}
+      {/* Non-Probabilistic Readiness Result Container */}
       <div
         id="elig-result"
         style={{ display: checked ? 'block' : 'none' }}
         className={`mt-5 p-4 sm:p-6 rounded-2xl border ${verdictContainerClass} space-y-5`}
       >
-        {/* Top Row: Big Circular Score + Progress Bar + Verdict + Why */}
-        <div className="flex flex-col md:flex-row items-center gap-5 pb-4 border-b border-white/15">
-          {/* Big Score Circle (e.g., 72/100) */}
-          <div className="relative w-28 h-28 flex items-center justify-center shrink-0">
-            <svg className="w-28 h-28 -rotate-90" viewBox="0 0 100 100">
-              <circle
-                cx="50"
-                cy="50"
-                r={radius}
-                stroke="rgba(255,255,255,0.15)"
-                strokeWidth="9"
-                fill="transparent"
-              />
-              <circle
-                cx="50"
-                cy="50"
-                r={radius}
-                stroke={circleColor}
-                strokeWidth="9"
-                strokeDasharray={circumference}
-                strokeDashoffset={strokeDashoffset}
-                strokeLinecap="round"
-                fill="transparent"
-              />
-            </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="text-2xl font-black text-white leading-none">
-                {activeReport.score}<span className="text-xs font-bold text-slate-300">/100</span>
+        {/* Top Row: Non-Probabilistic Status Badge, Summary & Criteria Grid */}
+        <div className="space-y-4 pb-4 border-b border-white/15">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className={`px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider ${verdictBadgeClass}`}>
+                {activeReport.verdict}
               </span>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-300 mt-1">
-                {activeReport.source === 'rule-based' ? 'Rule-Based' : 'AI Score'}
+              <span className="text-xs font-bold text-slate-300 bg-black/30 px-2.5 py-1 rounded-full border border-white/10">
+                {activeReport.source === 'rule-based' ? 'Criteria Checklist Review' : 'AI Documentation Review'}
               </span>
             </div>
+            <span className="text-xs font-bold text-slate-200">
+              {resolvedFlag} {resolvedName} • Verify official processing times on consular portal
+            </span>
           </div>
 
-          {/* Progress Bar + Verdict + Why */}
-          <div className="flex-1 space-y-2.5 w-full">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className={`px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider ${verdictBadgeClass}`}>
-                  {activeReport.verdict} ({activeReport.score}/100)
-                </span>
-                <span className="text-xs font-bold text-slate-300 bg-black/30 px-2.5 py-1 rounded-full border border-white/10">
-                  {activeReport.source === 'rule-based' ? 'AI Score (Rule-Based)' : 'AI Score (Gemini AI)'}
-                </span>
-              </div>
-              <span className="text-xs font-bold text-slate-200">
-                {resolvedFlag} {resolvedName} • Verify official processing times on consular portal
-              </span>
+          {/* Qualitative Criteria Check Grid */}
+          {activeReport.readinessChecks?.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              {activeReport.readinessChecks.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="bg-black/30 border border-white/10 rounded-xl p-3 space-y-1"
+                >
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="text-[11px] font-black text-white">{item.label}</span>
+                    <span
+                      className={`px-2 py-0.5 rounded text-[10px] font-extrabold uppercase ${
+                        item.status === 'Verified Ready'
+                          ? 'bg-emerald-500/20 text-emerald-300'
+                          : item.status === 'Attention Needed'
+                          ? 'bg-amber-500/20 text-amber-300'
+                          : 'bg-rose-500/20 text-rose-300'
+                      }`}
+                    >
+                      {item.status}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-slate-300 leading-snug">{item.detail}</p>
+                </div>
+              ))}
             </div>
+          )}
 
-            {/* Progress Bar */}
-            <div className="w-full h-3 bg-black/40 rounded-full overflow-hidden border border-white/10">
-              <div
-                className="h-full rounded-full transition-all duration-500"
-                style={{
-                  width: `${Math.max(5, Math.min(100, activeReport.score))}%`,
-                  backgroundColor: circleColor
-                }}
-              />
+          {/* Qualitative Assessment Summary */}
+          <div className="bg-black/25 p-3.5 rounded-xl border border-white/10">
+            <div className="text-[11px] font-black uppercase tracking-wider text-amber-300 mb-1">
+              Assessment Summary:
             </div>
-
-            {/* Why? — 2-3 lines in simple Pure English */}
-            <div className="bg-black/25 p-3.5 rounded-xl border border-white/10">
-              <div className="text-[11px] font-black uppercase tracking-wider text-amber-300 mb-1">
-                Why This Score?
-              </div>
-              <p className="text-xs sm:text-sm text-white/95 leading-relaxed">
-                {activeReport.why}
-              </p>
-            </div>
+            <p className="text-xs sm:text-sm text-white/95 leading-relaxed">
+              {activeReport.why}
+            </p>
           </div>
         </div>
 
-        {/* What to Fix? — 2-3 Actionable Tips in Cards */}
+        {/* Recommended Preparation Steps */}
         <div className="space-y-2.5">
           <div className="text-xs font-black uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4" />
-            <span>What to Fix &amp; Actionable Tips to Boost Your Score:</span>
+            <span>Recommended Preparation &amp; Documentation Steps:</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {activeReport.whatToFix.map((tip, idx) => (
@@ -948,7 +971,7 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
             className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black cursor-pointer transition-colors flex items-center gap-2 shadow-sm"
           >
             <Download className="w-4 h-4" />
-            <span>Download My AI Report PDF</span>
+            <span>Download Readiness Checklist PDF</span>
           </button>
 
           <a
@@ -992,7 +1015,7 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
         <div className="pt-2 border-t border-white/10 text-[11px] text-slate-300 flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-amber-300 shrink-0" />
           <span>
-            <strong>Disclaimer:</strong> AI Score is an estimate based on common patterns, not a guarantee. Final decision is embassy&apos;s.
+            <strong>Disclaimer:</strong> Non-probabilistic documentation readiness guidance only — not legal advice and not a prediction or guarantee of approval. Final decisions rest solely with the embassy or consulate.
           </span>
         </div>
       </div>
