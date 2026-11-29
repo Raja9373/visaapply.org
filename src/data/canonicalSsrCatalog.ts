@@ -345,6 +345,29 @@ export const CANONICAL_BILATERAL_ROUTE_OVERRIDES: Record<string, CanonicalBilate
   },
 };
 
+export function getCanonicalBilateralRouteOverride(
+  fromCode: string,
+  toCode: string
+): CanonicalBilateralRouteOverrideMeta | null {
+  const cleanFrom = String(fromCode || '').trim().toLowerCase();
+  const cleanTo = String(toCode || '').trim().toLowerCase();
+  if (!cleanFrom || !cleanTo || cleanFrom === cleanTo) {
+    return null;
+  }
+  const routeKey = `${cleanFrom}-to-${cleanTo}`;
+  if (Object.prototype.hasOwnProperty.call(CANONICAL_BILATERAL_ROUTE_OVERRIDES, routeKey)) {
+    return CANONICAL_BILATERAL_ROUTE_OVERRIDES[routeKey];
+  }
+  return null;
+}
+
+export function isCanonicalVerifiedBilateralRoute(
+  fromCode: string,
+  toCode: string
+): boolean {
+  return Boolean(getCanonicalBilateralRouteOverride(fromCode, toCode));
+}
+
 export interface CanonicalVerifiedSsrProgramEntry {
   url: string;
   code: string;

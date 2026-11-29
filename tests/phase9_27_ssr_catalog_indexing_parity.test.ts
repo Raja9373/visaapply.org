@@ -17,7 +17,22 @@ import {
   CANONICAL_DRAFT_EDITORIAL_SLUGS,
   CANONICAL_EXPIRED_OR_QUARANTINED_PROGRAM_IDS,
   CANONICAL_VERIFIED_SSR_PROGRAMS,
+  getCanonicalBilateralRouteOverride,
+  isCanonicalVerifiedBilateralRoute,
 } from '../src/data/canonicalSsrCatalog.js';
+import {
+  getHreflangAlternatesForRoute,
+  isHreflangEligibleRoute,
+  validateAndSanitizeSeoMetadata,
+} from '../src/utils/seoMetadataManager.js';
+import {
+  getAnyToAnyRouteInfo as lightGetRouteInfo,
+  getBilateralProcessingTime as lightGetProcessing,
+} from '../src/data/anyToAnyLight.js';
+import {
+  getAnyToAnyRouteInfo as matrixGetRouteInfo,
+  getBilateralProcessingTime as matrixGetProcessing,
+} from '../src/data/anyToAnyMatrix.js';
 import { UI_TRANSLATIONS_15 } from '../src/i18n/config.js';
 
 const ROOT = process.cwd();
@@ -400,5 +415,140 @@ test('Phase 9.27 (19 / 9.28.2-C): Country metadata parity — 14 active portals 
 
   assert.equal(totalPrograms, 28, 'Verified program counts across 14 active countries must sum to 28');
   assert.equal(totalSources, 61, 'Official source counts across 14 active countries must sum to 61');
+});
+
+test('Phase 9.31.2 (20 / A-C): Canonical bilateral route verification helper & light/matrix parity', () => {
+  // Only us-to-ae, us-to-in, ae-to-us are verified bilateral routes
+  assert.equal(isCanonicalVerifiedBilateralRoute('us', 'ae'), true);
+  assert.equal(isCanonicalVerifiedBilateralRoute('us', 'in'), true);
+  assert.equal(isCanonicalVerifiedBilateralRoute('ae', 'us'), true);
+  assert.equal(isCanonicalVerifiedBilateralRoute('US', 'AE'), true);
+  assert.equal(isCanonicalVerifiedBilateralRoute('AE', 'US'), true);
+
+  assert.ok(getCanonicalBilateralRouteOverride('us', 'ae'));
+  assert.ok(getCanonicalBilateralRouteOverride('us', 'in'));
+  assert.ok(getCanonicalBilateralRouteOverride('ae', 'us'));
+
+  // /in-to-us and other corridors are unverified
+  for (const [from, to] of [
+    ['in', 'us'],
+    ['in', 'ca'],
+    ['in', 'gb'],
+    ['in', 'au'],
+    ['us', 'gb'],
+    ['br', 'jp'],
+    ['in', 'in'],
+  ] as const) {
+    assert.equal(
+      isCanonicalVerifiedBilateralRoute(from, to),
+      false,
+      `Expected ${from}-to-${to} to be unverified`
+    );
+    assert.equal(getCanonicalBilateralRouteOverride(from, to), null);
+
+    const lightInfo = lightGetRouteInfo(from, to);
+    const matrixInfo = matrixGetRouteInfo(from, to);
+    assert.equal(lightInfo.countsVerified, false, `anyToAnyLight countsVerified must be false for ${from}->${to}`);
+    assert.equal(matrixInfo.countsVerified, false, `anyToAnyMatrix countsVerified must be false for ${from}->${to}`);
+    assert.equal(
+      lightGetProcessing(from, to),
+      'Awaiting official bilateral verification',
+      `anyToAnyLight processing time for unverified ${from}->${to}`
+    );
+    assert.equal(
+      matrixGetProcessing(from, to),
+      'Awaiting official bilateral verification',
+      `anyToAnyMatrix processing time for unverified ${from}->${to}`
+    );
+    assert.deepEqual(lightInfo, matrixInfo, `Light vs Matrix parity mismatch for ${from}->${to}`);
+  }
+
+  // Verified bilateral routes retain countsVerified = true
+  for (const [from, to] of [
+    ['us', 'ae'],
+    ['us', 'in'],
+    ['ae', 'us'],
+  ] as const) {
+    const lightInfo = lightGetRouteInfo(from, to);
+    const matrixInfo = matrixGetRouteInfo(from, to);
+    assert.equal(lightInfo.countsVerified, true);
+    assert.equal(matrixInfo.countsVerified, true);
+    assert.deepEqual(lightInfo, matrixInfo);
+  }
+});
+
+test('Phase 9.31.2 (21 / D-E): Client SEO metadata, robots noindex, follow preservation, and hreflang suppression on unverified corridors', () => {
+  // Unverified corridor /in-to-us preserves noindex, follow (not noindex, nofollow or index, follow)
+  const inToUsTitle =
+    'India to United States Visa & Immigration Route Overview (Unverified Corridor) | VisaApply.org';
+  const inToUsDescription =
+    'Bilateral route status for India to United States. This corridor is not yet verified in the canonical bilateral dataset; consult official United States government immigration portals.';
+
+  const sanitizedInToUs = validateAndSanitizeSeoMetadata(
+    {
+      title: inToUsTitle,
+      description: inToUsDescription,
+      canonical: 'https://www.visaapply.org/in-to-us',
+      noindex: true,
+      robotsDirective: 'noindex, follow',
+    },
+    '/in-to-us'
+  );
+  assert.equal(sanitizedInToUs.metadata.title, inToUsTitle);
+  assert.equal(sanitizedInToUs.metadata.description, inToUsDescription);
+  assert.equal(sanitizedInToUs.metadata.robots, 'noindex, follow');
+  assert.equal(sanitizedInToUs.metadata.googlebot, 'noindex, follow');
+  assert.equal(sanitizedInToUs.metadata.bingbot, 'noindex, follow');
+
+  // Admin and audit routes still strictly enforce noindex, nofollow
+  const sanitizedAdmin = validateAndSanitizeSeoMetadata(
+    {
+      title: 'Admin Portal – VisaApply.org',
+      description: 'Restricted administrator portal for VisaApply.org.',
+      noindex: true,
+    },
+    '/admin'
+  );
+  assert.equal(sanitizedAdmin.metadata.robots, 'noindex, nofollow');
+
+  // Hreflang eligibility: false for /in-to-us and unverified corridors, true for verified corridors
+  assert.equal(isHreflangEligibleRoute('/in-to-us'), false);
+  assert.equal(isHreflangEligibleRoute('/hi/in-to-us'), false);
+  assert.equal(isHreflangEligibleRoute('/in-to-us-tourist'), false);
+  assert.equal(isHreflangEligibleRoute('/br-to-jp'), false);
+  assert.deepEqual(getHreflangAlternatesForRoute('/in-to-us'), []);
+  assert.deepEqual(getHreflangAlternatesForRoute('/hi/in-to-us'), []);
+  assert.deepEqual(getHreflangAlternatesForRoute('/in-to-us-tourist'), []);
+
+  // Verified bilateral routes remain hreflang-eligible
+  assert.equal(isHreflangEligibleRoute('/us-to-ae'), true);
+  assert.equal(isHreflangEligibleRoute('/us-to-in'), true);
+  assert.equal(isHreflangEligibleRoute('/ae-to-us'), true);
+  assert.equal(getHreflangAlternatesForRoute('/ae-to-us').length, 16);
+});
+
+test('Phase 9.31.2 (22 / F-G): App.tsx client parity guards for UnverifiedBilateralCorridorView and structured data suppression', () => {
+  const appSource = fs.readFileSync(path.join(ROOT, 'src/App.tsx'), 'utf8');
+
+  // Verify UnverifiedBilateralCorridorView is implemented with data-verified-route="false" and required disclosure copy
+  assert.ok(appSource.includes('function UnverifiedBilateralCorridorView'));
+  assert.ok(appSource.includes('data-verified-route="false"'));
+  assert.ok(appSource.includes('Unverified Bilateral Route Overview'));
+  assert.ok(
+    appSource.includes(
+      'does not currently have a verified route-specific override dataset in our canonical catalog. To prevent cross-nationality misinformation, VisaApply.org does not display unverified bilateral visa counts, fee estimates, processing timelines, or eligibility claims for this corridor.'
+    )
+  );
+
+  // Verify required destination portal and verified corridor links exist in UnverifiedBilateralCorridorView
+  assert.ok(appSource.includes('`/immigration/${toIso}`'));
+  assert.ok(appSource.includes("path: '/us-to-ae'"));
+  assert.ok(appSource.includes("path: '/us-to-in'"));
+  assert.ok(appSource.includes("path: '/ae-to-us'"));
+  assert.ok(appSource.includes('href="/data-coverage"'));
+
+  // Verify VisaCategorySelectionView and VisaCategoryListView gate on isCanonicalVerifiedBilateralRoute
+  assert.ok(appSource.includes('const isVerifiedBilateral = isCanonicalVerifiedBilateralRoute(fromCode, toCode);'));
+  assert.ok(appSource.includes("robotsDirective: isUnverifiedBilateralCorridor ? 'noindex, follow' : undefined"));
 });
 

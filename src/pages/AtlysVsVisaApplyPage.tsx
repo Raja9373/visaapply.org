@@ -35,7 +35,7 @@ export const AtlysVsVisaApplyPage: React.FC<AtlysVsVisaApplyPageProps> = ({ onNa
   const comparisonRows = [
     {
       feature: 'Service Fee / Agency Markup',
-      atlys: '$20 – $60+ extra markup (₹1,500 – ₹5,000+ INR) added per applicant on top of govt fees',
+      atlys: 'Commercial agency/concierge service fees charged in addition to government fees (verify current fees on provider checkout)',
       visaapply: '$0 Service Fee. 100% Free & Open forever. No hidden charges or checkout markups.',
       winner: 'visaapply',
       category: 'Cost'
@@ -78,7 +78,7 @@ export const AtlysVsVisaApplyPage: React.FC<AtlysVsVisaApplyPageProps> = ({ onNa
     {
       feature: 'In-Person Embassy Interviews & Biometrics',
       atlys: 'Cannot attend interviews or biometrics for US B1/B2, UK Visitor, Canada, or Schengen',
-      visaapply: 'Full Consular Mock Interview Simulator (20 official questions, ideal answers & scoring)',
+      visaapply: 'Interactive Consular Mock Interview Simulator (20 sample practice questions, model outlines & tips)',
       winner: 'visaapply',
       category: 'Preparation'
     },
@@ -106,7 +106,7 @@ export const AtlysVsVisaApplyPage: React.FC<AtlysVsVisaApplyPageProps> = ({ onNa
     {
       feature: 'Travel Ecosystem & Logistics',
       atlys: 'Standalone visa application app',
-      visaapply: 'Complete travel intelligence: Live currency rates, local time/weather, flights & hotels',
+      visaapply: 'Travel planning tools: Indicative currency conversion, local time, weather feed, and partner flight/hotel search',
       winner: 'visaapply',
       category: 'Ecosystem'
     },
@@ -122,7 +122,7 @@ export const AtlysVsVisaApplyPage: React.FC<AtlysVsVisaApplyPageProps> = ({ onNa
   const faqs = [
     {
       q: 'How does VisaApply.org compare to Atlys?',
-      a: 'Atlys is a commercial visa agency app that charges a service fee ($20–$60+ per applicant) to fill and submit e-visa forms on your behalf. VisaApply.org is an open, 100% free global visa intelligence portal covering 249 countries and territories. We provide official government application links, step-by-step guidance, free document checklists, and consular interview simulators with $0 service fees.'
+      a: 'Atlys is a commercial visa agency app that charges an agency service fee (varying by destination; verify current pricing directly on Atlys) to fill and submit e-visa forms on your behalf. VisaApply.org is an independent, 100% free global visa information portal covering 249 countries and territories. We provide direct links to official government portals, preparation guidance, free checklists, and practice interview tools with $0 service fees.'
     },
     {
       q: 'Why should I apply directly through official government portals instead of an agency app?',
@@ -184,7 +184,7 @@ export const AtlysVsVisaApplyPage: React.FC<AtlysVsVisaApplyPageProps> = ({ onNa
             <div className="bg-white/10 backdrop-blur-sm border border-white/15 p-4 rounded-xl">
               <span className="text-xs text-blue-200 block font-medium">Service Fees</span>
               <span className="text-xl sm:text-2xl font-black text-white mt-1 block">
-                $0 vs $20–$60+
+                $0 vs Agency Fees
               </span>
               <span className="text-[11px] text-emerald-300 font-bold mt-1 block">VisaApply is 100% Free</span>
             </div>
@@ -238,7 +238,7 @@ export const AtlysVsVisaApplyPage: React.FC<AtlysVsVisaApplyPageProps> = ({ onNa
               <div className="space-y-2 text-xs text-slate-700">
                 <div className="flex items-start gap-2">
                   <span className="text-amber-500 font-bold">⚠️</span>
-                  <span><strong>Extra Cost:</strong> Charges $20 to $60+ (₹1,500 – ₹5,000+ INR) convenience markup per traveler.</span>
+                  <span><strong>Extra Cost:</strong> Charges commercial service fees on top of government fees (verify current rates on provider checkout).</span>
                 </div>
                 <div className="flex items-start gap-2">
                   <span className="text-amber-500 font-bold">⚠️</span>
@@ -260,7 +260,7 @@ export const AtlysVsVisaApplyPage: React.FC<AtlysVsVisaApplyPageProps> = ({ onNa
             <div>
               <div className="flex items-center justify-between gap-3 mb-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-blue-200 bg-white/10 px-3 py-1 rounded-full">
-                  Official Open Portal
+                  Independent Open Portal
                 </span>
                 <span className="text-xs font-bold text-emerald-300 bg-emerald-500/20 px-2.5 py-1 rounded-md">
                   100% Free Forever
@@ -359,9 +359,9 @@ export const AtlysVsVisaApplyPage: React.FC<AtlysVsVisaApplyPageProps> = ({ onNa
               <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
                 <DollarSign className="w-5 h-5" />
               </div>
-              <h3 className="font-extrabold text-lg text-slate-900">Zero Service Fee Guarantee</h3>
+              <h3 className="font-extrabold text-lg text-slate-900">Zero Service Fee Policy</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Agency apps mark up visas with convenience charges between $20 and $60+ (₹1,500 – ₹5,000+ INR) per person. For a family of four traveling to Dubai or Vietnam, agency fees can add ₹12,000 to ₹20,000+ in unnecessary markup. VisaApply.org connects you directly with official sovereign immigration systems at true government price.
+                Commercial agency apps typically add per-applicant convenience or concierge fees on top of government visa fees (verify exact fees on the provider&apos;s checkout page). VisaApply.org charges $0 and links directly to sovereign immigration portals so you pay only statutory government charges.
               </p>
             </div>
 
@@ -387,29 +387,29 @@ export const AtlysVsVisaApplyPage: React.FC<AtlysVsVisaApplyPageProps> = ({ onNa
           </div>
         </section>
 
-        {/* Pricing Comparison Scenario Box */}
+        {/* Fee Structure Comparison Box (No Unverified Hardcoded Competitor Pricing) */}
         <section className="bg-gradient-to-r from-slate-900 to-[#0B3D91] text-white p-6 sm:p-8 rounded-2xl shadow-lg">
           <div className="max-w-4xl mx-auto space-y-4">
             <div className="flex items-center gap-2 text-xs font-bold text-amber-300 uppercase tracking-wider">
-              <span>Real-World Cost Comparison</span>
+              <span>Fee Structure Comparison</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black">
-              Cost Example: Family of 4 Applying for Dubai (UAE) 30-Day Tourist Visa
+              Direct Government Filing vs Commercial Intermediary Checkout
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div className="bg-white/10 p-4 rounded-xl border border-white/15">
-                <div className="text-xs text-slate-300 font-semibold">Using Commercial Agency Apps</div>
-                <div className="text-2xl font-black text-amber-300 mt-1">₹32,000 – ₹38,000 INR</div>
+                <div className="text-xs text-slate-300 font-semibold">Commercial Agency Apps</div>
+                <div className="text-xl font-black text-amber-300 mt-1">Govt Fee + Agency Service Markup</div>
                 <p className="text-xs text-slate-300 mt-2 leading-relaxed">
-                  Includes ₹6,500 govt fee + ₹2,000–₹3,000 agency service fee per person + processing handling fees × 4 applicants.
+                  Total cost includes the statutory government fee plus per-applicant intermediary service/processing fees. Verify current checkout totals directly on the agency app before paying.
                 </p>
               </div>
 
               <div className="bg-white/10 p-4 rounded-xl border border-white/15">
-                <div className="text-xs text-emerald-300 font-semibold">Using VisaApply.org Official Guide</div>
-                <div className="text-2xl font-black text-emerald-300 mt-1">₹26,000 INR (Save ₹6,000–₹12,000+)</div>
+                <div className="text-xs text-emerald-300 font-semibold">VisaApply.org Direct Portal Links</div>
+                <div className="text-xl font-black text-emerald-300 mt-1">Statutory Government Fee Only ($0 Markup)</div>
                 <p className="text-xs text-slate-300 mt-2 leading-relaxed">
-                  Direct official application on GDRFA / ICP portals. You pay strictly official government fees with $0 markup.
+                  VisaApply.org charges $0 service fee and directs you to official government portals (such as ICP/GDRFA, CEAC, GOV.UK, or IRCC) so you pay only official government fees and any mandatory VAC charges.
                 </p>
               </div>
             </div>

@@ -1218,7 +1218,7 @@ export function VisaDetailEditorPage() {
                                 next[idx] = { ...emb, phone: e.target.value, contact: e.target.value };
                                 updateSection('embassyDirectory', next);
                               }}
-                              placeholder="+91-11-2419-8000 / support-india@ustraveldocs.com"
+                              placeholder="+91-11-2419-8000 / in.usembassy.gov/visas/"
                             />
                           </div>
                           <div>
@@ -1257,7 +1257,7 @@ export function VisaDetailEditorPage() {
                                 next[idx] = { ...emb, appointmentLink: e.target.value };
                                 updateSection('embassyDirectory', next);
                               }}
-                              placeholder="https://www.ustraveldocs.com/in/"
+                              placeholder="https://www.usvisascheduling.com/"
                             />
                           </div>
                           <div>

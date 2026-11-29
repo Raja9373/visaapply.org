@@ -57,8 +57,8 @@ export const CoverLetterGeneratorPage: React.FC<CoverLetterGeneratorPageProps> =
 
   const handleGenerate = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.fullName || !formData.destinationCountry) {
-      alert('Please enter your full name and destination country.');
+    if (!formData.fullName.trim() || !formData.destinationCountry) {
+      setGeneratedLetter('Error: Please enter your full name and select a destination country before generating.');
       return;
     }
 
@@ -69,7 +69,18 @@ export const CoverLetterGeneratorPage: React.FC<CoverLetterGeneratorPageProps> =
     });
 
     const isSchengen = formData.destinationCountry.toLowerCase().includes('schengen');
+    const isUs = formData.destinationCountry.toLowerCase().includes('united states') || formData.destinationCountry.toLowerCase().includes('usa');
     const destClean = formData.destinationCountry.replace(/\(.*\)/, '').trim();
+
+    const itineraryLines = isUs
+      ? `4. Proposed Travel Schedule Summary (Note: No prepaid non-refundable flights/hotels booked prior to visa decision, per U.S. Department of State guidance)`
+      : `4. Proposed Travel Itinerary / Refundable Flight & Accommodation Details (where required by the official checklist)`;
+
+    const insuranceLine = isSchengen
+      ? `5. Overseas Travel Medical Insurance (Minimum €30,000 Schengen Visa Code coverage)`
+      : isUs
+        ? `5. Supporting Financial, Tax & Employment Records (available for consular inspection if requested)`
+        : `5. Overseas Travel Medical Insurance (only if required by destination mission)`;
 
     let letter = `Date: ${todayStr}
 
@@ -89,32 +100,30 @@ I, ${formData.fullName.trim() || '[YOUR FULL NAME]'}, holding Indian Passport No
 The primary objective of my travel is ${formData.visaType.toLowerCase() === 'tourist' ? 'leisure tourism, exploring cultural landmarks, architectural monuments, and experiencing local heritage' : formData.visaType.toLowerCase() === 'business' ? 'attending scheduled corporate discussions, prospective business conferences, and commercial vendor meetings' : 'academic study, attending verified university curriculum, and educational coursework'}. During my stay, I intend to abide strictly by all civil and immigration laws of ${destClean}${isSchengen ? ' and the Schengen Member States' : ''}.
 
 2. PROFESSIONAL & FINANCIAL BACKGROUND:
-I am presently gainfully employed as a "${formData.jobOccupation || 'Software Professional'}"${formData.companyName ? ` at ${formData.companyName}` : ''}. My current monthly remuneration is approximately ${formData.monthlyIncome || '₹85,000 per month'}, deposited regularly into my primary bank account. I have attached my official salary slips for the past 6 months along with Income Tax Returns (ITR-V) and bank statements reflecting adequate liquid disposable funds to cover all travel expenditures.
+I am presently gainfully employed as a "${formData.jobOccupation || 'Software Professional'}"${formData.companyName ? ` at ${formData.companyName}` : ''}. My current monthly remuneration is approximately ${formData.monthlyIncome || '₹85,000 per month'}, deposited regularly into my primary bank account. Supporting salary, tax, and bank account records are organized below in accordance with official visa guidance.
 
 3. SPONSORSHIP & FINANCIAL SOLVENCY:
 ${formData.payer === 'Self' 
-  ? `All expenses associated with this visit—including roundtrip flight reservations, hotel accommodation, internal conveyance, daily sustenance, and comprehensive travel medical insurance—will be fully borne by myself from personal savings.` 
-  : `The expenses for this journey will be sponsored by ${formData.sponsorName || 'my sponsor'} (${formData.sponsorRelation || 'sponsor relationship'}), who has executed an official Affidavit of Support accompanied by certified bank solvency certificates.`}
+  ? `All expenses associated with this visit will be fully borne by myself from personal income and savings.` 
+  : `The expenses for this journey will be sponsored by ${formData.sponsorName || 'my sponsor'} (${formData.sponsorRelation || 'sponsor relationship'}), who has provided sponsorship support and financial documentation.`}
 
 4. STRONG TIES TO INDIA & RETURN GUARANTEE:
-I possess deep social, economic, familial, and professional roots in India that mandate my timely repatriation immediately upon concluding my itinerary:
-- Career Obligations: I hold an approved No Objection Certificate (NOC) and paid leave sanction letter from my employer, confirming my resumption of duty in India on the appointed date.
-- Family & Community: My immediate family members and close dependents reside permanently in India, where I maintain my permanent household.
-- Financial & Asset Ties: I hold established banking portfolios, investment securities, and ${formData.tiesToHome || 'immovable assets'} in India.
+I possess strong professional, familial, and economic ties in India that ensure my timely return upon concluding my trip:
+- Career Obligations: Approved leave / employment confirmation from my employer (or business registration documents).
+- Family & Community: My immediate family members and household responsibilities are based in India.
+- Financial & Asset Ties: ${formData.tiesToHome || 'Established banking, investment, or residential ties in India'}.
 
-I hereby solemnly declare that I will NOT overstay my visa, will NOT seek unauthorized employment, and will depart ${destClean} well prior to the expiry of my authorized period of stay.
+I solemnly affirm that I will abide by all conditions of my visa, will not seek unauthorized employment, and will depart ${destClean} within my authorized stay period.
 
-LIST OF ENCLOSED DOCUMENTS:
-1. Completed and signed Visa Application Form
+LIST OF SUPPORTING DOCUMENTS (VERIFY AGAINST OFFICIAL POST CHECKLIST BEFORE SUBMISSION):
+1. Completed and signed Visa Application Form / Confirmation Page
 2. Original Passport with valid blank visa pages
-3. Two recent passport photographs (strictly compliant with consular biometrics specifications)
-4. Confirmed Roundtrip Flight Itinerary and Reservation (Verifiable PNR)
-5. Confirmed Hotel Booking Vouchers for all intended destinations
-6. Comprehensive Overseas Travel Medical Insurance (Coverage: €30,000 / $50,000 USD minimum)
-7. Bank Statements for the past 6 months, attested and sealed by the issuing bank
-8. Income Tax Returns (ITR-V Acknowledgements) for the last 3 financial assessment years
-9. Leave Sanction Letter and No Objection Certificate (NOC) from employer
-10. Detailed Day-by-Day Travel Itinerary and sight-seeing roadmap
+3. Compliant passport photograph(s) (per destination specification)
+${itineraryLines}
+${insuranceLine}
+6. Bank Statements & Income Tax Returns (as applicable to your visa category)
+7. Leave Sanction / Employer Confirmation or Business Registration
+8. Day-by-Day Travel Plan Summary
 
 Thank you for your valuable time and consideration of my visa application. I remain available should any additional documentation or personal interview be required.
 
@@ -174,8 +183,8 @@ Contact: ${formData.homeAddress ? `${formData.homeAddress} • ` : ''}India
 
       const cleanFileName = `Visa_Cover_Letter_${formData.fullName.replace(/\s+/g, '_') || 'Applicant'}.pdf`;
       doc.save(cleanFileName);
-    } catch (err) {
-      alert('Unable to generate PDF directly. You can copy the text below into Microsoft Word or Google Docs.');
+    } catch {
+      setGeneratedLetter((prev) => `${prev}\n\n[Note: Direct PDF export failed in this browser. Please copy the text above into Microsoft Word or Google Docs.]`);
     }
   };
 

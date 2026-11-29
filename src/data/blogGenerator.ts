@@ -3,6 +3,7 @@ import { getCountryMeta, getCapitalSlug } from './countryMetaData';
 import { getContinentForCountry, CONTINENT_MAP_249 } from './continentMap';
 import { getEmbassyInfo } from './embassyAddresses';
 import { getFlightWidgetWithTP } from './travelpayoutsConfig';
+import { CANONICAL_US_VERIFIED_PROGRAM_COUNT } from '../utils/usVisaQuarantine';
 
 export interface GeneratedBlog {
   id: string;
@@ -96,91 +97,91 @@ export const BLOG_TEMPLATES = [
     id: 1,
     category: 'tourist',
     slugSuffix: 'visa-for-indians-2026',
-    getTitle: (name: string, count: number, meta: any) =>
-      `${name} Visa for Indians 2026 - ${count} Visa Types, Fees, ${meta.processing}, ${meta.successRate} Success Rate`,
-    getExcerpt: (name: string, count: number, meta: any) =>
-      `Complete 2026 official guide for Indian citizens applying for a ${name} visa. Explore all ${count} visa categories, consular fees, ${meta.processing} processing timelines, document checklists, and ${meta.capital} hotel deals.`
+    getTitle: (name: string) =>
+      `${name} Visa Overview for Travelers (2026) — Categories, Documents & Official Portal Links`,
+    getExcerpt: (name: string, _count: number, meta: any) =>
+      `Independent 2026 planning overview for traveling to ${name} (${meta.capital}). Review visa categories, document preparation checklists, and links to verify fees and timelines on official government portals.`
   },
   {
     id: 2,
     category: 'tourist',
     slugSuffix: 'e-visa-vs-voa-vs-sticker-visa-indians',
     getTitle: (name: string) =>
-      `${name} e-Visa vs VOA vs Sticker Visa - Which is Best for Indians in 2026?`,
-    getExcerpt: (name: string, _count: number, meta: any) =>
-      `Comparing ${name} e-Visa, Visa on Arrival (VOA), and Embassy Sticker Visa for Indian passport holders. Find the fastest (${meta.processing}) and highest-approval (${meta.successRate}) option.`
+      `${name} e-Visa vs VOA vs Embassy Visa — Entry Channels Overview (2026)`,
+    getExcerpt: (name: string) =>
+      `Comparing ${name} e-Visa, Visa on Arrival (VOA), and Embassy Sticker Visa channels. Confirm current eligibility, fees, and timelines directly on the official portal.`
   },
   {
     id: 3,
     category: 'tourist',
     slugSuffix: 'tourist-visa-rejection-reasons-avoid-2026',
     getTitle: (name: string) =>
-      `${name} Tourist Visa Rejection Reasons & How to Avoid Refusal - 2026 Guide`,
-    getExcerpt: (name: string, _count: number, meta: any) =>
-      `Why do ${name} tourist visas get rejected for Indian applicants? Learn the top refusal triggers, minimum bank balance rules, ITR requirements, and how to join the ${meta.successRate} approval bracket.`
+      `${name} Tourist Visa Refusal Risks & Document Preparation Guide (2026)`,
+    getExcerpt: (name: string) =>
+      `Common reasons ${name} tourist visa applications are refused and how to organize verifiable financial, employment, and itinerary evidence before applying.`
   },
   {
     id: 4,
     category: 'work',
     slugSuffix: 'work-visa-from-india-jobs-salary-2026',
     getTitle: (name: string, _count: number, meta: any) =>
-      `How to Get ${name} Work Visa from India - Sponsorship, Job Offer & Salary (${meta.topJobs})`,
+      `${name} Work Visa Guide — Sponsorship, Permits & Key Sectors (${meta.topJobs})`,
     getExcerpt: (name: string, _count: number, meta: any) =>
-      `Step-by-step 2026 guide to securing a ${name} work permit from India. Covers employer sponsorship, labor market tests, top hiring sectors (${meta.topJobs}), and work visa fees.`
+      `Planning overview for ${name} work permits covering employer sponsorship, labor market rules, key sectors (${meta.topJobs}), and official portal verification.`
   },
   {
     id: 5,
     category: 'student',
     slugSuffix: 'student-visa-universities-fees-scholarships-2026',
     getTitle: (name: string, _count: number, meta: any) =>
-      `${name} Student Visa 2026 - Top Universities (${meta.topUnis}), Fees, Scholarships & Part-Time Work`,
+      `${name} Student Visa Guide 2026 — Universities (${meta.topUnis}) & Financial Proofs`,
     getExcerpt: (name: string, _count: number, meta: any) =>
-      `Planning higher education in ${name}? Discover admission requirements for ${meta.topUnis}, student visa financial proofs, part-time work rights, and post-study work permits.`
+      `Overview of higher education in ${name}, featuring leading institutions (${meta.topUnis}), student visa financial documentation, and official portal links.`
   },
   {
     id: 6,
     category: 'tourist',
     slugSuffix: 'visa-processing-time-india-delhi-mumbai-vfs',
-    getTitle: (name: string, _count: number, meta: any) =>
-      `${name} Visa Processing Time from India (${meta.processing}) - Delhi, Mumbai & Chennai VFS Timelines`,
-    getExcerpt: (name: string, _count: number, meta: any) =>
-      `City-wise ${name} visa processing times from New Delhi, Mumbai, Chennai, Hyderabad, Bengaluru, and Kolkata VFS centers. Current turnaround: ${meta.processing}.`
+    getTitle: (name: string) =>
+      `${name} Visa Processing Times & Appointment Planning Guide (2026)`,
+    getExcerpt: (name: string) =>
+      `How to check live ${name} consular processing times and appointment availability across authorized application centers before booking travel.`
   },
   {
     id: 7,
     category: 'comparison',
     slugSuffix: 'visa-comparison-for-indians-2026',
     getTitle: (name: string, _count: number, _meta: any, name2?: string) =>
-      `${name} vs ${name2 || 'United Kingdom'} - Which Visa is Easier for Indians? Comparison 2026`,
+      `${name} vs ${name2 || 'United Kingdom'} — Visa & Travel Planning Comparison (2026)`,
     getExcerpt: (name: string, _count: number, _meta: any, name2?: string) =>
-      `Head-to-head 2026 comparison between ${name} and ${name2 || 'United Kingdom'} visas for Indian travelers: fees, processing speed, bank balance, approval rates, and hotel costs.`
+      `Side-by-side travel planning comparison between ${name} and ${name2 || 'United Kingdom'}: capitals, currencies, seasons, and official verification links.`
   },
   {
     id: 8,
     category: 'tourist',
     slugSuffix: 'travel-guide-for-indians-best-time-currency-weather',
     getTitle: (name: string, _count: number, meta: any) =>
-      `${name} Travel Guide for Indians 2026 - Best Time (${meta.bestTime}), ${meta.currency} Currency & ${meta.indians} Diaspora`,
+      `${name} Travel Planning Guide 2026 — Best Season (${meta.bestTime}) & ${meta.currency} Currency`,
     getExcerpt: (name: string, _count: number, meta: any) =>
-      `Everything Indian travelers need before flying to ${meta.capital}, ${name}: best season (${meta.bestTime}), ${meta.currency} (${meta.currencySymbol}) exchange tips, Indian food, festivals (${meta.festivals}), and hotels from ${meta.hotelPrice}.`
+      `Essential planning notes for visiting ${meta.capital}, ${name}: travel season (${meta.bestTime}), local currency (${meta.currency}), cultural events (${meta.festivals}), and partner search links.`
   },
   {
     id: 9,
     category: 'interview',
     slugSuffix: 'visa-interview-questions-answers-indians-2026',
     getTitle: (name: string) =>
-      `${name} Visa Interview Questions & Winning Answers for Indians - 2026 Consular Guide`,
-    getExcerpt: (name: string, _count: number, meta: any) =>
-      `Prepare for your ${name} embassy visa interview with the 20 most asked consular questions, ideal answers for Indian salaried and business applicants, dress code, and document order.`
+      `${name} Visa Interview Preparation & Sample Questions (2026 Guide)`,
+    getExcerpt: (name: string) =>
+      `Prepare for your ${name} consular interview with 20 sample practice questions, model outlines, and document folder organization tips.`
   },
   {
     id: 10,
     category: 'embassy',
     slugSuffix: 'embassy-in-india-address-phone-appointment-fees',
     getTitle: (name: string) =>
-      `${name} Embassy in India - Delhi & Mumbai Address, Phone, VFS Appointment & 2026 Fees`,
+      `${name} Diplomatic Missions & Visa Application Centers Directory (2026)`,
     getExcerpt: (name: string) =>
-      `Official directory for the ${name} Embassy in New Delhi and Consulates across India. Includes verified street addresses, working hours, VFS Global biometric booking steps, and fee payment rules.`
+      `How to locate the ${name} Embassy, Consulates, and authorized visa application centers, and verify current consular hours and fees directly on official mission websites.`
   }
 ];
 
@@ -194,7 +195,8 @@ export function buildBlogForCountryAndTemplate(
   const countryName = NAME_MAP_249[code] || code.toUpperCase();
   const countryName2 = NAME_MAP_249[code2] || 'Canada';
   const flag = FLAG_MAP_249[code] || '🌍';
-  const count = getLiveVisaCount(code);
+  const isUs = code === 'us';
+  const count = isUs ? CANONICAL_US_VERIFIED_PROGRAM_COUNT : getLiveVisaCount(code);
   const meta = getCountryMeta(code);
   const meta2 = getCountryMeta(code2);
   const continent = getContinentForCountry(code);
@@ -215,124 +217,119 @@ export function buildBlogForCountryAndTemplate(
   const hash = deterministicHash(slug);
   const views = 1200 + (hash % 13800);
 
+  const catalogLabel = isUs
+    ? `${CANONICAL_US_VERIFIED_PROGRAM_COUNT} canonical verified U.S. immigration programs`
+    : `${count} listed categories (unverified overview — confirm on official portal)`;
+
   const faqSchema = [
     {
-      question: `How many visa types does ${countryName} offer for Indian citizens in 2026?`,
-      answer: `${countryName} offers ${count} distinct official visa categories and pathways across Tourist, Business, Work, Student, Family, and Permanent Residency (PR) routes.`
+      question: `What visa categories are covered for ${countryName}?`,
+      answer: `VisaApply.org tracks ${catalogLabel} across Tourist, Business, Work, Student, Family, and Residency pathways. Always confirm exact statutory subclasses on the official ${countryName} government portal.`
     },
     {
-      question: `What is the current ${countryName} visa processing time from India?`,
-      answer: `The standard processing time for a ${countryName} visa from India is ${meta.processing}, with an average approval success rate of ${meta.successRate} for complete applications.`
+      question: `What is the current ${countryName} visa processing time?`,
+      answer: `Processing times and appointment wait times vary by visa class, nationality, and consular post, and are not statically guaranteed here. Check the official ${countryName} embassy or immigration portal for current wait times.`
     },
     {
-      question: `How much bank balance is required for a ${countryName} tourist visa from India?`,
-      answer: `Applicants should maintain a consistent 6-month bank balance equivalent to at least ₹2.5 Lakhs to ₹6 Lakhs INR covering return flights (${meta.flightPrice}), accommodation in ${meta.capital} (${meta.hotelPrice}), and daily expenses.`
+      question: `What financial and accommodation proof is needed for a ${countryName} visitor visa?`,
+      answer: isUs
+        ? `U.S. B1/B2 rules do not require prepaid flight or hotel bookings prior to visa issuance. Applicants must demonstrate strong ties to their home country under INA § 214(b), bringing financial or employment evidence only in case the consular officer requests it.`
+        : `Financial and accommodation rules vary by destination and visa category. Check the official ${countryName} embassy or immigration portal to confirm whether bank statements, accommodation details, or travel medical insurance are mandatory for your nationality.`
     },
     {
-      question: `Where is the ${countryName} Embassy located in India?`,
-      answer: `${primaryMission?.city || `Embassy of ${countryName}, New Delhi`} is located at ${primaryMission?.address || 'Chanakyapuri Diplomatic Enclave, New Delhi - 110021'}.`
+      question: `Where can I verify the ${countryName} Embassy address and hours?`,
+      answer: primaryMission?.address
+        ? `${primaryMission.city} — ${primaryMission.address}. Always confirm current consular hours and jurisdiction on the official mission website.`
+        : `Verify the official ${countryName} Embassy and Consulate directory for your jurisdiction directly on the destination's foreign ministry portal.`
     }
   ];
 
   const markdownContent = `# ${flag} ${title}
 
-**Published:** ${publishedDate} | **Last Verified:** ${updatedAt} | **Author:** VisaApply Editorial | **Destination:** ${countryName} (${contLabel}) | **Total Visa Categories:** ${count} Visas
+**Published:** ${publishedDate} | **Updated:** ${updatedAt} | **Author:** VisaApply Editorial | **Destination:** ${countryName} (${contLabel})
 
 ---
 
-## 1. Executive Summary & 2026 Consular Overview for ${countryName}
+## 1. Planning Overview for ${countryName}
 
-Traveling from **India to ${countryName}** in 2026 is smoother than ever when your documentation aligns with official consular standards. Whether you are visiting **${meta.capital}** for tourism during the peak season (**${meta.bestTime}**), attending corporate conferences, pursuing higher education at **${meta.topUnis}**, or joining the **${meta.indians}** strong Indian community in ${countryName}, choosing the right visa subclass out of **${count} official visa types** is essential.
+Preparing an application for **${countryName}** requires confirming current statutory rules directly on official government portals. Whether you are visiting **${meta.capital}** during **${meta.bestTime}**, exploring career opportunities in **${meta.topJobs}**, or applying to universities such as **${meta.topUnis}**, verify your exact visa subclass, fee schedule, and appointment wait times before paying for non-refundable travel.
 
 * **Capital City:** ${meta.capital}
-* **Official Language:** ${meta.language}
+* **Primary Language:** ${meta.language}
 * **Local Currency:** ${meta.currency} (${meta.currencySymbol})
-* **Standard Processing Time:** ${meta.processing}
-* **Approval Success Rate for Indians:** ${meta.successRate}
-* **Best Time to Visit:** ${meta.bestTime}
-* **Average Hotel Tariff in ${meta.capital}:** From ${meta.hotelPrice}
-* **Estimated Round-Trip Flight (DEL → ${meta.capital}):** ${meta.flightPrice}
-* **Current Travel Advisory:** ${meta.advisory}
+* **Processing Time:** Not officially verified — check live consular wait times
+* **Approval Rates:** Case-by-case adjudication (not published per profile)
+* **Typical Travel Season:** ${meta.bestTime}
+* **Hotels & Flights:** Check live rates on partner search sites
 
 ---
 
-## 2. Complete ${countryName} Visa Fee, Processing & Validity Table (2026)
+## 2. ${countryName} Visa Pathways Summary (Verify Fees & Wait Times Officially)
 
-| Visa Category | Total Sub-Types | Official Consular Fee | Processing Time | Validity / Stay |
-| :--- | :--- | :--- | :--- | :--- |
-| **Tourist / Visitor Visa** | ${Math.max(4, Math.round(count * 0.22))} Types | $35 – $185 | ${meta.processing} | 30 Days to 10 Years |
-| **Business & Conference Visa** | ${Math.max(3, Math.round(count * 0.15))} Types | $80 – $220 | ${meta.processing} | 90 Days – 5 Years |
-| **Skilled Work Permit** | ${Math.max(5, Math.round(count * 0.25))} Types | $150 – $650 | 2 – 6 Weeks | 1 – 4 Years (Renewable) |
-| **Student & Academic Visa** | ${Math.max(3, Math.round(count * 0.14))} Types | $140 – $400 | 15 – 30 Days | Full Course Duration |
-| **Family & Dependent Visa** | ${Math.max(3, Math.round(count * 0.12))} Types | $120 – $450 | 3 – 8 Weeks | Matches Sponsor Status |
-| **PR / Investor / Golden Visa** | ${Math.max(2, Math.round(count * 0.12))} Types | $500 – $2,500 | 2 – 6 Months | Permanent / 5–10 Years |
-
----
-
-## 3. Mandatory Document Checklist for Indian Citizens
-
-To achieve the **${meta.successRate}** approval benchmark for ${countryName}, prepare these verified documents in clear PDF or physical format:
-
-1. **Valid Indian Passport:** Minimum 6 months validity beyond your planned departure from ${countryName}, with at least 2 blank visa pages.
-2. **Official Visa Application Form:** Completed online and signed by the applicant.
-3. **Biometric Photographs:** 2 recent color photos (35×45mm or 2×2 inch) against a plain white background with 80% face coverage.
-4. **6-Month Bank Statements:** Original stamped and signed bank statements showing regular salary/business credits and sufficient closing balance.
-5. **Income Tax Returns (ITR):** Last 3 assessment years ITR-V acknowledgment along with salary slips (last 3 months) or GST/Business registration proof.
-6. **Confirmed Accommodation in ${meta.capital}:** Hotel booking voucher with free cancellation (Hotels in ${meta.capital} start from **${meta.hotelPrice}** on Booking.com).
-7. **Confirmed Flight Itinerary:** Round-trip flight reservation showing entry and exit dates from ${countryName}.
-8. **International Travel Medical Insurance:** Minimum $50,000 / €30,000 coverage for medical emergencies and repatriation.
-9. **Employment NOC / Leave Sanction Letter:** On official company letterhead stating your designation, joining date, and approved leave dates.
+| Visa Category | Official Consular Fee | Processing Time | Validity / Stay |
+| :--- | :--- | :--- | :--- |
+| **Tourist / Visitor Visa** | Verify on official portal | Varies by post | Varies by grant |
+| **Business & Conference Visa** | Verify on official portal | Varies by post | Varies by grant |
+| **Skilled Work Permit** | Verify on official portal | Varies by post | Per approved permit |
+| **Student & Academic Visa** | Verify on official portal | Varies by post | Per course duration |
+| **Family & Dependent Visa** | Verify on official portal | Varies by post | Matches sponsor status |
+| **PR / Long-Term Residency** | Verify on official portal | Varies by post | Per statutory program |
 
 ---
 
-## 4. Hotel Booking & Trip Cost Breakdown for ${meta.capital}, ${countryName}
+## 3. General Document Preparation Guide (Confirm Official Rules)
 
-Consular officers verify that your accommodation in **${meta.capital}** matches your stated itinerary and financial capacity:
+Requirements differ by destination, nationality, and visa subclass and can change without notice. Always cross-check this general preparation guide against the official ${countryName} embassy checklist:
 
-* **Recommended Area to Stay:** Central ${meta.capital} Diplomatic & Tourist District
-* **Starting Nightly Rate:** **${meta.hotelPrice}** (Free cancellation options available for visa processing)
-* **7-Night Hotel Estimate:** ${meta.hotelPrice} × 7 nights
-* **Return Economy Flight from India:** Approx. **${meta.flightPrice}**
-* **Official Booking Link:** [Check Verified ${meta.capital} Hotels on Booking.com (AID 8119919)](https://www.booking.com/city/${code}/${capitalSlug}.html?aid=8119919&label=blog-${code})
+1. **Valid Passport:** Officially required (confirm destination validity & blank-page rules).
+2. **Official Visa Application Form:** Officially required directly on the sovereign government portal.
+3. **Biometric Photographs:** Required per destination size/background rules (if applicable).
+4. **Bank Statements & Financial Proof:** Conditional / category-dependent (many destinations request 3–6 months of statements; verify exact rules).
+5. **Tax & Employment Evidence:** Conditional supporting proof (employer NOC, pay slips, or enrollment/sponsorship records).
+6. **Accommodation & Travel Itinerary:** Recommended / destination-dependent (e.g., U.S. State Dept advises NOT buying non-refundable travel before visa approval).
+7. **Travel Medical Insurance:** Mandatory for Schengen Type C (min. €30,000); optional/recommended for many other destinations.
 
 ---
 
-## 5. Career, Higher Education & Indian Diaspora in ${countryName}
+## 4. Travel Planning Links for ${meta.capital}, ${countryName}
 
-* **Indian Community Size:** Over **${meta.indians}** Indians reside, study, or work in ${countryName}.
-* **Top In-Demand Job Sectors:** ${meta.topJobs}.
-* **Leading Universities for Indian Students:** ${meta.topUnis}.
-* **Major Cultural Festivals & Events:** ${meta.festivals}.
+* **Accommodation Search (Partner Link):** [Compare ${meta.capital} Hotels on Booking.com (Partner)](https://www.booking.com/city/${code}/${capitalSlug}.html?aid=8119919&label=blog-${code})
+* **Note:** VisaApply.org does not display static or guaranteed hotel/flight prices. Verify live rates and cancellation terms directly on partner sites.
+
+---
+
+## 5. Career & Higher Education Snapshot for ${countryName}
+
+* **Key Hiring Sectors:** ${meta.topJobs}.
+* **Notable Universities:** ${meta.topUnis}.
+* **Cultural Events:** ${meta.festivals}.
 
 ${
   tpl.id === 7
     ? `---
 
-## 6. Head-to-Head Comparison: ${countryName} vs ${countryName2} for Indians
+## 6. Planning Comparison: ${countryName} vs ${countryName2}
 
 | Comparison Metric | ${countryName} (${flag}) | ${countryName2} |
 | :--- | :--- | :--- |
 | **Capital City** | ${meta.capital} | ${meta2.capital} |
-| **Total Visa Options** | ${count} Visas | ${getLiveVisaCount(code2)} Visas |
-| **Processing Time** | ${meta.processing} | ${meta2.processing} |
-| **Approval Success Rate** | ${meta.successRate} | ${meta2.successRate} |
-| **Hotel Price per Night** | ${meta.hotelPrice} | ${meta2.hotelPrice} |
-| **Flight Cost from India** | ${meta.flightPrice} | ${meta2.flightPrice} |
-| **Indian Community** | ${meta.indians} | ${meta2.indians} |
+| **Local Currency** | ${meta.currency} | ${meta2.currency} |
+| **Typical Travel Season** | ${meta.bestTime} | ${meta2.bestTime} |
+| **Processing & Fees** | Verify on official portal | Verify on official portal |
 `
     : ''
 }
 
 ---
 
-## 6. Official ${countryName} Embassy & VFS Global Centers in India
+## 6. ${countryName} Diplomatic Mission & VAC Reference
 
-* **Primary Mission:** ${primaryMission?.city || `Embassy of ${countryName}, New Delhi`}
-* **Official Address:** ${primaryMission?.address || 'Chanakyapuri Diplomatic Enclave, New Delhi - 110021'}
-* **Consular Telephone:** ${primaryMission?.phone || '+91-11-2688-0000'}
-* **Consular Email:** ${primaryMission?.email || `consular.${code}@embassy-india.org`}
-* **Operating Hours:** ${primaryMission?.timings || 'Monday to Friday, 09:00 AM – 05:00 PM'}
-* **VFS Global Submission:** ${embassy.vfs || 'Available in New Delhi, Mumbai, Chennai, Bengaluru, Hyderabad, and Kolkata'}
+* **Primary Mission:** ${primaryMission?.city || `Check official ${countryName} mission directory`}
+* **Address:** ${primaryMission?.address || `Not officially verified — verify on official ${countryName} foreign ministry website`}
+* **Telephone:** ${primaryMission?.phone || 'Not officially verified — verify on official mission website'}
+* **Email:** ${primaryMission?.email || 'Not officially verified — verify on official mission website'}
+* **Hours:** ${primaryMission?.timings || 'Verify current consular hours on official mission website'}
+* **VAC / VFS Submission:** ${embassy.vfs || 'Verify authorized visa application center on official consular portal'}
 
 ---
 
@@ -345,26 +342,25 @@ ${faqSchema.map((f, idx) => `### Q${idx + 1}: ${f.question}\n${f.answer}`).join(
     <div class="space-y-6 text-slate-800 leading-relaxed">
       <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-xs sm:text-sm flex flex-wrap gap-4 justify-between items-center">
         <div><strong>📅 Published:</strong> ${publishedDate} &nbsp;|&nbsp; <strong>🔄 Updated:</strong> ${updatedAt}</div>
-        <div><strong>👁️ Views:</strong> ${views.toLocaleString()} &nbsp;|&nbsp; <strong>⏱️ Read Time:</strong> 8 min</div>
+        <div><strong>⏱️ Read Time:</strong> 6 min &nbsp;|&nbsp; <strong>ℹ️ Independent Guide</strong></div>
       </div>
 
-      <h2 class="text-2xl font-extrabold text-slate-900 mt-6">1. Executive Summary & 2026 Consular Overview for ${countryName}</h2>
-      <p>Traveling from <strong>India to ${countryName}</strong> in 2026 is streamlined when your application meets official consular guidelines. Whether you are visiting <strong>${meta.capital}</strong> during the best travel window (<strong>${meta.bestTime}</strong>), exploring career opportunities in <strong>${meta.topJobs}</strong>, studying at <strong>${meta.topUnis}</strong>, or visiting the <strong>${meta.indians}</strong> Indian diaspora in ${countryName}, selecting the right visa subclass out of <strong>${count} official visa types</strong> is key.</p>
+      <h2 class="text-2xl font-extrabold text-slate-900 mt-6">1. Planning Overview for ${countryName}</h2>
+      <p>Preparing an application for <strong>${countryName}</strong> requires confirming current statutory rules directly on official government portals. Whether you are visiting <strong>${meta.capital}</strong> during <strong>${meta.bestTime}</strong>, exploring career pathways in <strong>${meta.topJobs}</strong>, or researching universities such as <strong>${meta.topUnis}</strong>, verify your exact visa subclass, fee schedule, and wait times directly with the sovereign authority.</p>
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4 text-xs">
         <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><strong>📍 Capital:</strong><br/>${meta.capital}</div>
-        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><strong>⏱ Processing:</strong><br/>${meta.processing}</div>
-        <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200"><strong>💰 Success Rate:</strong><br/>${meta.successRate}</div>
-        <div class="bg-amber-50 p-3 rounded-xl border border-amber-200"><strong>🏨 Hotel Avg:</strong><br/>${meta.hotelPrice}</div>
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200"><strong>💱 Currency:</strong><br/>${meta.currency} (${meta.currencySymbol})</div>
+        <div class="bg-blue-50 p-3 rounded-xl border border-blue-200"><strong>⏱ Wait Times:</strong><br/>Verify on official portal</div>
+        <div class="bg-amber-50 p-3 rounded-xl border border-amber-200"><strong>🗓️ Best Season:</strong><br/>${meta.bestTime}</div>
       </div>
 
-      <h2 class="text-2xl font-extrabold text-slate-900 mt-8">2. Complete ${countryName} Visa Fee, Processing & Validity Table (2026)</h2>
+      <h2 class="text-2xl font-extrabold text-slate-900 mt-8">2. ${countryName} Visa Pathways Summary (Verify Officially)</h2>
       <div class="overflow-x-auto my-4">
         <table class="w-full border-collapse border border-slate-200 text-xs sm:text-sm rounded-xl overflow-hidden">
           <thead class="bg-slate-100 text-slate-800">
             <tr>
               <th class="p-3 border border-slate-200 text-left">Visa Category</th>
-              <th class="p-3 border border-slate-200 text-left">Sub-Types</th>
               <th class="p-3 border border-slate-200 text-left">Official Fee</th>
               <th class="p-3 border border-slate-200 text-left">Processing Time</th>
               <th class="p-3 border border-slate-200 text-left">Validity</th>
@@ -373,70 +369,64 @@ ${faqSchema.map((f, idx) => `### Q${idx + 1}: ${f.question}\n${f.answer}`).join(
           <tbody>
             <tr>
               <td class="p-3 border border-slate-200 font-bold">Tourist / Visitor Visa</td>
-              <td class="p-3 border border-slate-200">${Math.max(4, Math.round(count * 0.22))} Types</td>
-              <td class="p-3 border border-slate-200">$35 – $185</td>
-              <td class="p-3 border border-slate-200">${meta.processing}</td>
-              <td class="p-3 border border-slate-200">30 Days – 10 Years</td>
+              <td class="p-3 border border-slate-200">Verify on official portal</td>
+              <td class="p-3 border border-slate-200">Varies by post</td>
+              <td class="p-3 border border-slate-200">Varies by grant</td>
             </tr>
             <tr class="bg-slate-50">
               <td class="p-3 border border-slate-200 font-bold">Business & Conference</td>
-              <td class="p-3 border border-slate-200">${Math.max(3, Math.round(count * 0.15))} Types</td>
-              <td class="p-3 border border-slate-200">$80 – $220</td>
-              <td class="p-3 border border-slate-200">${meta.processing}</td>
-              <td class="p-3 border border-slate-200">90 Days – 5 Years</td>
+              <td class="p-3 border border-slate-200">Verify on official portal</td>
+              <td class="p-3 border border-slate-200">Varies by post</td>
+              <td class="p-3 border border-slate-200">Varies by grant</td>
             </tr>
             <tr>
               <td class="p-3 border border-slate-200 font-bold">Skilled Work Permit</td>
-              <td class="p-3 border border-slate-200">${Math.max(5, Math.round(count * 0.25))} Types</td>
-              <td class="p-3 border border-slate-200">$150 – $650</td>
-              <td class="p-3 border border-slate-200">2 – 6 Weeks</td>
-              <td class="p-3 border border-slate-200">1 – 4 Years</td>
+              <td class="p-3 border border-slate-200">Verify on official portal</td>
+              <td class="p-3 border border-slate-200">Varies by post</td>
+              <td class="p-3 border border-slate-200">Per approved permit</td>
             </tr>
             <tr class="bg-slate-50">
               <td class="p-3 border border-slate-200 font-bold">Student & Academic Visa</td>
-              <td class="p-3 border border-slate-200">${Math.max(3, Math.round(count * 0.14))} Types</td>
-              <td class="p-3 border border-slate-200">$140 – $400</td>
-              <td class="p-3 border border-slate-200">15 – 30 Days</td>
-              <td class="p-3 border border-slate-200">Course Duration</td>
+              <td class="p-3 border border-slate-200">Verify on official portal</td>
+              <td class="p-3 border border-slate-200">Varies by post</td>
+              <td class="p-3 border border-slate-200">Per course duration</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2 class="text-2xl font-extrabold text-slate-900 mt-8">3. Mandatory Document Checklist for Indian Citizens</h2>
+      <h2 class="text-2xl font-extrabold text-slate-900 mt-8">3. General Document Preparation Guide (Verify Officially)</h2>
       <ul class="list-disc pl-6 space-y-2 text-sm">
-        <li><strong>Valid Indian Passport:</strong> Minimum 6 months validity beyond planned departure from ${countryName}, with 2 blank visa pages.</li>
-        <li><strong>Official Visa Application Form:</strong> Completed online and signed.</li>
-        <li><strong>Biometric Photographs:</strong> 2 recent photos (35×45mm, white background, 80% face coverage).</li>
-        <li><strong>6-Month Bank Statements:</strong> Original stamped bank statements showing regular income and sufficient closing balance.</li>
-        <li><strong>Income Tax Returns (ITR):</strong> Last 3 years ITR acknowledgment + salary slips or business registration proof.</li>
-        <li><strong>Hotel Accommodation in ${meta.capital}:</strong> Verified hotel booking (Rates from ${meta.hotelPrice} on Booking.com).</li>
-        <li><strong>Return Flight Itinerary & Travel Insurance:</strong> Confirmed round-trip ticket and $50,000 medical coverage.</li>
+        <li><strong>Valid Passport &amp; Official Application Form:</strong> Officially required on the sovereign government website.</li>
+        <li><strong>Biometric Photographs:</strong> Required where specified by the destination mission.</li>
+        <li><strong>Bank Statements &amp; Financial Proof (Conditional):</strong> Confirm whether your visa class requires fixed months of statements or overall financial ties.</li>
+        <li><strong>Tax &amp; Employment Proof (Conditional):</strong> Employer NOC, tax returns, or business registration where applicable.</li>
+        <li><strong>Accommodation &amp; Travel Itinerary (Destination-Dependent):</strong> Verify whether the embassy asks for an itinerary or advises waiting for visa approval before booking.</li>
       </ul>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
         <div class="bg-gradient-to-r from-[#eff6ff] to-[#dbeafe] border-2 border-[#003580] rounded-2xl p-4 flex flex-col justify-between gap-3">
           <div>
-            <div class="text-xs font-extrabold text-[#003580]">🏨 OFFICIAL HOTEL BOOKING FOR ${countryName.toUpperCase()} VISA</div>
-            <div class="text-base font-black text-slate-900 mt-1">Hotels in ${meta.capital} from ${meta.hotelPrice}</div>
-            <div class="text-[11px] text-slate-600 mt-0.5">Free Cancellation • Accepted for VFS & Embassy • AID 8119919</div>
+            <div class="text-xs font-extrabold text-[#003580]">🏨 ACCOMMODATION SEARCH (AFFILIATE PARTNER)</div>
+            <div class="text-base font-black text-slate-900 mt-1">Search Hotels in ${meta.capital} on Booking.com</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">Verify live rates &amp; cancellation terms on partner site • AID 8119919</div>
           </div>
           <a href="https://www.booking.com/city/${code}/${capitalSlug}.html?aid=8119919&label=blog-${code}" target="_blank" rel="noopener noreferrer" class="bg-[#003580] hover:bg-[#002860] text-white px-4 py-2.5 rounded-xl font-bold text-xs no-underline text-center">
-            Book ${meta.capital} Hotel on Booking.com →
+            Search ${meta.capital} Hotels on Booking.com →
           </a>
         </div>
         ${getFlightWidgetWithTP(code, meta)}
       </div>
 
-      <h2 class="text-2xl font-extrabold text-slate-900 mt-8">4. Career, Universities & Indian Community in ${countryName}</h2>
-      <p>Over <strong>${meta.indians}</strong> Indians live and work in ${countryName}. Top hiring industries include <strong>${meta.topJobs}</strong>, while top universities welcoming Indian students include <strong>${meta.topUnis}</strong>. Popular cultural celebrations include <strong>${meta.festivals}</strong>.</p>
+      <h2 class="text-2xl font-extrabold text-slate-900 mt-8">4. Career &amp; Higher Education Snapshot in ${countryName}</h2>
+      <p>Key industries include <strong>${meta.topJobs}</strong>, notable universities include <strong>${meta.topUnis}</strong>, and major cultural events include <strong>${meta.festivals}</strong>.</p>
 
-      <h2 class="text-2xl font-extrabold text-slate-900 mt-8">5. ${countryName} Embassy & VFS Center in India</h2>
+      <h2 class="text-2xl font-extrabold text-slate-900 mt-8">5. ${countryName} Diplomatic Mission &amp; VAC Reference</h2>
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm space-y-1">
-        <div><strong>Mission:</strong> ${primaryMission?.city || `Embassy of ${countryName}, New Delhi`}</div>
-        <div><strong>Address:</strong> ${primaryMission?.address || 'Chanakyapuri Diplomatic Enclave, New Delhi - 110021'}</div>
-        <div><strong>Phone:</strong> ${primaryMission?.phone || '+91-11-2688-0000'} &nbsp;|&nbsp; <strong>Hours:</strong> ${primaryMission?.timings || 'Mon-Fri 9:00 AM - 5:00 PM'}</div>
-        <div><strong>VFS Centers:</strong> ${embassy.vfs || 'New Delhi, Mumbai, Chennai, Bengaluru, Hyderabad, Kolkata'}</div>
+        <div><strong>Mission:</strong> ${primaryMission?.city || `Check official ${countryName} mission directory`}</div>
+        <div><strong>Address:</strong> ${primaryMission?.address || 'Not officially verified — verify on official mission website'}</div>
+        <div><strong>Phone:</strong> ${primaryMission?.phone || 'Not officially verified — verify on official mission website'} &nbsp;|&nbsp; <strong>Hours:</strong> ${primaryMission?.timings || 'Verify current consular hours on official mission website'}</div>
+        <div><strong>VAC / VFS:</strong> ${embassy.vfs || 'Verify authorized visa application center on official consular portal'}</div>
       </div>
 
       <h2 class="text-2xl font-extrabold text-slate-900 mt-8">6. Frequently Asked Questions (FAQ)</h2>
@@ -467,11 +457,11 @@ ${faqSchema.map((f, idx) => `### Q${idx + 1}: ${f.question}\n${f.answer}`).join(
     publishedDate,
     updatedAt,
     author: 'VisaApply Editorial',
-    readTime: '8 min',
+    readTime: '6 min',
     views,
-    tags: [`${countryName} visa`, `${countryName} visa for Indians`, `${countryName} ${tpl.category} visa`],
-    fees: `$35 - $185 (${meta.processing})`,
-    docs: 'Valid Passport (6M+), 6M Bank Statements, ITR, Hotel Booking, Return Flight',
+    tags: [`${countryName} visa`, `${countryName} travel planning`, `${countryName} ${tpl.category} visa`],
+    fees: 'Not officially verified — verify on official portal',
+    docs: 'Valid Passport, Official Application Form, Financial Proof, Travel Itinerary (verify exact checklist)',
     from: 'IN',
     to: code.toUpperCase(),
     type: tpl.category,

@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { NAME_MAP_249, FLAG_MAP_249, getLiveVisaCount } from '../data/countryLightRegistry';
 import { getCountryMeta } from '../data/countryMetaData';
 import { getEmbassyInfo } from '../data/embassyAddresses';
-import { generateChecklistPDF, parseHotelPriceUSD } from '../utils/countryLiveUtils';
+import { generateChecklistPDF } from '../utils/countryLiveUtils';
+import { CANONICAL_US_VERIFIED_PROGRAM_COUNT } from '../utils/usVisaQuarantine';
 
 interface InterviewPrepFullProps {
   countryCode: string;
@@ -19,6 +20,7 @@ export interface InterviewQA {
 
 export function get20InterviewQuestions(code: string, countryName: string): InterviewQA[] {
   const c = code.toLowerCase();
+  const isUs = c === 'us';
   const meta = getCountryMeta(c);
 
   return [
@@ -32,9 +34,13 @@ export function get20InterviewQuestions(code: string, countryName: string): Inte
     {
       number: 2,
       category: 'Duration & Itinerary',
-      question: `How long will you stay in ${countryName} and what is your day-by-day itinerary?`,
-      idealAnswer: `"I will stay for exactly 10 nights. I arrive in ${meta.capital} for the first 5 nights, followed by 5 nights exploring major cultural landmarks before flying back to India on my confirmed return ticket."`,
-      officerLooksFor: 'Realistic itinerary matching hotel bookings and flight reservations.',
+      question: `How long will you stay in ${countryName} and what is your travel plan?`,
+      idealAnswer: isUs
+        ? `"I plan to stay for approximately 10 nights, spending time in ${meta.capital} and nearby cities before returning to resume work in India. Per U.S. State Department guidance, I will purchase non-refundable tickets after visa approval."`
+        : `"I will stay for 10 nights, spending time in ${meta.capital} and nearby cultural landmarks before returning to India on [Return Date]."`,
+      officerLooksFor: isUs
+        ? 'Realistic travel timeline matching your DS-160; U.S. State Dept does NOT require prepaid flights before interview.'
+        : 'Realistic itinerary matching your visa form and destination-specific proof requirements.',
     },
     {
       number: 3,
@@ -47,15 +53,19 @@ export function get20InterviewQuestions(code: string, countryName: string): Inte
       number: 4,
       category: 'Financial Capacity',
       question: `Who is sponsoring your trip to ${countryName} and what is your annual income?`,
-      idealAnswer: `"I am self-funding this trip. My gross annual income as per my latest Indian Income Tax Return (ITR) is ₹18.5 Lakhs, and I maintain a liquid savings balance of ₹6.5 Lakhs in my primary salary account."`,
-      officerLooksFor: 'Consistency between stated salary, 3-year ITRs, salary slips, and bank balance.',
+      idealAnswer: `"I am self-funding this trip. My gross annual income as per my latest Indian Income Tax Return (ITR) is ₹18.5 Lakhs, and I maintain liquid savings in my primary salary account."`,
+      officerLooksFor: 'Consistency between stated salary, tax filings, and declared trip funding.',
     },
     {
       number: 5,
       category: 'Accommodation',
-      question: `Where will you be staying in ${meta.capital}?`,
-      idealAnswer: `"I have reserved a refundable hotel room in central ${meta.capital} (${meta.hotelPrice}) for the duration of my stay. Here is my printed hotel confirmation voucher with the property address and contact number."`,
-      officerLooksFor: 'Verifiable hotel booking matching your stated budget and daily itinerary.',
+      question: `Where do you plan to stay in ${meta.capital}?`,
+      idealAnswer: isUs
+        ? `"I plan to stay at a hotel in central ${meta.capital} (listed as my intended point of contact on DS-160), and will finalize bookings after visa issuance."`
+        : `"I have arranged refundable accommodation in central ${meta.capital} for the dates of my intended stay and have brought the booking details for my file."`,
+      officerLooksFor: isUs
+        ? 'Clear intended U.S. stay location consistent with your DS-160.'
+        : 'Clear stay details matching your application form and stated budget.',
     },
     {
       number: 6,
@@ -89,7 +99,7 @@ export function get20InterviewQuestions(code: string, countryName: string): Inte
       number: 10,
       category: 'Trip Budget',
       question: `How much will this entire trip to ${countryName} cost you in Indian Rupees?`,
-      idealAnswer: `"The total estimated cost is approximately ₹2.2 Lakhs, which includes round-trip flights, hotel stays in ${meta.capital} at ${meta.hotelPrice}, travel insurance, and daily expenses in ${meta.currency}."`,
+      idealAnswer: `"The total estimated cost is based on my actual flight quotes, hotel reservation in ${meta.capital}, travel medical insurance, and daily expenses budgeted in ${meta.currency}."`,
       officerLooksFor: 'Awareness of realistic travel costs in the destination currency.',
     },
     {
@@ -137,15 +147,17 @@ export function get20InterviewQuestions(code: string, countryName: string): Inte
     {
       number: 17,
       category: 'Medical & Travel Insurance',
-      question: `Do you have valid international medical insurance for your stay in ${countryName}?`,
-      idealAnswer: `"Yes, I have purchased comprehensive travel and medical insurance with $50,000 / €30,000 emergency coverage valid across ${countryName} for my entire travel window."`,
-      officerLooksFor: 'Preparedness for medical emergencies without becoming a public burden.',
+      question: `Do you plan to carry international medical insurance for your stay in ${countryName}?`,
+      idealAnswer: isUs
+        ? `"Yes — while travel medical insurance is not statutorily mandatory for a U.S. B1/B2 visa interview, I plan to purchase comprehensive medical coverage before departure given U.S. healthcare costs."`
+        : `"Yes, I plan to carry comprehensive travel medical insurance meeting ${countryName}'s official coverage rules (such as €30,000 minimum for Schengen Type C visas) for my entire stay."`,
+      officerLooksFor: 'Awareness of destination healthcare/insurance rules and financial preparedness.',
     },
     {
       number: 18,
       category: 'Language & Communication',
       question: `How will you communicate in ${countryName} where ${meta.language} is spoken?`,
-      idealAnswer: `"Major tourist hubs, hotels, and transit networks in ${meta.capital} widely support English alongside ${meta.language}, and I have pre-booked guided city tours."`,
+      idealAnswer: `"Major tourist hubs, hotels, and transit networks in ${meta.capital} widely support English alongside ${meta.language}, and I have planned my itinerary carefully."`,
       officerLooksFor: 'Practical readiness for navigating the destination.',
     },
     {
@@ -158,9 +170,11 @@ export function get20InterviewQuestions(code: string, countryName: string): Inte
     {
       number: 20,
       category: 'Closing Verification',
-      question: 'Do you have all original supporting documents ready if I ask to inspect them?',
-      idealAnswer: `"Yes Officer, I have organized my current and old passports, 6 months bank statements, 3 years ITR, employer NOC, confirmed return flights, and hotel vouchers in this folder."`,
-      officerLooksFor: 'Confidence, organization, and document readiness.',
+      question: 'Do you have your supporting documents ready if the officer asks to inspect them?',
+      idealAnswer: isUs
+        ? `"Yes Officer, I have my valid passport, DS-160 confirmation, appointment letter, and supporting employment/financial ties ready if you need to verify any item."`
+        : `"Yes Officer, I have organized my valid passport, official application form, and destination-specific supporting documents ready if needed."`,
+      officerLooksFor: 'Confidence, honesty, and document readiness without volunteering unrequested bulk paper.',
     },
   ];
 }
@@ -174,9 +188,9 @@ export const InterviewPrepFull: React.FC<InterviewPrepFullProps> = ({
   const flag = FLAG_MAP_249[code] || '🌍';
   const meta = getCountryMeta(code);
   const embassy = getEmbassyInfo(code.toUpperCase());
-  const visaCount = getLiveVisaCount(code);
+  const isUsCountry = code === 'us';
+  const visaCount = isUsCountry ? CANONICAL_US_VERIFIED_PROGRAM_COUNT : getLiveVisaCount(code);
   const questions = get20InterviewQuestions(code, countryName);
-  const hotelUSD = parseHotelPriceUSD(meta.hotelPrice);
 
   // Mock Interview Bot State
   const [mockIndex, setMockIndex] = useState<number>(0);
@@ -248,10 +262,10 @@ export const InterviewPrepFull: React.FC<InterviewPrepFullProps> = ({
           <span>/</span>
           <button
             type="button"
-            onClick={() => onNavigate(`/in-to-${code}`)}
+            onClick={() => onNavigate(isUsCountry ? '/immigration/us' : `/in-to-${code}`)}
             style={{ background: 'none', border: 'none', color: '#2563eb', fontWeight: 700, cursor: 'pointer' }}
           >
-            {countryName} Visa
+            {countryName} {isUsCountry ? 'Verified Portal' : 'Visa'}
           </button>
           <span>/</span>
           <span style={{ color: '#0f172a', fontWeight: 700 }}>Consular Interview Prep</span>
@@ -310,13 +324,13 @@ export const InterviewPrepFull: React.FC<InterviewPrepFullProps> = ({
                 marginBottom: '12px',
               }}
             >
-              🎤 2026 CONSULAR INTERVIEW MASTERCLASS • {visaCount} VISA CATEGORIES
+              🎤 2026 CONSULAR INTERVIEW MASTERCLASS • {isUsCountry ? `${visaCount} VERIFIED U.S. PROGRAMS` : `${visaCount} VISA CATEGORIES`}
             </div>
             <h1 style={{ fontSize: '30px', fontWeight: 900, margin: '0 0 10px' }}>
               {flag} {countryName} Visa Interview Questions & Answers for Indians
             </h1>
             <p style={{ color: '#cbd5e1', fontSize: '15px', lineHeight: 1.6, margin: 0 }}>
-              Master the top 20 consular officer questions for {countryName} ({meta.capital}), practice with our interactive Mock Interview simulator, and review the mandatory dress code, document folder order, and approval strategies ({meta.successRate} Indian approval rate).
+              Prepare for 20 common consular interview questions for {countryName} ({meta.capital}), practice with our interactive Mock Interview simulator, and review document folder organization and preparation tips.
             </p>
           </div>
 
@@ -329,15 +343,15 @@ export const InterviewPrepFull: React.FC<InterviewPrepFullProps> = ({
               minWidth: '250px',
             }}
           >
-            <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 700 }}>INDIAN APPROVAL RATE</div>
-            <div style={{ fontSize: '26px', fontWeight: 900, color: '#34d399', marginTop: '2px' }}>
-              {meta.successRate}
+            <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 700 }}>CONSULAR ADJUDICATION</div>
+            <div style={{ fontSize: '18px', fontWeight: 900, color: '#34d399', marginTop: '4px' }}>
+              Case-by-Case Review
             </div>
             <div style={{ fontSize: '12px', color: '#e2e8f0', marginTop: '6px' }}>
-              ⏱️ Processing: <strong>{meta.processing}</strong>
+              ⏱️ Wait Times: <strong>Verify on official portal</strong>
             </div>
             <div style={{ fontSize: '12px', color: '#e2e8f0', marginTop: '4px' }}>
-              🏛️ Embassy: <strong>{embassy.inIndia?.[0]?.city || 'New Delhi'}</strong>
+              🏛️ Mission: <strong>{embassy.inIndia?.[0]?.city || 'Check official directory'}</strong>
             </div>
             <button
               type="button"
@@ -346,7 +360,7 @@ export const InterviewPrepFull: React.FC<InterviewPrepFullProps> = ({
                   visaName: `${countryName} Consular Interview & Visa Checklist`,
                   countryName,
                   countryCode: code,
-                  processing: meta.processing,
+                  processing: 'Not officially verified — check official consular wait times',
                 })
               }
               style={{
@@ -652,13 +666,25 @@ export const InterviewPrepFull: React.FC<InterviewPrepFullProps> = ({
           </h3>
           <div style={{ fontSize: '13px', color: '#334155', lineHeight: 1.65 }}>
             <div style={{ fontWeight: 800, color: '#1e293b', marginBottom: '4px' }}>
-              Mandatory Transparent Folder Order:
+              Suggested Document Folder Guide (Verify Official Post Rules):
             </div>
-            1. Appointment Confirmation + Visa Fee Receipt<br />
-            2. Current Passport (6+ months validity) + All Old Passports<br />
-            3. Employer Leave Approval (NOC) + Last 3 Months Salary Slips<br />
-            4. 6 Months Stamped Bank Statement + 3 Years ITR V<br />
-            5. Confirmed Hotel Voucher in {meta.capital} + Return Flight Itinerary<br />
+            {isUsCountry ? (
+              <>
+                1. <strong>[Required]</strong> Valid Passport + All Old Passports<br />
+                2. <strong>[Required]</strong> DS-160 Confirmation Page + Appointment Confirmation (usvisascheduling.com)<br />
+                3. <strong>[Required if applicable]</strong> Supporting Petition/Program Docs (I-20 / I-797 / DS-2019)<br />
+                4. <strong>[Conditional]</strong> Employer NOC, Salary Slips, ITR &amp; Bank Statements (if requested under INA § 214(b))<br />
+                5. <strong>[Not Mandatory]</strong> Flights/hotels are NOT required before interview — do not buy non-refundable tickets<br />
+              </>
+            ) : (
+              <>
+                1. <strong>[Required]</strong> Official Appointment Confirmation &amp; Completed Visa Form<br />
+                2. <strong>[Required]</strong> Current Passport + Prior Passports<br />
+                3. <strong>[Conditional / Category-Dependent]</strong> Employment Letter (NOC), Salary Slips &amp; Tax Returns (ITR)<br />
+                4. <strong>[Conditional / Mission-Dependent]</strong> Recent Bank Statements per official mission checklist<br />
+                5. <strong>[Destination-Dependent]</strong> Accommodation/Itinerary &amp; Travel Medical Insurance (mandatory for Schengen Type C)<br />
+              </>
+            )}
             <div style={{ fontWeight: 800, color: '#1e293b', margin: '12px 0 4px' }}>
               Recommended Consular Dress Code:
             </div>
@@ -677,25 +703,25 @@ export const InterviewPrepFull: React.FC<InterviewPrepFullProps> = ({
           }}
         >
           <h3 style={{ fontSize: '18px', fontWeight: 900, color: '#0f172a', marginTop: 0 }}>
-            🚀 Avoid Rejections & Boost Success Rate
+            🚀 Avoid Refusals &amp; Strengthen Your File
           </h3>
           <div style={{ fontSize: '13px', color: '#334155', lineHeight: 1.65 }}>
             <div style={{ fontWeight: 800, color: '#dc2626', marginBottom: '4px' }}>
-              Top 3 {countryName} Rejection Reasons:
+              Common Consular Red Flags:
             </div>
             • Unexplained lump-sum deposits in bank account right before applying.<br />
-            • Weak home-country ties (no leave letter / unclear job role in India).<br />
-            • Fake/cancelled dummy hotel bookings that fail verification.<br />
+            • Weak or unclear home-country ties (inconsistent employment or travel details).<br />
+            • Fabricated or unverifiable dummy tickets / falsified reservations (never submit fake PNRs).<br />
             <div style={{ fontWeight: 800, color: '#059669', margin: '12px 0 4px' }}>
-              How to Increase Approval Odds ({meta.successRate}):
+              How to Prepare Accurately:
             </div>
-            • Use genuine Free-Cancellation hotel bookings in {meta.capital} (${hotelUSD}/night avg).<br />
-            • Attach a 1-page signed Cover Letter summarizing your itinerary and sponsor details.
+            • Check whether your destination expects refundable bookings upfront or advises waiting until visa grant (U.S. &amp; UK advise against non-refundable purchases beforehand).<br />
+            • Ensure every verbal answer matches your submitted visa application form 100%.
           </div>
         </div>
       </div>
 
-      {/* Booking.com Hotel Verification Banner */}
+      {/* Booking.com Partner Search Banner */}
       <div
         style={{
           background: 'linear-gradient(135deg,#003580,#00224f)',
@@ -711,13 +737,13 @@ export const InterviewPrepFull: React.FC<InterviewPrepFullProps> = ({
       >
         <div>
           <div style={{ fontSize: '11px', fontWeight: 800, color: '#93c5fd', textTransform: 'uppercase' }}>
-            OFFICIAL CONSULAR REQUIREMENT • BOOKING.COM PARTNER (AID 8119919)
+            AFFILIATE TRAVEL PARTNER • BOOKING.COM (VERIFY CURRENT RATES &amp; CANCELLATION TERMS)
           </div>
           <h3 style={{ fontSize: '20px', fontWeight: 900, margin: '4px 0' }}>
-            Need a Verifiable Hotel Voucher in {meta.capital} for Your {countryName} Interview?
+            Searching for Accommodation in {meta.capital} for Your {countryName} Trip?
           </h3>
           <p style={{ fontSize: '13px', color: '#dbeafe', margin: 0 }}>
-            Book refundable hotels in {countryName} from {meta.hotelPrice} — Pay at property & download instant PDF confirmation for your embassy file.
+            Compare current hotel rates and cancellation policies in {countryName} directly on Booking.com. Always verify whether your embassy recommends waiting for visa issuance before making non-refundable bookings.
           </p>
         </div>
         <a

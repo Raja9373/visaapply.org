@@ -15,6 +15,8 @@ import { getLiveVisaCount, NAME_MAP_249, FLAG_MAP_249 } from '../data/countryLig
 import { getEmbassyInfo } from '../data/embassyAddresses';
 import { SupportedLangCode } from '../i18n/config';
 import { getUIString, getLocalizedCountryName } from '../utils/autoLanguage';
+import { CANONICAL_US_VERIFIED_PROGRAM_COUNT } from '../utils/usVisaQuarantine';
+import { isCanonicalVerifiedBilateralRoute } from '../data/canonicalSsrCatalog';
 
 interface EligibilityCheckerProps {
   countryCode?: string;
@@ -64,6 +66,12 @@ function buildClientRuleFallback(params: {
   jobType: string;
 }): AiEligibilityReport {
   const toKey = (params.toCode || 'us').toLowerCase();
+  const isUsDest = toKey === 'us' || toKey === 'usa' || toKey === 'united states';
+  const isSchengenDest = new Set([
+    'fr', 'de', 'it', 'es', 'ch', 'nl', 'be', 'at', 'se', 'no', 'dk', 'fi', 'pt',
+    'gr', 'pl', 'cz', 'hu', 'is', 'lu', 'mt', 'sk', 'si', 'ee', 'lv', 'lt', 'hr',
+    'bg', 'ro', 'li'
+  ]).has(toKey);
   const isStrict = STRICT_DEST_CODES.has(toKey);
   const isEasy = EASY_DEST_CODES.has(toKey);
   const isPassportInvalid = params.passportValidity.toLowerCase().includes('less than 6');
@@ -74,35 +82,35 @@ function buildClientRuleFallback(params: {
       score: 15,
       verdict: 'Low Chance',
       source: 'rule-based',
-      why: `Your passport has less than 6 months validity. Consulates and airlines for ${params.toCountryName} require a minimum of 6 months passport validity beyond your return date before a visa can be issued.`,
+      why: `Your passport has less than 6 months validity. Many destinations and airlines serving ${params.toCountryName} require sufficient passport validity beyond your stay (often 6+ months, subject to destination-specific treaty exemptions) before issuing a visa or allowing boarding.`,
       whatToFix: [
-        'Apply for Passport Renewal first (Normal takes 7–15 days, Tatkal takes 1–3 working days).',
+        'Apply for Passport Renewal first via Passport Seva (check current Normal and Tatkal timelines on passportindia.gov.in).',
         params.bankBalance === '< Rs 1L'
-          ? 'Increase your bank balance to at least Rs 3L+ with steady monthly credits before filing your visa.'
-          : 'Maintain your bank balance steadily over the next 3–6 months without sudden cash deposits.',
-        'Gather your last 6 months bank statements, ITR, and employment/student proof while your passport renews.'
+          ? 'Maintain transparent, documented savings and income records before filing your visa.'
+          : 'Maintain your bank account activity steadily over time without unexplained cash deposits.',
+        'Check the official destination mission website for exact financial and supporting document requirements while your passport renews.'
       ],
       alternativeCountries: [
         {
           name: 'Thailand',
           code: 'th',
           flag: '🇹🇭',
-          chance: '99% (Once Renewed)',
-          reason: '60-Day Visa-Free entry for Indian passports once your renewed passport has 6+ months validity.'
+          chance: 'Visa-Free / Streamlined Entry (Once Renewed)',
+          reason: 'Verify current short-stay visa-exemption rules on the official Thai MFA portal once your renewed passport has 6+ months validity.'
         },
         {
           name: 'Dubai (UAE)',
           code: 'ae',
           flag: '🇦🇪',
-          chance: '95% (Once Renewed)',
-          reason: 'Fast 3–4 day online e-Visa approval once your passport is renewed.'
+          chance: 'Online e-Visa Channel (Once Renewed)',
+          reason: 'Online e-Visa channel via official UAE ICP/GDRFA or authorized airlines once your passport is renewed.'
         }
       ],
       documentsNeeded: [
-        'Renewed Passport with at least 6+ months validity and 2 blank pages',
-        'Old passport attached showing any previous travel stamps',
-        'Last 6 months bank statements showing consistent savings',
-        'Biometric visa photographs (35x45mm or 2x2 inch white background)'
+        'Renewed Passport meeting destination validity rules and blank visa pages [Officially Required]',
+        'Old passport attached showing any previous travel stamps [Conditional / Supporting]',
+        'Financial & employment proof per destination embassy guidelines [Conditional]',
+        'Consular-compliant visa photographs [Officially Required]'
       ]
     };
   }
@@ -173,7 +181,9 @@ function buildClientRuleFallback(params: {
   }
   if (whatToFix.length < 3) {
     whatToFix.push(
-      `Submit a clear day-by-day itinerary, verifiable flight & hotel reservation, and a signed Cover Letter explaining ties to ${params.fromCountryName}.`
+      isUsDest
+        ? `Be ready to explain your purpose of travel and strong ties to ${params.fromCountryName} under INA § 214(b) (U.S. State Dept advises waiting for visa grant before buying non-refundable flights/hotels).`
+        : `Prepare a clear travel plan and verifiable supporting evidence of ties to ${params.fromCountryName} matching the official ${params.toCountryName} mission checklist.`
     );
   }
 
@@ -182,37 +192,65 @@ function buildClientRuleFallback(params: {
       name: 'Thailand',
       code: 'th',
       flag: '🇹🇭',
-      chance: '99% Approval',
-      reason: 'Visa-Free / Exemption entry for Indian passports; best first stamp to build international travel history.'
+      chance: 'Visa-Free / Streamlined Entry (Verify Conditions)',
+      reason: 'Streamlined short-stay tourist entry for eligible travelers; confirm current stay limits on the official Thai MFA portal.'
     },
     {
       name: 'Dubai (UAE)',
       code: 'ae',
       flag: '🇦🇪',
-      chance: '95% Approval',
-      reason: 'Online e-Visa application with published 3–4 working day processing and standard supporting documents.'
+      chance: 'Online e-Visa (Verify Official Rules)',
+      reason: 'Online e-Visa application through official ICP/GDRFA portals or approved airlines; verify current processing timelines and fees.'
     }
   ];
 
-  const documentsNeeded: string[] = [
-    'Valid Passport (6+ months validity & minimum 2 blank visa pages)',
-    `Last 6 months bank statements showing ${params.bankBalance} balance & regular credits`,
-    `Verifiable Return Flight Ticket & Hotel Booking for ${params.duration.replace('📅 ', '')}`
-  ];
-
-  if (params.jobType === 'Salaried') {
-    documentsNeeded.push('Last 3 months Salary Slips, Employer Leave NOC & 2–3 years Income Tax Returns (ITR)');
-  } else if (params.jobType === 'Business') {
-    documentsNeeded.push('Business Registration (GST / MSME), Company Bank Statement & 3 years ITR');
-  } else if (params.jobType === 'Student') {
-    documentsNeeded.push('Student ID Card, Institution NOC, Parent Sponsorship Letter & Parent 6-Month Bank Statement');
+  const stayLabel = params.duration.replace('📅 ', '').trim();
+  const documentsNeeded: string[] = [];
+  if (isUsDest) {
+    documentsNeeded.push(
+      'Valid Passport & DS-160 Confirmation Page [Officially Required]',
+      'MRV Visa Fee Receipt & Official Appointment Confirmation (usvisascheduling.com / consular portal) [Officially Required]'
+    );
+  } else if (isSchengenDest) {
+    documentsNeeded.push(
+      'Valid Passport & Completed Schengen Visa Application Form + Biometric Photo [Officially Required]',
+      'Travel Medical Insurance (minimum €30,000 coverage — EU Visa Code Art. 15) [Officially Required]',
+      `Accommodation Proof & Flight Reservation / Itinerary for ${stayLabel} [Officially Required / Confirm Consulate]`
+    );
   } else {
-    documentsNeeded.push('Family Sponsor Affidavit, Sponsor 6-Month Bank Statements, ITR & Property/Family Ties Proof');
+    documentsNeeded.push(
+      'Valid Passport & Official Visa Application Form [Officially Required]',
+      `Recent Bank Statements (${params.bankBalance} bracket) & Financial Means Proof [Conditional — Verify official portal]`
+    );
   }
 
-  documentsNeeded.push(
-    `Formal Visa Cover Letter & Travel Medical Insurance ($50,000 / €30,000 coverage)`
-  );
+  const jobSuffix = isUsDest
+    ? '[Conditional — Bring to interview if requested under INA § 214(b)]'
+    : '[Conditional / Supporting — Confirm exact window on official portal]';
+
+  if (params.jobType === 'Salaried') {
+    documentsNeeded.push(`Recent Salary Slips, Employer Leave Letter & Tax Returns (ITR) ${jobSuffix}`);
+  } else if (params.jobType === 'Business') {
+    documentsNeeded.push(`Business Registration (GST / MSME), Business Bank Statement & Tax Returns ${jobSuffix}`);
+  } else if (params.jobType === 'Student') {
+    documentsNeeded.push(`Institution Bona Fide Certificate, Sponsor Letter & Sponsor Bank Records ${jobSuffix}`);
+  } else {
+    documentsNeeded.push(`Sponsor Financial Proof, Tax Returns & Home-Country Ties Evidence ${jobSuffix}`);
+  }
+
+  if (isUsDest) {
+    documentsNeeded.push(
+      'Pre-booked Flight/Hotel Reservations & Travel Medical Insurance [Recommended / Not Mandatory — U.S. State Dept advises NOT purchasing non-refundable travel before visa issuance]'
+    );
+  } else if (!isSchengenDest) {
+    documentsNeeded.push(
+      `Flight Itinerary, Accommodation & Travel Medical Insurance for ${stayLabel} [Category / Destination-Dependent — Verify official checklist]`
+    );
+  } else {
+    documentsNeeded.push(
+      `Recent Bank Statements (${params.bankBalance} bracket) & Cover Letter [Officially Required / Confirm Consulate]`
+    );
+  }
 
   return {
     score,
@@ -270,8 +308,9 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
   const resolvedFlag = FLAG_MAP_249[destCode] || '🌍';
   const fromEnglishName = NAME_MAP_249[fromCode] || fromCode.toUpperCase();
   const meta = getCountryMeta(destCode);
-  const count = getLiveVisaCount(destCode);
-  const embassy = getEmbassyInfo(destCode.toUpperCase());
+  const isUsDest = destCode === 'us';
+  const count = isUsDest ? CANONICAL_US_VERIFIED_PROGRAM_COUNT : getLiveVisaCount(destCode);
+  const embassy = getEmbassyInfo(destCode.toUpperCase(), fromCode.toUpperCase());
   const capitalSlug = getCapitalSlug(meta.capital);
 
   const runAiEligibilityCheck = async () => {
@@ -431,7 +470,7 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
     // Alternative Countries
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(12);
-    doc.text('3. Best High-Approval Alternative Destinations:', 40, y);
+    doc.text('3. Streamlined-Entry Alternative Destinations:', 40, y);
     y += 16;
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
@@ -529,7 +568,7 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
             <span>{ui.eligibility}</span>
           </h2>
           <p className="text-[#94a3b8] text-[13px] mt-1">
-            {ui.eligibilitySub.replace('{country}', `${resolvedFlag} ${resolvedName}`)} ({count} {ui.visas}) — Get your personalized AI Score (0–100), fix tips &amp; PDF report.
+            {ui.eligibilitySub.replace('{country}', `${resolvedFlag} ${resolvedName}`)} ({count} {isUsDest ? 'verified programs' : ui.visas}) — Get your personalized AI Score (0–100), fix tips &amp; PDF report.
           </p>
         </div>
 
@@ -785,7 +824,7 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
                 </span>
               </div>
               <span className="text-xs font-bold text-slate-200">
-                {resolvedFlag} {resolvedName} • Processing: {meta.processing}
+                {resolvedFlag} {resolvedName} • Verify official processing times on consular portal
               </span>
             </div>
 
@@ -842,7 +881,7 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
             <div className="flex items-center justify-between gap-2">
               <div className="text-xs font-black uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
                 <Compass className="w-4 h-4" />
-                <span>Best Alternative Countries (High Approval First):</span>
+                <span>Alternative Destinations (Streamlined Entry Channels):</span>
               </div>
             </div>
             <div className="space-y-2.5">
@@ -893,7 +932,9 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
             <div className="pt-1 text-[11px] text-slate-300">
               🏛 Consular Jurisdiction:{' '}
               <strong className="text-white">
-                {embassy.inIndia?.[0]?.city || `Embassy of ${resolvedName}, New Delhi`}
+                {embassy.inIndia?.[0]?.city && embassy.inIndia?.[0]?.verificationStatus !== 'UNVERIFIED'
+                  ? embassy.inIndia[0].city
+                  : 'Please verify on the official embassy website.'}
               </strong>
             </div>
           </div>
@@ -916,13 +957,17 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
             rel="noopener noreferrer"
             className="bg-[#003580] hover:bg-[#002860] text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold no-underline transition-colors"
           >
-            🏨 Hotels in {meta.capital} from {meta.hotelPrice} (Booking.com) →
+            🏨 Search Hotels in {meta.capital} on Booking.com (Partner) →
           </a>
 
           {onNavigate && (
             <button
               type="button"
               onClick={() => {
+                if (isUsDest && !isCanonicalVerifiedBilateralRoute(fromCode, destCode)) {
+                  onNavigate('/immigration/us');
+                  return;
+                }
                 const catMap: Record<string, string> = {
                   Tourist: 'tourist',
                   Business: 'business',
@@ -936,7 +981,9 @@ export const EligibilityChecker: React.FC<EligibilityCheckerProps> = ({
               }}
               className="bg-white/15 hover:bg-white/25 border border-white/25 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer transition-colors"
             >
-              Explore All {count} {resolvedName} Visas →
+              {isUsDest
+                ? `Explore ${count} Verified ${resolvedName} Programs →`
+                : `Explore All ${count} ${resolvedName} Visas →`}
             </button>
           )}
         </div>

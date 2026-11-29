@@ -8,6 +8,8 @@ import {
   getVisasByCategoryFixed,
 } from './fullVisaDatabase';
 import { getCountryMeta } from './countryMetaData';
+import { isCanonicalVerifiedBilateralRoute } from './canonicalSsrCatalog';
+import { filterUsVisasForPublicDisplay } from '../utils/usVisaQuarantine';
 
 export type BilateralEligibilityStatus =
   | 'VERIFIED'
@@ -87,7 +89,7 @@ const CURATED_BILATERAL_VISAS: Record<string, any[]> = {
       docs: [
         'Valid Passport (6+ Months) & Valid UAE Emirates ID / UAE Residence Visa',
         'DS-160 Confirmation Page & US Visa Appointment Confirmation (ais.usvisa-info.com/en-ae)',
-        'Last 6 Months UAE Bank Statements (ADCB, Emirates NBD, FAB) showing 35,000+ AED balance',
+        'Supporting UAE Bank Statements & Employment/Income Proof (Conditional — bring if requested under INA § 214(b); no fixed statutory AED minimum)',
         'UAE Employer Salary Certificate / NOC or UAE Trade License',
       ],
       popular: true,
@@ -149,7 +151,7 @@ const CURATED_BILATERAL_VISAS: Record<string, any[]> = {
       docs: [
         'US Passport valid for at least 6 months with 2 blank pages',
         'Digital 2x2 inch White Background Photograph',
-        'Return or Onward Flight Ticket & Hotel Booking in India',
+        'Return/onward ticket & Indian stay address details (verify entry checklist on indianvisaonline.gov.in)',
       ],
       popular: true,
       highlight: true,
@@ -207,8 +209,8 @@ const CURATED_BILATERAL_VISAS: Record<string, any[]> = {
       purpose: `Instant visa-free entry on arrival at Dubai, Abu Dhabi, and Sharjah airports for United States citizens.`,
       docs: [
         'US Passport valid for at least 6 months from arrival date',
-        'Confirmed Return or Onward Airline Ticket',
-        'Hotel Reservation in Dubai / Abu Dhabi',
+        'Return or Onward Travel Proof (verify airline & ICP UAE rules)',
+        'UAE Stay Address / Accommodation Details (verify current entry rules on icp.gov.ae)',
       ],
       popular: true,
       highlight: true,
@@ -433,6 +435,11 @@ export function getVisaCount(selectedOrigin: string, destinationCode: string): n
 
   if (!from || !to || from === to) return 0;
 
+  // Unverified bilateral U.S. corridors (including in-to-us) must never report synthetic or unverified legacy counts.
+  if (to === 'us' && !isCanonicalVerifiedBilateralRoute(from, to)) {
+    return 0;
+  }
+
   // 1. India to Any verified destination count
   if (from === 'in') {
     if (!NAME_MAP_249[to] && to !== 'sc') return 0;
@@ -456,10 +463,9 @@ export function calculateVisaCount(fromRaw: string, toRaw: string): number {
 export function getBilateralProcessingTime(fromRaw: string, toRaw: string): string {
   const from = normalizeCountryCode(fromRaw);
   const to = normalizeCountryCode(toRaw);
-  if (from === 'in' && (NAME_MAP_249[to] || to === 'sc')) {
-    return getCountryMeta(to).processing;
+  if (!isCanonicalVerifiedBilateralRoute(from, to)) {
+    return 'Awaiting official bilateral verification';
   }
-  const evaluation = evaluateVisaFreeEligibility(from, to);
   if (from === 'ae' && to === 'us') {
     return '5-12 Days (US Embassy Abu Dhabi / Dubai)';
   }
@@ -469,11 +475,7 @@ export function getBilateralProcessingTime(fromRaw: string, toRaw: string): stri
   if (from === 'us' && to === 'ae') {
     return 'Instant Visa on Arrival (Short-Stay)';
   }
-  if (evaluation.eligibilityStatus === 'VERIFIED' || evaluation.eligibilityStatus === 'PARTIAL_TREATY_SCOPE') {
-    if (evaluation.visaFree) return 'Visa-Free / Treaty Entry (Verify Passport Rules)';
-    if (evaluation.eVisaEligible) return '2-5 Days Official e-Visa';
-  }
-  return 'Awaiting Bilateral Verification — Check Official Embassy';
+  return 'Awaiting official bilateral verification';
 }
 
 export function getBestRouteSummary(fromRaw: string, toRaw: string): string {
@@ -507,7 +509,7 @@ export function getAnyToAnyRouteInfo(fromRaw: string, toRaw: string): AnyToAnyRo
 
   const evaluation = evaluateVisaFreeEligibility(from, to);
   const totalVisas = calculateVisaCount(from, to);
-  const countsVerified = from === 'in' || Boolean(CURATED_BILATERAL_VISAS[`${from}-to-${to}`]);
+  const countsVerified = isCanonicalVerifiedBilateralRoute(from, to);
   const visaFreeVerified =
     evaluation.eligibilityStatus === 'VERIFIED' ||
     evaluation.eligibilityStatus === 'PARTIAL_TREATY_SCOPE';
@@ -566,17 +568,24 @@ export function getVisasForAnyRoute(fromRaw: string, toRaw: string, category?: s
 
   if (!from || !to || from === to) return [];
 
-  // For India origin, preserve existing BASE_COUNTRY_VISAS records
+  // For India origin, preserve existing BASE_COUNTRY_VISAS records while enforcing U.S. synthetic quarantine & statutory nationality safeguards
   if (from === 'in') {
-    return category ? getVisasByCategoryFixed(to, category) : getVisasFixed(to);
+    const rawList = category ? getVisasByCategoryFixed(to, category) : getVisasFixed(to);
+    if (to === 'us') {
+      return filterUsVisasForPublicDisplay(rawList, { nationalityIso: from });
+    }
+    return rawList;
   }
 
   // Return strictly curated bilateral records — never synthesize/pad fake visas
   const key = `${from}-to-${to}`;
   const curated = CURATED_BILATERAL_VISAS[key] || [];
-  if (category) {
-    const catLower = category.toLowerCase();
-    return curated.filter((v) => (v.category || '').toLowerCase() === catLower);
+  const filteredByCategory = category
+    ? curated.filter((v) => (v.category || '').toLowerCase() === category.toLowerCase())
+    : [...curated];
+
+  if (to === 'us') {
+    return filterUsVisasForPublicDisplay(filteredByCategory, { nationalityIso: from });
   }
-  return [...curated];
+  return filteredByCategory;
 }

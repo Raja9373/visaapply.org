@@ -177,7 +177,7 @@ function calculateBalanceRequirement(
     };
   }
 
-  // Tourist Visa calculations
+  // Illustrative Tourist Planning Benchmarks (Not fixed statutory floors — verify official consular rules)
   const touristConfig: Record<
     SupportedCountry,
     { baseReserveInr: number; perDayInr: number; note: string }
@@ -185,22 +185,22 @@ function calculateBalanceRequirement(
     Schengen: {
       baseReserveInr: 300000,
       perDayInr: 15000,
-      note: 'Schengen Consulates require €100–€120/day (~Rs 10,000–Rs 15,000/day) plus a base safety reserve of Rs 3,00,000 to cover return airfare, hotels, and emergency cushion.'
+      note: 'Illustrative planning benchmark only. Statutory daily means-of-subsistence reference amounts vary by Schengen member state — verify the exact official figure published by your destination embassy.'
     },
     USA: {
       baseReserveInr: 400000,
       perDayInr: 18000,
-      note: 'For US B1/B2 Tourist Visas, maintain a strong closing balance of Rs 4,00,000 base reserve plus Rs 18,000 (~$215) per day of planned stay in the United States.'
+      note: 'Illustrative planning benchmark only. The U.S. Department of State does NOT publish a fixed minimum bank balance for B1/B2 visas; officers assess overall affordability and ties case-by-case under INA § 214(b).'
     },
     UK: {
       baseReserveInr: 350000,
       perDayInr: 16000,
-      note: 'UK Standard Visitor Visa officers evaluate whether your trip cost is a reasonable fraction (ideally under 30%–40%) of your total liquid savings. Keep Rs 3,50,000 base + Rs 16,000/day.'
+      note: 'Illustrative planning benchmark only. UKVI Appendix V does NOT set a fixed minimum bank balance; officers assess whether your genuine savings reasonably cover your planned itinerary.'
     },
     Canada: {
       baseReserveInr: 350000,
       perDayInr: 15000,
-      note: 'For a Canada Temporary Resident Visa (TRV), IRCC officers look for Rs 3,50,000 base reserve plus Rs 15,000 (~CAD $250) per day of stay, backed by 6 months of bank statements and 3 years ITR.'
+      note: 'Illustrative planning benchmark only. IRCC does not set a single fixed minimum balance for short-term visitor visas; verify current proof-of-funds guidance on canada.ca.'
     }
   };
 
@@ -270,7 +270,7 @@ export const BankStatementGuidePage: React.FC<BankStatementGuidePageProps> = ({
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(15.5);
     doc.setTextColor(255, 255, 255);
-    doc.text('VisaApply.org - Official Bank Statement Checklist for Visa', margin, 14);
+    doc.text('VisaApply.org - Bank Statement Preparation Checklist (Planning Guide)', margin, 14);
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9.5);
@@ -283,13 +283,13 @@ export const BankStatementGuidePage: React.FC<BankStatementGuidePageProps> = ({
 
     let y = 42;
 
-    // Required Balance Box
+    // Planning Benchmark Box
     doc.setFillColor(236, 253, 245);
     doc.rect(margin, y - 5, contentWidth, 28, 'F');
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(11);
     doc.setTextColor(6, 95, 70);
-    doc.text('1. RECOMMENDED MINIMUM BANK BALANCE', margin + 4, y + 2);
+    doc.text('1. ILLUSTRATIVE PLANNING BENCHMARK (NOT AN OFFICIAL STATUTORY FLOOR)', margin + 4, y + 2);
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
@@ -363,7 +363,7 @@ export const BankStatementGuidePage: React.FC<BankStatementGuidePageProps> = ({
     doc.setFontSize(8);
     doc.setTextColor(100, 116, 139);
     doc.text(
-      '100% Free Official Guide by VisaApply.org/bank-statement-guide — Pure Consular Verification Standard.',
+      'Independent Planning Guide by VisaApply.org/bank-statement-guide — Verify official financial rules on the government portal.',
       margin,
       286
     );
@@ -373,8 +373,8 @@ export const BankStatementGuidePage: React.FC<BankStatementGuidePageProps> = ({
 
   const faqs = [
     {
-      q: 'How much bank balance is required for a 15-day Schengen Tourist Visa from India?',
-      a: 'For a 15-day Schengen Tourist Visa, the recommended minimum closing bank balance is Rs 3,00,000 base reserve + Rs 15,000 per day of stay (Rs 5,25,000 total, or approximately €5,800 / $6,250). This comfortably covers round-trip flights, hotel reservations, daily expenses of €100–€120/day, and an emergency financial buffer.'
+      q: 'How much bank balance should I plan for a 15-day Schengen Tourist Visa from India?',
+      a: 'Exact statutory daily subsistence thresholds vary by Schengen member state (verify directly with the embassy of your main destination). As an illustrative personal planning benchmark, many applicants budget a base safety cushion plus daily hotel/living costs so liquid savings comfortably exceed total estimated trip expenses.'
     },
     {
       q: 'Can I deposit a lump sum of money into my bank account right before applying for a visa?',
@@ -425,7 +425,7 @@ export const BankStatementGuidePage: React.FC<BankStatementGuidePageProps> = ({
             Bank Statement Guide for Visa - How Much Balance Do You Need?
           </h1>
           <p className="text-sm sm:text-lg text-blue-100 max-w-3xl mx-auto leading-relaxed">
-            Calculate the exact minimum closing bank balance required for USA, Schengen, UK, and Canada Tourist or Student visas. View a verified 6-month bank statement sample and download our free Bank Statement Checklist PDF.
+            Explore illustrative savings planning benchmarks for USA, Schengen, UK, and Canada Tourist or Student visas. View an illustrative 6-month bank statement example and download our free preparation checklist PDF.
           </p>
         </div>
       </div>
@@ -524,23 +524,23 @@ export const BankStatementGuidePage: React.FC<BankStatementGuidePageProps> = ({
               <div className="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-900 text-xs font-black px-3 py-1 rounded-full">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
                 <span>
-                  OFFICIAL REQUIREMENT FOR {result.country.toUpperCase()} {result.visaType.toUpperCase()} VISA ({result.days} DAYS)
+                  ILLUSTRATIVE PLANNING BENCHMARK FOR {result.country.toUpperCase()} {result.visaType.toUpperCase()} VISA ({result.days} DAYS)
                 </span>
               </div>
               <h3 className="text-xl sm:text-2xl font-black text-slate-900">
-                Required Balance: {result.headlineFormula}
+                Illustrative Benchmark: {result.headlineFormula}
               </h3>
             </div>
 
             <div className="bg-emerald-50 border border-emerald-200 rounded-2xl px-5 py-3.5 text-left md:text-right shrink-0">
               <div className="text-xs font-extrabold uppercase text-emerald-800">
-                Recommended Closing Balance
+                Illustrative Planning Target
               </div>
               <div className="text-2xl sm:text-3xl font-black text-emerald-700 tabular-nums">
                 Rs {result.totalRecommendedInr.toLocaleString('en-IN')}
               </div>
               <div className="text-xs font-bold text-slate-600 tabular-nums">
-                Approx. ${result.totalRecommendedUsd.toLocaleString('en-US')} USD
+                Illustrative ref (~${result.totalRecommendedUsd.toLocaleString('en-US')} USD, not live FX)
               </div>
             </div>
           </div>
@@ -549,7 +549,7 @@ export const BankStatementGuidePage: React.FC<BankStatementGuidePageProps> = ({
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
               <div className="font-black text-slate-900 flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#0B3D91]" />
-                <span>Consular Financial Rule</span>
+                <span>Planning Context (Verify Official Portal)</span>
               </div>
               <p className="text-slate-700 leading-relaxed">{result.embassyRuleNote}</p>
             </div>
@@ -585,10 +585,10 @@ export const BankStatementGuidePage: React.FC<BankStatementGuidePageProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200">
             <div>
               <span className="text-xs font-black uppercase tracking-wider text-[#0B3D91] bg-blue-50 px-3 py-1 rounded-full">
-                Verified Consular Format
+                Illustrative Statement Example
               </span>
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 mt-2">
-                6-Month Bank Statement Sample (Ideal Progression for Visa Approval)
+                6-Month Bank Statement Sample (Illustrative Progression Example)
               </h2>
             </div>
           </div>
@@ -633,10 +633,10 @@ export const BankStatementGuidePage: React.FC<BankStatementGuidePageProps> = ({
         <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-5">
           <div>
             <span className="text-xs font-black uppercase tracking-wider text-amber-900 bg-amber-100 px-3 py-1 rounded-full">
-              Mandatory Financial Rules
+              Financial Preparation Guidelines
             </span>
             <h2 className="text-xl sm:text-2xl font-black text-slate-900 mt-2">
-              5 Essential Bank Statement Tips for 100% Visa Approval
+              5 Essential Bank Statement Best Practices
             </h2>
           </div>
 

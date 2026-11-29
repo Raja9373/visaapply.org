@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle, ArrowRight, ExternalLink } from 'lucide-react';
+import { ChevronDown, HelpCircle, ArrowRight } from 'lucide-react';
 
 export interface PAAQuestion {
   q: string;
@@ -17,6 +17,12 @@ interface CountryPAAFaqSectionProps {
   className?: string;
 }
 
+const SCHENGEN_CODES = new Set([
+  'eu', 'sc', 'sch', 'schengen', 'fr', 'de', 'it', 'es', 'nl', 'ch', 'at', 'be',
+  'pt', 'se', 'no', 'dk', 'fi', 'pl', 'cz', 'hu', 'gr', 'hr', 'is', 'lu', 'mt',
+  'ro', 'bg', 'si', 'sk', 'ee', 'lv', 'lt', 'li',
+]);
+
 export function getTop20CountryFAQs(
   countryName: string,
   countryCode: string,
@@ -28,106 +34,126 @@ export function getTop20CountryFAQs(
   const fCode = (fromCode || 'in').toLowerCase();
   const tCode = (countryCode || 'us').toLowerCase();
   const routeUrl = `/${fCode}-to-${tCode}`;
+  const isUs = tCode === 'us';
+  const isSchengen = SCHENGEN_CODES.has(tCode);
 
   return [
     {
-      q: `How to apply for ${cName} visa from ${fromName}?`,
-      a: `To apply for a ${cName} visa from ${fromName}, select your travel category, gather mandatory documents (passport, financial proof, flight itinerary), complete the official online visa application form, pay consular fees, and schedule a biometric/interview appointment at the designated VFS or embassy portal.`,
-      linkText: `Explore Full ${fromName} to ${cName} Visa Guide`,
-      linkUrl: routeUrl
+      q: `How do travelers apply for a ${cName} visa from ${fromName}?`,
+      a: isUs
+        ? `For the United States, select your visa category (e.g., B1/B2, F-1, or H-1B), complete Form DS-160 on ceac.state.gov, pay the official MRV fee, and schedule OFC biometrics plus a consular interview via the official appointment portal (Note: the USA does NOT use VFS Global).`
+        : `Select your visa subclass, verify current statutory requirements on the official ${cName} government portal, complete the official application form, pay the published government fee, and book an appointment directly with the embassy or its authorized VAC (such as VFS Global, BLS, or TLScontact only if designated by ${cName}).`,
+      linkText: `View ${fromName} to ${cName} Route Overview`,
+      linkUrl: routeUrl,
     },
     {
-      q: `What documents are required for ${cName} visa?`,
-      a: `Mandatory documents for a ${cName} visa include an original passport with at least 6 months validity, 2 recent passport-size biometric photographs, completed application form, 6 months bank statements, hotel reservation, flight itinerary, cover letter, and travel medical insurance.`
+      q: `What documents are required for a ${cName} visa?`,
+      a: isUs
+        ? `For U.S. B1/B2 visitor interviews, officially required items are a valid passport, DS-160 confirmation page, appointment confirmation, MRV fee receipt, and compliant photograph where applicable. Employment, financial, or tax records are conditional supporting evidence if requested at interview under INA § 214(b). Pre-booked flights, hotels, and medical insurance are NOT mandatory.`
+        : isSchengen
+          ? `Schengen short-stay (Type C) applications under Regulation (EC) No 810/2009 typically require a valid passport, application form, biometric photos, travel medical insurance (minimum €30,000), proof of accommodation, travel itinerary, and means of subsistence. Exact document lists vary by member state consulate and visa purpose.`
+          : `Core requirements usually include a valid passport, official application form, and compliant photographs. Financial statements, sponsorship letters, accommodation plans, or medical insurance may be mandatory or conditional depending on ${cName}'s visa subclass—always confirm on the official portal.`,
     },
     {
-      q: `How much bank balance is required for ${cName} visa?`,
-      a: `Required financial funds depend on the visa category, statutory maintenance thresholds, and stay duration set by ${cName} authorities. Maintain seasoned bank statements from the last 3 to 6 months and verify exact statutory thresholds on the official embassy portal.`,
-      linkText: `View Official Bank Balance & Fund Rules Guide`,
-      linkUrl: `/bank-statement-guide`
+      q: `Is there a fixed bank balance required for a ${cName} visa?`,
+      a: isUs
+        ? `The U.S. Department of State does not publish a fixed statutory minimum bank balance for B1/B2 visitor visas. Consular officers evaluate overall financial circumstances and ties to ${fromName} on a case-by-case basis under INA § 214(b).`
+        : `Whether a specific minimum daily amount or bank balance applies depends on ${cName}'s official rules and visa subclass (for example, some Schengen and student visas specify statutory maintenance amounts, while others assess overall sufficiency). Always check the destination government portal.`,
+      linkText: `Read Bank Statement & Funds Guidance`,
+      linkUrl: `/bank-statement-guide`,
     },
     {
       q: `What is the ${cName} visa fee for ${fromName} passport holders?`,
-      a: `Official ${cName} visa fees vary by visa subclass, age bracket, bilateral reciprocity, and optional VFS/biometric service charges. Always confirm exact payable government fees on the official consular fee schedule before submitting payment.`
+      a: `Official ${cName} visa fees vary by visa subclass, reciprocity rules, age category, and optional VAC service charges. Always confirm the current published fee on the official ${cName} government fee schedule before paying.`,
     },
     {
-      q: `How long does ${cName} visa take?`,
-      a: `Processing timelines for ${cName} depend on visa category, seasonal volume, and administrative review at the destination embassy or immigration office. Consult the official portal prior to booking non-refundable travel.`
+      q: `How long does ${cName} visa processing take?`,
+      a: `Processing and interview wait times for ${cName} are not fixed and depend on visa category, post workload, and administrative processing. Check the official ${cName} government wait-time tool before making non-refundable travel plans.`,
     },
     {
-      q: `Can I apply for ${cName} visa without flight ticket?`,
-      a: `Yes, you do not need to purchase an expensive non-refundable flight ticket before your visa is approved. Consulates recommend submitting a verifiable flight itinerary or dummy flight reservation with an active airline PNR for visa processing.`,
-      linkText: `Get Verifiable Flight Reservation for Visa`,
-      linkUrl: `/dummy-ticket`
+      q: `Should I buy a flight ticket before my ${cName} visa is approved?`,
+      a: isUs
+        ? `No. The U.S. Department of State explicitly advises visa applicants NOT to purchase non-refundable tickets or make final travel arrangements until after a visa is issued and in hand.`
+        : `Embassies generally advise against purchasing non-refundable flights before visa approval. Check the official ${cName} checklist to see whether an unpurchased travel plan or a refundable reservation is acceptable—never submit fabricated or altered tickets.`,
+      linkText: `Read Travel Itinerary & Reservation Rules`,
+      linkUrl: `/dummy-ticket`,
     },
     {
-      q: `Can I work on tourist visa in ${cName}?`,
-      a: `No, working on a standard tourist or visitor visa in ${cName} is strictly prohibited under national immigration law. To work legally, you must hold an employer-sponsored work permit, Working Holiday visa, or valid digital nomad residence permit.`
+      q: `Can I work on a tourist visa in ${cName}?`,
+      a: `No. Engaging in unauthorized employment on a standard tourist or short-stay visitor visa is generally prohibited. Legal work requires an authorized work permit or employment-permitted visa category under ${cName} law.`,
     },
     {
-      q: `Is visa required for ${cName} for ${fromName} passport holders?`,
-      a: `Yes, ${fromName} passport holders generally require a valid visa, pre-approved e-Visa, or travel authorization before entering ${cName}, unless holding a diplomatic passport or qualifying for specific bilateral visa exemptions.`,
-      linkText: `Check World Visa Requirement Map`,
-      linkUrl: `/visa-map`
+      q: `Do ${fromName} passport holders need a visa for ${cName}?`,
+      a: `Entry rules depend on passport nationality, passport type (ordinary vs diplomatic/official), and purpose of stay. Verify directly on ${cName}'s official immigration or foreign ministry portal whether you require a visa, e-Visa, ETA, or qualify for visa-free entry.`,
+      linkText: `Open Bilateral Route Explorer`,
+      linkUrl: `/visa-map`,
     },
     {
-      q: `Why was my ${cName} visa rejected?`,
-      a: `Common reasons for ${cName} visa refusal include insufficient bank funds, unseasoned sudden account deposits, incomplete document checklists, unclear travel purpose, unconfirmed accommodation, or failure to establish strong economic/family ties to your home country.`
+      q: `What are common reasons a ${cName} visa application may be refused?`,
+      a: `Common refusal grounds include failing to meet statutory eligibility criteria, incomplete or inconsistent application details, insufficient evidence of home-country ties or financial support where required, or submitting unverifiable/misrepresented documents.`,
     },
     {
-      q: `Can I extend my tourist visa in ${cName}?`,
-      a: `Tourist visa extension rules depend on ${cName} immigration policy. Short-stay e-Visas are generally non-extendable inside the country, whereas certain paper tourist visas may be extended at local immigration offices for valid emergency or humanitarian reasons.`
+      q: `Can I extend a tourist visa inside ${cName}?`,
+      a: `Extension eligibility varies strictly by ${cName} immigration law and visa subclass. Some e-Visas and VOA entries cannot be extended except under narrow emergency grounds—verify rules on the official immigration authority website.`,
     },
     {
-      q: `What is dummy ticket for ${cName} visa? Is it legal?`,
-      a: `A dummy flight ticket is an official, verifiable flight reservation with a live airline PNR issued for visa application purposes. It is 100% legal, accepted by embassies worldwide, and recommended by consulates to avoid flight cancellation penalties before visa approval.`,
-      linkText: `Learn How Dummy Flight Tickets Work`,
-      linkUrl: `/dummy-ticket`
+      q: `What is a "dummy ticket" and how do embassies treat temporary reservations?`,
+      a: `A "dummy ticket" usually refers to an unpaid or temporary flight hold. Some missions accept genuine refundable bookings where an itinerary is requested, while countries like the USA do not require flight reservations at all for B1/B2 interviews. Submitting fake, edited, or expired PNRs risks refusal for misrepresentation—always follow the official embassy checklist.`,
+      linkText: `Understand Itinerary & Refundable Booking Rules`,
+      linkUrl: `/dummy-ticket`,
     },
     {
-      q: `How to check ${cName} visa status?`,
-      a: `You can track your ${cName} visa application status live by entering your passport number and application reference tracking number on the official government visa portal or VFS Global tracking system.`,
-      linkText: `Track Your Visa Status Live`,
-      linkUrl: `/visa-tracking`
+      q: `How do I check my ${cName} visa application status?`,
+      a: isUs
+        ? `Check U.S. visa application status on the official U.S. Department of State CEAC portal (ceac.state.gov) using your DS-160 confirmation or case number, and track passport delivery via USVisaScheduling.`
+        : `Track your application only on the official ${cName} government portal (e.g., IRCC, ImmiAccount, GOV.UK) or the embassy-authorized VAC portal (VFS Global, BLS, or TLScontact where applicable).`,
+      linkText: `Official Visa Status Tracking Links`,
+      linkUrl: `/visa-tracking`,
     },
     {
-      q: `When will ${cName} visa slots open?`,
-      a: `Consular visa appointment slots for ${cName} are released dynamically by VFS and embassy portals. High-demand slots (US/Schengen) open 60-90 days in advance; keep checking official portals regularly for cancellation slot updates.`
+      q: `When do ${cName} visa appointment slots open?`,
+      a: `Appointment availability and release patterns are controlled solely by the destination embassy, consulate, or its authorized VAC and vary continuously by post and season without a fixed 60–90 day guarantee. Monitor the official booking portal directly.`,
     },
     {
-      q: `What is the difference between offshore and onshore visa for ${cName}?`,
-      a: `An offshore visa must be applied for while you are physically outside ${cName} before travel. An onshore visa is applied for while you are already legally present inside ${cName} to extend stay or switch visa status.`,
-      linkText: `Explore Offshore vs Onshore Visa Rules`,
-      linkUrl: `/visa-map`
+      q: `What is the difference between applying offshore and onshore for ${cName}?`,
+      a: `Offshore visas are applied for from outside ${cName} prior to travel, while onshore visas or extensions are lodged inside ${cName} only where national law permits status changes or extensions.`,
+      linkText: `Explore Global Visa Rules`,
+      linkUrl: `/visa-map`,
     },
     {
-      q: `Does ${cName} offer working holiday visa for ${fromName}?`,
-      a: `Working Holiday Visa (WHV) policies for ${fromName} citizens depend on specific bilateral agreements. Check official destination criteria for age limits, study requirements, and reciprocal quota allotments.`
+      q: `Does ${cName} offer a Working Holiday Visa for ${fromName} citizens?`,
+      a: `Working Holiday eligibility depends strictly on bilateral agreements, annual caps, age limits, and passport nationality. Confirm directly on the official ${cName} immigration website whether ${fromName} participates.`,
     },
     {
-      q: `Can I get visa on arrival in ${cName}?`,
-      a: `Visa on arrival (VOA) availability for ${cName} depends on your passport nationality and entry port regulations. Verify whether your origin passport qualifies for VOA, e-Visa, or full embassy sticker visa prior to travel.`
+      q: `Can ${fromName} citizens get a Visa on Arrival in ${cName}?`,
+      a: `Visa-on-Arrival eligibility varies by passport nationality, port of entry, and bilateral policy updates. Always confirm on the official ${cName} government website before traveling.`,
     },
     {
-      q: `What is the best time to apply for ${cName} visa?`,
-      a: `The recommended time to apply for a ${cName} visa is 30 to 60 days before your intended travel date. Most embassies accept short-stay tourist applications up to 6 months prior to departure.`
+      q: `When should I apply for a ${cName} visa before travel?`,
+      a: `Apply well in advance according to current official appointment and processing wait times published by the ${cName} embassy or immigration authority (for example, some Schengen posts accept filings up to 6 months ahead, while wait times for interviews vary widely).`,
     },
     {
-      q: `Do I need travel insurance for ${cName} visa?`,
-      a: `Yes, mandatory travel medical insurance covering emergency medical care, hospitalization, and repatriation (minimum €30,000 for Schengen or $50,000+ for general destinations) is required for most ${cName} visa applications.`
+      q: `Is travel medical insurance mandatory for a ${cName} visa?`,
+      a: isSchengen
+        ? `Yes. Under Article 15 of the EU Schengen Visa Code (Regulation EC No 810/2009), Schengen Type C short-stay applicants must present valid travel medical insurance with at least €30,000 coverage across Schengen member states.`
+        : isUs
+          ? `No. Travel medical insurance is NOT statutorily mandatory for a U.S. B1/B2 tourist or business visa, though having health coverage during travel to the United States is strongly recommended due to high medical costs.`
+          : `Mandatory insurance depends on the destination and visa type: it is compulsory for Schengen short-stay (min. €30,000) and certain other visas, while recommended rather than mandatory for many others (such as UK Standard Visitor or US B1/B2). Verify on the official checklist.`,
     },
     {
-      q: `Can I apply for ${cName} visa without bank statement?`,
-      a: `No, a certified 6-month bank statement is mandatory for almost all non-sponsored ${cName} visa applications to demonstrate financial stability. If sponsored by family or employer, sponsor bank statements and NOC are required.`,
-      linkText: `Read Bank Statement & Funds Guide`,
-      linkUrl: `/bank-statement-guide`
+      q: `Is a 6-month bank statement always mandatory for a ${cName} visa?`,
+      a: isUs
+        ? `No. U.S. B1/B2 interviews do not enforce a universal 6-month bank statement mandate—applicants bring supporting financial/employment ties only if needed under INA § 214(b). Other visa categories (e.g., F-1 student I-20 funding) have specific financial proof requirements.`
+        : `No universal 6-month rule applies to all countries or visa classes. Some embassies request 3–6 months of bank statements for visitor visas, whereas employer-sponsored work permits or e-Visas may rely on other documentation. Check the official ${cName} document checklist.`,
+      linkText: `Read Bank Statement & Funds Guidance`,
+      linkUrl: `/bank-statement-guide`,
     },
     {
-      q: `How to write cover letter for ${cName} visa?`,
-      a: `A strong cover letter for ${cName} visa should explain your travel purpose, itinerary details, employment status, proof of funds, list of attached documents, and explicit guarantee of return to your home country before visa expiry.`,
-      linkText: `Generate Free Visa Cover Letter Template`,
-      linkUrl: `/cover-letter-generator`
-    }
+      q: `Do I need a cover letter for a ${cName} visa?`,
+      a: `A cover letter is generally an optional or conditional supporting summary rather than a universal statutory form, though some embassies/VAC checklists request one to summarize itinerary and sponsorship details. Only list documents that are actually required and enclosed.`,
+      linkText: `Open Optional Cover Letter Builder`,
+      linkUrl: `/cover-letter-generator`,
+    },
   ];
 }
 
@@ -137,13 +163,13 @@ export const CountryPAAFaqSection: React.FC<CountryPAAFaqSectionProps> = ({
   fromCountryName = 'India',
   fromCode = 'IN',
   onNavigate,
-  className = ''
+  className = '',
 }) => {
   const faqs = getTop20CountryFAQs(countryName, countryCode, fromCountryName, fromCode);
-  const [openIndices, setOpenIndices] = useState<Record<number, boolean>>({ 0: true, 1: true }); // Open top 2 by default for PAA visibility
+  const [openIndices, setOpenIndices] = useState<Record<number, boolean>>({ 0: true, 1: true });
 
   const toggleAccordion = (idx: number) => {
-    setOpenIndices(prev => ({ ...prev, [idx]: !prev[idx] }));
+    setOpenIndices((prev) => ({ ...prev, [idx]: !prev[idx] }));
   };
 
   const handleLinkClick = (url?: string) => {
@@ -155,23 +181,21 @@ export const CountryPAAFaqSection: React.FC<CountryPAAFaqSectionProps> = ({
     }
   };
 
-  // Generate FAQPage JSON-LD Schema
   const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map(faq => ({
-      "@type": "Question",
-      "name": faq.q,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": `${faq.a}${faq.linkText && faq.linkUrl ? ` For step-by-step tools, visit https://www.visaapply.org${faq.linkUrl}.` : ''}`
-      }
-    }))
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `${faq.a}${faq.linkText && faq.linkUrl ? ` Reference tool: https://www.visaapply.org${faq.linkUrl}.` : ''}`,
+      },
+    })),
   };
 
   return (
     <section className={`w-full space-y-6 ${className}`}>
-      {/* FAQPage JSON-LD Structured Data Injection */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
@@ -182,21 +206,21 @@ export const CountryPAAFaqSection: React.FC<CountryPAAFaqSectionProps> = ({
         <div>
           <div className="inline-flex items-center gap-1.5 bg-blue-50 text-[#0B3D91] px-3 py-1 rounded-full text-xs font-bold mb-2">
             <HelpCircle className="w-3.5 h-3.5" />
-            <span>Google "People Also Ask" Top 20 Keyword Guide</span>
+            <span>Destination Visa Preparation FAQ</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             Frequently Asked Questions - {countryName} Visa
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Top 20 official questions, document rules, bank balance requirements, and consular guidance for travel to {countryName}.
+            20 common preparation questions for {countryName}. Always confirm current statutory rules on the official government portal.
           </p>
         </div>
         <span className="text-xs font-bold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xl self-start sm:self-auto shrink-0 border border-slate-200">
-          20 Answered Questions
+          20 Preparation FAQs
         </span>
       </div>
 
-      {/* Accordion List (PAA Style) */}
+      {/* Accordion List */}
       <div className="space-y-3">
         {faqs.map((faq, idx) => {
           const isOpen = Boolean(openIndices[idx]);

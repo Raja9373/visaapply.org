@@ -6,23 +6,28 @@ interface EmailSubscribeBoxProps {
   className?: string;
 }
 
-export const EmailSubscribeBox: React.FC<EmailSubscribeBoxProps> = ({ pageContext = 'Free Visa Tool', className = '' }) => {
+export const EmailSubscribeBox: React.FC<EmailSubscribeBoxProps> = ({
+  pageContext = 'Free Visa Tool',
+  className = '',
+}) => {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const handleEmailSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !email.includes('@')) {
-      alert('Please enter a valid email address.');
+    setErrorMsg(null);
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setErrorMsg('Please enter a valid email address.');
       return;
     }
 
     try {
       const subs = JSON.parse(localStorage.getItem('visaapply_email_subscribers') || '[]');
       subs.push({
-        email,
+        email: email.trim(),
         context: pageContext,
-        date: new Date().toISOString()
+        date: new Date().toISOString(),
       });
       localStorage.setItem('visaapply_email_subscribers', JSON.stringify(subs));
     } catch {
@@ -39,21 +44,26 @@ export const EmailSubscribeBox: React.FC<EmailSubscribeBoxProps> = ({ pageContex
           <div className="space-y-2 text-center lg:text-left max-w-xl">
             <div className="inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-3 py-1 rounded-full text-xs font-bold">
               <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              <span>Email Only • No Spam • 100% Free</span>
+              <span>Checklist &amp; Official Portal Updates • Static Browser Preference</span>
             </div>
             <h3 className="text-xl sm:text-2xl font-black text-white">
-              Never Miss Visa Slots, Free Templates &amp; Policy Updates
+              Save Checklist Updates &amp; Visa Preparation Guides
             </h3>
             <p className="text-xs sm:text-sm text-blue-100 leading-relaxed">
-              Get instant cancellation slot alerts for US (Delhi/Mumbai) &amp; Schengen, free downloadable cover letter templates, and dummy ticket guidelines directly on Email.
+              Save your interest in VisaApply.org document checklists and official portal guides locally (no automatic embassy slot emails are dispatched in static mode).
             </p>
           </div>
 
-          <div className="w-full lg:w-auto shrink-0">
+          <div className="w-full lg:w-auto shrink-0 space-y-2">
+            {errorMsg && (
+              <div role="alert" className="text-xs font-bold text-amber-200 bg-rose-900/50 border border-rose-400/50 rounded-xl px-3 py-2">
+                {errorMsg}
+              </div>
+            )}
             {subscribed ? (
               <div className="bg-emerald-500/20 border border-emerald-400/40 p-3 rounded-xl flex items-center gap-2 text-xs text-emerald-200 font-bold justify-center">
                 <CheckCircle2 className="w-4 h-4 text-emerald-300 shrink-0" />
-                <span>Subscribed Successfully! Check your inbox for free visa kit.</span>
+                <span>Saved locally for {pageContext}. Check official portals directly for live slot updates.</span>
               </div>
             ) : (
               <form onSubmit={handleEmailSubscribe} className="flex flex-col sm:flex-row gap-2">
@@ -62,7 +72,7 @@ export const EmailSubscribeBox: React.FC<EmailSubscribeBoxProps> = ({ pageContex
                   <input
                     type="email"
                     required
-                    placeholder="Enter your Email for FREE Slot Alert"
+                    placeholder="Enter your email address"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full pl-9 pr-3 py-3 bg-white/10 border border-white/20 rounded-xl text-xs text-white placeholder-blue-200 focus:outline-none focus:ring-2 focus:ring-emerald-400 font-medium"
@@ -72,7 +82,7 @@ export const EmailSubscribeBox: React.FC<EmailSubscribeBoxProps> = ({ pageContex
                   type="submit"
                   className="px-5 py-3 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black rounded-xl shadow-xs transition-colors cursor-pointer shrink-0"
                 >
-                  Subscribe Free
+                  Save Preference
                 </button>
               </form>
             )}

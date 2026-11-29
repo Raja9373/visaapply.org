@@ -33,67 +33,67 @@ export const ForexCardComparePage: React.FC<ForexCardComparePageProps> = ({
     budgetNum === 100000 ? 'Rs 1 Lakh (₹1,00,000)' : budgetNum === 200000 ? 'Rs 2 Lakhs (₹2,00,000)' : 'Rs 5 Lakhs (₹5,00,000)';
 
   const cards = useMemo(() => {
-    // Standard bank credit/debit card charges ~3.5% + 18% GST = ~4.13% forex markup
-    const typicalBankMarkupInr = Math.round(budgetNum * 0.0413);
+    // Illustrative comparison assuming a hypothetical 3.5% + 18% GST (= 4.13%) retail card markup
+    const illustrativeDiffInr = Math.round(budgetNum * 0.0413);
 
     return [
       {
         name: 'Niyo Global',
-        subtitle: 'Zero Forex Markup Visa Signature Card (DCB / Equitas)',
-        badge: 'Best Overall • 0% Forex Markup',
-        issuanceFee: 'Rs 0 (Lifetime Free)',
-        markup: '0% (Zero Forex Markup)',
-        atmCharge: 'Rs 0 – Rs 425 + GST (1 Free Intl ATM/Qtr)',
-        estimatedSavingsInr: typicalBankMarkupInr,
+        subtitle: 'International Travel Debit / Secured Credit Card Series',
+        badge: 'Zero-Markup Category (Verify T&Cs)',
+        issuanceFee: 'Verify current fee on provider site',
+        markup: 'Verify current markup & card-network rate',
+        atmCharge: 'Verify current ATM fee schedule on provider site',
+        estimatedSavingsInr: illustrativeDiffInr,
         highlights: [
-          'Load money in INR via UPI/IMPS & spend in 130+ currencies at live Visa exchange rate',
-          'Earn 6.5%–7.25% p.a. interest on your INR balance even while traveling',
-          '1 Complimentary International Airport Lounge Access per quarter'
+          'INR-loaded card converted at card-network exchange rates (verify applicable fees)',
+          'Verify current savings account interest rates & lounge terms with issuing bank',
+          'App-based card freeze/unfreeze and international spend controls'
         ],
         applyUrl: 'https://goniyo.com'
       },
       {
         name: 'Wise',
-        subtitle: 'Wise Multi-Currency Account & International Card',
-        badge: 'Real Mid-Market Google Rate',
-        issuanceFee: 'Rs 0 Account (Card Fee Minimal)',
-        markup: '0% Mid-Market Rate (~0.4% Conversion)',
-        atmCharge: 'Free up to $200/month (Then 1.75%)',
-        estimatedSavingsInr: Math.round(budgetNum * 0.036),
+        subtitle: 'Multi-Currency Account & International Card (Check Regional Availability)',
+        badge: 'Mid-Market Transfer Category',
+        issuanceFee: 'Verify current fee on wise.com',
+        markup: 'Mid-market rate + transparent conversion fee (varies by currency)',
+        atmCharge: 'Verify current regional ATM allowance & fees',
+        estimatedSavingsInr: null as number | null,
         highlights: [
-          'Hold & convert 40+ currencies (USD, EUR, GBP, AED, THB, SGD) instantly',
-          'Zero hidden exchange rate spreads — uses live Reuters/Google rate',
-          'Instant mobile freeze/unfreeze and virtual cards for safe online bookings'
+          'Hold and convert multiple currencies with upfront conversion fee breakdown',
+          'Check current Wise card eligibility and availability for your country of residence',
+          'Instant mobile card controls and virtual card options where supported'
         ],
         applyUrl: 'https://wise.com'
       },
       {
         name: 'HDFC ForexPlus',
-        subtitle: 'HDFC Multicurrency Platinum ForexPlus Chip Card',
-        badge: 'Best Traditional Bank Backup',
-        issuanceFee: 'Rs 499 + GST',
-        markup: '0% on Loaded Currency (2% Cross-Currency)',
-        atmCharge: '$2.00 per ATM Withdrawal',
-        estimatedSavingsInr: Math.round(budgetNum * 0.028),
+        subtitle: 'Multicurrency Prepaid Forex Card Series',
+        badge: 'Traditional Bank Prepaid Card',
+        issuanceFee: 'Verify current issuance & reload fee on hdfcbank.com',
+        markup: 'Rate locked at load time; verify cross-currency fee schedule',
+        atmCharge: 'Verify current per-withdrawal ATM fee on hdfcbank.com',
+        estimatedSavingsInr: null as number | null,
         highlights: [
-          'Lock in exchange rates across 22 major currencies (USD, EUR, GBP, AUD, CAD, AED)',
-          'Complimentary ₹5 Lakhs protection against skimming & counterfeit fraud',
-          'Emergency cash delivery assistance across global destinations'
+          'Pre-load major foreign currencies prior to departure to lock exchange rate',
+          'Verify current fraud protection & emergency assistance terms in bank schedule',
+          'Check cross-currency conversion fees when spending outside loaded currencies'
         ],
         applyUrl: 'https://www.hdfcbank.com/personal/pay/cards/forex-cards'
       },
       {
         name: 'BookMyForex',
-        subtitle: 'BookMyForex Yes Bank / Axis Multi-Currency Forex Card',
-        badge: 'True 0% Markup + Doorstep Delivery',
-        issuanceFee: 'Rs 0 (Free Issuance & Reload)',
-        markup: '0% Interbank Rate',
-        atmCharge: '$1.50 – $2.00 per Withdrawal',
-        estimatedSavingsInr: typicalBankMarkupInr,
+        subtitle: 'Multi-Currency Prepaid Forex Card Series',
+        badge: 'Prepaid Forex Card Marketplace',
+        issuanceFee: 'Verify current fee schedule on bookmyforex.com',
+        markup: 'Verify current load & cross-currency rate schedule',
+        atmCharge: 'Verify current ATM withdrawal charges on provider site',
+        estimatedSavingsInr: null as number | null,
         highlights: [
-          'Zero issuance fee, zero reload fee, and zero annual maintenance charges',
-          'Same-day doorstep card delivery in 25+ Indian cities before your flight',
-          'Easy online unload back to your Indian bank account after returning home'
+          'Verify current issuance, reload, and unload charges directly on provider site',
+          'Check city-wise delivery timelines before your travel date',
+          'Confirm unused balance encashment rules before loading funds'
         ],
         applyUrl: 'https://www.bookmyforex.com'
       }
@@ -102,20 +102,20 @@ export const ForexCardComparePage: React.FC<ForexCardComparePageProps> = ({
 
   const faqs = [
     {
-      q: 'Why should I carry a Zero-Markup Forex Card instead of using my normal Indian Debit or Credit Card abroad?',
-      a: 'Regular Indian bank debit and credit cards charge a 3.5% Foreign Currency Markup Fee plus 18% GST on that fee—costing you 4.13% extra on every swipe. On a ₹2,00,000 trip budget, a zero-markup card like Niyo Global or BookMyForex saves you over ₹8,260 in unnecessary bank charges.'
+      q: 'Why compare forex cards against regular bank debit or credit cards abroad?',
+      a: 'Many standard Indian bank debit and credit cards charge foreign currency markup fees (often 2% to 3.5% plus applicable GST, depending on the bank and card tier). Comparing your existing card’s official fee schedule against a low-markup or prepaid forex card helps you avoid unexpected FX charges.'
     },
     {
-      q: 'Does loading a Forex Card or spending on Niyo Global attract 20% TCS (Tax Collected at Source)?',
-      a: 'Under Reserve Bank of India (RBI) LRS rules, there is 0% TCS on total international forex spending up to ₹7,00,000 per financial year per PAN card. Even if TCS applies above ₹7 Lakhs, 100% of it can be claimed back or adjusted when filing your Income Tax Return (ITR).'
+      q: 'Does loading a Forex Card or international spending attract TCS (Tax Collected at Source)?',
+      a: 'Tax Collected at Source (TCS) rules under India’s Liberalised Remittance Scheme (LRS) are updated periodically by the Government of India / RBI. Always verify the current annual threshold, applicable TCS percentage, and ITR credit rules with your bank or tax advisor before remitting funds.'
     },
     {
       q: 'Should I carry only a Forex Card or also keep foreign currency cash?',
-      a: 'Never rely on a single payment method abroad. Follow the 70-20-10 rule: carry 70% of your trip budget on a 0%-markup Forex Card (Niyo Global / BookMyForex), 20% on a backup Credit Card for hotel security deposits and car rentals, and 10% in physical foreign currency cash for local taxis, street markets, and tips.'
+      a: 'Avoid relying on a single payment method abroad. A common practical split is keeping your primary travel funds on a low-markup forex card, carrying a backup credit card for hotel deposits/car rentals, and keeping a small amount of local cash for taxis, transit, or cash-only vendors.'
     },
     {
-      q: 'How long does it take to get a Niyo Global or BookMyForex card before my flight?',
-      a: 'BookMyForex provides same-day or 24-hour doorstep delivery in major Indian cities, while Niyo Global delivers a physical Visa Signature card in 3–5 days (and provides instant virtual card access upon digital KYC verification).'
+      q: 'How early should I apply for a forex card before my flight?',
+      a: 'Delivery and KYC timelines vary by bank and city. Apply well in advance of your travel dates and verify current physical card dispatch and activation timelines directly with the card issuer.'
     }
   ];
 
@@ -148,13 +148,13 @@ export const ForexCardComparePage: React.FC<ForexCardComparePageProps> = ({
         <div className="max-w-6xl mx-auto text-center space-y-3">
           <div className="inline-flex items-center gap-2 bg-emerald-500/20 px-4 py-1.5 rounded-full text-xs font-black text-emerald-300 border border-emerald-400/40">
             <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-            <span>FREE COMPARE • SAVE UP TO 4.13% FOREX MARKUP ABROAD</span>
+            <span>INDEPENDENT TRAVEL MONEY GUIDE • VERIFY CURRENT PROVIDER FEES</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
-            Forex Card Compare - Best Card to Carry Abroad
+            Forex Card Compare - Guide to Travel Money Cards
           </h1>
           <p className="text-sm sm:text-lg text-blue-100 max-w-3xl mx-auto leading-relaxed">
-            Compare Niyo Global, Wise, HDFC ForexPlus, and BookMyForex side by side. Check issuance fees, 0% forex markup savings, and ATM charges for USA, Europe, Dubai, and Thailand.
+            Compare international card categories including Niyo Global, Wise, HDFC ForexPlus, and BookMyForex. Always verify current issuance fees, FX markups, and ATM charges directly on each provider&apos;s official fee schedule.
           </p>
         </div>
       </div>
@@ -165,7 +165,7 @@ export const ForexCardComparePage: React.FC<ForexCardComparePageProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
             <div>
               <span className="text-xs font-black uppercase tracking-wider text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full">
-                FREE Compare
+                Illustrative Markup Calculator
               </span>
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 mt-2">
                 Select Your Destination &amp; Trip Budget
@@ -173,11 +173,11 @@ export const ForexCardComparePage: React.FC<ForexCardComparePageProps> = ({
             </div>
 
             <div className="bg-emerald-50 border border-emerald-200 px-4 py-2.5 rounded-xl text-xs font-bold text-emerald-900">
-              💰 Estimated Savings on {budgetLabel}:{' '}
+              Illustrative math: a hypothetical 3.5% + GST markup on {budgetLabel} equals{' '}
               <strong className="text-sm font-black text-emerald-700 tabular-nums">
                 Rs {Math.round(budgetNum * 0.0413).toLocaleString('en-IN')}
               </strong>{' '}
-              with 0% Markup Card
+              (actual bank fees vary)
             </div>
           </div>
 
@@ -276,11 +276,19 @@ export const ForexCardComparePage: React.FC<ForexCardComparePageProps> = ({
                     <td className="py-5 px-4 font-semibold text-slate-700 tabular-nums">
                       {c.atmCharge}
                     </td>
-                    <td className="py-5 px-4 tabular-nums">
-                      <div className="text-base font-black text-emerald-700">
-                        Save Rs {c.estimatedSavingsInr.toLocaleString('en-IN')}
-                      </div>
-                      <div className="text-[11px] text-slate-500">vs 3.5%+GST bank card</div>
+                    <td className="py-5 px-4">
+                      {c.estimatedSavingsInr !== null ? (
+                        <>
+                          <div className="text-xs font-black text-emerald-700">
+                            Up to Rs {c.estimatedSavingsInr.toLocaleString('en-IN')} (illustrative)
+                          </div>
+                          <div className="text-[11px] text-slate-500">if 0% vs hypothetical 3.5%+GST card</div>
+                        </>
+                      ) : (
+                        <div className="text-xs font-semibold text-slate-600">
+                          Verify live rate &amp; fees on provider site
+                        </div>
+                      )}
                     </td>
                     <td className="py-5 px-4 text-right">
                       <a
@@ -289,7 +297,7 @@ export const ForexCardComparePage: React.FC<ForexCardComparePageProps> = ({
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 bg-[#0B3D91] hover:bg-[#0B2A5B] text-white font-black text-xs rounded-xl shadow-xs transition-all whitespace-nowrap"
                       >
-                        <span>Apply →</span>
+                        <span>Provider Site →</span>
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     </td>
@@ -310,7 +318,7 @@ export const ForexCardComparePage: React.FC<ForexCardComparePageProps> = ({
               Cash vs Card vs Forex Card — Which is Best?
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
-              Experienced international travelers never carry 100% cash or pay 4.13% bank credit card markups. Compare all 3 methods below:
+              Compare how foreign currency cash, standard bank cards, and travel forex cards typically differ in fee structure (always verify your own bank&apos;s fee schedule):
             </p>
           </div>
 
@@ -319,15 +327,15 @@ export const ForexCardComparePage: React.FC<ForexCardComparePageProps> = ({
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-black uppercase bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">
-                  Carry 10% Only
+                  Small Cash Buffer
                 </span>
                 <Banknote className="w-5 h-5 text-amber-600" />
               </div>
               <h3 className="text-lg font-black text-slate-900">1. Foreign Cash (Notes)</h3>
               <ul className="space-y-1.5 text-xs text-slate-700">
-                <li>• <strong>Markup Cost:</strong> 1.5% to 3% currency exchange dealer spread (up to 8% at airports).</li>
-                <li>• <strong>Safety Risk:</strong> High risk of theft or loss; zero recovery if wallet is misplaced.</li>
-                <li>• <strong>Best Used For:</strong> Small street markets, local tips, buses, and places that only take cash (like Thailand night markets).</li>
+                <li>• <strong>Exchange Spread:</strong> Money changers and airport counters typically add a spread above interbank rates.</li>
+                <li>• <strong>Safety Risk:</strong> Higher risk of loss or theft compared to lockable cards.</li>
+                <li>• <strong>Best Used For:</strong> Small local vendors, transit, tips, and cash-only shops.</li>
               </ul>
             </div>
 
@@ -335,31 +343,31 @@ export const ForexCardComparePage: React.FC<ForexCardComparePageProps> = ({
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-black uppercase bg-blue-100 text-[#0B3D91] px-2.5 py-1 rounded-full">
-                  Carry 20% Backup
+                  Backup Card
                 </span>
                 <CreditCard className="w-5 h-5 text-[#0B3D91]" />
               </div>
               <h3 className="text-lg font-black text-slate-900">2. Regular Credit / Debit Card</h3>
               <ul className="space-y-1.5 text-xs text-slate-700">
-                <li>• <strong>Markup Cost:</strong> Expensive 3.5% Forex Markup + 18% GST = <strong>4.13% extra loss</strong> on every swipe.</li>
-                <li>• <strong>Safety Risk:</strong> Safe and widely accepted for hotel check-in security deposits and car rentals.</li>
+                <li>• <strong>Markup Cost:</strong> Many retail cards charge foreign transaction markups plus taxes (check your bank&apos;s schedule; some premium cards charge less).</li>
+                <li>• <strong>Safety Risk:</strong> Widely accepted for hotel check-in security deposits and car rentals.</li>
                 <li>• <strong>Best Used For:</strong> Pre-authorizing hotel deposits or emergency backup if your primary card is locked.</li>
               </ul>
             </div>
 
-            {/* 3. Zero-Markup Forex Card */}
+            {/* 3. Low-Markup / Prepaid Forex Card */}
             <div className="p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-500 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-black uppercase bg-emerald-600 text-white px-2.5 py-1 rounded-full">
-                  🏆 Winner • Carry 70%
+                  Primary Travel Card
                 </span>
                 <Wallet className="w-5 h-5 text-emerald-700" />
               </div>
-              <h3 className="text-lg font-black text-emerald-950">3. Zero-Markup Forex Card</h3>
+              <h3 className="text-lg font-black text-emerald-950">3. Low-Markup / Forex Card</h3>
               <ul className="space-y-1.5 text-xs text-emerald-950">
-                <li>• <strong>Markup Cost:</strong> <strong>0% Forex Markup</strong> (Live Visa/Mastercard or Interbank exchange rate).</li>
-                <li>• <strong>Safety Risk:</strong> Instant app lock/unlock, PIN change, and zero exposure to your main savings account.</li>
-                <li>• <strong>Best Used For:</strong> 70%–80% of all daily dining, shopping, metro tap-to-pay, and attraction tickets abroad.</li>
+                <li>• <strong>Markup Cost:</strong> Designed to reduce foreign transaction markups — verify exact network rates, load fees, and ATM charges with your issuer.</li>
+                <li>• <strong>Safety Risk:</strong> App-based card lock/unlock and separation from your main bank account.</li>
+                <li>• <strong>Best Used For:</strong> Day-to-day dining, shopping, transit, and attraction payments abroad.</li>
               </ul>
             </div>
           </div>

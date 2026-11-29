@@ -68,10 +68,18 @@ const EASY_DESTINATIONS = new Set([
   'om', 'oman'
 ]);
 
+const SCHENGEN_ISO_CODES = new Set([
+  'fr', 'de', 'it', 'es', 'ch', 'nl', 'be', 'at', 'se', 'no', 'dk', 'fi', 'pt',
+  'gr', 'pl', 'cz', 'hu', 'is', 'lu', 'mt', 'sk', 'si', 'ee', 'lv', 'lt', 'hr',
+  'bg', 'ro', 'li'
+]);
+
 export function computeRuleBasedEligibility(input: AiEligibilityInput): AiEligibilityResult {
   const fromName = input.fromCountry || 'India';
   const toName = input.toCountry || 'United States';
   const toKey = (input.toCode || toName).toLowerCase().trim();
+  const isUsDest = toKey === 'us' || toKey === 'usa' || toName.toLowerCase() === 'united states';
+  const isSchengenDest = SCHENGEN_ISO_CODES.has(toKey);
   const isStrict = STRICT_DESTINATIONS.has(toKey) || STRICT_DESTINATIONS.has(toName.toLowerCase());
   const isEasy = EASY_DESTINATIONS.has(toKey) || EASY_DESTINATIONS.has(toName.toLowerCase());
   const isPassportInvalid = (input.passportValidity || '').toLowerCase().includes('less than 6');
@@ -81,35 +89,35 @@ export function computeRuleBasedEligibility(input: AiEligibilityInput): AiEligib
       score: 15,
       verdict: 'Low Chance',
       source: 'rule-based',
-      why: `Your passport currently has less than 6 months validity. Consulates and airlines for ${toName} strictly require at least 6 months of validity beyond your planned departure date before accepting a visa application.`,
+      why: `Your passport currently has less than 6 months validity. Many destinations and airlines serving ${toName} require valid travel document validity (often 6+ months beyond planned travel, subject to destination-specific treaty exemptions) before issuing a visa or allowing boarding.`,
       whatToFix: [
-        'Renew your passport immediately via Passport Seva (Normal takes 7–15 days, Tatkal takes 1–3 days).',
+        'Renew your passport via Passport Seva (check current Normal and Tatkal processing timelines on passportindia.gov.in).',
         input.bankBalance === '< Rs 1L'
           ? 'Increase your savings bank balance to at least Rs 3L+ with steady monthly credits before applying.'
           : 'Maintain your current bank balance steadily without sudden lump-sum cash deposits.',
-        'Prepare your last 6 months bank statements and employment/student proof while waiting for your new passport.'
+        'Check the official destination mission website for financial and employment document rules while waiting for your new passport.'
       ],
       alternativeCountries: [
         {
           name: 'Thailand',
           code: 'th',
           flag: '🇹🇭',
-          chance: '99% (After Passport Renewal)',
-          reason: 'Visa-Free / Visa Exemption for Indian passport holders once passport has 6+ months validity.'
+          chance: 'Visa-Free / Streamlined Entry (After Passport Renewal)',
+          reason: 'Verify current visa-exemption stay limits and entry conditions on the official Thai MFA portal once your passport has 6+ months validity.'
         },
         {
           name: 'United Arab Emirates (Dubai)',
           code: 'ae',
           flag: '🇦🇪',
-          chance: '95% (After Passport Renewal)',
-          reason: 'Fast 3–4 day e-Visa approval with minimal financial paperwork once passport is renewed.'
+          chance: 'Online e-Visa Channel (After Passport Renewal)',
+          reason: 'Online tourist e-Visa channel available via official UAE ICP/GDRFA or authorized airline sponsors once your passport is renewed.'
         }
       ],
       documentsNeeded: [
-        'Renewed Passport with at least 6+ months validity and 2 blank visa pages',
-        'Old expired/expiring passport showing any previous visas and travel stamps',
-        'Last 6 months bank statements with official bank stamp',
-        'Passport renewal receipt and updated biometric visa photographs (35x45mm or 2x2 inch)'
+        'Renewed Passport with required validity and blank visa pages [Officially Required]',
+        'Prior passports showing any previous visas or travel history [Conditional / Supporting]',
+        'Financial & employment ties proof per destination embassy guidelines [Conditional]',
+        'Passport renewal receipt and consular-compliant photographs [Officially Required]'
       ]
     };
   }
@@ -228,25 +236,27 @@ export function computeRuleBasedEligibility(input: AiEligibilityInput): AiEligib
   }
   if (whatToFix.length < 3) {
     whatToFix.push(
-      `Include a clear day-by-day travel itinerary, verifiable flight & hotel booking, and a formal Visa Cover Letter explaining your ties to ${fromName}.`
+      isUsDest
+        ? `Be ready to clearly explain your trip purpose, funding source, and home-country ties under INA § 214(b) (U.S. State Dept advises against non-refundable bookings before visa issuance).`
+        : `Prepare a clear travel plan and verifiable supporting evidence of ties to ${fromName} matching the official ${toName} embassy checklist.`
     );
   }
 
-  // Build Best Alternative Countries (2 easier countries with high approval)
+  // Build Best Alternative Countries (2 streamlined entry channels — no fabricated approval percentages)
   const alternativeCountries: AlternativeCountrySuggestion[] = [
     {
       name: 'Thailand',
       code: 'th',
       flag: '🇹🇭',
-      chance: '99% Approval',
-      reason: '60-Day Visa-Free entry for Indian passports; zero embassy interview and minimal bank balance needed.'
+      chance: 'Visa-Free / Streamlined Entry (Verify Conditions)',
+      reason: 'Streamlined short-stay tourist entry for eligible travelers; confirm current stay duration and rules on the official Thai MFA portal.'
     },
     {
       name: 'United Arab Emirates (Dubai)',
       code: 'ae',
       flag: '🇦🇪',
-      chance: '95% Approval',
-      reason: '100% online e-Visa processed in 3–4 working days; ideal for building strong international travel history.'
+      chance: 'Online e-Visa (Verify Official Rules)',
+      reason: 'Online tourist visa process via official ICP/GDRFA portals or approved airlines; verify current processing times and fees before applying.'
     }
   ];
 
@@ -255,40 +265,68 @@ export function computeRuleBasedEligibility(input: AiEligibilityInput): AiEligib
       name: 'Malaysia',
       code: 'my',
       flag: '🇲🇾',
-      chance: '99% Approval',
-      reason: '30-Day Visa-Free entry with simple online MDAC Digital Arrival Card.'
+      chance: 'Visa-Free / Streamlined Entry (Verify Conditions)',
+      reason: 'Short-stay entry with online Malaysia Digital Arrival Card (MDAC); confirm current policy on the official Immigration Department of Malaysia portal.'
     };
   } else if (toKey === 'ae') {
     alternativeCountries[1] = {
       name: 'Singapore',
       code: 'sg',
       flag: '🇸🇬',
-      chance: '94% Approval',
-      reason: 'Fast 3–5 day e-Visa approval and highly respected stamp for future US/Schengen/UK visas.'
+      chance: 'Online e-Visa via Authorized Agent',
+      reason: 'Structured e-Visa application through ICA-authorized agents; check current processing windows and fees on ica.gov.sg.'
     };
   }
 
-  // Build tailored Documents Needed based on Job Type & Visa Type
-  const documentsNeeded: string[] = [
-    'Original Passport with 6+ months validity & at least 2 blank pages',
-    `Last 6 months personal bank statements showing steady balance (${input.bankBalance} bracket)`,
-    `Verifiable Return Flight Reservation & Hotel Booking for ${input.duration.replace('📅 ', '')}`
-  ];
+  // Build tailored Documents Needed classified into Officially Required vs Conditional vs Recommended
+  const stayLabel = input.duration.replace('📅 ', '').trim();
+  const documentsNeeded: string[] = [];
 
-  if (input.jobType === 'Salaried') {
-    documentsNeeded.push('Last 3 months Salary Slips, Employer NOC / Leave Approval Letter & 2–3 years ITR');
-  } else if (input.jobType === 'Business') {
-    documentsNeeded.push('Business Registration (GST / Udhyam / MOA), Company Bank Statement & 3 years ITR');
-  } else if (input.jobType === 'Student') {
-    documentsNeeded.push('School/College ID Card, NOC, Parent Sponsorship Affidavit & Parent 6-Month Bank Statement');
+  if (isUsDest) {
+    documentsNeeded.push(
+      'Valid Passport & DS-160 Confirmation Page with barcode [Officially Required]',
+      'Visa Fee Payment Receipt (MRV) & Official Appointment Confirmation (usvisascheduling.com / consular portal) [Officially Required]'
+    );
+  } else if (isSchengenDest) {
+    documentsNeeded.push(
+      'Valid Passport & Completed Schengen Visa Application Form + Biometric Photo [Officially Required]',
+      'Travel Medical Insurance (minimum €30,000 emergency coverage — EU Visa Code Art. 15) [Officially Required]',
+      `Accommodation Proof & Flight Reservation / Itinerary for ${stayLabel} [Officially Required / Confirm Consulate]`
+    );
   } else {
-    documentsNeeded.push('Blood-Relative Sponsorship Affidavit, Sponsor 6-Month Bank Statements, ITR & Proof of Property/Ties');
+    documentsNeeded.push(
+      'Valid Passport & Completed Official Visa Application Form [Officially Required]',
+      `Recent Bank Statements (${input.bankBalance} bracket) & Financial Means Proof [Conditional — Check embassy window]`
+    );
   }
 
-  documentsNeeded.push(
-    `Signed Visa Cover Letter explaining purpose of ${cleanVisaType} trip and strong ties to ${fromName}`,
-    'Travel Medical Insurance ($50,000 / €30,000 coverage) & 2 Biometric Visa Photos'
-  );
+  const jobPrefix = isUsDest
+    ? '[Conditional — Supporting ties if requested under INA § 214(b)]'
+    : '[Conditional / Supporting — Confirm exact months on official portal]';
+
+  if (input.jobType === 'Salaried') {
+    documentsNeeded.push(`Recent Salary Slips, Employer Leave/Employment Letter & Tax Returns (ITR) ${jobPrefix}`);
+  } else if (input.jobType === 'Business') {
+    documentsNeeded.push(`Business Registration, Business Bank Statement & Tax Returns (ITR) ${jobPrefix}`);
+  } else if (input.jobType === 'Student') {
+    documentsNeeded.push(`Institution Bona Fide Letter, Sponsor Support Proof & Sponsor Financial Records ${jobPrefix}`);
+  } else {
+    documentsNeeded.push(`Sponsor Financial Proof, Tax Returns & Home-Country Ties Evidence ${jobPrefix}`);
+  }
+
+  if (isUsDest) {
+    documentsNeeded.push(
+      `Pre-booked Flight/Hotel Reservations & Travel Medical Insurance [Recommended / Not Mandatory — U.S. State Dept advises waiting for visa grant before non-refundable purchases]`
+    );
+  } else if (!isSchengenDest) {
+    documentsNeeded.push(
+      `Flight Itinerary, Accommodation & Travel Medical Insurance for ${stayLabel} [Category / Destination-Dependent — Verify official checklist before paying]`
+    );
+  } else {
+    documentsNeeded.push(
+      `Recent Bank Statements (${input.bankBalance} bracket) & Signed Travel Cover Note [Officially Required / Confirm Consulate]`
+    );
+  }
 
   return {
     score,
@@ -382,8 +420,8 @@ Instructions:
 2. Set verdict to "High Chance" (80-100), "Medium Chance" (50-79), or "Low Chance" (0-49).
 3. Write "why" in 2-3 clear sentences in simple Pure English explaining why they got this score based on their exact financial, job, and travel history profile.
 4. Provide 3 specific actionable tips in "whatToFix" (e.g., "Increase bank balance to Rs 3L+", "Build travel history with Thailand or Dubai first").
-5. Provide 2 easier high-approval alternative countries in "alternativeCountries" (such as Thailand 99% or Dubai/UAE 95%) with 2-letter lowercase ISO code, flag emoji, approval chance label, and 1-sentence reason.
-6. Provide 5 tailored "documentsNeeded" specific to their ${body.jobType} status and ${body.visaType} visa.`;
+5. Provide 2 streamlined-entry alternative countries in "alternativeCountries" (such as Thailand or UAE) with 2-letter lowercase ISO code, flag emoji, a qualitative entry-channel label (e.g. "Visa-Free / Streamlined Entry" or "Online e-Visa" — NEVER invent or output approval percentages like "99%" or "95%"), and 1-sentence reason.
+6. Provide 5 tailored "documentsNeeded" specific to ${body.toCountry} rules, ${body.jobType} status, and ${body.visaType} visa. Tag each item as [Officially Required], [Conditional], or [Recommended / Not Mandatory]. NEVER tell U.S. B1/B2 applicants that prepaid flights, hotel bookings, or travel insurance are mandatory.`;
 
     const response = await ai.models.generateContent({
       model: process.env.GEMINI_MODEL || 'gemini-4-hydrogen',
@@ -427,7 +465,7 @@ Instructions:
             documentsNeeded: {
               type: Type.ARRAY,
               items: { type: Type.STRING },
-              description: 'Tailored mandatory document checklist for this applicant'
+              description: 'Tailored destination- and category-specific document checklist with status tags'
             }
           },
           required: ['score', 'verdict', 'why', 'whatToFix', 'alternativeCountries', 'documentsNeeded']
@@ -456,13 +494,20 @@ Instructions:
           : fallbackResult.whatToFix,
       alternativeCountries:
         Array.isArray(parsed.alternativeCountries) && parsed.alternativeCountries.length > 0
-          ? parsed.alternativeCountries.slice(0, 2).map((c: any) => ({
-              name: String(c.name || 'Thailand'),
-              code: String(c.code || 'th').toLowerCase(),
-              flag: String(c.flag || '🇹🇭'),
-              chance: String(c.chance || '99% Approval'),
-              reason: String(c.reason || 'Easy e-Visa / Visa-Free entry for building travel history.')
-            }))
+          ? parsed.alternativeCountries.slice(0, 2).map((c: any) => {
+              const rawChance = String(c.chance || '').trim();
+              const safeChance =
+                !rawChance || /\d+\s*%/.test(rawChance)
+                  ? 'Streamlined Entry Channel (Verify Official Rules)'
+                  : rawChance;
+              return {
+                name: String(c.name || 'Thailand'),
+                code: String(c.code || 'th').toLowerCase(),
+                flag: String(c.flag || '🇹🇭'),
+                chance: safeChance,
+                reason: String(c.reason || 'Verify current entry requirements and processing timelines on the official portal.')
+              };
+            })
           : fallbackResult.alternativeCountries,
       documentsNeeded:
         Array.isArray(parsed.documentsNeeded) && parsed.documentsNeeded.length > 0

@@ -7,7 +7,7 @@ export const REGIONAL_GROUPINGS: Record<string, { code: string; name: string; fl
 };
 
 export const CORRECT_COUNTS: Record<string, number> = {
-  "us":278, "gb":222, "ca":147, "de":138, "au":135, "ae":132, "in":130, "it":125, "es":122,
+  "us":91, "gb":222, "ca":147, "de":138, "au":135, "ae":132, "in":130, "it":125, "es":122,
   "fr":110, "sg":109, "jp":108, "th":106, "ch":97, "se":94, "pt":93, "nl":92, "be":91,
   "no":90, "at":89, "nz":87, "ie":86, "dk":85, "my":84, "fi":83, "cn":82, "pl":81,
   "id":80, "tr":79, "kr":74, "sa":73, "vn":72, "za":71, "br":69, "ph":67, "qa":66, "mx":65,

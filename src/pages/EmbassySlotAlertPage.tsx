@@ -90,7 +90,7 @@ export const EmbassySlotAlertPage: React.FC<EmbassySlotAlertPageProps> = ({
     };
 
     const cities = mapping[key] || [
-      `${NAME_MAP_249[toCountry] || toCountry} Main Embassy / VFS Hub`
+      `${NAME_MAP_249[toCountry] || toCountry} Designated Embassy / Consulate (Verify VAC on Official Portal)`
     ];
     setEmbassyCity(cities[0]);
   }, [fromCountry, toCountry]);
@@ -157,7 +157,7 @@ export const EmbassySlotAlertPage: React.FC<EmbassySlotAlertPageProps> = ({
   const faqs = [
     {
       q: "How soon do visa appointment slots open?",
-      a: "Consulates and VFS centers release bulk cancellation batches randomly (often early morning or late evening). Our automated system checks every 30 minutes 24/7."
+      a: "Embassies, consulates, and authorized VACs (where applicable—note the USA does not use VFS Global) release appointment slots and cancellation batches on irregular schedules. Check the official appointment portal directly for current availability."
     },
     {
       q: "Is this appointment slot booking guaranteed?",

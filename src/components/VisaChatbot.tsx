@@ -3,9 +3,9 @@ import { NAME_MAP_249, FLAG_MAP_249, getLiveVisaCount } from '../data/countryLig
 import { getCountryMeta } from '../data/countryMetaData';
 import { getEmbassyInfo } from '../data/embassyAddresses';
 import { getContinentForCountry, CONTINENT_MAP_249 } from '../data/continentMap';
-import { parseHotelPriceUSD, parseProcessingDays, parseSuccessRateNum } from '../utils/countryLiveUtils';
 import { getFlightLinkForCountry } from '../data/travelpayoutsConfig';
 import { sanitizeUrl } from '../utils/htmlSanitizer';
+import { CANONICAL_US_VERIFIED_PROGRAM_COUNT } from '../utils/usVisaQuarantine';
 
 export interface ChatbotLink {
   label: string;
@@ -111,29 +111,22 @@ export function generateChatbotReply(rawQuery: string, fullVisaDb: any = cachedF
     const n2 = NAME_MAP_249[c2] || c2.toUpperCase();
     const m1 = getCountryMeta(c1);
     const m2 = getCountryMeta(c2);
-    const v1 = getLiveVisaCount(c1);
-    const v2 = getLiveVisaCount(c2);
-    const p1 = parseProcessingDays(m1.processing);
-    const p2 = parseProcessingDays(m2.processing);
-    const s1 = parseSuccessRateNum(m1.successRate);
-    const s2 = parseSuccessRateNum(m2.successRate);
-
-    const faster = p1 <= p2 ? n1 : n2;
-    const higherSuccess = s1 >= s2 ? n1 : n2;
+    const v1 = c1 === 'us' ? `${CANONICAL_US_VERIFIED_PROGRAM_COUNT} Verified Programs` : `${getLiveVisaCount(c1)} listed categories`;
+    const v2 = c2 === 'us' ? `${CANONICAL_US_VERIFIED_PROGRAM_COUNT} Verified Programs` : `${getLiveVisaCount(c2)} listed categories`;
 
     return {
-      title: `⚖️ ${FLAG_MAP_249[c1] || ''} ${n1} vs ${FLAG_MAP_249[c2] || ''} ${n2} (2026 Comparison)`,
+      title: `⚖️ ${FLAG_MAP_249[c1] || ''} ${n1} vs ${FLAG_MAP_249[c2] || ''} ${n2} (Overview)`,
       lines: [
-        { label: 'Visa Categories', text: `${n1} (${v1}) vs ${n2} (${v2})` },
-        { label: 'Processing Time', text: `${n1} (${m1.processing}) vs ${n2} (${m2.processing})` },
-        { label: 'Success Rate', text: `${n1} (${m1.successRate}) vs ${n2} (${m2.successRate})` },
-        { label: 'Avg Hotel/Night', text: `${n1} (${m1.hotelPrice}) vs ${n2} (${m2.hotelPrice})` },
-        { label: 'Best Time', text: `${n1} (${m1.bestTime}) vs ${n2} (${m2.bestTime})` },
+        { label: 'Catalog Scope', text: `${n1} (${v1}) vs ${n2} (${v2})` },
+        { label: 'Capital & Currency', text: `${n1}: ${m1.capital} (${m1.currency}) vs ${n2}: ${m2.capital} (${m2.currency})` },
+        { label: 'Processing & Fees', text: 'Processing times and consular fees vary by visa class and post — verify directly on official government portals.' },
+        { label: 'Approval Rates', text: 'Not officially published per applicant profile; decisions are made case-by-case.' },
+        { label: 'Typical Travel Season', text: `${n1} (${m1.bestTime}) vs ${n2} (${m2.bestTime})` },
       ],
-      verdict: `🏆 Verdict: ${faster} processes faster, while ${higherSuccess} has a higher approval rate for Indian passport holders.`,
+      verdict: `Note: Always compare current official appointment wait times and statutory fees directly on the ${n1} and ${n2} government portals before applying.`,
       links: [
-        { label: `Explore ${n1} →`, href: `/in-to-${c1}`, tone: 'blue' },
-        { label: `Explore ${n2} →`, href: `/in-to-${c2}`, tone: 'blue' },
+        { label: `Explore ${n1} →`, href: c1 === 'us' ? '/immigration/us' : `/in-to-${c1}`, tone: 'blue' },
+        { label: `Explore ${n2} →`, href: c2 === 'us' ? '/immigration/us' : `/in-to-${c2}`, tone: 'blue' },
       ],
     };
   }
@@ -142,18 +135,18 @@ export function generateChatbotReply(rawQuery: string, fullVisaDb: any = cachedF
   if (q.includes('fastest') || q.includes('e-visa') || q.includes('evisa') || q.includes('visa on arrival') || q.includes('voa')) {
     if (mentioned.length === 0) {
       return {
-        title: '⚡ Top Fastest e-Visa & Visa-Free Destinations for Indians (2026)',
+        title: '⚡ Streamlined e-Visa & Visa-Free Destinations (Verify Official Rules)',
         lines: [
-          { label: '1. 🇹🇭 Thailand', text: 'Visa Exemption / 60 Days (Check current MFA conditions)' },
-          { label: '2. 🇦🇪 UAE (Dubai)', text: '3-4 Days e-Visa (Verify current ICP/GDRFA schedule)' },
-          { label: '3. 🇸🇬 Singapore', text: '3-5 Days e-Visa via authorized agent (ICA fee SGD $30)' },
-          { label: '4. 🇻🇳 Vietnam', text: '3 Business Days e-Visa ($25 Official Fee)' },
-          { label: '5. 🇲🇾 Malaysia', text: 'Visa-Free Short-Stay with MDAC Digital Arrival Card' },
-          { label: '6. 🇮🇩 Indonesia (Bali)', text: 'Official e-VOA (IDR 500,000 / ~$35 USD)' },
+          { label: '1. 🇹🇭 Thailand', text: 'Short-stay Visa Exemption / e-Visa — verify current MFA stay limits and conditions.' },
+          { label: '2. 🇦🇪 UAE (Dubai)', text: 'Online e-Visa channel via official ICP/GDRFA or authorized airlines — verify current fees & timelines.' },
+          { label: '3. 🇸🇬 Singapore', text: 'Online e-Visa via ICA-authorized agents — verify current fees & processing times on ica.gov.sg.' },
+          { label: '4. 🇻🇳 Vietnam', text: 'Official Government e-Visa portal (evisa.gov.vn) — verify current statutory fee & processing days.' },
+          { label: '5. 🇲🇾 Malaysia', text: 'Short-stay entry with Malaysia Digital Arrival Card (MDAC) — confirm current rules on imi.gov.my.' },
+          { label: '6. 🇮🇩 Indonesia (Bali)', text: 'Official e-VOA portal (evisa.imigrasi.go.id) — verify current IDR fee and stay conditions.' },
         ],
         links: [
           {
-            label: '🏨 Compare Visa-Friendly Hotels on Booking.com →',
+            label: '🏨 Search Hotels on Booking.com (Partner) →',
             href: 'https://www.booking.com/index.html?aid=8119919&label=chatbot-evisa',
             tone: 'dark',
             external: true,
@@ -166,18 +159,18 @@ export function generateChatbotReply(rawQuery: string, fullVisaDb: any = cachedF
   // 3. Schengen query
   if (q.includes('schengen')) {
     return {
-      title: '🇪🇺 Schengen Visa for Indians (2026 Rules)',
+      title: '🇪🇺 Schengen Short-Stay Visa Overview (EU Visa Code)',
       lines: [
-        { label: 'Standard Fee', text: '€90 for adults, €45 for children (6-12 yrs)' },
-        { label: 'Processing Time', text: '15 Calendar Days standard (Apply up to 6 months early)' },
-        { label: 'Cascade Multi-Entry Rule', text: 'Indian nationals who lawfully used 2 Schengen visas within the past 3 years may qualify for a 2-year (then 5-year) Multiple Entry Schengen Visa.' },
-        { label: 'Mandatory Insurance', text: 'Minimum €30,000 medical coverage across all 29 Schengen states.' },
+        { label: 'Statutory Visa Fee', text: '€90 adults, €45 children (6–12 yrs) under EU Visa Code (verify local VAC/VFS service fee & exact exchange rate at post).' },
+        { label: 'Statutory Baseline', text: '15 calendar days statutory baseline under EU Visa Code; may extend up to 45 days depending on embassy workload.' },
+        { label: 'Cascade Multi-Entry Rule', text: 'Under the EU Schengen Visa Cascade Regime for India, eligible nationals with prior lawful Schengen visa history may be considered for longer multi-entry validity.' },
+        { label: 'Mandatory Insurance', text: 'Minimum €30,000 emergency medical coverage valid across the Schengen Area.' },
       ],
       links: [
-        { label: '🇩🇪 Germany Guide', href: '/in-to-de', tone: 'blue' },
-        { label: '🇫🇷 France Guide', href: '/in-to-fr', tone: 'blue' },
+        { label: '🇩🇪 Germany Overview', href: '/in-to-de', tone: 'blue' },
+        { label: '🇫🇷 France Overview', href: '/in-to-fr', tone: 'blue' },
         {
-          label: '🏨 Schengen Refundable Hotels',
+          label: '🏨 Search Europe Hotels (Partner)',
           href: 'https://www.booking.com/searchresults.html?ss=Europe&aid=8119919&label=chatbot-schengen',
           tone: 'dark',
           external: true,
@@ -197,22 +190,47 @@ export function generateChatbotReply(rawQuery: string, fullVisaDb: any = cachedF
     const firstConsulate = embassy.inIndia?.[0];
     const contKey = getContinentForCountry(code);
     const continent = CONTINENT_MAP_249[contKey]?.label || 'Global';
-    const hotelNum = parseHotelPriceUSD(meta.hotelPrice);
     const dbItem = fullVisaDb?.['IN']?.[code.toUpperCase()]?.tourist?.[0] || fullVisaDb?.[code.toUpperCase()]?.tourist?.[0];
-    const verifiedFeeText = dbItem?.fee || 'Verify fee on official embassy portal';
+    const verifiedFeeText = dbItem?.fee || 'Not officially verified — verify fee on official embassy portal';
 
     if (q.includes('embassy') || q.includes('vfs') || q.includes('address') || q.includes('delhi') || q.includes('mumbai')) {
+      const isVerifiedMission = Boolean(firstConsulate && firstConsulate.verificationStatus !== 'UNVERIFIED');
       return {
-        title: `🏛️ ${flag} ${name} Embassy & VFS in India`,
+        title: `🏛️ ${flag} ${name} Diplomatic Missions & Visa Centers`,
         lines: [
-          { label: 'Primary Mission', text: `${firstConsulate?.city || 'New Delhi'} — ${firstConsulate?.address || 'Check official diplomatic mission directory'}` },
-          { label: 'Phone', text: firstConsulate?.phone || 'See official mission directory' },
-          { label: 'Email', text: firstConsulate?.email || 'See official mission directory' },
-          { label: 'VFS / Biometrics', text: embassy.vfs || 'VFS Global Centers in major Indian cities' },
-          { label: 'Timings', text: firstConsulate?.timings || 'Mon-Fri: 09:00 AM - 05:00 PM' },
+          {
+            label: 'Verification Status',
+            text: isVerifiedMission
+              ? `Verified official mission data (last verified ${firstConsulate?.lastVerifiedDate || embassy.lastVerifiedDate || 'check portal'})`
+              : 'Mission contact details are unverified — please verify on the official embassy website.'
+          },
+          {
+            label: 'Primary Mission',
+            text: isVerifiedMission
+              ? `${firstConsulate?.city} — ${firstConsulate?.address}`
+              : 'Please verify on the official embassy website.'
+          },
+          {
+            label: 'Phone / Email',
+            text: isVerifiedMission && (firstConsulate?.phone || firstConsulate?.email)
+              ? [firstConsulate?.phone, firstConsulate?.email].filter(Boolean).join(' • ')
+              : 'Please verify on the official embassy website.'
+          },
+          {
+            label: 'VAC / Biometrics',
+            text: embassy.vfs || 'Verify authorized visa application center on the official embassy website.'
+          },
+          {
+            label: 'Official Website',
+            text: embassy.officialWebsite || 'Verify on destination foreign ministry portal'
+          }
         ],
         links: [
-          { label: '📍 View Map & Consulates', href: `/in-to-${code}`, tone: 'blue' },
+          {
+            label: code === 'us' ? '📋 Verified U.S. Portal' : '📍 View Embassy & Route Details',
+            href: code === 'us' ? '/immigration/us' : `/in-to-${code}`,
+            tone: 'blue',
+          },
           { label: `🎤 ${name} Interview Prep`, href: `/interview-prep/${code}`, tone: 'emerald' },
         ],
       };
@@ -220,38 +238,59 @@ export function generateChatbotReply(rawQuery: string, fullVisaDb: any = cachedF
 
     if (q.includes('interview') || q.includes('question') || q.includes('reject')) {
       return {
-        title: `🎤 ${flag} ${name} Visa Interview & Approval Tips`,
+        title: `🎤 ${flag} ${name} Visa Interview Preparation`,
         lines: [
-          { label: 'Approval Benchmark', text: meta.successRate, highlight: 'emerald' },
+          { label: 'Decision Standard', text: 'Case-by-case consular adjudication (official per-profile approval rates are not published).', highlight: 'emerald' },
           { label: 'Question 1', text: `What is the primary purpose of your visit to ${name}?` },
           { label: 'Question 2', text: 'Who is sponsoring your trip and what is your annual income?' },
-          { label: 'Question 3', text: 'What ties bind you back to India after your trip?' },
-          { label: 'Pro Tip', text: `Carry 6 months stamped bank statements, 3 years ITR, NOC from employer, and verifiable hotel bookings in ${meta.capital}.` },
+          { label: 'Question 3', text: 'What ties bind you back to your home country after your trip?' },
+          {
+            label: 'Preparation Tip',
+            text:
+              code === 'us'
+                ? 'Carry passport, DS-160 confirmation, and appointment letter (required), plus employer/tax ties in case requested. Do NOT buy non-refundable flights or hotels beforehand.'
+                : `Verify exact required documents (passport, form, and whether bank statements, accommodation, or €30k Schengen medical insurance apply) on the official ${name} embassy portal.`
+          },
         ],
         links: [
-          { label: `🎤 Open 20-Question ${name} Mock Interview →`, href: `/interview-prep/${code}`, tone: 'primary' },
+          { label: `🎤 Open ${name} Practice Interview →`, href: `/interview-prep/${code}`, tone: 'primary' },
+        ],
+      };
+    }
+
+    if (code === 'us') {
+      return {
+        title: `${flag} ${name} Verified Immigration Portal (2026)`,
+        lines: [
+          { label: 'Continent & Capital', text: `${continent} • ${meta.capital}` },
+          { label: 'Verified Programs', text: `${CANONICAL_US_VERIFIED_PROGRAM_COUNT} Canonical Verified U.S. Programs`, highlight: 'blue' },
+          { label: 'Bilateral Route Status', text: 'India → United States is an unverified bilateral corridor overview; individual eligibility depends on nationality and statutory criteria.' },
+          { label: 'Official Sources', text: 'Verify current fees, visa bulletin dates, and interview wait times on travel.state.gov and uscis.gov.' },
+        ],
+        links: [
+          { label: `📋 Verified U.S. Programs (${CANONICAL_US_VERIFIED_PROGRAM_COUNT})`, href: '/immigration/us', tone: 'primary' },
+          { label: `🎤 ${name} Interview Prep`, href: `/interview-prep/${code}`, tone: 'emerald' },
         ],
       };
     }
 
     const flightInfo = getFlightLinkForCountry(code);
     return {
-      title: `${flag} ${name} Visa Guide for Indians (2026)`,
+      title: `${flag} ${name} Visa Overview (Verify Official Portal)`,
       lines: [
         { label: 'Continent & Capital', text: `${continent} • ${meta.capital}` },
-        { label: 'Visa Categories', text: `${visaCount} Official Visas` },
-        { label: 'Processing Time', text: meta.processing, highlight: 'blue' },
-        { label: 'Tourist Visa Fee', text: verifiedFeeText },
-        { label: 'Indian Approval Benchmark', text: meta.successRate, highlight: 'emerald' },
-        { label: 'Currency & Best Season', text: `${meta.currency} (${meta.currencySymbol}) • ${meta.bestTime}` },
-        { label: `Flight (${flightInfo.route})`, text: `From ${flightInfo.priceINR}` },
-        { label: `Avg Hotel in ${meta.capital}`, text: `$${hotelNum}/night` },
+        { label: 'Catalog Entries', text: `${visaCount} listed categories (unverified overview — confirm on official portal)` },
+        { label: 'Processing Time', text: 'Not officially verified — check current wait times on official portal', highlight: 'blue' },
+        { label: 'Visa Fee Reference', text: verifiedFeeText },
+        { label: 'Currency & Season', text: `${meta.currency} (${meta.currencySymbol}) • ${meta.bestTime}` },
+        { label: `Flights (${flightInfo.route})`, text: 'Check current fares on partner site' },
+        { label: `Hotels in ${meta.capital}`, text: 'Check current rates on partner site' },
       ],
       links: [
-        { label: `📋 Full ${name} Checklist`, href: `/in-to-${code}`, tone: 'primary' },
-        { label: `✈ Flights (${flightInfo.priceINR})`, href: flightInfo.aviasalesLink, tone: 'emerald', external: true },
+        { label: `📋 View ${name} Overview`, href: `/in-to-${code}`, tone: 'primary' },
+        { label: '✈ Search Flights (Partner)', href: flightInfo.aviasalesLink, tone: 'emerald', external: true },
         {
-          label: `🏨 Hotels ($${hotelNum})`,
+          label: '🏨 Search Hotels (Partner)',
           href: `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(name)}&aid=8119919&label=chatbot-${code}`,
           tone: 'dark',
           external: true,
@@ -263,10 +302,10 @@ export function generateChatbotReply(rawQuery: string, fullVisaDb: any = cachedF
   // 5. Embassy in Delhi fallback
   if (q.includes('embassy') || q.includes('delhi') || q.includes('vfs')) {
     return {
-      title: '🏛️ Embassies & VFS Global Centers in India',
+      title: '🏛️ Embassies, Consulates & Authorized Visa Centers',
       lines: [
-        { text: 'Most foreign embassies are located in Chanakyapuri, New Delhi, with Consulates General in Mumbai, Bengaluru, Chennai, Kolkata, and Hyderabad.' },
-        { text: 'Type any country name + "embassy" (e.g. "USA embassy", "Germany embassy", "Japan embassy") to view mission details.' },
+        { text: 'Authorized visa submission channels vary by destination: some use direct embassy/OFC scheduling (for example, U.S. visas use usvisascheduling.com, NOT VFS Global), while others contract VFS Global, BLS International (e.g. Spain in India), or TLScontact.' },
+        { text: 'Type any country name + "embassy" (e.g. "USA embassy", "Germany embassy", "Japan embassy") to view official verification details.' },
       ],
     };
   }

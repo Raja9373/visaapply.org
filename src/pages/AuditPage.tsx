@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { BASE_COUNTRY_VISAS, FULL_VISA_DB, COUNTRY_INFO, COUNTRY_VISA_COUNTS, VisaItem, CountryVisas } from '../data/fullVisaDatabase';
+import { USA_201_SYNTHETIC_QUARANTINE } from '../data/usa201Visas';
+import { CANONICAL_US_VERIFIED_PROGRAM_COUNT, isSyntheticUsVisaRecord } from '../utils/usVisaQuarantine';
 
 import { ImmigrationVerificationDashboard } from '../components/ImmigrationVerificationDashboard';
 
@@ -30,16 +32,26 @@ export function AuditPage({ navigate }: { navigate?: (path: string) => void }) {
     url: string;
   }[] = [];
 
+  const isLiveAuditRecord = (v: VisaItem) =>
+    Boolean(v && v.record_type !== 'SYNTHETIC_QUARANTINED' && !isSyntheticUsVisaRecord(v));
+
   Object.keys(COUNTRY_INFO).forEach(code => {
     const cData: CountryVisas = BASE_COUNTRY_VISAS[code] || FULL_VISA_DB[code];
     if (!cData) return;
 
-    const tourist = cData.tourist?.length || 0;
-    const work = cData.work?.length || 0;
-    const student = cData.student?.length || 0;
-    const family = cData.family?.length || 0;
-    const business = cData.business?.length || 0;
-    const pr = cData.pr?.length || 0;
+    const liveTourist = (cData.tourist || []).filter(isLiveAuditRecord);
+    const liveWork = (cData.work || []).filter(isLiveAuditRecord);
+    const liveStudent = (cData.student || []).filter(isLiveAuditRecord);
+    const liveFamily = (cData.family || []).filter(isLiveAuditRecord);
+    const liveBusiness = (cData.business || []).filter(isLiveAuditRecord);
+    const livePr = (cData.pr || []).filter(isLiveAuditRecord);
+
+    const tourist = liveTourist.length;
+    const work = liveWork.length;
+    const student = liveStudent.length;
+    const family = liveFamily.length;
+    const business = liveBusiness.length;
+    const pr = livePr.length;
     const cTotal = tourist + work + student + family + business + pr;
     totalCount += cTotal;
 
@@ -62,9 +74,16 @@ export function AuditPage({ navigate }: { navigate?: (path: string) => void }) {
       target
     });
 
-    const categories: (keyof CountryVisas)[] = ['tourist', 'work', 'student', 'family', 'business', 'pr'];
-    categories.forEach(cat => {
-      (cData[cat] || []).forEach(v => {
+    const catEntries: Array<[keyof CountryVisas, VisaItem[]]> = [
+      ['tourist', liveTourist],
+      ['work', liveWork],
+      ['student', liveStudent],
+      ['family', liveFamily],
+      ['business', liveBusiness],
+      ['pr', livePr]
+    ];
+    catEntries.forEach(([cat, items]) => {
+      items.forEach(v => {
         const prefixRegex = new RegExp(`^[a-z]{2,3}-to-${code.toLowerCase()}-${cat}-`, 'i');
         const shortId = v.id.replace(prefixRegex, '');
         const cleanUrl = /^in-to-/i.test(v.id) ? `/${v.id}` : `/in-to-${code.toLowerCase()}-${cat}-${shortId}`;
@@ -80,6 +99,9 @@ export function AuditPage({ navigate }: { navigate?: (path: string) => void }) {
       });
     });
   });
+
+  const usLegacyNonSyntheticCount = countryWise.find((c) => c.code === 'US')?.total || 0;
+  const usQuarantinedSyntheticCount = USA_201_SYNTHETIC_QUARANTINE.length;
 
   const targetTotal = countryWise.reduce((sum, c) => sum + c.target, 0);
 
@@ -113,7 +135,7 @@ export function AuditPage({ navigate }: { navigate?: (path: string) => void }) {
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-2">
           VisaApply.org - Live Audit Report
         </h1>
-        <p className="text-gray-600 text-sm">Real-time count of {totalCount}+ visa & immigration programme records live on site (including USA 201, Canada 130 Visas (150 Total Records), UK 222, Australia 135, UAE 135, Germany 138, Singapore 109, Thailand 113 & Japan 128)</p>
+        <p className="text-gray-600 text-sm">Real-time count of {totalCount}+ non-synthetic visa &amp; legacy reference records (United States: {CANONICAL_US_VERIFIED_PROGRAM_COUNT} Canonical Verified Programs, {usLegacyNonSyntheticCount} Non-Synthetic Legacy INA Subclass References, {usQuarantinedSyntheticCount} Synthetic US-GEN-* Records Quarantined; Canada 130, UK 222, Australia 135, UAE 135, Germany 138, Singapore 109, Thailand 113 &amp; Japan 128)</p>
       </div>
 
       {/* Phase 2 Global Immigration Data Verification Dashboard */}
@@ -122,9 +144,9 @@ export function AuditPage({ navigate }: { navigate?: (path: string) => void }) {
       {/* Hero Banner */}
       <div className="bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-6 sm:p-8 shadow-sm">
         <div className="text-5xl sm:text-6xl font-black text-emerald-700 tracking-tight">{totalCount}+</div>
-        <div className="text-xl sm:text-2xl font-bold text-emerald-900 mt-1">Total Visa & Programme Records LIVE</div>
+        <div className="text-xl sm:text-2xl font-bold text-emerald-900 mt-1">Total Non-Synthetic Legacy &amp; Reference Records (Synthetic U.S. Quarantined)</div>
         <div className="text-xs sm:text-sm font-semibold text-emerald-800 mt-2 bg-emerald-100/80 px-3 py-1 rounded-md inline-block">
-          Target: {targetTotal}+ (USA 201, Canada 130, UK 222, Australia 135, UAE 135, Germany 138, Singapore 109, Thailand 113, Japan 128) | Status: {totalCount >= targetTotal ? "✅ COMPLETE - All Visas Live" : `Status: Live ${totalCount} records`}
+          Target: {targetTotal}+ (US: {CANONICAL_US_VERIFIED_PROGRAM_COUNT} Verified Canonical + {usLegacyNonSyntheticCount} Non-Synthetic Legacy / {usQuarantinedSyntheticCount} Synthetic Quarantined; Canada 130, UK 222, Australia 135, UAE 135, Germany 138, Singapore 109, Thailand 113, Japan 128) | Status: {totalCount >= targetTotal ? "✅ COMPLETE - Synthetic Records Quarantined" : `Status: Live ${totalCount} records`}
         </div>
       </div>
 
@@ -157,7 +179,7 @@ export function AuditPage({ navigate }: { navigate?: (path: string) => void }) {
                       <span className="font-mono text-blue-900 bg-blue-50 px-1.5 py-0.5 rounded text-xs">{c.code}</span>
                       <span className="truncate max-w-[120px] sm:max-w-none text-slate-800">{c.name}</span>
                       {c.code === 'US' && (
-                        <span className="bg-blue-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded">201 Visas</span>
+                        <span className="bg-blue-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded">{CANONICAL_US_VERIFIED_PROGRAM_COUNT} Verified Canonical • {c.total} Legacy INA Refs ({usQuarantinedSyntheticCount} Quarantined)</span>
                       )}
                       {c.code === 'AU' && (
                         <span className="bg-emerald-100 text-emerald-800 text-[10px] font-black px-1.5 py-0.5 rounded">135 Visas</span>
@@ -527,34 +549,39 @@ export function AuditPage({ navigate }: { navigate?: (path: string) => void }) {
             </div>
           </div>
 
-          {/* USA Visa & Programme Breakdown (164 Official Visas + 37 Programmes = 201 Total) */}
+          {/* USA Provenance & Synthetic Quarantine Breakdown */}
           <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-3">
-            <h3 className="font-bold text-slate-900 text-base">🇺🇸 USA Complete Breakdown (164 Official Visas + 37 Programmes = 201)</h3>
+            <h3 className="font-bold text-slate-900 text-base">🇺🇸 USA Data Integrity &amp; Quarantine Breakdown</h3>
             <div className="text-xs space-y-2 text-slate-700 font-medium">
+              <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-lg space-y-1">
+                <div className="flex justify-between items-center font-bold text-emerald-950">
+                  <span>✅ 1. Canonical Verified U.S. Programs (data/programs/us.json):</span>
+                  <span className="bg-emerald-700 text-white px-2 py-0.5 rounded">{CANONICAL_US_VERIFIED_PROGRAM_COUNT} Verified Programs</span>
+                </div>
+                <div className="text-[11px] text-emerald-900">
+                  Backed by official .gov statutory sources (B-1/B-2, H-1B, EB-1A, EB-2 NIW, EB-5, Immediate Relative Family, N-400 Naturalization). Published on <code>/immigration/us</code>.
+                </div>
+              </div>
               <div className="p-2.5 bg-blue-50 border border-blue-200 rounded-lg space-y-1">
                 <div className="flex justify-between items-center font-bold text-blue-950">
-                  <span>🛂 1. Official USA Visa Classifications:</span>
-                  <span className="bg-blue-700 text-white px-2 py-0.5 rounded">164 Official Visas</span>
+                  <span>📘 2. Non-Synthetic Legacy INA Subclass References (Unverified):</span>
+                  <span className="bg-blue-700 text-white px-2 py-0.5 rounded">{usLegacyNonSyntheticCount} Legacy Records</span>
                 </div>
                 <div className="text-[11px] text-blue-900">
-                  • Tourist: <strong>12</strong> | Work: <strong>49</strong> (incl. H-1C legacy) | Student: <strong>11</strong> | Family: <strong>35</strong> | Business: <strong>18</strong> | PR/Special: <strong>39</strong> (21 + DV-1/2/3 + SE/SF/SG/SH + SD/SR-6/7/8)
+                  Historical INA subclass references subject to statutory nationality filtering (e.g., TN, E-3, H-1B1, ESTA/VWP, E-1/E-2, NATO exclusions). Never counted as verified bilateral programs.
                 </div>
               </div>
-              <div className="p-2.5 bg-purple-50 border border-purple-200 rounded-lg space-y-1">
-                <div className="flex justify-between items-center font-bold text-purple-950">
-                  <span>📋 2. Non-Visa USA Programmes & Pathways:</span>
-                  <span className="bg-purple-700 text-white px-2 py-0.5 rounded">37 Programmes</span>
+              <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-lg space-y-1">
+                <div className="flex justify-between items-center font-bold text-amber-950">
+                  <span>🛡️ 3. Quarantined Synthetic US-GEN-* Template Records:</span>
+                  <span className="bg-amber-700 text-white px-2 py-0.5 rounded">{usQuarantinedSyntheticCount} Quarantined (Excluded)</span>
                 </div>
-                <div className="text-[11px] text-purple-900">
-                  • EB-5 Set-Asides (<strong>3</strong>: Rural/HUA/Infra) + USCIS Forms (<strong>4</strong>: I-526E/I-526/I-956/I-956F) + Regional Equiv (<strong>7</strong>: EB-5 RC, H-2A Rural, H-2B Area, TEA Rural/HUA/Infra/General) + Humanitarian/Refugee/Asylum/Parole (<strong>19</strong>) + Travel Auth (<strong>4</strong>: ESTA, VWP, G-CNMI VWP, COFA)
+                <div className="text-[11px] text-amber-900">
+                  Archived in <code>USA_201_SYNTHETIC_QUARANTINE</code> for audit traceability only. Strictly excluded from public displays, route counts, search, and APIs.
                 </div>
-              </div>
-              <div className="p-2 bg-emerald-50 border border-emerald-200 rounded-lg flex justify-between items-center">
-                <span>🇺🇸 Total United States Entries:</span>
-                <span className="font-bold text-emerald-900">201 Total (164 Visas + 37 Programmes)</span>
               </div>
               <div className="p-2 bg-slate-50 border border-slate-200 rounded-lg text-[11px] text-slate-700 leading-relaxed">
-                <strong>Clarification:</strong> USA mein Australia jaisa Regional Migration, Designated Regional Areas/Postcodes ya DAMA visa system nahi hai. USA ke closest concepts EB-5 TEA (Rural/HUA/Infra), H-2A/H-2B labour certification areas, aur Regional Center Programme hain (ye alag visa subclasses nahi hain).
+                <strong>Eligibility Safeguard:</strong> Program existence under U.S. law is strictly separated from nationality-specific statutory eligibility and individual applicant eligibility.
               </div>
             </div>
           </div>

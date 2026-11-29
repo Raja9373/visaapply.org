@@ -1,5 +1,6 @@
 import { NAME_MAP_249, FLAG_MAP_249, getLiveVisaCount } from './countryLightRegistry';
 import { getCountryMeta } from './countryMetaData';
+import { isCanonicalVerifiedBilateralRoute } from './canonicalSsrCatalog';
 
 export type BilateralEligibilityStatus =
   | 'VERIFIED'
@@ -78,7 +79,7 @@ export const CURATED_BILATERAL_VISAS: Record<string, any[]> = {
       docs: [
         'Valid Passport (6+ Months) & Valid UAE Emirates ID / UAE Residence Visa',
         'DS-160 Confirmation Page & US Visa Appointment Confirmation (ais.usvisa-info.com/en-ae)',
-        'Last 6 Months UAE Bank Statements (ADCB, Emirates NBD, FAB) showing 35,000+ AED balance',
+        'Supporting UAE Bank Statements & Employment/Income Proof (Conditional — bring if requested under INA § 214(b); no fixed statutory AED minimum)',
         'UAE Employer Salary Certificate / NOC or UAE Trade License',
       ],
       popular: true,
@@ -140,7 +141,7 @@ export const CURATED_BILATERAL_VISAS: Record<string, any[]> = {
       docs: [
         'US Passport valid for at least 6 months with 2 blank pages',
         'Digital 2x2 inch White Background Photograph',
-        'Return or Onward Flight Ticket & Hotel Booking in India',
+        'Return/onward ticket & Indian stay address details (verify entry checklist on indianvisaonline.gov.in)',
       ],
       popular: true,
       highlight: true,
@@ -198,8 +199,8 @@ export const CURATED_BILATERAL_VISAS: Record<string, any[]> = {
       purpose: `Instant visa-free entry on arrival at Dubai, Abu Dhabi, and Sharjah airports for United States citizens.`,
       docs: [
         'US Passport valid for at least 6 months from arrival date',
-        'Confirmed Return or Onward Airline Ticket',
-        'Hotel Reservation in Dubai / Abu Dhabi',
+        'Return or Onward Travel Proof (verify airline & ICP UAE rules)',
+        'UAE Stay Address / Accommodation Details (verify current entry rules on icp.gov.ae)',
       ],
       popular: true,
       highlight: true,
@@ -401,6 +402,10 @@ export function getVisaCount(selectedOrigin: string, destinationCode: string): n
   const from = normalizeCountryCode(selectedOrigin);
   const to = normalizeCountryCode(destinationCode);
   if (!from || !to || from === to) return 0;
+  // Unverified bilateral U.S. corridors (including in-to-us) must never display synthetic or unverified legacy counts.
+  if (to === 'us' && !isCanonicalVerifiedBilateralRoute(from, to)) {
+    return 0;
+  }
   if (from === 'in') {
     if (!NAME_MAP_249[to] && to !== 'sc') return 0;
     return getLiveVisaCount(to);
@@ -417,18 +422,13 @@ export function calculateVisaCount(fromRaw: string, toRaw: string): number {
 export function getBilateralProcessingTime(fromRaw: string, toRaw: string): string {
   const from = normalizeCountryCode(fromRaw);
   const to = normalizeCountryCode(toRaw);
-  if (from === 'in' && (NAME_MAP_249[to] || to === 'sc')) {
-    return getCountryMeta(to).processing;
+  if (!isCanonicalVerifiedBilateralRoute(from, to)) {
+    return 'Awaiting official bilateral verification';
   }
-  const evaluation = evaluateVisaFreeEligibility(from, to);
   if (from === 'ae' && to === 'us') return '5-12 Days (US Embassy Abu Dhabi / Dubai)';
   if (from === 'us' && to === 'in') return '24-72 Hours e-Visa Online';
   if (from === 'us' && to === 'ae') return 'Instant Visa on Arrival (Short-Stay)';
-  if (evaluation.eligibilityStatus === 'VERIFIED' || evaluation.eligibilityStatus === 'PARTIAL_TREATY_SCOPE') {
-    if (evaluation.visaFree) return 'Visa-Free / Treaty Entry (Verify Passport Rules)';
-    if (evaluation.eVisaEligible) return '2-5 Days Official e-Visa';
-  }
-  return 'Awaiting Bilateral Verification — Check Official Embassy';
+  return 'Awaiting official bilateral verification';
 }
 
 export function getBestRouteSummary(fromRaw: string, toRaw: string): string {
@@ -453,7 +453,7 @@ export function getAnyToAnyRouteInfo(fromRaw: string, toRaw: string): AnyToAnyRo
 
   const evaluation = evaluateVisaFreeEligibility(from, to);
   const totalVisas = calculateVisaCount(from, to);
-  const countsVerified = from === 'in' || Boolean(CURATED_BILATERAL_VISAS[`${from}-to-${to}`]);
+  const countsVerified = isCanonicalVerifiedBilateralRoute(from, to);
   const visaFreeVerified = evaluation.eligibilityStatus === 'VERIFIED' || evaluation.eligibilityStatus === 'PARTIAL_TREATY_SCOPE';
 
   const entry: AnyToAnyRouteEntry = {

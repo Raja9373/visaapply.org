@@ -1,11 +1,28 @@
 import { getCountryMeta } from '../data/countryMetaData';
 import { getEmbassyInfo } from '../data/embassyAddresses';
 
-const weatherCache = new Map<string, { temp: string; emoji: string; desc: string }>();
-const currencyCache = new Map<string, string>();
-let allRatesCache: Record<string, number> | null = null;
-let allRatesFetchPromise: Promise<Record<string, number> | null> | null = null;
+const weatherCache = new Map<string, { temp: string; emoji: string; desc: string; isLive: boolean }>();
+const currencyPairCache = new Map<string, { rate: number; timestamp: string }>();
+const ratesByBaseCache = new Map<string, { rates: Record<string, number>; timestamp: string }>();
+const ratesFetchPromises = new Map<string, Promise<Record<string, number> | null>>();
 const liveTimeCache = new Map<string, { minuteBucket: number; result: { time: string; diffFromIST: string } }>();
+
+export const STATIC_FX_REFERENCE_DATE = '2026-01-15';
+
+// Indicative offline reference table relative to 1 USD (never presented as live market rates)
+const OFFLINE_USD_REFERENCE_RATES: Record<string, number> = {
+  USD: 1.0,
+  EUR: 0.92,
+  GBP: 0.79,
+  CAD: 1.35,
+  AUD: 1.52,
+  INR: 83.2,
+  AED: 3.67,
+  SGD: 1.34,
+  JPY: 148.0,
+  CHF: 0.88,
+  NZD: 1.64,
+};
 
 export function getLiveLocalTime(timeZone: string): { time: string; diffFromIST: string } {
   const tzKey = timeZone || 'UTC';
@@ -39,11 +56,14 @@ export function getLiveLocalTime(timeZone: string): { time: string; diffFromIST:
     liveTimeCache.set(tzKey, { minuteBucket, result });
     return result;
   } catch (e) {
-    return { time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), diffFromIST: "IST" };
+    return { time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), diffFromIST: "Local" };
   }
 }
 
-export async function getLiveWeather(lat: number, lon: number): Promise<{ temp: string; emoji: string; desc: string }> {
+export async function getLiveWeather(
+  lat: number,
+  lon: number
+): Promise<{ temp: string; emoji: string; desc: string; isLive: boolean }> {
   const key = `${lat.toFixed(2)},${lon.toFixed(2)}`;
   if (weatherCache.has(key)) {
     return weatherCache.get(key)!;
@@ -53,22 +73,27 @@ export async function getLiveWeather(lat: number, lon: number): Promise<{ temp: 
     const timeoutId = setTimeout(() => controller.abort(), 5000);
     const res = await fetch(`https://wttr.in/${lat},${lon}?format=j1`, { signal: controller.signal });
     clearTimeout(timeoutId);
+    if (!res.ok) {
+      throw new Error(`Weather API HTTP ${res.status}`);
+    }
     const data = await res.json();
-    const temp = data.current_condition[0].temp_C;
-    const desc = data.current_condition[0].weatherDesc[0].value;
+    const temp = data?.current_condition?.[0]?.temp_C;
+    const desc = data?.current_condition?.[0]?.weatherDesc?.[0]?.value;
+    if (temp === undefined || !desc) {
+      throw new Error('Incomplete weather payload');
+    }
     let emoji = "☀️";
-    const lowerDesc = desc.toLowerCase();
+    const lowerDesc = String(desc).toLowerCase();
     if (lowerDesc.includes("cloud") || lowerDesc.includes("overcast")) emoji = "☁️";
     if (lowerDesc.includes("rain") || lowerDesc.includes("drizzle") || lowerDesc.includes("shower")) emoji = "🌧️";
     if (lowerDesc.includes("snow") || lowerDesc.includes("ice") || lowerDesc.includes("blizzard")) emoji = "❄️";
     if (lowerDesc.includes("clear") || lowerDesc.includes("sunny")) emoji = "☀️";
-    const result = { temp: `${temp}°C`, emoji, desc };
+    const result = { temp: `${temp}°C`, emoji, desc: String(desc), isLive: true };
     weatherCache.set(key, result);
     return result;
   } catch (e) {
-    const absLat = Math.abs(lat);
-    const fallbackTemp = absLat > 55 ? "8°C" : absLat > 35 ? "18°C" : "26°C";
-    return { temp: fallbackTemp, emoji: "☀️", desc: "Clear" };
+    // Never fabricate a synthetic temperature when live weather fetch fails
+    return { temp: 'Unavailable', emoji: '🌡️', desc: 'Weather feed unavailable', isLive: false };
   }
 }
 
@@ -77,113 +102,157 @@ export type CurrencyRateStatus = 'LIVE_RATE' | 'CACHED_RATE' | 'FALLBACK_STATIC_
 export interface CurrencyRateDetails {
   sourceCurrency: string;
   targetCurrency: string;
-  rate: number;
+  rate: number | null;
   timestamp: string | null;
+  referenceDate: string | null;
   status: CurrencyRateStatus;
+  isLive: boolean;
   isEstimate: boolean;
+  source: string;
   disclaimer: string;
 }
 
-const currencyTimestampMap = new Map<string, string>();
+export function clearCurrencyRateCacheForTests(): void {
+  currencyPairCache.clear();
+  ratesByBaseCache.clear();
+  ratesFetchPromises.clear();
+}
 
 export async function getCurrencyRateDetails(toCurrency: string, fromCurrency = 'USD'): Promise<CurrencyRateDetails> {
-  const targetCurrency = (toCurrency || 'USD').toUpperCase();
-  const sourceCurrency = (fromCurrency || 'USD').toUpperCase();
+  const targetCurrency = (toCurrency || 'USD').trim().toUpperCase();
+  const sourceCurrency = (fromCurrency || 'USD').trim().toUpperCase();
+  const pairKey = `${sourceCurrency}->${targetCurrency}`;
 
   if (targetCurrency === sourceCurrency) {
+    const nowIso = new Date().toISOString();
     return {
       sourceCurrency,
       targetCurrency,
       rate: 1.0,
-      timestamp: new Date().toISOString(),
+      timestamp: nowIso,
+      referenceDate: nowIso.split('T')[0],
       status: 'LIVE_RATE',
+      isLive: true,
       isEstimate: false,
-      disclaimer: `Official base currency rate (${sourceCurrency} to ${targetCurrency}).`
+      source: 'Identity currency parity (1:1)',
+      disclaimer: `Base currency displayed without conversion (${sourceCurrency}). Official consular fees are billed in sovereign currency.`
     };
   }
 
-  const isCachedInMemory = currencyCache.has(targetCurrency);
+  const cachedPair = currencyPairCache.get(pairKey);
+  if (cachedPair) {
+    return {
+      sourceCurrency,
+      targetCurrency,
+      rate: cachedPair.rate,
+      timestamp: cachedPair.timestamp,
+      referenceDate: cachedPair.timestamp.split('T')[0],
+      status: 'CACHED_RATE',
+      isLive: false,
+      isEstimate: true,
+      source: 'ExchangeRate-API (Session Cached Market Rate)',
+      disclaimer: `Indicative conversion from session-cached market rate (${cachedPair.timestamp}). Official consular fees are billed in ${sourceCurrency} and final bank/card rates vary.`
+    };
+  }
 
   try {
-    if (!allRatesCache) {
-      if (!allRatesFetchPromise) {
-        allRatesFetchPromise = (async () => {
+    let baseEntry = ratesByBaseCache.get(sourceCurrency);
+    if (!baseEntry) {
+      let inflight = ratesFetchPromises.get(sourceCurrency);
+      if (!inflight) {
+        inflight = (async () => {
           const controller = new AbortController();
           const timeoutId = setTimeout(() => controller.abort(), 5000);
-          const res = await fetch(`https://api.exchangerate-api.com/v4/latest/${sourceCurrency}`, { signal: controller.signal });
-          clearTimeout(timeoutId);
-          const data = await res.json();
-          allRatesCache = data?.rates || null;
-          if (allRatesCache) {
-            currencyTimestampMap.set(sourceCurrency, new Date().toISOString());
+          try {
+            const res = await fetch(`https://api.exchangerate-api.com/v4/latest/${encodeURIComponent(sourceCurrency)}`, {
+              signal: controller.signal
+            });
+            clearTimeout(timeoutId);
+            if (!res.ok) return null;
+            const data = await res.json();
+            const rates = data?.rates && typeof data.rates === 'object' ? (data.rates as Record<string, number>) : null;
+            if (rates) {
+              ratesByBaseCache.set(sourceCurrency, { rates, timestamp: new Date().toISOString() });
+            }
+            return rates;
+          } catch {
+            clearTimeout(timeoutId);
+            return null;
+          } finally {
+            ratesFetchPromises.delete(sourceCurrency);
           }
-          return allRatesCache;
         })();
+        ratesFetchPromises.set(sourceCurrency, inflight);
       }
-      await allRatesFetchPromise;
+      await inflight;
+      baseEntry = ratesByBaseCache.get(sourceCurrency);
     }
 
-    const rate = allRatesCache?.[targetCurrency];
-    if (rate) {
-      const timestamp = currencyTimestampMap.get(sourceCurrency) || new Date().toISOString();
-      const status: CurrencyRateStatus = isCachedInMemory ? 'CACHED_RATE' : 'LIVE_RATE';
-      const formatted = `1 ${sourceCurrency} = ${rate.toFixed(4)} ${targetCurrency}`;
-      currencyCache.set(targetCurrency, formatted);
-
+    const rate = baseEntry?.rates?.[targetCurrency];
+    if (typeof rate === 'number' && Number.isFinite(rate) && rate > 0) {
+      const timestamp = baseEntry!.timestamp;
+      currencyPairCache.set(pairKey, { rate, timestamp });
       return {
         sourceCurrency,
         targetCurrency,
         rate,
         timestamp,
-        status,
-        isEstimate: false,
-        disclaimer: `Indicative conversion based on market rate (${status === 'LIVE_RATE' ? 'Live API' : 'Cached'}). Official consular fees are billed in source currency.`
+        referenceDate: timestamp.split('T')[0],
+        status: 'LIVE_RATE',
+        isLive: true,
+        isEstimate: true,
+        source: 'ExchangeRate-API (Indicative Market Rate)',
+        disclaimer: `Indicative conversion based on third-party market rate fetched ${timestamp}. Official consular fees are billed in ${sourceCurrency} and exchange spreads may apply.`
       };
     }
-  } catch (e) {
-    // Fallback handling
+  } catch {
+    // Fall through to honest offline static reference or UNAVAILABLE
   }
 
-  const fallbackRates: Record<string, number> = {
-    USD: 1.0,
-    EUR: 0.92,
-    GBP: 0.79,
-    CAD: 1.35,
-    AUD: 1.52,
-    INR: 83.2,
-    AED: 3.67
-  };
-
-  const fallbackRate = fallbackRates[targetCurrency];
-  if (fallbackRate) {
+  const fromRef = OFFLINE_USD_REFERENCE_RATES[sourceCurrency];
+  const toRef = OFFLINE_USD_REFERENCE_RATES[targetCurrency];
+  if (fromRef && toRef) {
+    const crossRate = toRef / fromRef;
     return {
       sourceCurrency,
       targetCurrency,
-      rate: fallbackRate,
+      rate: Number(crossRate.toFixed(6)),
       timestamp: null,
+      referenceDate: STATIC_FX_REFERENCE_DATE,
       status: 'FALLBACK_STATIC_RATE',
+      isLive: false,
       isEstimate: true,
-      disclaimer: `External exchange rate service unavailable. Using offline fallback static reference rate. Indicative only.`
+      source: `Offline Static Reference Table (as of ${STATIC_FX_REFERENCE_DATE}, NOT live)`,
+      disclaimer: `Live exchange rate service unavailable. Displaying offline indicative reference rate (ref ${STATIC_FX_REFERENCE_DATE}, NOT a live rate). Verify official payment amounts in ${sourceCurrency}.`
     };
   }
 
   return {
     sourceCurrency,
     targetCurrency,
-    rate: 1.0,
+    rate: null,
     timestamp: null,
+    referenceDate: null,
     status: 'UNAVAILABLE',
+    isLive: false,
     isEstimate: true,
-    disclaimer: `Conversion unavailable for ${targetCurrency}. Displaying original currency.`
+    source: 'Unavailable',
+    disclaimer: `Exchange rate conversion unavailable for ${sourceCurrency} → ${targetCurrency}. Displaying original source currency only.`
   };
 }
 
-export async function getCurrencyRate(toCurrency: string): Promise<string> {
-  const details = await getCurrencyRateDetails(toCurrency, 'USD');
-  if (details.status === 'UNAVAILABLE') {
-    return `CONVERSION UNAVAILABLE`;
+export async function getCurrencyRate(toCurrency: string, fromCurrency = 'USD'): Promise<string> {
+  const details = await getCurrencyRateDetails(toCurrency, fromCurrency);
+  if (details.status === 'UNAVAILABLE' || details.rate === null) {
+    return `Exchange rate unavailable (${details.sourceCurrency}→${details.targetCurrency})`;
   }
-  return `1 USD = ${details.rate.toFixed(4)} ${details.targetCurrency} (${details.status})`;
+  const tag =
+    details.status === 'LIVE_RATE'
+      ? 'Indicative Live'
+      : details.status === 'CACHED_RATE'
+      ? 'Cached Est.'
+      : `Offline Ref ${details.referenceDate || ''} (Not Live)`.trim();
+  return `1 ${details.sourceCurrency} ≈ ${details.rate.toFixed(2)} ${details.targetCurrency} • ${tag}`;
 }
 
 export function parseHotelPriceUSD(hotelPrice: string): number {
@@ -202,7 +271,7 @@ export function parseProcessingDays(processing: string): number {
 
 export function parseSuccessRateNum(successRate: string): number {
   const nums = (successRate || '').match(/\d+/g);
-  if (!nums || nums.length === 0) return 88;
+  if (!nums || nums.length === 0) return 0;
   return parseInt(nums[nums.length - 1], 10);
 }
 
@@ -236,147 +305,147 @@ export function generateChecklistPDF(
     const meta = getCountryMeta(code);
     const embassy = getEmbassyInfo(code.toUpperCase());
 
-    const fee = opts.fee || '$150 - $250 (Official Consular Fee)';
-    const validity = opts.validity || 'Up to 1 - 10 Years (Category Dependent)';
-    const processing = opts.processing || meta.processing || '10-15 Working Days';
+    const fee = opts.fee || 'Verify on official sovereign fee schedule';
+    const validity = opts.validity || 'Category dependent (verify on official portal)';
+    const processing = opts.processing || 'Verify current wait times on official embassy portal';
     const docs =
       opts.docs && opts.docs.length > 0
         ? opts.docs
         : [
-            'Valid Passport (minimum 6 months validity beyond travel dates, at least 2 blank pages)',
-            'Completed & Signed Official Visa Application Form',
-            '2 Recent Biometric Passport Photographs (35x45mm or 2x2 inch, white background)',
-            'Last 6 Months Certified Bank Statements with sufficient closing balance',
-            'Income Tax Returns (ITR) / Form 16 for the last 2-3 financial years',
-            'Confirmed Return Flight Itinerary & Hotel Accommodation Booking',
-            'Comprehensive International Travel & Medical Insurance ($50,000 / EUR 30,000 coverage)',
-            'Employment NOC / Leave Approval Letter or Business Registration Certificate'
+            'Valid Passport (verify destination minimum validity and blank page requirements)',
+            'Completed & Signed Visa Application Form from the official government portal',
+            'Recent Passport Photographs meeting destination biometric specifications',
+            'Financial / Maintenance Documentation as specified by the destination authority',
+            'Employment, Business, or Academic Status Evidence (where required by category)',
+            'Travel Itinerary / Accommodation Details (avoid non-refundable bookings prior to grant)',
+            'Travel Medical Insurance (where required by destination regulations)'
           ];
 
     const steps =
       opts.steps && opts.steps.length > 0
         ? opts.steps
         : [
-            'Verify visa category eligibility and prepare all required original documents',
-            'Complete the online visa application form on the official portal',
-            'Pay the official government visa fee and biometric fee online',
-            'Schedule an appointment at the nearest VFS Global / Consulate center',
-            'Attend biometrics collection and submit supporting documentation',
-            'Track application status online and collect passport upon approval'
+            'Verify exact eligibility criteria on the official destination government portal',
+            'Complete the official online visa application form directly on the government website',
+            'Pay the applicable official government fee in the official currency',
+            'Schedule a biometrics or consular interview appointment where required',
+            'Submit original supporting documents at the designated mission or authorized VAC',
+            'Track your application directly on the official government or VAC tracking portal'
           ];
 
     const doc = new jsPDF({ unit: 'pt', format: 'a4' });
-  const pageWidth = doc.internal.pageSize.getWidth();
-  let y = 40;
+    const pageWidth = doc.internal.pageSize.getWidth();
+    let y = 40;
 
-  // Header Banner
-  doc.setFillColor(11, 61, 145);
-  doc.rect(0, 0, pageWidth, 82, 'F');
-  doc.setTextColor(255, 255, 255);
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(18);
-  doc.text('VisaApply.org - Official 2026 Visa Checklist', 40, 34);
-  doc.setFontSize(12);
-  doc.setFont('helvetica', 'normal');
-  doc.text(`${opts.fromCountryName ? `${opts.fromCountryName} to ` : ''}${opts.countryName} • ${opts.visaName}`, 40, 56);
-  doc.setFontSize(9);
-  doc.text(`Generated on ${new Date().toLocaleDateString()} • Capital: ${meta.capital} • Currency: ${meta.currency} (${meta.currencySymbol})`, 40, 72);
+    // Header Banner
+    doc.setFillColor(11, 61, 145);
+    doc.rect(0, 0, pageWidth, 82, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(17);
+    doc.text('VisaApply.org - Independent Visa Preparation Checklist', 40, 34);
+    doc.setFontSize(11);
+    doc.setFont('helvetica', 'normal');
+    doc.text(`${opts.fromCountryName ? `${opts.fromCountryName} to ` : ''}${opts.countryName} • ${opts.visaName}`, 40, 56);
+    doc.setFontSize(9);
+    doc.text(`Generated on ${new Date().toLocaleDateString()} • Capital: ${meta.capital} • Currency: ${meta.currency} (${meta.currencySymbol})`, 40, 72);
 
-  y = 105;
+    y = 105;
 
-  // Key Visa Summary Box
-  doc.setFillColor(240, 247, 255);
-  doc.setDrawColor(191, 219, 254);
-  doc.roundedRect(40, y, pageWidth - 80, 62, 6, 6, 'FD');
+    // Key Visa Summary Box (No fabricated approval rates, static hotel prices, or unverified defaults)
+    doc.setFillColor(240, 247, 255);
+    doc.setDrawColor(191, 219, 254);
+    doc.roundedRect(40, y, pageWidth - 80, 72, 6, 6, 'FD');
 
-  doc.setTextColor(15, 23, 42);
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(10);
-  doc.text(`Official Fee: ${fee}`, 54, y + 20);
-  doc.text(`Processing Time: ${processing}`, 54, y + 38);
-  doc.text(`Validity: ${validity}`, 54, y + 54);
-  doc.text(`Success Rate: ${meta.successRate}  |  Best Time: ${meta.bestTime}`, pageWidth / 2, y + 20);
-  doc.text(`Hotel Avg: ${meta.hotelPrice} (${meta.capital})`, pageWidth / 2, y + 38);
-  doc.text(`Travel Advisory: ${meta.advisory}`, pageWidth / 2, y + 54);
+    doc.setTextColor(15, 23, 42);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.5);
+    doc.text(`Fee Guidance: ${fee}`, 54, y + 20);
+    doc.text(`Processing Time: ${processing}`, 54, y + 36);
+    doc.text(`Validity: ${validity}`, 54, y + 52);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.5);
+    doc.setTextColor(71, 85, 105);
+    doc.text('Notice: Independent preparation checklist. Not affiliated with any government, embassy, or VFS Global.', 54, y + 66);
 
-  y += 84;
+    y += 92;
 
-  // Section 1: Mandatory Documents Checklist
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(13);
-  doc.setTextColor(11, 61, 145);
-  doc.text('1. Mandatory Document Checklist (Tick as you prepare)', 40, y);
-  y += 18;
+    // Section 1: Preparation Documents Checklist
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(13);
+    doc.setTextColor(11, 61, 145);
+    doc.text('1. General Document Preparation Checklist (Confirm on Official Portal)', 40, y);
+    y += 18;
 
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(10);
-  doc.setTextColor(30, 41, 59);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    doc.setTextColor(30, 41, 59);
 
-  for (let i = 0; i < docs.length; i++) {
-    const lines = doc.splitTextToSize(`[  ]  ${i + 1}. ${docs[i]}`, pageWidth - 90);
-    if (y + lines.length * 14 > 760) {
+    for (let i = 0; i < docs.length; i++) {
+      const lines = doc.splitTextToSize(`[  ]  ${i + 1}. ${docs[i]}`, pageWidth - 90);
+      if (y + lines.length * 14 > 760) {
+        doc.addPage();
+        y = 45;
+      }
+      doc.text(lines, 45, y);
+      y += lines.length * 14 + 4;
+    }
+
+    y += 12;
+
+    // Section 2: Step-by-Step Application Process
+    if (y + 100 > 760) {
       doc.addPage();
       y = 45;
     }
-    doc.text(lines, 45, y);
-    y += lines.length * 14 + 4;
-  }
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(13);
+    doc.setTextColor(11, 61, 145);
+    doc.text('2. General Application Steps (Verify Destination Rules)', 40, y);
+    y += 18;
 
-  y += 12;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    doc.setTextColor(30, 41, 59);
 
-  // Section 2: Step-by-Step Application Process
-  if (y + 100 > 760) {
-    doc.addPage();
-    y = 45;
-  }
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(13);
-  doc.setTextColor(11, 61, 145);
-  doc.text('2. Step-by-Step Application Procedure', 40, y);
-  y += 18;
+    for (let i = 0; i < steps.length; i++) {
+      const lines = doc.splitTextToSize(`Step ${i + 1}: ${steps[i]}`, pageWidth - 90);
+      if (y + lines.length * 14 > 760) {
+        doc.addPage();
+        y = 45;
+      }
+      doc.text(lines, 45, y);
+      y += lines.length * 14 + 4;
+    }
 
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(10);
-  doc.setTextColor(30, 41, 59);
+    y += 14;
 
-  for (let i = 0; i < steps.length; i++) {
-    const lines = doc.splitTextToSize(`Step ${i + 1}: ${steps[i]}`, pageWidth - 90);
-    if (y + lines.length * 14 > 760) {
+    // Section 3: Diplomatic Mission & Official Portal Reference (Zero fabricated fallback phones/emails)
+    if (y + 90 > 760) {
       doc.addPage();
       y = 45;
     }
-    doc.text(lines, 45, y);
-    y += lines.length * 14 + 4;
-  }
+    doc.setFillColor(248, 250, 252);
+    doc.setDrawColor(226, 232, 240);
+    doc.roundedRect(40, y, pageWidth - 80, 78, 6, 6, 'FD');
 
-  y += 14;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.setTextColor(15, 23, 42);
+    doc.text(`3. Diplomatic Mission & Official Portal Reference (${opts.countryName})`, 52, y + 18);
 
-  // Section 3: Embassy & VFS Submission Center Info
-  if (y + 90 > 760) {
-    doc.addPage();
-    y = 45;
-  }
-  doc.setFillColor(248, 250, 252);
-  doc.setDrawColor(226, 232, 240);
-  doc.roundedRect(40, y, pageWidth - 80, 74, 6, 6, 'FD');
-
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(11);
-  doc.setTextColor(15, 23, 42);
-  doc.text(`3. Official Embassy & VFS Center (${opts.countryName})`, 52, y + 18);
-
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9);
-  doc.setTextColor(71, 85, 105);
-  const primaryMission = embassy.inIndia?.[0];
-  const missionCity = primaryMission?.city || `Embassy of ${opts.countryName} in New Delhi`;
-  const missionAddress = primaryMission?.address || 'Chanakyapuri Diplomatic Enclave, New Delhi - 110021';
-  const missionPhone = primaryMission?.phone || '+91-11-2688-0000';
-  const missionEmail = primaryMission?.email || 'consular@visaapply.org';
-  const embAddress = doc.splitTextToSize(`Mission: ${missionCity} - ${missionAddress}`, pageWidth - 104);
-  doc.text(embAddress, 52, y + 34);
-  doc.text(`Phone: ${missionPhone}   |   Email: ${missionEmail}`, 52, y + 54);
-  doc.text(`Official Portal: ${embassy.officialWebsite || 'https://www.visaapply.org'}`, 52, y + 67);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(71, 85, 105);
+    const primaryMission = embassy.inIndia?.[0];
+    const missionCity = primaryMission?.city || `Verify designated ${opts.countryName} diplomatic mission`;
+    const missionAddress = primaryMission?.address || 'Confirm current address on official foreign ministry website';
+    const missionPhone = primaryMission?.phone || 'Verify on official mission directory';
+    const missionEmail = primaryMission?.email || 'Verify on official mission directory';
+    const embAddress = doc.splitTextToSize(`Mission: ${missionCity} - ${missionAddress}`, pageWidth - 104);
+    doc.text(embAddress, 52, y + 34);
+    doc.text(`Phone: ${missionPhone}   |   Email: ${missionEmail}`, 52, y + 56);
+    doc.text(`Official Portal: ${embassy.officialWebsite || 'Verify on official government portal'}`, 52, y + 69);
 
     const safeCountry = (opts.countryName || 'Country').replace(/[^a-zA-Z0-9]+/g, '_');
     const safeVisa = (opts.visaName || 'Visa').replace(/[^a-zA-Z0-9]+/g, '_').slice(0, 40);

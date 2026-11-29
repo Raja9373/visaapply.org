@@ -36,44 +36,44 @@ const TRACKING_PORTALS: Record<string, OfficialPortal[]> = {
       agency: 'CEAC / U.S. State Dept',
       url: 'https://ceac.state.gov/CEACStatTracker/Status.aspx',
       instructions: 'Select Nonimmigrant Visa (NIV) or Immigrant Visa (IV), choose your Embassy location, and enter your DS-160 Application ID / Case Number.',
-      typicalTime: '3–15 Working Days after Interview'
+      typicalTime: 'Check official CEAC & Embassy wait times'
     },
     {
-      name: 'CGI Federal / USVisaScheduling Passport Delivery Tracker',
-      agency: 'CGI Federal / VFS Passport Desk',
+      name: 'USVisaScheduling Passport Delivery & Courier Tracker',
+      agency: 'U.S. Visa Scheduling / Authorized Courier',
       url: 'https://www.usvisascheduling.com/',
-      instructions: 'Log in to your official USVisaScheduling profile to track passport dispatch and BlueDart / VFS pickup status once CEAC shows "Issued".',
-      typicalTime: '2–5 Days after Visa Issuance'
+      instructions: 'Log in to your official USVisaScheduling profile to track passport dispatch or OFC pickup status once CEAC shows "Issued" (U.S. visas do NOT use VFS Global).',
+      typicalTime: 'Verify dispatch status after CEAC Issued'
     },
     {
       name: 'USCIS Case Status Online (I-129 / I-130 / I-797 Petitions)',
       agency: 'USCIS Official Portal',
       url: 'https://egov.uscis.gov/casestatus/landing.do',
       instructions: 'Enter your 13-character USCIS Receipt Number (e.g., EAC, WAC, LIN, SRC, IOE) without dashes.',
-      typicalTime: 'Real-time Petition Updates'
+      typicalTime: 'Live USCIS Case Status Portal'
     }
   ],
   Schengen: [
     {
       name: 'VFS Global Official Schengen Visa Tracking Portal',
-      agency: 'VFS Global (France, Germany, Italy, Switzerland, Netherlands, etc.)',
+      agency: 'VFS Global (Verify Authorized Country List)',
       url: 'https://www.vfsglobal.com/en/individuals/track-application.html',
-      instructions: 'Select your country of application and destination Schengen country, then enter your VFS Reference Number (found on your invoice receipt) and Last Name.',
-      typicalTime: '10–15 Calendar Days'
+      instructions: 'Select your country of application and destination Schengen country (only for missions that contract VFS Global), then enter your VFS Reference Number and Last Name.',
+      typicalTime: 'Verify mission processing timeline officially'
     },
     {
-      name: 'BLS International Official Tracking (Spain Schengen Visa)',
+      name: 'BLS International Official Tracking (Spain Schengen Visa — India)',
       agency: 'BLS International',
       url: 'https://india.blsspainvisa.com/track_application.php',
-      instructions: 'Enter your BLS Reference Number and Date of Birth to check real-time passport movement between the BLS Center and the Embassy of Spain.',
-      typicalTime: '10–15 Working Days'
+      instructions: 'Enter your BLS Reference Number and Date of Birth to check passport movement between the BLS Center and the Embassy/Consulate of Spain.',
+      typicalTime: 'Verify current timeline on BLS / Embassy portal'
     },
     {
       name: 'TLScontact Schengen Application Tracker',
-      agency: 'TLScontact',
+      agency: 'TLScontact (Where Authorized by Member State)',
       url: 'https://www.tlscontact.com/',
       instructions: 'Sign in to your TLScontact account for the specific Schengen embassy where your biometrics were enrolled.',
-      typicalTime: '10–15 Calendar Days'
+      typicalTime: 'Verify current timeline on TLScontact / Embassy portal'
     }
   ],
   UK: [
@@ -81,22 +81,22 @@ const TRACKING_PORTALS: Record<string, OfficialPortal[]> = {
       name: 'VFS Global UKVI Visa Application Tracker',
       agency: 'VFS Global / UK Visas & Immigration (UKVI)',
       url: 'https://www.vfsglobal.com/en/individuals/track-application.html',
-      instructions: 'Enter your GWF Reference Number (e.g., GWF012345678) and your email or last name to check biometric and passport dispatch status.',
-      typicalTime: '15 Working Days (3 Weeks) or 5 Days Priority'
+      instructions: 'Where VFS Global operates UKVI centers (confirm via GOV.UK for your country of application), enter your GWF Reference Number and email or last name.',
+      typicalTime: 'Check GOV.UK current decision waiting times'
     },
     {
-      name: 'TLScontact Official UK Visa Tracking Portal',
-      agency: 'TLScontact / UKVI',
+      name: 'TLScontact UK Visa Tracking Portal (Select Regions)',
+      agency: 'TLScontact / UKVI (Verify GOV.UK Assignment)',
       url: 'https://uk.tlscontact.com/',
-      instructions: 'Log in to your TLScontact dashboard via GOV.UK to view live transfer status to UKVI Decision Making Centre.',
-      typicalTime: '15 Working Days'
+      instructions: 'Confirm on GOV.UK whether VFS Global or TLScontact operates in your country of application, then sign in via your GOV.UK link.',
+      typicalTime: 'Check GOV.UK current decision waiting times'
     },
     {
       name: 'GOV.UK Official eVisa & Immigration Status Checker',
       agency: 'GOV.UK Home Office',
       url: 'https://www.gov.uk/view-prove-immigration-status',
       instructions: 'Sign in with your UKVI account details and passport number to view your digital eVisa status.',
-      typicalTime: 'Instant Digital Verification'
+      typicalTime: 'Live GOV.UK Digital Status Check'
     }
   ],
   Canada: [
@@ -105,14 +105,14 @@ const TRACKING_PORTALS: Record<string, OfficialPortal[]> = {
       agency: 'Immigration, Refugees and Citizenship Canada (IRCC)',
       url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-status.html',
       instructions: 'Sign in to your GCKey or IRCC Portal account, or use the Official Application Status Tracker with your UCI and Application Number.',
-      typicalTime: '15–45 Days depending on stream'
+      typicalTime: 'Check IRCC official processing times tool'
     },
     {
       name: 'VFS Global Canada Passport Submission & Envelope Tracker',
       agency: 'VFS Global Canada',
       url: 'https://visa.vfsglobal.com/ind/en/can/track-application',
       instructions: 'Enter the Tracking ID printed on your VFS receipt after Biometrics or Original Passport Request (PPR).',
-      typicalTime: '5–10 Working Days for Passport Stamping'
+      typicalTime: 'Verify passport transmission status via VFS'
     }
   ],
   Australia: [
@@ -120,15 +120,15 @@ const TRACKING_PORTALS: Record<string, OfficialPortal[]> = {
       name: 'Australian Home Affairs ImmiAccount Official Status Portal',
       agency: 'Department of Home Affairs (Australia)',
       url: 'https://online.immi.gov.au/lusc/login',
-      instructions: 'Log in to your ImmiAccount to view real-time status (Received, Initial Assessment, Further Assessment, or Finalised) and download your Visa Grant Notice.',
-      typicalTime: '10–28 Days (100% Digital e-Visa)'
+      instructions: 'Log in to your ImmiAccount to view status (Received, Initial Assessment, Further Assessment, or Finalised) and download your Visa Grant Notice.',
+      typicalTime: 'Check Home Affairs global processing times tool'
     },
     {
       name: 'VEVO (Visa Entitlement Verification Online)',
       agency: 'Australian Border Force / Home Affairs',
       url: 'https://online.immi.gov.au/evo/firstParty?actionType=query',
       instructions: 'Enter your Passport Number and Transaction Reference Number (TRN) or Visa Grant Number to verify active visa conditions.',
-      typicalTime: 'Instant Online Check'
+      typicalTime: 'Live Visa Entitlement Check'
     }
   ],
   UAE: [
@@ -137,23 +137,23 @@ const TRACKING_PORTALS: Record<string, OfficialPortal[]> = {
       agency: 'Federal Authority for Identity, Citizenship, Customs & Port Security (ICP)',
       url: 'https://smartservices.icp.gov.ae/echannels/web/client/default.html#/fileValidity',
       instructions: 'Select Search by Passport Information, enter your Passport Number, Passport Expiry Date, and Nationality.',
-      typicalTime: '24–72 Hours'
+      typicalTime: 'Check ICP Smart Services portal'
     },
     {
       name: 'GDRFA Dubai Official Visa Status Portal',
       agency: 'General Directorate of Residency and Foreigners Affairs – Dubai',
       url: 'https://smart.gdrfad.gov.ae/Public_Th/StatusInquiry_New.aspx',
-      instructions: 'Enter your Application Number, Transaction Number, and First Name to check Dubai tourist or residence visa approval.',
-      typicalTime: '24–72 Hours'
+      instructions: 'Enter your Application Number, Transaction Number, and First Name to check Dubai visa status.',
+      typicalTime: 'Check GDRFA Dubai official portal'
     }
   ],
   Global: [
     {
-      name: 'VFS Global Worldwide Application Status Tracker (140+ Countries)',
-      agency: 'VFS Global Official Network',
+      name: 'VFS Global Worldwide Application Status Tracker (Where Authorized)',
+      agency: 'VFS Global Network (Confirm Embassy Provider First)',
       url: 'https://www.vfsglobal.com/en/individuals/track-application.html',
-      instructions: 'Choose your country of residence and destination embassy to access the dedicated VFS tracking portal for your route.',
-      typicalTime: '7–15 Working Days'
+      instructions: 'Confirm first on your destination embassy website that VFS Global handles your route (not all countries use VFS), then select your country of residence and destination.',
+      typicalTime: 'Verify timelines on destination embassy portal'
     }
   ]
 };
@@ -239,7 +239,7 @@ export const VisaTrackingPage: React.FC<VisaTrackingPageProps> = ({
       color: 'bg-blue-50 border-blue-200 text-blue-900',
       icon: Clock,
       meaning:
-        'Your application form, biometrics, and passport have been logged at the Visa Application Center (VFS / TLS / BLS) and are being dispatched to the Embassy or Consulate for review.'
+        'Your application, biometrics, or passport has been logged at the official Mission or authorized Application Center (such as VFS, BLS, TLScontact, or U.S. OFC VAC where applicable) and routed for consular review.'
     },
     {
       status: 'Under Process',
@@ -247,7 +247,7 @@ export const VisaTrackingPage: React.FC<VisaTrackingPageProps> = ({
       color: 'bg-amber-50 border-amber-200 text-amber-900',
       icon: FileSearch,
       meaning:
-        'A consular visa officer is actively reviewing your documents, verifying bank statements, checking flight/hotel reservations, and conducting background security checks.'
+        'A consular or immigration officer is actively reviewing your application, category-specific supporting documents (if applicable), and required background/security checks.'
     },
     {
       status: 'Approved',
@@ -355,13 +355,13 @@ export const VisaTrackingPage: React.FC<VisaTrackingPageProps> = ({
                   onChange={(e) => setCountry(e.target.value)}
                   className="w-full px-3.5 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B2A5B]"
                 >
-                  <option value="USA">🇺🇸 United States (USA - CEAC / CGI)</option>
-                  <option value="Schengen">🇪🇺 Schengen (VFS / BLS / TLScontact)</option>
-                  <option value="UK">🇬🇧 United Kingdom (UKVI / VFS / TLS)</option>
+                  <option value="USA">🇺🇸 United States (USA - CEAC / USVisaScheduling)</option>
+                  <option value="Schengen">🇪🇺 Schengen (VFS / BLS / TLScontact — Per Embassy)</option>
+                  <option value="UK">🇬🇧 United Kingdom (GOV.UK / VFS / TLS)</option>
                   <option value="Canada">🇨🇦 Canada (IRCC / VFS Global)</option>
                   <option value="Australia">🇦🇺 Australia (ImmiAccount / VEVO)</option>
                   <option value="UAE">🇦🇪 United Arab Emirates (ICP / GDRFA)</option>
-                  <option value="Global">🌍 Other Country (140+ VFS Global Hubs)</option>
+                  <option value="Global">🌍 Other Country (Verify Embassy / VAC Provider)</option>
                 </select>
               </div>
 
@@ -430,8 +430,8 @@ export const VisaTrackingPage: React.FC<VisaTrackingPageProps> = ({
                       <span className="text-[11px] font-black uppercase bg-[#0B2A5B] text-white px-2.5 py-0.5 rounded-full">
                         {portal.agency}
                       </span>
-                      <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
-                        ⏱ Typical Processing: {portal.typicalTime}
+                      <span className="text-xs font-bold text-blue-800 bg-blue-100 px-2.5 py-0.5 rounded-full">
+                        ℹ️ {portal.typicalTime}
                       </span>
                     </div>
                     <h4 className="text-base font-black text-slate-900">{portal.name}</h4>

@@ -127,7 +127,7 @@ export const FlightSearchWidget: React.FC<FlightSearchWidgetProps> = ({
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="text-xs text-slate-600 font-bold flex items-center gap-1.5">
             <span className="text-blue-600" aria-hidden="true">●</span>
-            <span>100+ Airlines • Best Price • FREE Hold 24h</span>
+            <span>External partner flight search via Aviasales • Current fares &amp; hold terms vary by airline</span>
           </div>
           <button
             type="submit"

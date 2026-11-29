@@ -55,6 +55,23 @@ import { OPTION_E_COUNTRIES, ALL_OPTION_E_DATA } from './optionEVisas.js';
 export { OPTION_E_COUNTRIES, ALL_OPTION_E_DATA };
 
 import { auditAndEnhanceAllVisas } from './specialVisasAudit.js';
+import {
+  isSyntheticUsVisaRecord,
+  type UsRecordClassification,
+  type UsRecordProvenance,
+  type UsNationalityEligibilityStatus,
+  type UsIndividualEligibilityStatus
+} from '../utils/usVisaQuarantine.js';
+
+function isPublicLiveVisaItem(v: any): boolean {
+  return Boolean(
+    v &&
+    v.record_type !== "SUPPORTING_CLASSIFICATION" &&
+    v.record_type !== "LEGACY_VISA" &&
+    v.record_type !== "SYNTHETIC_QUARANTINED" &&
+    !isSyntheticUsVisaRecord(v)
+  );
+}
 
 export interface VisaItem {
   id: string;
@@ -197,6 +214,15 @@ export interface VisaItem {
     dualPilotNote?: string;
   };
   irccReferenceLinks?: { id: number; title: string; url: string }[];
+  isSynthetic?: boolean;
+  quarantined?: boolean;
+  recordClassification?: UsRecordClassification;
+  provenance?: UsRecordProvenance;
+  isCanonicalVerifiedProgram?: boolean;
+  verificationStatus?: string;
+  nationalityEligibility?: UsNationalityEligibilityStatus;
+  individualApplicantEligibility?: UsIndividualEligibilityStatus;
+  eligibilityBasisNote?: string;
 }
 
 export interface CountryVisas {
@@ -843,7 +869,18 @@ Object.entries(COUNTRY_VISA_COUNTS).forEach(([code, counts]) => {
   };
 
   if (upper === 'AU') { setCountry(AUSTRALIA_135_VISAS); return; }
-  if (upper === 'US') { setCountry(USA_201_VISAS); return; }
+  if (upper === 'US') {
+    setCountry({
+      tourist: [...(USA_201_VISAS.tourist || [])],
+      work: [...(USA_201_VISAS.work || [])],
+      student: [...(USA_201_VISAS.student || [])],
+      family: [...(USA_201_VISAS.family || [])],
+      business: [...(USA_201_VISAS.business || [])],
+      pr: [...(USA_201_VISAS.pr || [])],
+      supporting: [...(USA_201_VISAS.supporting || [])]
+    });
+    return;
+  }
   if (upper === 'CA') { setCountry(CANADA_130_VISAS); return; }
   if (upper === 'GB') { setCountry(UK_222_VISAS); return; }
   if (upper === 'AE') { setCountry(UAE_135_VISAS); return; }
@@ -1031,14 +1068,20 @@ const CURATED_DEDICATED_CODES = new Set([
             officialCode: item.code,
             name: item.name,
             toCountry: "us",
-            fromCountry: "in",
+            fromCountry: "global",
             category: item.cat,
             record_type: "VISA",
+            isSynthetic: false,
+            quarantined: false,
+            recordClassification: "OFFICIAL_SUBCLASS_INFORMATION",
+            provenance: "LEGACY_UNVERIFIED_SUBCLASS",
+            isCanonicalVerifiedProgram: false,
+            verificationStatus: "UNVERIFIED_LEGACY_RECORD",
             fee: item.fee,
             validity: item.validity,
             stay: "Per CBP Form I-94 Admission",
             processing: "2 - 8 Weeks (US Embassy / USCIS)",
-            purpose: `Official United States ${item.code} (${item.name}) statutory classification under the Immigration and Nationality Act (INA).`,
+            purpose: `Unverified legacy INA statutory subclass reference for United States ${item.code} (${item.name}). Program existence does not guarantee nationality-specific or individual applicant eligibility; verify current requirements on official U.S. government portals.`,
             docs: [
               "Valid Passport with at least 6 months validity beyond intended stay",
               "DS-160 / DS-260 Confirmation Page & Official Consular Fee Receipt",
@@ -1335,12 +1378,12 @@ const CURATED_DEDICATED_CODES = new Set([
     } else {
       // Normalize curated country so live count in 6 categories equals targetTotal exactly
       const normCats: CountryVisas = {
-        tourist: (existing.tourist || []).filter(v => v.record_type !== "SUPPORTING_CLASSIFICATION" && v.record_type !== "LEGACY_VISA"),
-        business: (existing.business || []).filter(v => v.record_type !== "SUPPORTING_CLASSIFICATION" && v.record_type !== "LEGACY_VISA"),
-        work: (existing.work || []).filter(v => v.record_type !== "SUPPORTING_CLASSIFICATION" && v.record_type !== "LEGACY_VISA"),
-        student: (existing.student || []).filter(v => v.record_type !== "SUPPORTING_CLASSIFICATION" && v.record_type !== "LEGACY_VISA"),
-        family: (existing.family || []).filter(v => v.record_type !== "SUPPORTING_CLASSIFICATION" && v.record_type !== "LEGACY_VISA"),
-        pr: (existing.pr || []).filter(v => v.record_type !== "SUPPORTING_CLASSIFICATION" && v.record_type !== "LEGACY_VISA"),
+        tourist: (existing.tourist || []).filter(isPublicLiveVisaItem),
+        business: (existing.business || []).filter(isPublicLiveVisaItem),
+        work: (existing.work || []).filter(isPublicLiveVisaItem),
+        student: (existing.student || []).filter(isPublicLiveVisaItem),
+        family: (existing.family || []).filter(isPublicLiveVisaItem),
+        pr: (existing.pr || []).filter(isPublicLiveVisaItem),
         supporting: existing.supporting || []
       };
 
@@ -1569,7 +1612,7 @@ export function getVisasFixed(countryCode: string): VisaItem[] {
         const catArr = base[catKey];
         if (Array.isArray(catArr)) {
           catArr.forEach(visa => {
-            if (visa && visa.record_type !== "SUPPORTING_CLASSIFICATION" && visa.record_type !== "LEGACY_VISA") {
+            if (isPublicLiveVisaItem(visa)) {
               all.push(visa);
             }
           });
@@ -1588,7 +1631,7 @@ export function getVisasFixed(countryCode: string): VisaItem[] {
           all = all.concat(FULL_VISA_DB[c][cat]);
         }
       });
-      const live = all.filter(v => v.record_type !== "SUPPORTING_CLASSIFICATION" && v.record_type !== "LEGACY_VISA");
+      const live = all.filter(isPublicLiveVisaItem);
       if (live.length > 0) return live;
     }
   }
@@ -1607,13 +1650,13 @@ export function getVisasByCategoryFixed(countryCode: string, category: string): 
   for (const c of [code, upper]) {
     const base = BASE_COUNTRY_VISAS[c];
     if (base && !Array.isArray(base) && Array.isArray(base[cat]) && base[cat]!.length > 0) {
-      return base[cat]!.filter(v => v.record_type !== "SUPPORTING_CLASSIFICATION" && v.record_type !== "LEGACY_VISA");
+      return base[cat]!.filter(isPublicLiveVisaItem);
     }
   }
 
   for (const c of [code, upper]) {
     if (FULL_VISA_DB[c] && Array.isArray(FULL_VISA_DB[c][cat]) && FULL_VISA_DB[c][cat].length > 0) {
-      return FULL_VISA_DB[c][cat].filter((v: any) => v.record_type !== "SUPPORTING_CLASSIFICATION" && v.record_type !== "LEGACY_VISA");
+      return FULL_VISA_DB[c][cat].filter(isPublicLiveVisaItem);
     }
   }
 
@@ -1658,7 +1701,7 @@ export function autoRebuildAllCountries(): void {
         const deduped: VisaItem[] = [];
         const seenIds = new Set<string>();
         list.forEach((visa: any) => {
-          if (visa.record_type === "SUPPORTING_CLASSIFICATION" || visa.record_type === "LEGACY_VISA") return;
+          if (!isPublicLiveVisaItem(visa)) return;
           if (!seenIds.has(visa.id)) {
             seenIds.add(visa.id);
             deduped.push(visa);

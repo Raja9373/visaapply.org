@@ -140,10 +140,10 @@ export const FlightsPage: React.FC<FlightsPageProps> = ({ onNavigate }) => {
         }}
       >
         <h1 style={{ fontSize: '34px', fontWeight: 900, margin: 0 }}>
-          ✈ Cheap Flights &amp; Hotels - 249 Countries
+          ✈ International Flight &amp; Hotel Search - 249 Countries
         </h1>
         <p style={{ color: '#94a3b8', marginTop: '10px', fontSize: '14px' }}>
-          Embedded Live Search Widgets • Aviasales Fares • Booking.com Free Cancellation
+          External Partner Search Widgets • Check current fares on Aviasales &amp; rates on Booking.com (prices and cancellation terms vary)
         </p>
       </div>
 

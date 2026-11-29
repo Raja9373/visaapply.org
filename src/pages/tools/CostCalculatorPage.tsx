@@ -10,7 +10,6 @@ interface CostCalculatorPageProps {
 
 export const CostCalculatorPage: React.FC<CostCalculatorPageProps> = ({ onNavigate }) => {
   const [destination, setDestination] = useState('US');
-  const [visaCategory, setVisaCategory] = useState('B1/B2 Tourist / Visitor Visa');
   const [adults, setAdults] = useState<number>(1);
   const [minors, setMinors] = useState<number>(0);
   const [courierFee, setCourierFee] = useState<number>(35);
@@ -23,24 +22,11 @@ export const CostCalculatorPage: React.FC<CostCalculatorPageProps> = ({ onNaviga
   const [uiLang, setUiLang] = useState<SupportedLangCode>('en');
   const ui = getUIString(uiLang);
 
-  useEffect(() => {
-    let isMounted = true;
-    setLoadingCurrency(true);
-    getCurrencyRateDetails(targetCurrency, 'USD').then((details) => {
-      if (isMounted) {
-        setCurrencyDetails(details);
-        setLoadingCurrency(false);
-      }
-    });
-    return () => {
-      isMounted = false;
-    };
-  }, [targetCurrency]);
-
-  // Base fee mapping (Verified Official Data vs Awaiting Verification)
-  const getOfficialFees = (dest: string, cat: string) => {
+  // Base fee mapping (Verified Official Visitor Benchmark Data vs Awaiting Verification)
+  const getOfficialFees = (dest: string) => {
     if (dest === 'US') {
       return {
+        benchmarkCategory: 'B1/B2 Visitor Visa (Nonimmigrant MRV Fee)',
         currency: 'USD',
         govtFeeAdult: 185,
         govtFeeMinor: 185,
@@ -51,13 +37,14 @@ export const CostCalculatorPage: React.FC<CostCalculatorPageProps> = ({ onNaviga
         minorBiometricExempt: false,
         isVerified: true,
         verificationDate: '2026-01-15',
-        sourceTitle: 'U.S. Department of State - Fee for Visa Services',
+        sourceTitle: 'U.S. Department of State - Fees for Visa Services',
         sourceUrl: 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html',
         authority: 'U.S. Department of State (Bureau of Consular Affairs)',
-        statute: '8 CFR § 22.1'
+        statute: '22 CFR § 22.1'
       };
     } else if (dest === 'GB') {
       return {
+        benchmarkCategory: 'UK Standard Visitor Visa (up to 6 months)',
         currency: 'GBP',
         govtFeeAdult: 135, // Effective 8 October 2026 per Home Office revised fee table
         govtFeeMinor: 135,
@@ -75,6 +62,7 @@ export const CostCalculatorPage: React.FC<CostCalculatorPageProps> = ({ onNaviga
       };
     } else if (dest === 'CA') {
       return {
+        benchmarkCategory: 'Canada Visitor Visa (TRV) + Biometrics',
         currency: 'CAD',
         govtFeeAdult: 100, // Visitor visa application fee: CAD 100
         govtFeeMinor: 100,
@@ -92,6 +80,7 @@ export const CostCalculatorPage: React.FC<CostCalculatorPageProps> = ({ onNaviga
       };
     }
     return {
+      benchmarkCategory: 'Awaiting official verification',
       currency: 'USD',
       govtFeeAdult: 0,
       govtFeeMinor: 0,
@@ -109,8 +98,22 @@ export const CostCalculatorPage: React.FC<CostCalculatorPageProps> = ({ onNaviga
     };
   };
 
-  const fees = getOfficialFees(destination, visaCategory);
+  const fees = getOfficialFees(destination);
   const totalApplicants = adults + minors;
+
+  useEffect(() => {
+    let isMounted = true;
+    setLoadingCurrency(true);
+    getCurrencyRateDetails(targetCurrency, fees.currency).then((details) => {
+      if (isMounted) {
+        setCurrencyDetails(details);
+        setLoadingCurrency(false);
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, [targetCurrency, fees.currency]);
 
   // Calculation honoring family caps and exemptions
   let totalGovtLocal = adults * fees.govtFeeAdult + minors * fees.govtFeeMinor;
@@ -123,19 +126,30 @@ export const CostCalculatorPage: React.FC<CostCalculatorPageProps> = ({ onNaviga
     const biometricsEligibleAdults = adults;
     const biometricsEligibleMinors = fees.minorBiometricExempt ? 0 : minors; // minors under 14 exempt
     const biometricsEligibleTotal = biometricsEligibleAdults + biometricsEligibleMinors;
-    
+
     totalVacLocal = (biometricsEligibleAdults * fees.vacBiometricAdult) + (biometricsEligibleMinors * fees.vacBiometricMinor);
     if (fees.applyBiometricCap && biometricsEligibleTotal >= 2) {
       totalVacLocal = Math.min(totalVacLocal, 170); // Canada family max CAD 170 for 2+
     }
   }
 
-  const rate = currencyDetails?.rate || 1.0;
-  const convert = (amountLocal: number) => amountLocal * rate;
+  const rate = currencyDetails && currencyDetails.status !== 'UNAVAILABLE' ? currencyDetails.rate : null;
+  const formatConverted = (amountLocal: number): string => {
+    if (loadingCurrency) return 'Converting...';
+    if (rate === null) return `Unavailable (verify in ${fees.currency})`;
+    return `${targetCurrency} ${(amountLocal * rate).toFixed(2)}`;
+  };
+  const fxStatusBadgeLabel =
+    currencyDetails?.status === 'LIVE_RATE'
+      ? 'Live Market Rate (Indicative)'
+      : currencyDetails?.status === 'CACHED_RATE'
+      ? 'Cached Session Rate (Indicative)'
+      : currencyDetails?.status === 'FALLBACK_STATIC_RATE'
+      ? `Offline Static Ref (${currencyDetails.referenceDate || '2026-01-15'} — NOT Live)`
+      : 'Rate Unavailable';
 
   const totalOptionalLocal = courierFee + translationFee;
   const totalOfficialMandatoryLocal = totalGovtLocal + totalVacLocal;
-  const totalWithOptionalLocal = totalOfficialMandatoryLocal + totalOptionalLocal;
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 pb-16">
@@ -198,19 +212,20 @@ export const CostCalculatorPage: React.FC<CostCalculatorPageProps> = ({ onNaviga
                 </select>
               </div>
 
-              {/* Visa Category */}
+              {/* Visa Category (Fixed to Verified Benchmark) */}
               <div>
-                <label htmlFor="calc-visa-category" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                  Visa Program / Category
-                </label>
-                <input
+                <div className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  Verified Benchmark Visa Program
+                </div>
+                <div
                   id="calc-visa-category"
-                  type="text"
-                  value={visaCategory}
-                  onChange={(e) => setVisaCategory(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0B3D91]"
-                  placeholder="e.g. Standard Visitor / Tourist"
-                />
+                  className="w-full bg-slate-100 border border-slate-200 rounded-lg px-3 py-2 text-sm font-semibold text-slate-800"
+                >
+                  {fees.benchmarkCategory}
+                </div>
+                <p className="text-[11px] text-slate-500 mt-1">
+                  Fees below apply strictly to this benchmark category. Verify other visa classes on the official consular portal.
+                </p>
               </div>
 
               {/* Applicants Count */}
@@ -326,14 +341,16 @@ export const CostCalculatorPage: React.FC<CostCalculatorPageProps> = ({ onNaviga
                     <div>
                       <span className="text-xs text-blue-200 block">{ui.totalOfficialMandatory}</span>
                       <div className="text-3xl sm:text-4xl font-black text-white mt-1">
-                        {fees.currency} {totalOfficialMandatoryLocal.toFixed(2)} <span className="text-lg font-normal text-blue-200">{fees.currency}</span>
+                        {fees.currency} {totalOfficialMandatoryLocal.toFixed(2)}{' '}
+                        <span className="text-sm font-medium text-blue-200">(Official Currency)</span>
                       </div>
                     </div>
                     <div className="text-left sm:text-right bg-white/10 backdrop-blur-sm p-3 rounded-xl border border-white/15">
-                      <span className="text-[11px] text-blue-200 block">Converted ({targetCurrency})</span>
-                      <div className="text-xl sm:text-2xl font-bold text-amber-300 mt-0.5">
-                        {loadingCurrency ? 'Converting...' : `${targetCurrency} ${convert(totalOfficialMandatoryLocal).toFixed(2)}`}
+                      <span className="text-[11px] text-blue-200 block">Indicative Conversion ({targetCurrency})</span>
+                      <div className="text-lg sm:text-2xl font-bold text-amber-300 mt-0.5">
+                        {formatConverted(totalOfficialMandatoryLocal)}
                       </div>
+                      <span className="text-[10px] text-blue-200/90 block mt-0.5">{fxStatusBadgeLabel}</span>
                     </div>
                   </div>
                 </div>
@@ -437,7 +454,7 @@ export const CostCalculatorPage: React.FC<CostCalculatorPageProps> = ({ onNaviga
                       <div><strong className="text-blue-950">Statutory Instrument:</strong> {fees.statute}</div>
                       <div><strong className="text-blue-950">Verification Date:</strong> {fees.verificationDate}</div>
                       <div>
-                        <strong className="text-blue-950">Exchange Rate Status:</strong> {currencyDetails?.status || 'UNAVAILABLE'}
+                        <strong className="text-blue-950">Exchange Rate Status:</strong> {fxStatusBadgeLabel} ({currencyDetails?.status || 'UNAVAILABLE'})
                       </div>
                     </div>
                     {fees.sourceUrl !== '#' && (

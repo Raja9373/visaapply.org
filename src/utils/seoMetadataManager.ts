@@ -1,5 +1,9 @@
 import { CANONICAL_15_LANG_CODES } from '../i18n/config.js';
 import { getCanonicalBaseOrigin, getLangFromUrlPath } from './autoLanguage.js';
+import {
+  CANONICAL_PUBLISHED_EDITORIAL_GUIDES,
+  isCanonicalVerifiedBilateralRoute,
+} from '../data/canonicalSsrCatalog.js';
 
 export interface SeoMetadataPayload {
   title: string;
@@ -310,17 +314,17 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
     breadcrumbName: '61,752 Visa Routes',
   },
   '/flights': {
-    title: 'Cheap Flights from India - 249 Countries - From ₹12,500 - VisaApply.org',
+    title: 'International Flight & Hotel Search (249 Countries) – VisaApply.org',
     description:
-      'Search 100+ airlines - Delhi to Dubai ₹14,800, Delhi to USA ₹45,200 - Compare lowest visa-friendly airfares across 249 countries on VisaApply.org.',
+      'Search international flights and hotels across 249 countries via external partner search widgets (Aviasales and Booking.com). Check current fares and availability directly on partner sites.',
     ogImage: 'https://www.visaapply.org/og/flights.jpg',
-    ogImageAlt: 'Cheap Flights from India - 249 Countries - VisaApply.org',
-    breadcrumbName: 'Cheap Flights (249 Countries)',
+    ogImageAlt: 'International Flight & Hotel Search - 249 Countries - VisaApply.org',
+    breadcrumbName: 'Flight & Hotel Search (249 Countries)',
   },
   '/blogs': {
     title: '2026 Global Visa Blogs & Travel Guides (249 Countries) – VisaApply.org',
     description:
-      'Explore visa guides across 249 countries: official fees, e-Visa vs VOA comparisons, work permits, student scholarships, and consular interview guides.',
+      'Explore visa guides across 249 countries: official portal links, e-Visa vs VOA comparisons, work permits, student scholarships, and consular interview guides.',
     breadcrumbName: 'Visa Blogs',
   },
   '/golden-visa': {
@@ -338,10 +342,10 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
     breadcrumbName: 'Atlys vs VisaApply',
   },
   '/dummy-ticket': {
-    title: 'Dummy Ticket - Flight + Hotel Reservation for Visa – VisaApply.org',
+    title: 'Flight & Hotel Reservation Guide for Visa – VisaApply.org',
     description:
-      'Official verifiable flight and hotel reservations for visa applications. Real GDS airline PNR and hotel booking voucher valid for 7–14 days. Instant free sample guides and booking tools.',
-    breadcrumbName: 'Dummy Ticket',
+      'Independent guide to refundable flight itineraries and hotel reservations for visa applications. Verify current embassy requirements before booking travel.',
+    breadcrumbName: 'Flight & Hotel Reservation Guide',
   },
   '/cover-letter-generator': {
     title: 'Free Cover Letter Generator for Visa – VisaApply.org',
@@ -398,21 +402,21 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
     breadcrumbName: 'Bank Statement Guide for Visa',
   },
   '/travel-insurance-compare': {
-    title: 'Travel Insurance Compare - Best Insurance for Your Visa – VisaApply.org',
+    title: 'Travel Insurance Compare - Insurance Criteria for Visas – VisaApply.org',
     description:
-      '100% Free Compare: Tata AIG, HDFC Ergo, and Niva Bupa VFS-approved travel medical insurance starting at Rs 499. Meets mandatory €30,000 Schengen requirement.',
+      'Free comparison guide for travel medical insurance providers including €30,000 Schengen medical coverage criteria. Verify live premiums directly on insurer portals.',
     breadcrumbName: 'Travel Insurance Compare',
   },
   '/esim-249': {
-    title: 'eSIM for 249 Countries - Buy eSIM for Your Trip – VisaApply.org',
+    title: 'eSIM for 249 Countries - Compare Travel eSIM Providers – VisaApply.org',
     description:
-      'Free Compare of Airalo, Holafly, and Nomad travel eSIM plans across 249 countries in USD and INR. Instant QR activation and 5G data roaming.',
+      'Compare Airalo, Holafly, and Nomad travel eSIM providers across 249 countries. Verify current plan pricing and network coverage directly with providers.',
     breadcrumbName: 'eSIM for 249 Countries',
   },
   '/forex-card-compare': {
-    title: 'Forex Card Compare - Best Card to Carry Abroad – VisaApply.org',
+    title: 'Forex Card Compare - Compare Travel Cards Abroad – VisaApply.org',
     description:
-      'Compare Niyo Global, Wise, HDFC ForexPlus, and BookMyForex zero-markup forex cards for USA, Europe, Dubai, and Thailand. Save up to 4.13% forex markup.',
+      'Compare Niyo Global, Wise, HDFC ForexPlus, and BookMyForex travel cards for international trips. Verify current forex markup schedules and terms directly with issuers.',
     breadcrumbName: 'Forex Card Compare',
   },
   '/sponsorship-finder': {
@@ -424,31 +428,31 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
   '/work-permit-guide': {
     title: 'Work Permit Guide - Jobs Abroad with Visa Sponsorship – VisaApply.org',
     description:
-      '100% Free Work Permit Guide: Compare visa types, salary ranges, processing times, and sponsorship rules across Gulf (UAE, Qatar, Saudi), Europe (Germany, Poland, Portugal), Canada, and Australia.',
+      '100% Free Work Permit Guide: Compare visa pathways and official sponsorship rules across Gulf (UAE, Qatar, Saudi), Europe (Germany, Poland, Portugal), Canada, and Australia.',
     breadcrumbName: 'Work Permit Guide',
   },
   '/student-visa-university': {
     title: 'Student Visa + University Finder (With & Without IELTS) – VisaApply.org',
     description:
-      'Free Student Visa + University Finder for USA, UK, Canada, Australia, and Germany. Compare 5 universities by course, budget (Rs 10L / 20L / 40L), IELTS requirement, and post-study work rights.',
+      'Free Student Visa + University Finder for USA, UK, Canada, Australia, and Germany. Compare universities, admission requirements, and official post-study work rules.',
     breadcrumbName: 'Student Visa + University Finder',
   },
   '/passport-seva-guide': {
     title: 'Passport Seva Guide - New Passport, Renewal, Tatkal – VisaApply.org',
     description:
-      'Complete 5-step Indian Passport Seva guide for New Passport, Re-issue/Renewal, Tatkal (1–3 days), and Lost Passport. Check official fees (Rs 1,500 / Rs 3,500), documents, and download PDF checklist.',
+      'Independent 5-step Indian Passport Seva guide for New Passport, Re-issue/Renewal, Tatkal, and Lost Passport procedures. Verify current fees and timelines on passportindia.gov.in.',
     breadcrumbName: 'Passport Seva Guide',
   },
   '/oci-pio-guide': {
-    title: 'OCI / PIO Card Guide for NRI - Eligibility, Fee ($275) & Checklist – VisaApply.org',
+    title: 'OCI / PIO Card Guide for NRI - Eligibility & Checklist – VisaApply.org',
     description:
-      'Official OCI / PIO Card Guide for NRIs in USA, UK, Canada, and Australia. Check OCI eligibility, $275 VFS fee, 30-60 days processing time, required documents, and OCI vs PIO vs Visa comparison.',
+      'Independent OCI / PIO Card guide for overseas applicants in USA, UK, Canada, and Australia. Review eligibility criteria, documents, and verify current official fees on government/VFS portals.',
     breadcrumbName: 'OCI / PIO Card Guide for NRI',
   },
   '/scholarship-finder': {
     title: 'Scholarship Finder (USA, UK, Canada, Australia, Germany) – VisaApply.org',
     description:
-      '100% Free Scholarship Finder: Compare 15 Fully Funded, Partial, and Merit scholarships (Fulbright, Chevening, DAAD, Vanier, Gates Cambridge) with live deadline calendar and official apply links.',
+      '100% Free Scholarship Finder: Compare Fully Funded, Partial, and Merit scholarships (Fulbright, Chevening, DAAD, Vanier, Gates Cambridge) and verify current deadlines on official portals.',
     breadcrumbName: 'Scholarship Finder',
   },
   '/immigration': {
@@ -460,7 +464,7 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
   '/about': {
     title: 'About Us, Editorial Policy & Free Visa Backlink Widget – VisaApply.org',
     description:
-      'Learn about VisaApply.org editorial verification standards, E-E-A-T immigration research methodology, and embed our free live 249-country visa status widget on your website.',
+      'Learn about VisaApply.org editorial verification standards, E-E-A-T immigration research methodology, and embed our free 249-country immigration reference badge on your website.',
     breadcrumbName: 'About Us & Editorial Policy',
   },
   '/backlink-widget': {
@@ -724,13 +728,11 @@ export interface HreflangAlternate {
 }
 
 /**
- * Generates accurate <link rel="alternate" hreflang="..."> targets:
- * - Empty array for noindex routes (/admin*, /audit, self-routes).
- * - Only real translated alternates for 15-language UI routes.
- * - Strictly `en` + `x-default` for English-only pages (tools, articles, legal, immigration records).
+ * Determines whether a route is eligible to emit <link rel="alternate" hreflang="..."> tags.
+ * Unverified bilateral corridors (which emit noindex, follow) and administrative/self routes
+ * must never emit hreflang alternate links.
  */
-export function getHreflangAlternatesForRoute(rawPath: string, baseOrigin?: string): HreflangAlternate[] {
-  const base = (baseOrigin || 'https://www.visaapply.org').replace(/\/+$/, '');
+export function isHreflangEligibleRoute(rawPath: string): boolean {
   const directive = inspectRouteIndexingDirective(rawPath || '/');
   const cleanStripped = directive.normalizedLowerPath || '/';
 
@@ -740,6 +742,43 @@ export function getHreflangAlternatesForRoute(rawPath: string, baseOrigin?: stri
     cleanStripped.startsWith('/admin/') ||
     cleanStripped === '/audit'
   ) {
+    return false;
+  }
+
+  const staticEntry = STATIC_ROUTE_SEO_REGISTRY[cleanStripped];
+  if (staticEntry?.noindex) {
+    return false;
+  }
+
+  const shortVisaMatch = cleanStripped.match(/^\/([a-z]{2,3})-visa$/i);
+  if (shortVisaMatch) {
+    return isCanonicalVerifiedBilateralRoute('in', shortVisaMatch[1]);
+  }
+
+  const bilateralMatch = cleanStripped.match(/^\/([a-z]{2,3})-to-([a-z]{2,3})(?:-([a-z0-9-]+))?$/i);
+  if (bilateralMatch) {
+    const editorialSlug = cleanStripped.replace(/^\//, '');
+    if (Object.prototype.hasOwnProperty.call(CANONICAL_PUBLISHED_EDITORIAL_GUIDES, editorialSlug)) {
+      return true;
+    }
+    return isCanonicalVerifiedBilateralRoute(bilateralMatch[1], bilateralMatch[2]);
+  }
+
+  return true;
+}
+
+/**
+ * Generates accurate <link rel="alternate" hreflang="..."> targets:
+ * - Empty array for noindex routes (/admin*, /audit, self-routes, and unverified bilateral corridors).
+ * - Only real translated alternates for 15-language UI routes.
+ * - Strictly `en` + `x-default` for English-only pages (tools, articles, legal, immigration records).
+ */
+export function getHreflangAlternatesForRoute(rawPath: string, baseOrigin?: string): HreflangAlternate[] {
+  const base = (baseOrigin || 'https://www.visaapply.org').replace(/\/+$/, '');
+  const directive = inspectRouteIndexingDirective(rawPath || '/');
+  const cleanStripped = directive.normalizedLowerPath || '/';
+
+  if (!isHreflangEligibleRoute(rawPath)) {
     return [];
   }
 
@@ -1012,7 +1051,7 @@ export function validateRouteSeoBeforeRender(
  * fields are present and valid.
  */
 export function validateAndSanitizeSeoMetadata(
-  partial: Partial<SeoMetadataPayload> & { noindex?: boolean },
+  partial: Partial<SeoMetadataPayload> & { noindex?: boolean; robotsDirective?: string },
   rawPath: string
 ): { metadata: SeoMetadataPayload; validation: SeoValidationReport } {
   const fixedFields: string[] = [];
@@ -1021,12 +1060,12 @@ export function validateAndSanitizeSeoMetadata(
 
   const { strippedPath } = getLangFromUrlPath(rawPath || '/');
   const routeDirective = inspectRouteIndexingDirective(rawPath);
-  const isAdminOrAudit =
-    Boolean(partial.noindex) ||
+  const isStrictAdminAuditOrSelf =
     routeDirective.isSelfRoute ||
     strippedPath === '/admin' ||
     strippedPath.startsWith('/admin/') ||
     strippedPath === '/audit';
+  const isAdminOrAudit = Boolean(partial.noindex) || isStrictAdminAuditOrSelf;
 
   const canonical = normalizeCanonicalUrl(
     routeDirective.isSelfRoute
@@ -1078,12 +1117,24 @@ export function validateAndSanitizeSeoMetadata(
   const twitterTitle = sanitizeMetaText(partial.twitterTitle, title);
   const twitterDescription = sanitizeMetaText(partial.twitterDescription, description);
 
-  const robotsValue = isAdminOrAudit
-    ? 'noindex, nofollow'
-    : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
-  const botValue = isAdminOrAudit
-    ? 'noindex, nofollow'
-    : 'index, follow, max-snippet:-1, max-image-preview:large';
+  const explicitNoindexDirective =
+    !isStrictAdminAuditOrSelf &&
+    partial.noindex &&
+    typeof partial.robotsDirective === 'string' &&
+    /^noindex,\s*(?:follow|nofollow)(?:,\s*[a-z0-9:_-]+)*$/i.test(partial.robotsDirective.trim())
+      ? partial.robotsDirective.trim().toLowerCase()
+      : null;
+
+  const robotsValue = explicitNoindexDirective
+    ? explicitNoindexDirective
+    : isAdminOrAudit
+      ? 'noindex, nofollow'
+      : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+  const botValue = explicitNoindexDirective
+    ? explicitNoindexDirective
+    : isAdminOrAudit
+      ? 'noindex, nofollow'
+      : 'index, follow, max-snippet:-1, max-image-preview:large';
 
   const metadata: SeoMetadataPayload = {
     title,
@@ -1199,7 +1250,7 @@ export function isPreviewHostname(hostname?: string): boolean {
  * all required SEO, Canonical, OpenGraph, and Twitter tags to the live DOM.
  */
 export function applySeoMetadataToDom(
-  partial: Partial<SeoMetadataPayload> & { noindex?: boolean },
+  partial: Partial<SeoMetadataPayload> & { noindex?: boolean; robotsDirective?: string },
   rawPath: string
 ): { metadata: SeoMetadataPayload; validation: SeoValidationReport } {
   const { metadata: rawMetadata, validation } = validateAndSanitizeSeoMetadata(partial, rawPath);
@@ -1223,14 +1274,23 @@ export function applySeoMetadataToDom(
     setOrCreateMetaTag('name', 'googlebot', metadata.googlebot);
     setOrCreateMetaTag('name', 'bingbot', metadata.bingbot);
 
-    // Canonical Link — omit/remove on intrinsic noindex routes (404, /admin, /audit, self-routes)
-    if (partial.noindex || rawMetadata.robots.includes('noindex')) {
+    // Canonical Link — omit/remove on strict noindex, nofollow routes (404, /admin, /audit, self-routes);
+    // preserve canonical on HTTP 200 noindex, follow corridor overviews to match SSR output and DOM validator.
+    const isNoFollowRoute = rawMetadata.robots.toLowerCase().includes('nofollow');
+    if (isNoFollowRoute) {
       const existingCanonical = document.querySelector('link[rel="canonical"]');
       if (existingCanonical) {
         existingCanonical.remove();
       }
     } else {
       setOrCreateLinkTag('canonical', metadata.canonical);
+    }
+
+    // Remove any hreflang tags if the route is noindex or ineligible for hreflang
+    if (partial.noindex || rawMetadata.robots.toLowerCase().includes('noindex') || !isHreflangEligibleRoute(rawPath)) {
+      document
+        .querySelectorAll('link[data-seo-hreflang="true"], link[data-dynamic-hreflang="true"], link[rel="alternate"][hreflang]')
+        .forEach((el) => el.remove());
     }
 
     // OpenGraph Tags

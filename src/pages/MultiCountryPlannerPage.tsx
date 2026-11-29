@@ -43,9 +43,10 @@ interface CountryTripVisaRow {
   isSchengen: boolean;
   category: MapVisaCategory;
   visaTypeNeeded: string;
-  feeUsd: number;
+  feeVerified: boolean;
+  feeCurrency: string | null;
+  feeAmount: number | null;
   feeDisplay: string;
-  processingDaysMax: number;
   processingTimeDisplay: string;
   stayAllowed: string;
   documents: string[];
@@ -55,124 +56,132 @@ interface CountryTripVisaRow {
 const COUNTRY_SPECIFIC_RULES: Record<
   string,
   {
-    feeUsd: number;
+    feeVerified: boolean;
+    feeCurrency: string | null;
+    feeAmount: number | null;
     feeDisplay: string;
-    processingDaysMax: number;
     processingTimeDisplay: string;
     stayAllowed: string;
     documents: string[];
   }
 > = {
   US: {
-    feeUsd: 185,
-    feeDisplay: '$185 (~₹15,500)',
-    processingDaysMax: 20,
-    processingTimeDisplay: '15–20 Working Days',
-    stayAllowed: 'Up to 180 Days (10-Yr B1/B2)',
+    feeVerified: true,
+    feeCurrency: 'USD',
+    feeAmount: 185,
+    feeDisplay: '$185 USD (B1/B2 MRV, verified 2026-01-15)',
+    processingTimeDisplay: 'Varies by post — check travel.state.gov',
+    stayAllowed: 'Determined at port of entry by CBP',
     documents: [
-      'Valid Passport (6+ months validity)',
+      'Valid Passport (check 6-month club / validity rules)',
       'DS-160 Confirmation Page & Barcode',
-      'US Visa Fee Receipt ($185 MRV)',
+      'MRV Fee Receipt ($185 USD official fee)',
       '2x2 inch White Background Photo',
-      'Last 6 Months Bank Statements & 3 Years ITR',
-      'Employer NOC / Business Proof'
+      'Financial & Home-Country Ties Evidence',
+      'Employer Letter / Business Proof (if applicable)'
     ]
   },
   GB: {
-    feeUsd: 145,
-    feeDisplay: '£115 / $145 (~₹12,200)',
-    processingDaysMax: 15,
-    processingTimeDisplay: '15 Working Days',
-    stayAllowed: 'Up to 180 Days (6-Month Standard)',
+    feeVerified: true,
+    feeCurrency: 'GBP',
+    feeAmount: 135,
+    feeDisplay: '£135 GBP (6-mo Visitor, verified 2026-10-08)',
+    processingTimeDisplay: 'Check current UKVI times on gov.uk',
+    stayAllowed: 'Up to 6 months (Standard Visitor)',
     documents: [
       'Valid Passport & GOV.UK Online Form',
-      'VFS Biometrics Appointment Confirmation',
-      '6 Months Stamped Bank Statements & Salary Slips',
-      'Confirmed Flight & Hotel Itinerary',
-      'Employer Leave Approval Letter (NOC)'
+      'Biometrics Appointment Confirmation',
+      'Bank Statements & Income Evidence',
+      'Travel Plans & Accommodation Details',
+      'Employer Leave Letter / Ties Proof'
     ]
   },
   CA: {
-    feeUsd: 135,
-    feeDisplay: 'CAD $185 / $135 (~₹11,400)',
-    processingDaysMax: 21,
-    processingTimeDisplay: '14–21 Working Days',
-    stayAllowed: 'Up to 180 Days per Entry',
+    feeVerified: true,
+    feeCurrency: 'CAD',
+    feeAmount: 185,
+    feeDisplay: 'CAD $185 ($100 TRV + $85 Biometrics, verified 2026-01-10)',
+    processingTimeDisplay: 'Check live IRCC tool on canada.ca',
+    stayAllowed: 'Determined by CBSA officer at entry',
     documents: [
-      'Passport & IMM 5257 TRV Application Form',
+      'Passport & IRCC Visitor Visa Application',
       'Biometrics Confirmation Receipt',
-      '6 Months Bank Statements & ITR-V (3 Years)',
-      'Detailed Cover Letter & Trip Itinerary',
-      'Employment & Property Ties Proof'
+      'Bank Statements & Financial Support Proof',
+      'Purpose of Travel Letter & Itinerary',
+      'Employment & Home-Country Ties Proof'
     ]
   },
   AU: {
-    feeUsd: 130,
-    feeDisplay: 'AUD $195 / $130 (~₹10,900)',
-    processingDaysMax: 14,
-    processingTimeDisplay: '10–14 Working Days',
-    stayAllowed: 'Up to 90 Days per Visit (Subclass 600)',
+    feeVerified: false,
+    feeCurrency: null,
+    feeAmount: null,
+    feeDisplay: 'Not officially verified — check immi.homeaffairs.gov.au',
+    processingTimeDisplay: 'Check global processing tool on homeaffairs.gov.au',
+    stayAllowed: 'Verify Subclass 600 grant conditions',
     documents: [
       'ImmiAccount Online Form (Subclass 600)',
-      'Passport Bio & Stamp Pages Scan',
-      '6 Months Bank Statements & Tax Returns',
-      'Employer NOC & Leave Sanction Letter',
-      'Day-by-Day Travel & Hotel Plan'
+      'Passport Bio & Travel History Pages',
+      'Bank Statements & Financial Evidence',
+      'Employment / Leave Proof',
+      'Day-by-Day Travel Plan'
     ]
   },
   AE: {
-    feeUsd: 95,
-    feeDisplay: '$95 (~₹7,900)',
-    processingDaysMax: 4,
-    processingTimeDisplay: '2–4 Working Days',
-    stayAllowed: '30 Days (Single / Multiple Entry)',
+    feeVerified: false,
+    feeCurrency: null,
+    feeAmount: null,
+    feeDisplay: 'Not officially verified — check UAE ICP / GDRFA',
+    processingTimeDisplay: 'Varies by sponsor — verify on ICP / GDRFA',
+    stayAllowed: 'Verify 30/60-day entry rules on ICP / GDRFA',
     documents: [
       'Passport Scan (6+ months validity)',
       'Digital Passport Photo (White Background)',
       'Confirmed Return Flight Ticket',
-      'Hotel Booking Voucher (Booking.com)'
+      'Proof of Accommodation'
     ]
   },
   SG: {
-    feeUsd: 35,
-    feeDisplay: 'SGD $30 / $35 (~₹2,900)',
-    processingDaysMax: 5,
-    processingTimeDisplay: '3–5 Working Days',
-    stayAllowed: 'Up to 30 Days per Entry',
+    feeVerified: false,
+    feeCurrency: null,
+    feeAmount: null,
+    feeDisplay: 'Not officially verified — check ica.gov.sg',
+    processingTimeDisplay: 'Check current ICA timelines on ica.gov.sg',
+    stayAllowed: 'Determined by ICA officer at entry',
     documents: [
-      'Form 14A Signed Application',
-      '35x45mm Matte Finish Photo',
-      '3 Months Bank Statement',
-      'Confirmed Return Flight & Hotel Voucher',
-      'SG Arrival Card (3 Days Before Arrival)'
+      'Form 14A Signed Application (via authorized agent)',
+      'Recent Passport-Size Photo',
+      'Supporting Financial & Travel Documents',
+      'SG Arrival Card (within 3 days prior to arrival)'
     ]
   },
   JP: {
-    feeUsd: 28,
-    feeDisplay: '$28 (~₹2,350)',
-    processingDaysMax: 6,
-    processingTimeDisplay: '5–6 Working Days',
-    stayAllowed: 'Up to 15 or 30 Days',
+    feeVerified: false,
+    feeCurrency: null,
+    feeAmount: null,
+    feeDisplay: 'Not officially verified — check MOFA Japan / local embassy',
+    processingTimeDisplay: 'Check current embassy / VFS processing times',
+    stayAllowed: 'Verify short-term stay grant with embassy',
     documents: [
       'Valid Passport & Japan Visa Application Form',
-      '2x2 inch Photo (White Background)',
-      'Day-by-Day Schedule of Stay (Taizai Yoteihyo)',
-      'Last 6 Months Bank Statement & 3 Years ITR',
-      'Confirmed Flight & Hotel Reservations'
+      'Recent Visa Photo (per embassy spec)',
+      'Schedule of Stay (Taizai Yoteihyo)',
+      'Bank Statement & Tax Proof',
+      'Flight & Accommodation Details'
     ]
   },
   CH: {
-    feeUsd: 98,
-    feeDisplay: '€90 / $98 (~₹8,200)',
-    processingDaysMax: 15,
-    processingTimeDisplay: '10–15 Working Days',
-    stayAllowed: '90 Days in 180-Day Period (Schengen)',
+    feeVerified: true,
+    feeCurrency: 'EUR',
+    feeAmount: 90,
+    feeDisplay: '€90 EUR (Schengen Adult Fee, EU Visa Code)',
+    processingTimeDisplay: '15 calendar days statutory baseline (up to 45 days)',
+    stayAllowed: 'Up to 90 Days in any 180-Day Period',
     documents: [
       'Schengen Visa Form & Passport (2 Blank Pages)',
-      '35x45mm Biometric Photos (80% Face Coverage)',
-      '€30,000 Travel Medical Insurance',
-      'Verifiable Flight PNR & Hotel Bookings',
-      '6 Months Stamped Bank Statements & 3 Years ITR'
+      'Biometric Photos per ICAO Standards',
+      '€30,000 Schengen Travel Medical Insurance',
+      'Flight & Accommodation Itinerary',
+      'Bank Statements & Proof of Ties'
     ]
   }
 };
@@ -253,17 +262,18 @@ function buildCountryTripVisaRow(fromPassport: string, toCodeRaw: string): Count
       flag,
       isSchengen,
       category,
-      visaTypeNeeded: 'Visa-Free',
-      feeUsd: 0,
-      feeDisplay: '$0 (Free Entry)',
-      processingDaysMax: 0,
-      processingTimeDisplay: 'Instant (0 Days)',
-      stayAllowed: to === 'TH' || to === 'MY' ? '30–60 Days' : 'Up to 30–90 Days',
+      visaTypeNeeded: 'Visa-Free (Verify Conditions)',
+      feeVerified: true,
+      feeCurrency: 'USD',
+      feeAmount: 0,
+      feeDisplay: '$0 (Verify Visa-Free Conditions)',
+      processingTimeDisplay: 'No pre-arrival visa (verify e-arrival card rules)',
+      stayAllowed: 'Verify official short-stay limit before travel',
       documents: [
         'Original Passport (Minimum 6 months validity)',
         'Confirmed Return or Onward Flight Ticket',
-        'Hotel Booking Confirmation / Proof of Stay',
-        'Proof of Sufficient Funds ($50–$100/day)'
+        'Proof of Accommodation',
+        'Proof of Sufficient Funds (check destination entry rules)'
       ],
       visaSubclassesCount
     };
@@ -276,18 +286,19 @@ function buildCountryTripVisaRow(fromPassport: string, toCodeRaw: string): Count
       flag,
       isSchengen,
       category,
-      visaTypeNeeded: 'Visa on Arrival',
-      feeUsd: 35,
-      feeDisplay: '$35 (~₹2,900)',
-      processingDaysMax: 1,
-      processingTimeDisplay: 'At Airport (15–30 Mins)',
-      stayAllowed: '30 Days',
+      visaTypeNeeded: 'Visa on Arrival (Verify Official Rules)',
+      feeVerified: false,
+      feeCurrency: null,
+      feeAmount: null,
+      feeDisplay: 'Not officially verified — verify VOA fee on official portal',
+      processingTimeDisplay: 'Processed at port of entry (verify official rules)',
+      stayAllowed: 'Verify official VOA stay limit',
       documents: [
         'Valid Passport (6+ months validity & 2 blank pages)',
-        '2 Passport-Size Photographs (White Background)',
+        'Recent Passport-Size Photographs',
         'Confirmed Return Flight Ticket',
-        'Verified Hotel Reservation Voucher',
-        'USD Cash / International Card for VOA Fee'
+        'Proof of Accommodation',
+        'Accepted Payment Method for Official VOA Fee'
       ],
       visaSubclassesCount
     };
@@ -303,9 +314,10 @@ function buildCountryTripVisaRow(fromPassport: string, toCodeRaw: string): Count
         isSchengen,
         category,
         visaTypeNeeded: 'e-Visa',
-        feeUsd: custom.feeUsd,
+        feeVerified: custom.feeVerified,
+        feeCurrency: custom.feeCurrency,
+        feeAmount: custom.feeAmount,
         feeDisplay: custom.feeDisplay,
-        processingDaysMax: custom.processingDaysMax,
         processingTimeDisplay: custom.processingTimeDisplay,
         stayAllowed: custom.stayAllowed,
         documents: custom.documents,
@@ -320,17 +332,18 @@ function buildCountryTripVisaRow(fromPassport: string, toCodeRaw: string): Count
       isSchengen,
       category,
       visaTypeNeeded: 'e-Visa',
-      feeUsd: 55,
-      feeDisplay: '$55 (~₹4,600)',
-      processingDaysMax: 4,
-      processingTimeDisplay: '3–4 Working Days',
-      stayAllowed: '30 Days (Online e-Visa)',
+      feeVerified: false,
+      feeCurrency: null,
+      feeAmount: null,
+      feeDisplay: 'Not officially verified — verify e-Visa fee on official portal',
+      processingTimeDisplay: 'Not officially verified — check official e-Visa portal',
+      stayAllowed: 'Verify stay duration on official e-Visa portal',
       documents: [
         'Passport Bio-Page High-Res Scan (PDF/JPG)',
         'Digital Biometric Photo (White Background)',
         'Confirmed Return Flight Itinerary',
-        'Hotel Booking Confirmation',
-        'Last 3 Months Bank Statement'
+        'Accommodation Proof',
+        'Supporting Financial Documents (if requested)'
       ],
       visaSubclassesCount
     };
@@ -345,17 +358,18 @@ function buildCountryTripVisaRow(fromPassport: string, toCodeRaw: string): Count
       isSchengen: true,
       category: 'visa-required',
       visaTypeNeeded: 'Visa Required (Schengen Type C)',
-      feeUsd: 98,
-      feeDisplay: '€90 / $98 (~₹8,200)',
-      processingDaysMax: 15,
-      processingTimeDisplay: '10–15 Working Days',
-      stayAllowed: '90 Days in 180-Day Period',
+      feeVerified: true,
+      feeCurrency: 'EUR',
+      feeAmount: 90,
+      feeDisplay: '€90 EUR (Statutory Adult Fee, EU Visa Code)',
+      processingTimeDisplay: '15 calendar days statutory baseline (up to 45 days)',
+      stayAllowed: 'Up to 90 Days in any 180-Day Period',
       documents: [
         'Schengen Visa Form & Passport (6+ months validity)',
-        '2 Biometric Photos (35x45mm, 80% Face)',
+        '2 Biometric Photos (ICAO specification)',
         '€30,000 Schengen Travel Medical Insurance',
-        'Cross-Border Flight & Train Itinerary + Hotel Bookings',
-        'Last 6 Months Stamped Bank Statements & 3 Years ITR',
+        'Cross-Border Itinerary & Accommodation Proof',
+        'Bank Statements & Proof of Regular Income',
         'Employer NOC / Leave Approval & Cover Letter'
       ],
       visaSubclassesCount
@@ -371,9 +385,10 @@ function buildCountryTripVisaRow(fromPassport: string, toCodeRaw: string): Count
       isSchengen,
       category: 'visa-required',
       visaTypeNeeded: 'Visa Required',
-      feeUsd: custom.feeUsd,
+      feeVerified: custom.feeVerified,
+      feeCurrency: custom.feeCurrency,
+      feeAmount: custom.feeAmount,
       feeDisplay: custom.feeDisplay,
-      processingDaysMax: custom.processingDaysMax,
       processingTimeDisplay: custom.processingTimeDisplay,
       stayAllowed: custom.stayAllowed,
       documents: custom.documents,
@@ -388,18 +403,18 @@ function buildCountryTripVisaRow(fromPassport: string, toCodeRaw: string): Count
     isSchengen,
     category: 'visa-required',
     visaTypeNeeded: 'Visa Required',
-    feeUsd: 110,
-    feeDisplay: '$110 (~₹9,200)',
-    processingDaysMax: 12,
-    processingTimeDisplay: '10–12 Working Days',
-    stayAllowed: 'Up to 30–90 Days',
+    feeVerified: false,
+    feeCurrency: null,
+    feeAmount: null,
+    feeDisplay: 'Not officially verified — verify consular fee on official portal',
+    processingTimeDisplay: 'Not officially verified — check embassy portal',
+    stayAllowed: 'Verify permitted stay on official consular portal',
     documents: [
       'Completed Embassy Visa Application Form & Passport',
-      '2 Recent Biometric Passport Photos',
-      'Confirmed Round-Trip Flight Reservation',
-      'Hotel Accommodation Vouchers',
-      'Last 6 Months Bank Statements & 3 Years ITR',
-      'Formal Cover Letter & Employment Proof'
+      'Recent Biometric Passport Photos',
+      'Return Flight Itinerary & Accommodation Proof',
+      'Bank Statements & Financial Support Evidence',
+      'Cover Letter & Employment / Ties Proof'
     ],
     visaSubclassesCount
   };
@@ -481,48 +496,67 @@ export const MultiCountryPlannerPage: React.FC<MultiCountryPlannerPageProps> = (
   }, [tripRows]);
 
   const totals = useMemo(() => {
-    const rawSumUsd = tripRows.reduce((acc, r) => acc + r.feeUsd, 0);
-
-    // If 2+ Schengen countries require a Schengen Visa, only 1 Schengen Visa (€90 / $98) is paid
-    let optimizedSumUsd = 0;
+    // Aggregate ONLY verified sovereign fees in their native currencies (never sum invented placeholders or use static FX)
+    const byCurrency: Record<string, number> = {};
     let countedSchengenVisa = false;
+    let unverifiedStops = 0;
+    let visaFreeStops = 0;
+
     for (const row of tripRows) {
+      if (row.category === 'visa-free') {
+        visaFreeStops += 1;
+        continue;
+      }
       if (row.isSchengen && row.category === 'visa-required') {
         if (!countedSchengenVisa) {
-          optimizedSumUsd += row.feeUsd;
+          byCurrency['EUR'] = (byCurrency['EUR'] || 0) + 90;
           countedSchengenVisa = true;
         }
+        continue;
+      }
+      if (row.feeVerified && row.feeCurrency && typeof row.feeAmount === 'number') {
+        byCurrency[row.feeCurrency] = (byCurrency[row.feeCurrency] || 0) + row.feeAmount;
       } else {
-        optimizedSumUsd += row.feeUsd;
+        unverifiedStops += 1;
       }
     }
 
-    const longestProcessingDays = tripRows.reduce(
-      (max, r) => (r.processingDaysMax > max ? r.processingDaysMax : max),
-      0
-    );
+    const currencySymbols: Record<string, string> = {
+      USD: '$',
+      EUR: '€',
+      GBP: '£',
+      CAD: 'CAD $',
+    };
+    const verifiedParts = Object.entries(byCurrency)
+      .filter(([, amt]) => amt > 0)
+      .map(([curr, amt]) => `${currencySymbols[curr] || `${curr} `}${amt} ${curr}`);
 
-    const longestCountry = tripRows.find((r) => r.processingDaysMax === longestProcessingDays);
+    const verifiedFeeSummary =
+      verifiedParts.length > 0
+        ? verifiedParts.join(' + ')
+        : visaFreeStops === tripRows.length
+        ? '$0 (All Selected Stops Visa-Free — Verify Conditions)'
+        : 'Verify on Official Portals';
 
     return {
-      rawSumUsd,
-       rawSumInr: Math.round(rawSumUsd * 84),
-      optimizedSumUsd,
-      optimizedSumInr: Math.round(optimizedSumUsd * 84),
-      longestProcessingDays,
-      longestCountryName: longestCountry ? longestCountry.name : 'N/A'
+      verifiedFeeSummary,
+      unverifiedStops,
+      visaFreeStops,
+      separateVisasNeeded:
+        tripRows.filter((r) => r.category !== 'visa-free' && !(r.isSchengen && r.category === 'visa-required')).length +
+        (schengenRows.length > 0 ? 1 : 0)
     };
-  }, [tripRows]);
+  }, [tripRows, schengenRows.length]);
 
   const transitWarning = useMemo(() => {
     const destNames = tripRows.map((r) => r.name).join(' → ');
     if (selectedTransitHub === 'DXB') {
       return {
-        title: `Transit Visa Alert (${originCountry.name} → ${destNames} via Dubai): You need Dubai Transit Visa also`,
-        headlineBadge: 'You need Dubai Transit Visa also',
+        title: `Transit Visa Alert (${originCountry.name} → ${destNames} via Dubai): Check UAE Transit Rules`,
+        headlineBadge: 'Separate Ticket / Airport Exit Requires UAE Transit Visa',
         detail:
-          'When flying from India to France or Europe via Dubai (DXB) on separate PNR tickets, low-cost carriers, or with a layover exceeding 8–24 hours where you exit the airport transit zone or re-check luggage, you need a UAE (Dubai) 48-Hour Transit Visa (Free / ~$10 processing) or 96-Hour Dubai Transit Visa (~$55 / ₹4,500) before boarding.',
-        tip: 'If booked on a single through-ticket (same Airline PNR, e.g., Emirates) with baggage checked through to final destination and staying airside under 24 hours, airside transit is visa-free.'
+          'When flying via Dubai (DXB) on separate PNR tickets, self-transfer itineraries, or when exiting the airport transit zone to re-check luggage, a UAE 48-Hour or 96-Hour Transit Visa arranged through a UAE-based airline is generally required. Verify current transit visa fees and eligibility directly with your airline or official ICP/GDRFA portal.',
+        tip: 'If booked on a single through-ticket (same Airline PNR, e.g., Emirates) with baggage checked through to final destination and staying airside under 24 hours, airside transit is typically visa-free.'
       };
     }
     if (selectedTransitHub === 'LHR') {
@@ -530,26 +564,26 @@ export const MultiCountryPlannerPage: React.FC<MultiCountryPlannerPageProps> = (
         title: `Transit Visa Alert (${originCountry.name} → ${destNames} via London): UK Transit Visa Check`,
         headlineBadge: 'UK Airside / Visitor in Transit Visa Required (Unless Exempt)',
         detail:
-          'Indian and Visa-National passport holders transiting via London Heathrow (LHR) or Gatwick (LGW) require a UK Direct Airside Transit Visa (DATV - £35) or Visitor in Transit Visa (£64), UNLESS holding a valid USA, Canada, Australia, New Zealand, or common-format Schengen Category D visa. Also note: if transiting via Dubai on another leg, You need Dubai Transit Visa also.',
+          'Visa nationals transiting via London Heathrow (LHR) or Gatwick (LGW) generally require a UK Direct Airside Transit Visa (DATV) or Visitor in Transit Visa unless exempt (for example, holding certain valid USA, Canada, Australia, New Zealand, or common-format EEA/Swiss visas). Verify current exemptions and fees directly on gov.uk/transit-visa.',
         tip: 'Always verify whether your connection changes airports (e.g., Heathrow to Gatwick requires passing UK border control).'
       };
     }
     if (selectedTransitHub === 'DOH') {
       return {
         title: `Transit Visa Alert (${originCountry.name} → ${destNames} via Doha): Qatar Transit Rules`,
-        headlineBadge: 'Airside Transit Under 24 Hours vs Separate Ticket Layover',
+        headlineBadge: 'Airside Transit vs Separate Ticket Layover',
         detail:
-          'Same-ticket airside connections at Hamad International Airport (DOH) under 24 hours do not require a transit visa. If exiting the airport or flying on separate PNRs, apply for a Qatar Transit Visa. Note: For routes via Dubai (DXB), You need Dubai Transit Visa also.',
-        tip: 'Ensure both flight legs are on a single PNR so luggage is tagged to your final European destination.'
+          'Same-ticket airside connections at Hamad International Airport (DOH) typically do not require a transit visa. If exiting the airport or flying on separate PNRs, verify current Qatar entry/transit rules on hayya.qa or with Qatar Airways.',
+        tip: 'Ensure both flight legs are on a single PNR so luggage is tagged to your final destination.'
       };
     }
     if (selectedTransitHub === 'IST') {
       return {
-        title: `Transit Visa Alert (${originCountry.name} → ${destNames} via Istanbul): Turkey e-Transit Rules`,
-        headlineBadge: 'Terminal Change or Self-Transfer Requires Turkey e-Visa',
+        title: `Transit Visa Alert (${originCountry.name} → ${destNames} via Istanbul): Turkey Transit Rules`,
+        headlineBadge: 'Terminal Change or Self-Transfer Requires Entry Authorization',
         detail:
-          'Staying airside at Istanbul Airport (IST) on a single Turkish Airlines ticket requires no transit visa. However, self-transfer passengers collecting baggage must hold a Turkey e-Visa ($50 / ₹4,200). Note: If routing via Dubai instead, You need Dubai Transit Visa also.',
-        tip: 'Indian passport holders holding a valid Schengen, US, UK, or Ireland visa can get an instant online Turkey e-Visa.'
+          'Staying airside at Istanbul Airport (IST) on a single through-ticket typically does not require a transit visa. However, self-transfer passengers collecting baggage must hold a valid Turkey visa or eligible e-Visa — verify current fees and exemptions on evisa.gov.tr.',
+        tip: 'Confirm with your airline before booking whether your itinerary requires clearing Turkish passport control.'
       };
     }
     if (selectedTransitHub === 'SIN') {
@@ -557,16 +591,16 @@ export const MultiCountryPlannerPage: React.FC<MultiCountryPlannerPageProps> = (
         title: `Transit Visa Alert (${originCountry.name} → ${destNames} via Singapore): VFTF & Self-Transfer Rules`,
         headlineBadge: 'Low-Cost Self-Transfer Requires Singapore Entry / VFTF',
         detail:
-          'If connecting on budget airlines (Scoot / IndiGo) on separate tickets at Singapore Changi, you must clear immigration to re-check bags, requiring a Singapore e-Visa ($35) or qualifying for the 96-Hour Visa Free Transit Facility (VFTF) with a valid US/UK/Schengen/AU visa. Note: If flying via Dubai, You need Dubai Transit Visa also.',
-        tip: 'Full-service single-PNR connections at Changi allow seamless airside terminal transfers via Skytrain.'
+          'If connecting on budget airlines on separate tickets at Singapore Changi, you must clear immigration to re-check bags, requiring a Singapore visa or eligibility under ICA’s 96-Hour Visa Free Transit Facility (VFTF). Verify current VFTF criteria and fees directly on ica.gov.sg.',
+        tip: 'Full-service single-PNR connections at Changi allow airside terminal transfers without clearing immigration.'
       };
     }
     return {
       title: `Transit Visa Reminder for ${originCountry.name} → ${destNames}`,
-      headlineBadge: 'If flying via Dubai (DXB) on separate tickets: You need Dubai Transit Visa also',
+      headlineBadge: 'Verify Transit Rules If Adding Any Layover Hub',
       detail:
-        'Even if you plan a direct flight, flight schedule changes or multi-airline bookings via hubs like Dubai (DXB), London (LHR), or Singapore (SIN) can trigger transit visa rules. For example, on India → France (via Dubai) with self-transfer or terminal exit, You need Dubai Transit Visa also (48-hr or 96-hr UAE Transit Visa).',
-      tip: 'Always check if your booking is a single Airline PNR with luggage tagged to the final destination.'
+        'Even if you plan a direct flight, schedule changes or multi-airline bookings via hubs like Dubai (DXB), London (LHR), or Singapore (SIN) can trigger transit visa requirements on separate-ticket itineraries.',
+      tip: 'Always verify whether your booking is a single Airline PNR with luggage checked through to the final destination.'
     };
   }, [selectedTransitHub, originCountry.name, tripRows]);
 
@@ -595,7 +629,7 @@ export const MultiCountryPlannerPage: React.FC<MultiCountryPlannerPageProps> = (
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(16);
     doc.setTextColor(255, 255, 255);
-    doc.text('VisaApply.org - Official Multi-Country Trip Visa Plan', margin, 14);
+    doc.text('VisaApply.org - Multi-Country Trip Visa Planning Guide', margin, 14);
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9.5);
@@ -614,24 +648,22 @@ export const MultiCountryPlannerPage: React.FC<MultiCountryPlannerPageProps> = (
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(11);
     doc.setTextColor(15, 23, 42);
-    doc.text('1. TRIP COST & PROCESSING TIME SUMMARY', margin + 4, y + 2);
+    doc.text('1. TRIP VISA SUMMARY (VERIFY CURRENT PORTAL FEES & WAIT TIMES)', margin + 4, y + 2);
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9.5);
     doc.text(
-      `• Total Visa Fees (Sum of All Countries): $${totals.rawSumUsd} USD (~INR ${totals.rawSumInr.toLocaleString('en-IN')})`,
+      `• Verified Benchmark Fees (Native Currencies): ${totals.verifiedFeeSummary}`,
       margin + 4,
       y + 9
     );
-    if (schengenRows.length >= 2) {
-      doc.text(
-        `• Schengen-Optimized Cost (1 Schengen Visa covers ${schengenRows.length} countries): $${totals.optimizedSumUsd} USD (~INR ${totals.optimizedSumInr.toLocaleString('en-IN')})`,
-        margin + 4,
-        y + 14.5
-      );
-    }
     doc.text(
-      `• Total Processing Time (Longest Visa): ${totals.longestProcessingDays} Working Days (${totals.longestCountryName})`,
+      `• Stops Requiring Official Fee Verification: ${totals.unverifiedStops} of ${tripRows.length} stops (plus local VAC service charges if applicable)`,
+      margin + 4,
+      y + 14.5
+    );
+    doc.text(
+      `• Processing Timelines: Vary by consulate and visa class — check official government portals before booking travel.`,
       margin + 4,
       y + 20
     );
@@ -743,7 +775,7 @@ export const MultiCountryPlannerPage: React.FC<MultiCountryPlannerPageProps> = (
   const faqs = [
     {
       q: 'Do I need separate visas for France, Germany, and Italy on one Europe trip?',
-      a: 'No! One Schengen Visa is enough for all Schengen countries. Since France, Germany, Italy, Switzerland, Spain, and 24 other European countries belong to the Schengen Area, a single short-stay Schengen Visa (Type C, €90 / $98) allows you to travel freely across all 29 Schengen countries for up to 90 days.'
+      a: 'No! One Schengen Visa is enough for all Schengen countries. Since France, Germany, Italy, Switzerland, Spain, and 24 other European countries belong to the Schengen Area, a single short-stay Schengen Visa (Type C — statutory adult fee €90 EUR under the EU Visa Code, plus any applicable VAC service charge) covers travel across the Schengen Area for up to 90 days in any 180-day period.'
     },
     {
       q: 'Which Schengen country embassy should I apply to when visiting multiple countries?',
@@ -977,7 +1009,7 @@ export const MultiCountryPlannerPage: React.FC<MultiCountryPlannerPageProps> = (
                       One Schengen Visa is enough for all Schengen countries
                     </h3>
                     <p className="text-xs sm:text-sm text-emerald-900 leading-relaxed">
-                      You selected <strong>{allSchengenSelected.map((r) => `${r.flag} ${r.name}`).join(' + ')}</strong>. You do <strong>NOT</strong> need to apply or pay separately for each country. A single Uniform Schengen Visa (Type C — €90 / $98) covers your entire trip across all {allSchengenSelected.length} countries. Apply at the Embassy / VFS center of the country where you will stay the most nights (or your first port of entry such as <strong>{allSchengenSelected[0].name}</strong> if nights are equal).
+                      You selected <strong>{allSchengenSelected.map((r) => `${r.flag} ${r.name}`).join(' + ')}</strong>. You do <strong>NOT</strong> need to apply or pay separately for each country. A single Uniform Schengen Visa (Type C — €90 EUR statutory adult fee under EU Visa Code, plus any VAC service fee) covers your entire trip across all {allSchengenSelected.length} countries. Apply at the Embassy / VAC of the country where you will stay the most nights (or your first port of entry such as <strong>{allSchengenSelected[0].name}</strong> if nights are equal).
                     </p>
                   </div>
                 </div>
@@ -1012,54 +1044,48 @@ export const MultiCountryPlannerPage: React.FC<MultiCountryPlannerPageProps> = (
               </div>
             </div>
 
-            {/* 3. Total Cost + Total Processing Time Summary Cards */}
+            {/* 3. Verified Fee Breakdown + Visa Count + Processing Guidance Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
                 <div className="flex items-center justify-between text-xs font-extrabold uppercase text-slate-500">
-                  <span>Total Cost (Sum of Visa Fees)</span>
+                  <span>Verified Benchmark Fees (Native Currency)</span>
                   <DollarSign className="w-4 h-4 text-[#0B3D91]" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-slate-900 mt-2 tabular-nums">
-                  ${totals.rawSumUsd} USD{' '}
-                  <span className="text-base font-extrabold text-slate-500">
-                    (~₹{totals.rawSumInr.toLocaleString('en-IN')})
-                  </span>
+                <div className="text-lg sm:text-xl font-black text-slate-900 mt-2">
+                  {totals.verifiedFeeSummary}
                 </div>
                 <div className="text-xs text-slate-600 mt-1.5">
-                  Sum across all {tripRows.length} selected countries ({tripRows.map((r) => r.code).join(' + ')})
+                  {totals.unverifiedStops > 0
+                    ? `${totals.unverifiedStops} stop(s) require fee verification on official portals. Local VAC/VFS service fees may apply separately.`
+                    : 'Shown strictly in official sovereign currencies without static FX conversion. Local VAC/VFS fees may apply.'}
                 </div>
               </div>
 
               <div className="bg-white rounded-2xl p-5 border border-emerald-300 shadow-xs">
                 <div className="flex items-center justify-between text-xs font-extrabold uppercase text-emerald-800">
-                  <span>Smart Schengen-Adjusted Cost</span>
+                  <span>Separate Visa Applications</span>
                   <ShieldCheck className="w-4 h-4 text-emerald-600" />
                 </div>
                 <div className="text-2xl sm:text-3xl font-black text-emerald-700 mt-2 tabular-nums">
-                  ${totals.optimizedSumUsd} USD{' '}
-                  <span className="text-base font-extrabold text-emerald-800">
-                    (~₹{totals.optimizedSumInr.toLocaleString('en-IN')})
-                  </span>
+                  {totals.separateVisasNeeded} {totals.separateVisasNeeded === 1 ? 'Application' : 'Applications'}
                 </div>
                 <div className="text-xs text-slate-600 mt-1.5">
                   {schengenRows.length >= 2
-                    ? `Saves $${totals.rawSumUsd - totals.optimizedSumUsd} USD because 1 Schengen Visa covers ${schengenRows.length} countries`
-                    : 'Actual payable consular visa fees for this trip'}
+                    ? `Consolidated: 1 Uniform Schengen Visa covers ${schengenRows.length} Schengen countries`
+                    : `${totals.visaFreeStops} visa-free stop(s) included (confirm entry rules before travel)`}
                 </div>
               </div>
 
               <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
                 <div className="flex items-center justify-between text-xs font-extrabold uppercase text-slate-500">
-                  <span>Total Processing Time (Longest One)</span>
+                  <span>Processing Timelines</span>
                   <Clock className="w-4 h-4 text-amber-600" />
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-[#0B3D91] mt-2 tabular-nums">
-                  {totals.longestProcessingDays === 0
-                    ? 'Instant (0 Days)'
-                    : `${totals.longestProcessingDays} Working Days`}
+                <div className="text-lg sm:text-xl font-black text-[#0B3D91] mt-2">
+                  Varies by Consulate &amp; Post
                 </div>
                 <div className="text-xs text-slate-600 mt-1.5">
-                  Longest wait: <strong>{totals.longestCountryName}</strong> — Apply at least {Math.max(totals.longestProcessingDays + 15, 21)} days before departure
+                  Check live appointment and processing wait times on each official government portal well before departure.
                 </div>
               </div>
             </div>
@@ -1069,11 +1095,11 @@ export const MultiCountryPlannerPage: React.FC<MultiCountryPlannerPageProps> = (
               <div className="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-lg sm:text-xl font-black text-slate-900">
-                    Visa Requirements Table: {originCountry.flag} {originCountry.name} →{' '}
+                    Visa Requirements Overview: {originCountry.flag} {originCountry.name} →{' '}
                     {tripRows.map((r) => `${r.flag} ${r.name}`).join(' + ')}
                   </h2>
                   <p className="text-xs text-slate-600 mt-1">
-                    Showing official 2026 Visa Type Needed, Consular Fee, Processing Time, and Maximum Stay Allowed for each stop.
+                    Showing entry channel, verified sovereign benchmark fees (where available), and official portal verification guidance.
                   </p>
                 </div>
                 <button
@@ -1122,7 +1148,11 @@ export const MultiCountryPlannerPage: React.FC<MultiCountryPlannerPageProps> = (
                               <div>
                                 <div className="font-black text-slate-900">{row.name}</div>
                                 <div className="text-[11px] text-slate-500 font-medium">
-                                  {row.isSchengen ? '🇪🇺 Schengen Zone' : `${row.visaSubclassesCount} Visa Subclasses`}
+                                  {row.isSchengen
+                                    ? '🇪🇺 Schengen Zone'
+                                    : row.code === 'US'
+                                    ? 'Verified U.S. Portal'
+                                    : 'Verify categories on official portal'}
                                 </div>
                               </div>
                             </div>

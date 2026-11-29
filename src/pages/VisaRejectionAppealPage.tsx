@@ -170,26 +170,26 @@ Application Reference: [YOUR REFUSAL REFERENCE NUMBER]`;
         badge: 'Re-apply After 3 to 6 Months'
       },
       'Incomplete documents': {
-        why: `Your visa file was missing one or more mandatory supporting documents required by the ${selectedCountry} Embassy, or there was a mismatch between the dates/numbers in your application form and your supporting papers.`,
+        why: `Your visa file was missing one or more required supporting documents requested by the ${selectedCountry} mission, or there was a mismatch between the details in your application form and your supporting papers.`,
         fix: [
-          'Cross-check every single item against the official Embassy VFS checklist before submission.',
-          'Ensure bank statements are officially stamped and signed by the bank branch.',
-          'Ensure travel medical insurance covers the entire stay (minimum €30,000 for Schengen) with zero date gaps.',
-          'Verify that your Cover Letter explains every document enclosed in your file.'
+          'Cross-check every single item against the official Embassy or authorized VAC checklist for your specific visa subclass before submission.',
+          'Ensure financial statements (where required by the checklist) match your declared income and application details.',
+          'For Schengen visas (or categories mandating medical coverage), ensure travel medical insurance covers your exact stay dates (minimum €30,000 for Schengen).',
+          'Ensure your explanation or cover letter aligns accurately with only the documents genuinely enclosed.'
         ],
-        when: 'Because this refusal was caused by missing paperwork rather than ineligibility, you can file an appeal or re-apply after 1 to 3 months once all attested documents are ready.',
-        badge: 'Re-apply After 3 Months (or Appeal Now)'
+        when: 'Because this refusal was caused by missing paperwork rather than ineligibility, you can file an appeal or re-apply once all required official documents are prepared.',
+        badge: 'Verify Official Checklist Before Re-applying'
       },
       'Fake dummy ticket': {
-        why: `Consular officers verify flight PNR codes and hotel booking references directly in airline GDS systems. Your reservation either expired before the officer checked it, or the PNR code was unverifiable on the airline website.`,
+        why: `Consular officers verify flight PNR codes and hotel booking references at their discretion. Submitting expired, edited, or unverifiable third-party "dummy tickets" can result in refusal.`,
         fix: [
-          'Never submit edited PDF tickets or unverifiable flight screenshots.',
-          'Use a live, verifiable GDS flight reservation with an active 6-character airline PNR or book a fully refundable airline ticket.',
-          'Use confirmed, verifiable Booking.com hotel reservations with Free Cancellation matching your exact flight dates.',
-          'Ensure your hotel cities match your day-by-day travel itinerary 100%.'
+          'Never submit edited PDF tickets or unverifiable third-party flight screenshots.',
+          'Check your destination embassy rules first: U.S. State Dept and UKVI do NOT require prepaid flights or hotels prior to visa issuance.',
+          'Where an itinerary or accommodation proof IS requested (such as Schengen short-stay posts), use an authentic refundable airline/hotel reservation or written itinerary per official instructions.',
+          'Ensure your accommodation cities and dates match your declared itinerary 100%.'
         ],
-        when: 'Re-apply after 3 months with 100% verifiable flight PNR and confirmed refundable hotel vouchers, along with a clear cover letter.',
-        badge: 'Re-apply After 3 Months'
+        when: 'Re-apply only with authentic carrier/refundable reservations (if requested by the mission) and consistent travel dates.',
+        badge: 'Use Authentic Itinerary Proof Only'
       },
       'No travel history': {
         why: `You applied for a complex or lengthy trip to ${selectedCountry} on a fresh passport with no prior international stamps, making the officer cautious about compliance with visa validity rules.`,
@@ -252,14 +252,14 @@ Application Reference: [YOUR REFUSAL REFERENCE NUMBER]`;
 
       doc.save(filename);
     } catch {
-      alert('Unable to generate PDF directly. Please use the Copy Text button.');
+      setAnalysisResult((prev) => prev ? { ...prev, whySimpleEnglish: `${prev.whySimpleEnglish}\n\nNote: PDF export failed in this browser—please use Copy Text instead.` } : prev);
     }
   };
 
   const handleGenerateCustomAppeal = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!appealForm.fullName) {
-      alert('Please enter your Full Name.');
+    if (!appealForm.fullName.trim()) {
+      setGeneratedAppeal('Error: Please enter your Full Name above before generating an appeal letter.');
       return;
     }
 
@@ -306,9 +306,9 @@ I have binding professional, familial, and financial commitments in my home coun
 2. Copy of Previous Visa Refusal Notice (${appealForm.refusalDate || 'Refusal Letter'})
 3. Original Passport (${appealForm.passportNumber || 'Valid Passport'})
 4. Official Employer No Objection Certificate (NOC) & Approved Leave Letter
-5. Attested 6-Month Bank Statements & 3 Years Income Tax Returns (ITR)
-6. Verifiable Roundtrip Flight Reservation (Active Airline PNR) & Confirmed Hotel Vouchers
-7. Comprehensive Travel Medical Insurance Policy
+5. Attested Bank Statements & Income Tax Returns (ITR) (if applicable to visa category)
+6. Travel Itinerary / Refundable Accommodation Details (only if requested by destination mission)
+7. Travel Medical Insurance Policy (mandatory for Schengen min. €30,000; optional elsewhere)
 8. Property Ownership / Family Ties Supporting Documents
 
 Thank you for your time, fairness, and kind reconsideration of my visa application.
@@ -331,15 +331,15 @@ Application Reference: ${appealForm.applicationRef || '[REF NUMBER]'}`;
   const faqs = [
     {
       q: 'Can I re-apply immediately?',
-      a: 'Legally, most embassies (including USA, Schengen, UK, and Canada) allow you to re-apply at any time. However, re-applying immediately with the exact same documents almost always results in a second rejection. Unless a key document was accidentally left out, it is strongly recommended to wait 3 to 6 months, fix the specific refusal reason, and show stronger financial or employment evidence before re-applying. For Schengen visas, if the refusal was a mistake, you can file a formal written Appeal within 30 days.'
+      a: 'Legally, most embassies (including USA, Schengen, UK, and Canada) allow you to re-apply at any time. However, re-applying immediately with the exact same documents or unchanged circumstances often leads to a second refusal. Before re-applying, review the refusal ground carefully and confirm whether a formal appeal/administrative review or fresh application with stronger supporting evidence is appropriate.'
     },
     {
       q: 'Will rejection affect next visa?',
-      a: 'A visa rejection is recorded in the embassy database, and you must always declare previous refusals honestly when asked on future visa forms. However, a past rejection does NOT permanently ban you. Millions of applicants receive visa approval on their second attempt by addressing the exact reason for refusal and attaching a clear explanation in their Cover / Appeal Letter.'
+      a: 'A visa rejection is recorded in the embassy database, and you must always declare previous refusals honestly when asked on future visa forms. However, a past rejection does NOT permanently ban you. Many applicants obtain approval later by directly addressing the refusal reason and meeting all official statutory criteria.'
     },
     {
       q: 'How to improve?',
-      a: 'To turn a visa refusal into an approval: (1) Maintain a steady, seasoned bank balance for 3–6 months without sudden cash deposits, (2) Attach a strong Employer NOC stating your designation, salary, and exact return-to-work date, (3) Submit 3 years of Income Tax Returns (ITR) and property/family proofs to prove strong home country ties, (4) Submit verifiable flight reservations and confirmed hotel bookings, and (5) Include a detailed Appeal or Reconsideration Cover Letter explaining what has changed since the last application.'
+      a: 'To strengthen a future application: (1) Verify the official checklist for your exact destination and visa subclass, (2) Address the specific refusal reason in your application/explanation letter, (3) Provide verifiable employment, income, or academic ties where applicable, and (4) Only attach itinerary/accommodation reservations or insurance where required (never fake tickets).'
     },
     {
       q: 'Is this Visa Rejection Appeal Check and Letter Generator 100% free?',

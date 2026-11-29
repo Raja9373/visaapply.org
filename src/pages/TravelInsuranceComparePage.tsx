@@ -31,68 +31,52 @@ export const TravelInsuranceComparePage: React.FC<TravelInsuranceComparePageProp
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const plans = useMemo(() => {
-    const daysNum = parseInt(tripDays, 10) || 15;
-    const dayMultiplier = daysNum <= 7 ? 0.85 : daysNum <= 15 ? 1 : daysNum <= 30 ? 1.45 : 2.1;
-    const ageMultiplier =
-      travelerAge === '18-35' ? 1 : travelerAge === '36-50' ? 1.2 : travelerAge === '51-65' ? 1.55 : 2.1;
-    const covMultiplier = coverageAmount.includes('$250,000')
-      ? 1.4
-      : coverageAmount.includes('$100,000')
-      ? 1.15
-      : 1;
-
-    const factor = dayMultiplier * ageMultiplier * covMultiplier;
-
-    const tataPrice = Math.round(499 * factor);
-    const hdfcPrice = Math.round(699 * factor);
-    const nivaPrice = Math.round(899 * factor);
-
     return [
       {
         provider: 'Tata AIG',
-        planName: 'Travel Guard Plus (Embassy Approved)',
-        tag: 'Most Popular • Lowest Price',
-        priceInr: tataPrice,
-        priceUsd: Math.max(6, Math.round(tataPrice / 84)),
+        planName: 'Travel Guard Series (Verify Schengen Compliance)',
+        tag: 'IRDAI-Registered Insurer',
+        priceLabel: 'Check live quote on insurer site',
+        priceNote: `Depends on age (${travelerAge}), ${tripDays} days & policy wording`,
         coverage: coverageAmount,
-        claimRatio: '98.4%',
-        deductible: '$0 (Zero Deductible Option)',
+        claimRatio: 'Verify latest IRDAI annual report',
+        deductible: 'Check plan schedule for deductible terms',
         features: [
-          '100% Accepted by VFS Global & All 29 Schengen Embassies',
-          'Cashless Hospitalization Worldwide + COVID-19 Covered',
-          'Baggage Delay, Loss of Passport & Trip Cancellation Cover'
+          'Verify current Schengen / embassy acceptance list before purchase',
+          'Check medical evacuation, repatriation & hospitalization sub-limits',
+          'Review cancellation & visa-refusal refund terms in policy wording'
         ],
         partnerUrl: 'https://www.tataaig.com/travel-insurance'
       },
       {
         provider: 'HDFC Ergo',
-        planName: 'International Travel Insurance Gold',
-        tag: 'Instant Policy PDF in 2 Mins',
-        priceInr: hdfcPrice,
-        priceUsd: Math.max(8, Math.round(hdfcPrice / 84)),
+        planName: 'International Travel Insurance Series',
+        tag: 'IRDAI-Registered Insurer',
+        priceLabel: 'Check live quote on insurer site',
+        priceNote: `Depends on age (${travelerAge}), ${tripDays} days & policy wording`,
         coverage: coverageAmount,
-        claimRatio: '97.9%',
-        deductible: '$0 (Zero Co-Pay)',
+        claimRatio: 'Verify latest IRDAI annual report',
+        deductible: 'Check plan schedule for deductible terms',
         features: [
-          'Meets Mandatory Schengen Regulation (EC) No 810/2009',
-          '100,000+ Global Cashless Hospital Network (Allianz Partner)',
-          'Emergency Medical Evacuation & Repatriation Included'
+          'Verify Regulation (EC) No 810/2009 (€30,000) compliance on certificate',
+          'Check global cashless hospital network & emergency helpline coverage',
+          'Confirm repatriation & trip delay terms directly on insurer portal'
         ],
         partnerUrl: 'https://www.hdfcergo.com/travel-insurance'
       },
       {
         provider: 'Niva Bupa',
-        planName: 'TravelAssure Comprehensive Plan',
-        tag: 'Best Pre-Existing Emergency Cover',
-        priceInr: nivaPrice,
-        priceUsd: Math.max(11, Math.round(nivaPrice / 84)),
+        planName: 'TravelAssure Series',
+        tag: 'IRDAI-Registered Insurer',
+        priceLabel: 'Check live quote on insurer site',
+        priceNote: `Depends on age (${travelerAge}), ${tripDays} days & policy wording`,
         coverage: coverageAmount,
-        claimRatio: '98.1%',
-        deductible: '$0 Deductible',
+        claimRatio: 'Verify latest IRDAI annual report',
+        deductible: 'Check plan schedule for deductible terms',
         features: [
-          'Covers Life-Threatening Pre-Existing Conditions Abroad',
-          'Direct Instant Claim Settlement & 24x7 Global Helpline',
-          'Full Refund of Insurance Policy if Visa is Rejected'
+          'Review pre-existing emergency coverage conditions carefully',
+          'Confirm worldwide emergency medical & repatriation coverage limits',
+          'Check refund eligibility prior to policy start date if visa is refused'
         ],
         partnerUrl: 'https://www.nivabupa.com/travel-insurance'
       }
@@ -106,15 +90,19 @@ export const TravelInsuranceComparePage: React.FC<TravelInsuranceComparePageProp
     },
     {
       q: 'Are Tata AIG, HDFC Ergo, and Niva Bupa accepted by VFS Global and Schengen Embassies?',
-      a: 'Yes. Tata AIG, HDFC Ergo, and Niva Bupa are IRDAI-approved Indian insurers on the official VFS Global and European Consulate approved list of travel insurance providers for Indian passport holders.'
+      a: 'Tata AIG, HDFC Ergo, and Niva Bupa are IRDAI-registered Indian insurers offering Schengen-compliant plans (minimum €30,000 emergency medical & repatriation coverage). Because consulate-accepted insurer lists can change, verify your chosen insurer directly on the destination embassy or VAC portal before purchasing.'
+    },
+    {
+      q: 'Is travel medical insurance mandatory for USA, UK, and Canada visitor visas?',
+      a: 'No. Travel medical insurance is NOT statutorily mandatory for U.S. B1/B2, UK Standard Visitor, or Canadian TRV applications, though holding emergency health coverage during travel is strongly recommended. It is statutorily mandatory for Schengen Type C visas and select other visa categories (such as certain student or long-stay permits).'
     },
     {
       q: 'What is the 15-day grace period rule for Schengen travel insurance?',
-      a: 'When issuing a Schengen Visa, embassies automatically add a 15-day buffer at the end of your visa validity period so you have flexibility if flights are delayed. Make sure your insurance policy covers the exact number of days you will stay in the Schengen area.'
+      a: 'Under Schengen practice, consulates commonly add a 15-day period of grace when issuing short-stay single-entry visa validity; your insurance policy must cover at least your exact intended dates of stay across all Schengen states (verify specific consulate instructions).'
     },
     {
       q: 'Can I cancel or get a refund on my travel insurance if my visa is rejected?',
-      a: 'Yes, most plans from Tata AIG, HDFC Ergo, and Niva Bupa allow policy cancellation and refund (minus a nominal administrative charge of Rs 100–Rs 250) prior to the policy start date if your visa application is refused.'
+      a: 'Many insurers allow policy cancellation before the policy start date subject to an administrative deduction and insurer-specific terms. Always read the exact cancellation clause on the insurer portal before purchasing.'
     }
   ];
 
@@ -147,13 +135,13 @@ export const TravelInsuranceComparePage: React.FC<TravelInsuranceComparePageProp
         <div className="max-w-6xl mx-auto text-center space-y-3">
           <div className="inline-flex items-center gap-2 bg-emerald-500/20 px-4 py-1.5 rounded-full text-xs font-black text-emerald-300 border border-emerald-400/40">
             <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-            <span>100% FREE COMPARE • VFS &amp; EMBASSY APPROVED PLANS</span>
+            <span>100% FREE COMPARE • SCHENGEN €30,000 &amp; TRAVEL MEDICAL GUIDE</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
             Travel Insurance Compare - Best Insurance for Your Visa
           </h1>
           <p className="text-sm sm:text-lg text-blue-100 max-w-3xl mx-auto leading-relaxed">
-            Compare VFS-approved visa travel insurance plans from Tata AIG, HDFC Ergo, and Niva Bupa. Meet the mandatory €30,000 Schengen requirement starting from Rs 499.
+            Compare visa travel insurance providers such as Tata AIG, HDFC Ergo, and Niva Bupa against the statutory €30,000 Schengen medical requirement. Live premiums are not fetched here — verify current quotes directly on each insurer&apos;s website.
           </p>
         </div>
       </div>
@@ -256,7 +244,7 @@ export const TravelInsuranceComparePage: React.FC<TravelInsuranceComparePageProp
                 Top 3 Visa Travel Insurance Companies ({selectedCountry} • {tripDays} Days)
               </h2>
               <p className="text-xs text-slate-600 mt-1">
-                All 3 providers issue instant PDF policy certificates accepted by VFS Global, TLScontact, and Embassies worldwide.
+                Mandatory for Schengen Type C (€30,000 EU Visa Code Art. 15); optional/recommended for USA &amp; UK. Verify current embassy/VAC insurer acceptance and policy terms directly on the insurer website.
               </p>
             </div>
             <span className="bg-emerald-100 text-emerald-800 text-xs font-black px-3 py-1 rounded-full self-start sm:self-center">
@@ -269,11 +257,11 @@ export const TravelInsuranceComparePage: React.FC<TravelInsuranceComparePageProp
               <thead>
                 <tr className="bg-slate-900 text-white text-xs uppercase tracking-wider">
                   <th className="py-3.5 px-4 font-extrabold">Insurance Company</th>
-                  <th className="py-3.5 px-4 font-extrabold">Price ({tripDays} Days)</th>
-                  <th className="py-3.5 px-4 font-extrabold">Medical Coverage</th>
-                  <th className="py-3.5 px-4 font-extrabold">Claim Settlement Ratio</th>
-                  <th className="py-3.5 px-4 font-extrabold">Key Visa Benefits</th>
-                  <th className="py-3.5 px-4 font-extrabold text-right">Official Partner Link</th>
+                  <th className="py-3.5 px-4 font-extrabold">Current Quote ({tripDays} Days)</th>
+                  <th className="py-3.5 px-4 font-extrabold">Target Coverage</th>
+                  <th className="py-3.5 px-4 font-extrabold">Claim Data</th>
+                  <th className="py-3.5 px-4 font-extrabold">Checklist Verification Points</th>
+                  <th className="py-3.5 px-4 font-extrabold text-right">Insurer Website</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200 text-xs sm:text-sm">
@@ -288,21 +276,21 @@ export const TravelInsuranceComparePage: React.FC<TravelInsuranceComparePageProp
                         <div className="text-xs text-slate-500 font-semibold">{p.planName}</div>
                       </div>
                     </td>
-                    <td className="py-5 px-4 tabular-nums">
-                      <div className="text-xl font-black text-emerald-700">
-                        Rs {p.priceInr.toLocaleString('en-IN')}
+                    <td className="py-5 px-4">
+                      <div className="text-sm font-black text-emerald-700">
+                        {p.priceLabel}
                       </div>
-                      <div className="text-[11px] font-bold text-slate-500">
-                        (~${p.priceUsd} USD incl. GST)
+                      <div className="text-[11px] font-medium text-slate-500 mt-0.5">
+                        {p.priceNote}
                       </div>
                     </td>
                     <td className="py-5 px-4">
                       <div className="font-black text-slate-900">{p.coverage}</div>
-                      <div className="text-[11px] text-emerald-700 font-bold">{p.deductible}</div>
+                      <div className="text-[11px] text-slate-600 font-semibold">{p.deductible}</div>
                     </td>
                     <td className="py-5 px-4">
-                      <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-900 font-black text-xs px-2.5 py-1 rounded-full tabular-nums">
-                        <Award className="w-3.5 h-3.5 text-emerald-700" />
+                      <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-800 font-bold text-xs px-2.5 py-1 rounded-full">
+                        <Award className="w-3.5 h-3.5 text-slate-600" />
                         <span>{p.claimRatio}</span>
                       </span>
                     </td>
@@ -323,7 +311,7 @@ export const TravelInsuranceComparePage: React.FC<TravelInsuranceComparePageProp
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 bg-[#0B3D91] hover:bg-[#0B2A5B] text-white font-black text-xs rounded-xl shadow-xs transition-all whitespace-nowrap"
                       >
-                        <span>View on Partner Site →</span>
+                        <span>Check Quote on Insurer Site →</span>
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     </td>

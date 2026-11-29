@@ -129,7 +129,7 @@ export const HotelBookingWidget: React.FC<HotelBookingWidgetProps> = ({
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="text-xs text-slate-600 font-bold flex items-center gap-1.5">
             <span className="text-emerald-600" aria-hidden="true">●</span>
-            <span>FREE Cancellation • Pay at Property • No Payment Now</span>
+            <span>External partner hotel search via Booking.com • Cancellation &amp; payment terms vary by property</span>
           </div>
           <button
             type="submit"

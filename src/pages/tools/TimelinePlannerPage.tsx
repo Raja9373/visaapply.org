@@ -56,12 +56,12 @@ export const TimelinePlannerPage: React.FC<TimelinePlannerPageProps> = ({ onNavi
     },
     {
       id: 'm3',
-      category: 'OFFICIAL_APPLICATION_WINDOW',
+      category: 'APPLICANT_ACTION_ESTIMATE',
       title: 'Online Application Form & Fee Remittance (DS-160 / VAF / IRCC)',
-      recommendedWindow: '45 - 60 Days Before Travel',
-      description: 'Complete official government visa application portal questionnaire, upload digital photo and remit mandatory consular fees.',
-      statutoryBasis: 'Consular Processing Protocol & Fee Schedule',
-      isVerified: true,
+      recommendedWindow: 'Planning Estimate: 45 - 60 Days Before Travel',
+      description: 'Complete official government visa application portal questionnaire, upload digital photo, and remit mandatory consular fees directly on the government portal.',
+      statutoryBasis: 'General Applicant Planning Guide (Verify Filing Window on Official Portal)',
+      isVerified: false,
       completed: false,
       notes: ''
     },
@@ -69,21 +69,21 @@ export const TimelinePlannerPage: React.FC<TimelinePlannerPageProps> = ({ onNavi
       id: 'm4',
       category: 'THIRD_PARTY_APPOINTMENT_ESTIMATE',
       title: 'VAC Biometrics & Consular Interview Booking',
-      recommendedWindow: '30 - 45 Days Before Travel',
-      description: 'Schedule fingerprint (biometrics) appointment at Visa Application Center (VAC) and embassy consular interview slot where applicable.',
-      statutoryBasis: 'Consular Appointment Regulations',
-      isVerified: true,
+      recommendedWindow: 'Varies Significantly by Post & Season',
+      description: 'Schedule fingerprint (biometrics) appointment at Visa Application Center (VAC) and embassy consular interview slot where applicable. Wait times vary widely by embassy (from days to several months).',
+      statutoryBasis: 'Check Official Embassy / VAC Appointment Portal for Current Wait Times',
+      isVerified: false,
       completed: false,
       notes: ''
     },
     {
       id: 'm5',
-      category: 'OFFICIAL_PROCESSING_TIME',
-      title: 'Official Consular Adjudication & Processing',
-      recommendedWindow: '15 - 30 Days Before Travel',
-      description: 'Consular officer evaluates application and supporting evidence. Passport retention or courier dispatch for visa foil stamping.',
-      statutoryBasis: 'Consular Adjudication Guidelines (Standard: 15-21 Business Days)',
-      isVerified: true,
+      category: 'AWAITING_OFFICIAL_VERIFICATION',
+      title: 'Consular Adjudication & Processing',
+      recommendedWindow: 'Verify Current Times on Official Portal',
+      description: 'Consular officer evaluates application and supporting evidence. Processing timelines differ by country, visa class, and administrative processing requirements.',
+      statutoryBasis: 'No Fixed Universal Timeline — Verify on travel.state.gov / gov.uk / canada.ca',
+      isVerified: false,
       completed: false,
       notes: ''
     },
@@ -91,10 +91,10 @@ export const TimelinePlannerPage: React.FC<TimelinePlannerPageProps> = ({ onNavi
       id: 'm6',
       category: 'APPLICANT_ACTION_ESTIMATE',
       title: 'Flight Confirmation, Accommodation & Travel Insurance',
-      recommendedWindow: '7 - 14 Days Before Travel',
-      description: 'Finalize travel arrangements, secure fully refundable or confirmed bookings and comprehensive travel medical insurance.',
-      statutoryBasis: 'Carrier & Border Entry Compliance',
-      isVerified: true,
+      recommendedWindow: 'After Visa Issuance (or Refundable Only)',
+      description: 'Avoid non-refundable flight or hotel purchases until your visa decision is issued. Check destination medical insurance requirements before departure.',
+      statutoryBasis: 'General Travel Planning Best Practice',
+      isVerified: false,
       completed: false,
       notes: ''
     }
@@ -146,7 +146,7 @@ export const TimelinePlannerPage: React.FC<TimelinePlannerPageProps> = ({ onNavi
               <div>
                 <h1 className="text-2xl sm:text-3xl font-black tracking-tight">Visa Timeline Planner &amp; Milestone Roadmap</h1>
                 <p className="text-xs sm:text-sm text-blue-100 mt-1">
-                  Reverse-engineer your consular application timeline with statutory windows and leap-year precise date math.
+                  Organize your visa preparation steps as a personal planning checklist. Always verify current processing times and appointment wait times on official government portals.
                 </p>
               </div>
             </div>

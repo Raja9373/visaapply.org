@@ -121,48 +121,16 @@ export const AIRPORT_IATA_MAP: Record<string, string> = {
 export interface FlightLinkInfo {
   price: string;
   priceINR: string;
+  isLivePrice: boolean;
+  priceDisclaimer: string;
   route: string;
   iata: string;
   tpLink: string;
   aviasalesLink: string;
 }
 
-const CUSTOM_INR_PRICES: Record<string, string> = {
-  us: '₹45,200',
-  ca: '₹52,400',
-  gb: '₹38,900',
-  au: '₹44,500',
-  ae: '₹14,800',
-  de: '₹36,500',
-  sg: '₹15,900',
-  th: '₹12,400',
-  jp: '₹34,800',
-  fr: '₹37,200',
-  it: '₹36,900',
-  es: '₹39,400',
-  nl: '₹38,100',
-  ch: '₹41,200',
-  nz: '₹54,600',
-  my: '₹13,200',
-  id: '₹18,500',
-  vn: '₹14,200',
-  mv: '₹16,400',
-  lk: '₹11,800',
-  np: '₹7,900',
-  om: '₹13,900',
-  qa: '₹16,800',
-  sa: '₹17,500',
-};
-
-function convertFlightPriceToINR(rawPrice: string, code: string): string {
-  const lower = code.toLowerCase();
-  if (CUSTOM_INR_PRICES[lower]) return CUSTOM_INR_PRICES[lower];
-  const match = (rawPrice || '').match(/(\d+)/);
-  if (!match) return '₹32,500';
-  const usd = parseInt(match[1], 10);
-  const inr = Math.round((usd * 84) / 100) * 100;
-  return `₹${inr.toLocaleString('en-IN')}`;
-}
+const PARTNER_FARE_LABEL = 'Check current fares on partner site';
+const PARTNER_FARE_DISCLAIMER = 'External partner flight search via Travelpayouts/Aviasales. Live airline fares vary by date, cabin, and availability.';
 
 export const FLIGHT_LINKS_249: Record<string, FlightLinkInfo> = (() => {
   const map: Record<string, FlightLinkInfo> = {};
@@ -172,16 +140,16 @@ export const FLIGHT_LINKS_249: Record<string, FlightLinkInfo> = (() => {
 
   for (const rawCode of allCodes) {
     const code = rawCode.toLowerCase();
-    const meta = getCountryMeta(code);
     const iata = AIRPORT_IATA_MAP[code] || code.toUpperCase();
     const route = `DEL→${iata}`;
-    const priceINR = convertFlightPriceToINR(meta.flightPrice, code);
     const aviasalesLink = `https://www.aviasales.com/search/DEL${iata}?marker=${TRAVELPAYOUTS_CONFIG.marker}&with_request=true&locale=en&currency=inr`;
     const tpLink = `https://www.aviasales.com/search/DEL${iata}?marker=${TRAVELPAYOUTS_CONFIG.marker}&with_request=true&locale=en&currency=inr`;
 
     map[code] = {
-      price: `${priceINR} (${meta.flightPrice})`,
-      priceINR,
+      price: PARTNER_FARE_LABEL,
+      priceINR: PARTNER_FARE_LABEL,
+      isLivePrice: false,
+      priceDisclaimer: PARTNER_FARE_DISCLAIMER,
       route,
       iata,
       tpLink,
@@ -196,23 +164,24 @@ export function getFlightLinkForCountry(code: string, fromCode: string = 'in'): 
   const f = (fromCode || 'in').toLowerCase();
   if (f === 'in' && FLIGHT_LINKS_249[c]) return FLIGHT_LINKS_249[c];
 
-  const meta = getCountryMeta(c);
   const fromIata = AIRPORT_IATA_MAP[f] || f.toUpperCase();
   const toIata = AIRPORT_IATA_MAP[c] || c.toUpperCase();
-  const priceINR = convertFlightPriceToINR(meta.flightPrice, c);
-  const displayPrice = f === 'in' ? priceINR : `${meta.flightPrice} (${priceINR})`;
+  const currency = f === 'in' ? 'inr' : 'usd';
+  const searchUrl = `https://www.aviasales.com/search/${fromIata}${toIata}?marker=${TRAVELPAYOUTS_CONFIG.marker}&with_request=true&locale=en&currency=${currency}`;
 
   return {
-    price: `${priceINR} (${meta.flightPrice})`,
-    priceINR: displayPrice,
+    price: PARTNER_FARE_LABEL,
+    priceINR: PARTNER_FARE_LABEL,
+    isLivePrice: false,
+    priceDisclaimer: PARTNER_FARE_DISCLAIMER,
     route: `${fromIata}→${toIata}`,
     iata: toIata,
-    tpLink: `https://www.aviasales.com/search/${fromIata}${toIata}?marker=${TRAVELPAYOUTS_CONFIG.marker}&with_request=true&locale=en&currency=inr`,
-    aviasalesLink: `https://www.aviasales.com/search/${fromIata}${toIata}?marker=${TRAVELPAYOUTS_CONFIG.marker}&with_request=true&locale=en&currency=inr`,
+    tpLink: searchUrl,
+    aviasalesLink: searchUrl,
   };
 }
 
-export function getFlightWidgetWithTP(code: string, metaArg?: { flightPrice?: string }, fromCode: string = 'in'): string {
+export function getFlightWidgetWithTP(code: string, _metaArg?: { flightPrice?: string }, fromCode: string = 'in'): string {
   const c = (code || 'us').toLowerCase();
   const flight = getFlightLinkForCountry(c, fromCode);
 
@@ -220,12 +189,12 @@ export function getFlightWidgetWithTP(code: string, metaArg?: { flightPrice?: st
   <div style="background:linear-gradient(135deg,#f0f9ff,#e0f7ff); border:1px solid #7dd3fc; border-radius:16px; padding:14px;">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
       <div>
-        <div style="font-size:11px; font-weight:800; color:#0369a1;">✈ FLIGHT PRICE - LIVE</div>
-        <div style="font-size:14px; font-weight:800; margin-top:4px; color:#0f172a;">${flight.route} From ${flight.priceINR}</div>
-        <div style="font-size:10px; color:#64748b; margin-top:2px;">Via Travelpayouts</div>
+        <div style="font-size:11px; font-weight:800; color:#0369a1;">✈ FLIGHT SEARCH (PARTNER LINK)</div>
+        <div style="font-size:14px; font-weight:800; margin-top:4px; color:#0f172a;">${flight.route} — ${flight.price}</div>
+        <div style="font-size:10px; color:#64748b; margin-top:2px;">External partner search via Travelpayouts/Aviasales (fares vary)</div>
       </div>
       <div style="display:flex; flex-direction:column; gap:6px;">
-        <a href="${flight.tpLink}" target="_blank" rel="noopener noreferrer" style="background:#047857; color:white; padding:8px 14px; border-radius:10px; font-size:12px; font-weight:700; text-decoration:none; text-align:center;">Search Flights →</a>
+        <a href="${flight.tpLink}" target="_blank" rel="noopener noreferrer" style="background:#047857; color:white; padding:8px 14px; border-radius:10px; font-size:12px; font-weight:700; text-decoration:none; text-align:center;">Check Fares on Aviasales →</a>
       </div>
     </div>
   </div>`;
