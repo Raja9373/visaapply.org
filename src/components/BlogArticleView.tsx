@@ -27,16 +27,29 @@ import type {
 export interface Article {
   slug: string;
   title: string;
+  description?: string;
   from: string;
   to: string;
   type: string;
+  originCountryIso?: string;
+  destinationCountryIso?: string;
+  category?: string;
+  editorialStatus?: 'published' | 'draft';
+  schemaVersion?: string;
   date: string;
   publishedDate?: string;
+  publicationDate?: string;
+  updatedDate?: string;
   createdAt?: string;
   updatedAt?: string;
   fees: string;
   docs: string;
   excerpt?: string;
+  officialReferences?: Array<{
+    label: string;
+    url: string;
+    authorityName?: string;
+  }>;
   contentHtml?: string;
   rawContent?: string;
   content?: string;

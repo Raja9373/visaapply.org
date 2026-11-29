@@ -9,6 +9,18 @@ import {
 } from './seoMetadataManager.js';
 import { getLangFromUrlPath } from './autoLanguage.js';
 import { SUPPORTED_LANGUAGES_15, UI_TRANSLATIONS_15, type SupportedLangCode } from '../i18n/config.js';
+import {
+  CANONICAL_ACTIVE_COUNTRY_CODES_14,
+  CANONICAL_ACTIVE_COUNTRY_SET,
+  CANONICAL_ACTIVE_COUNTRY_PORTALS,
+  CANONICAL_PUBLISHED_EDITORIAL_GUIDES,
+  CANONICAL_DRAFT_EDITORIAL_SLUGS,
+  CANONICAL_EXPIRED_OR_QUARANTINED_PROGRAM_IDS,
+  CANONICAL_BILATERAL_ROUTE_OVERRIDES,
+  CANONICAL_VERIFIED_SSR_PROGRAMS,
+  getCanonicalStaticCatalogProgramsForDestinationCategory,
+  type CanonicalPublishedEditorialMeta,
+} from '../data/canonicalSsrCatalog.js';
 
 export interface SsrRouteRenderResult {
   statusCode: number;
@@ -180,7 +192,7 @@ function buildNotFoundSsrHtml(rawRequestPath: string): string {
   return `<main class="ssr-not-found" style="max-width:860px;margin:48px auto;padding:32px 20px;font-family:system-ui,-apple-system,sans-serif;color:#0f172a;line-height:1.6;">
   <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#b91c1c;margin:0 0 8px 0;">HTTP 404 • Not Found</p>
   <h1 style="font-size:30px;font-weight:800;margin:0 0 12px 0;color:#0f172a;">404 – Page Not Found</h1>
-  <p style="font-size:16px;color:#334155;margin:0 0 16px 0;">The requested page (<code>${safePath}</code>) could not be found on VisaApply.org. It may have moved, never existed, or correspond to an unverified pathway.</p>
+  <p style="font-size:16px;color:#334155;margin:0 0 16px 0;">The requested page (<code>${safePath}</code>) could not be found on VisaApply.org. It may have moved, never existed, or correspond to an unverified, quarantined, draft, or expired pathway.</p>
   <p style="font-size:13px;color:#475569;margin:0 0 24px 0;">VisaApply.org is an independent global visa information portal and is not affiliated with any government, embassy, or VFS Global.</p>
   <nav aria-label="Helpful VisaApply.org links" style="border-top:1px solid #e2e8f0;padding-top:20px;">
     <h2 style="font-size:18px;font-weight:700;margin:0 0 12px 0;">Explore Verified Pages</h2>
@@ -227,12 +239,27 @@ const CATEGORY_LABELS: Record<string, string> = {
   eu: 'EU Blue Card & Mobility Permit',
 };
 
-const POPULAR_DESTINATION_CODES = [
-  'us', 'gb', 'ca', 'au', 'de', 'fr', 'ae', 'sg', 'jp', 'nl', 'ch', 'es', 'it', 'nz', 'ie', 'pt', 'se', 'kr', 'my', 'th',
-];
+/**
+ * Restricted strictly to the 14 canonical ACTIVE verified countries so SSR internal navigation
+ * never points Googlebot to quarantined, uninhabited, expired, draft, or unverified pages.
+ */
+export const POPULAR_DESTINATION_CODES: readonly string[] = CANONICAL_ACTIVE_COUNTRY_CODES_14;
+export const POPULAR_ORIGIN_CODES: readonly string[] = CANONICAL_ACTIVE_COUNTRY_CODES_14;
 
-const POPULAR_ORIGIN_CODES = [
-  'in', 'us', 'gb', 'ca', 'au', 'ae', 'sg', 'de', 'fr', 'br', 'za', 'ng', 'ph', 'pk', 'bd', 'mx', 'jp', 'kr', 'cn', 'id',
+export const VERIFIED_BILATERAL_ROUTE_LINKS: ReadonlyArray<{
+  href: string;
+  label: string;
+  fromCode: string;
+  toCode: string;
+}> = [
+  { href: '/in-to-us', label: 'United States Visa for Indian Citizens (IN to US)', fromCode: 'in', toCode: 'us' },
+  { href: '/in-to-ca', label: 'Canada Visa for Indian Citizens (IN to CA)', fromCode: 'in', toCode: 'ca' },
+  { href: '/us-to-gb', label: 'United Kingdom Visa for United States Citizens (US to GB)', fromCode: 'us', toCode: 'gb' },
+  { href: '/us-to-ae', label: 'United Arab Emirates Visa for United States Citizens (US to AE)', fromCode: 'us', toCode: 'ae' },
+  { href: '/us-to-in', label: 'India Visa for United States Citizens (US to IN)', fromCode: 'us', toCode: 'in' },
+  { href: '/ae-to-us', label: 'United States Visa for United Arab Emirates Citizens (AE to US)', fromCode: 'ae', toCode: 'us' },
+  { href: '/in-to-ca-tourist', label: 'India to Canada Tourist Visa Guide (Visitor Visa)', fromCode: 'in', toCode: 'ca' },
+  { href: '/us-to-uk-tourist', label: 'United States to United Kingdom Standard Visitor Visa Guide', fromCode: 'us', toCode: 'gb' },
 ];
 
 function escapeHtml(str: string): string {
@@ -298,48 +325,33 @@ function humanizeSlug(slug: string, destCode?: string): string {
 }
 
 function getDeterministicCorridorMetrics(fromCode: string, toCode: string) {
-  const schengenSet = new Set(['at', 'be', 'bg', 'ch', 'cz', 'de', 'dk', 'ee', 'es', 'fi', 'fr', 'gr', 'hr', 'hu', 'is', 'it', 'li', 'lt', 'lu', 'lv', 'mt', 'nl', 'no', 'pl', 'pt', 'ro', 'se', 'si', 'sk']);
-  const gccSet = new Set(['ae', 'bh', 'kw', 'om', 'qa', 'sa']);
-  const aseanSet = new Set(['bn', 'id', 'kh', 'la', 'mm', 'my', 'ph', 'sg', 'th', 'tl', 'vn']);
-
-  let entryRegime = 'Official Consular / e-Visa Verification Required (Bilateral Rules Vary by Passport & Purpose)';
-  let processingWindow = 'Subject to Official Embassy / Consular Schedule (Verify Prior to Booking)';
-  let standardFeeUsd = 'Verify on Official Destination Government / Embassy Portal';
-  let stayDuration = 'Depends on Authorized Visa Subclass & Consular Grant';
-  let isVerifiedCorridor = false;
-
-  if (schengenSet.has(fromCode) && schengenSet.has(toCode)) {
-    entryRegime = 'Visa-Free Freedom of Movement (EU / EEA / Schengen Citizens Only — Ordinary Passports)';
-    processingWindow = 'Immediate Entry for Citizens (Third-Country Residents Must Check National / Schengen Rules)';
-    standardFeeUsd = '€0 EUR (EU / EEA / Schengen Citizen Freedom of Movement)';
-    stayDuration = 'Freedom of Movement & Residence (EU/EEA/Swiss Citizens)';
-    isVerifiedCorridor = true;
-  } else if (gccSet.has(fromCode) && gccSet.has(toCode)) {
-    entryRegime = 'Visa-Free GCC Citizen Mobility (GCC Nationals Only — Excludes Expatriate Residents)';
-    processingWindow = 'Immediate Entry at Port of Entry for GCC Citizens';
-    standardFeeUsd = '$0 USD (GCC Citizen Mobility Protocol)';
-    stayDuration = 'GCC Citizen Freedom of Movement';
-    isVerifiedCorridor = true;
-  } else if (aseanSet.has(fromCode) && aseanSet.has(toCode)) {
-    entryRegime = 'ASEAN Bilateral Visa Exemption (Short-Stay Tourism Only — Ordinary Passports; Work/Study Requires Permit)';
-    processingWindow = 'Arrival Entry Stamp for Short-Stay Tourism (Work/Study Permits Vary by Country)';
-    standardFeeUsd = '$0 USD for Eligible Short-Stay Tourism (Verify Bilateral Day Limits)';
-    stayDuration = '14 to 30 Days Short-Stay Tourism (Varies by Bilateral Agreement)';
-    isVerifiedCorridor = true;
-  } else if (schengenSet.has(toCode)) {
-    entryRegime = 'Schengen Short-Stay Visa (Type C) / National Long-Stay Visa (Type D)';
-    processingWindow = '15 Calendar Days Standard Under Schengen Visa Code (May Extend for Review)';
-    standardFeeUsd = '€90 EUR Standard Adult Schengen Type C Base Fee (€45 Ages 6–12; Bilateral Waivers & National D Fees Vary)';
-    stayDuration = 'Up to 90 Days in any 180-Day Period (Type C) / National Permit Duration (Type D)';
-    isVerifiedCorridor = true;
+  const overrideKey = `${fromCode}-to-${toCode}`;
+  const override = CANONICAL_BILATERAL_ROUTE_OVERRIDES[overrideKey];
+  if (override) {
+    return {
+      entryRegime: override.eligibilitySummary,
+      processingWindow: override.processingTimeSummary,
+      standardFeeUsd: override.feeSummary,
+      stayDuration: override.maxStayDays
+        ? `Up to ${override.maxStayDays} Days (Subject to Statutory Entry Category & Consular Grant)`
+        : 'Depends on Authorized Visa Subclass & Consular Grant',
+      isVerifiedCorridor: true,
+      officialSourceUrl: override.officialSourceUrl,
+      officialSourceTitle: override.officialSourceTitle,
+      lastVerifiedDate: override.lastVerifiedDate,
+      passportValidity: 'Minimum 6 months beyond intended departure date with blank visa pages (check embassy specifics)',
+    };
   }
 
   return {
-    entryRegime,
-    processingWindow,
-    standardFeeUsd,
-    stayDuration,
-    isVerifiedCorridor,
+    entryRegime: 'Awaiting Bilateral Verification — Verify on Official Destination Government / Embassy Portal',
+    processingWindow: 'Awaiting Bilateral Verification — Subject to Official Embassy / Consular Schedule',
+    standardFeeUsd: 'Verify on Official Destination Government / Embassy Portal',
+    stayDuration: 'Depends on Authorized Visa Subclass & Consular Grant',
+    isVerifiedCorridor: false,
+    officialSourceUrl: CANONICAL_ACTIVE_COUNTRY_PORTALS[toCode]?.consularPortalUrl || '',
+    officialSourceTitle: CANONICAL_ACTIVE_COUNTRY_PORTALS[toCode]?.authorityName || '',
+    lastVerifiedDate: '',
     passportValidity: 'Minimum 6 months beyond intended departure date with blank visa pages (check embassy specifics)',
   };
 }
@@ -378,29 +390,52 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
   const langCtx = resolveSsrLanguageContext(rawRequestPath, cleanPath);
   const canonicalUrl = normalizeCanonicalUrl(rawRequestPath, 'https://www.visaapply.org');
   const isAdminOrAudit = cleanPath === '/admin' || cleanPath.startsWith('/admin/') || cleanPath === '/audit';
-  const robots = isAdminOrAudit
-    ? 'noindex, nofollow'
-    : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+  const indexableRobots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+  const robots = isAdminOrAudit ? 'noindex, nofollow' : indexableRobots;
 
-  // 2. Check Level-3 or Shorthand Bilateral Visa Detail Route: /:from-to-:to-:rest
+  // 2. Check Level-2 / Level-3 Bilateral Route or Editorial Guide: /:from-to-:to-:rest
   const bilateralDetailMatch = cleanPath.match(/^\/([a-z]{2})-to-([a-z]{2})-([a-z0-9-]+)$/);
   const detailFromCode = bilateralDetailMatch ? normalizeBilateralIso(bilateralDetailMatch[1]) : '';
   const detailToCode = bilateralDetailMatch ? normalizeBilateralIso(bilateralDetailMatch[2]) : '';
   if (bilateralDetailMatch && ISO2_COUNTRY_NAMES[detailFromCode] && ISO2_COUNTRY_NAMES[detailToCode]) {
-    const fromCode = detailFromCode;
-    const toCode = detailToCode;
-    const restSlug = bilateralDetailMatch[3];
-    const fromName = ISO2_COUNTRY_NAMES[fromCode];
-    const toName = ISO2_COUNTRY_NAMES[toCode];
-    const metrics = getDeterministicCorridorMetrics(fromCode, toCode);
+    const rawCorridorSlug = cleanPath.replace(/^\/+/, '');
 
-    // Check if it is strictly a Level-2 Category Route: /:from-to-:to-(tourist|work|student|family|business|pr)
-    if (['tourist', 'work', 'student', 'family', 'business', 'pr'].includes(restSlug)) {
-      const catLabel = CATEGORY_LABELS[restSlug] || `${restSlug.toUpperCase()} Visa`;
-      const catShort = restSlug === 'pr' ? 'Permanent Residency (PR)' : `${restSlug.charAt(0).toUpperCase() + restSlug.slice(1)} Visa`;
-      const title = `${toName} ${catShort} for ${fromName} Citizens (2026 Guide) – VisaApply.org`;
-      const description = `2026 ${toName} ${catShort} guide for ${fromName} citizens. Review eligibility criteria, required documents, official portal links, and filing steps.`;
+    // 2a. Explicit Draft Editorial Articles must return genuine HTTP 404 + noindex, nofollow
+    if (CANONICAL_DRAFT_EDITORIAL_SLUGS.has(rawCorridorSlug)) {
+      return {
+        statusCode: 404,
+        canonicalUrl: '',
+        cleanPath,
+        title: '404 – Draft Editorial Article Not Published | VisaApply.org',
+        description:
+          'This editorial draft is awaiting primary official government source verification and is not published for public indexing on VisaApply.org.',
+        ogImage: 'https://www.visaapply.org/og-image.jpg',
+        ogType: 'website',
+        robots: 'noindex, nofollow',
+        htmlLang: 'en',
+        htmlDir: 'ltr',
+        ogLocale: 'en_US',
+        requestedLang: langCtx.requestedLang,
+        isEnglishFallback: false,
+        jsonLdGraph: {},
+        ssrBodyHtml: buildNotFoundSsrHtml(rawRequestPath),
+      };
+    }
+
+    // 2b. Canonical Published Editorial Guides (in-to-ca-tourist, us-to-uk-tourist)
+    const publishedEditorial = CANONICAL_PUBLISHED_EDITORIAL_GUIDES[rawCorridorSlug];
+    if (publishedEditorial) {
+      const fromCode = publishedEditorial.originIso;
+      const toCode = publishedEditorial.destinationIso;
+      const fromName = ISO2_COUNTRY_NAMES[fromCode] || fromCode.toUpperCase();
+      const toName = ISO2_COUNTRY_NAMES[toCode] || toCode.toUpperCase();
+      const title = `${publishedEditorial.title} (2026) | VisaApply.org`;
+      const description =
+        rawCorridorSlug === 'in-to-ca-tourist'
+          ? '2026 India to Canada Visitor Visa (TRV) guide with IRCC references: CAD $100 fee + $85 biometrics, document checklist, and VFS application steps.'
+          : '2026 United States to United Kingdom Standard Visitor Visa & ETA guide with GOV.UK references: £115 visitor fee, required documents, and application steps.';
       const ogImage = resolveValidOgImageUrl(toCode);
+      const metrics = getDeterministicCorridorMetrics(fromCode, toCode);
 
       const jsonLdGraph = buildBilateralJsonLd({
         canonicalUrl,
@@ -410,25 +445,22 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
         fromName,
         toCode,
         toName,
-        categorySlug: restSlug,
-        categoryLabel: catLabel,
+        categorySlug: publishedEditorial.category,
+        categoryLabel: CATEGORY_LABELS[publishedEditorial.category] || 'Tourist Visa',
         metrics,
         inLanguage: langCtx.htmlLang,
         includeFaqSchema: true,
       });
 
       const ssrBodyHtml = prependLanguageContextBanner(
-        buildBilateralSsrHtml({
+        buildPublishedEditorialSsrHtml({
           cleanPath,
           canonicalUrl,
-          heading: `${toName} ${catShort} for ${fromName} Citizens (2026 Official Guide)`,
-          subheading: `Verified ${catLabel} eligibility, consular fees, processing timelines, and document checklist for ${fromName} (${fromCode.toUpperCase()}) passport holders traveling or relocating to ${toName} (${toCode.toUpperCase()}).`,
+          editorial: publishedEditorial,
           fromCode,
           fromName,
           toCode,
           toName,
-          categorySlug: restSlug,
-          categoryLabel: catLabel,
           metrics,
         }),
         langCtx,
@@ -443,7 +475,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
         description,
         ogImage,
         ogType: 'article',
-        robots,
+        robots: indexableRobots,
         htmlLang: langCtx.htmlLang,
         htmlDir: langCtx.htmlDir,
         ogLocale: langCtx.ogLocale,
@@ -454,15 +486,100 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       };
     }
 
-    // Otherwise it is a Level-3 Visa Subtype Route (including both standard categories and shorthand tokens like biz, fam, wrk, tal, spc, nat, gold, green, med)
+    const fromCode = detailFromCode;
+    const toCode = detailToCode;
+    const restSlug = bilateralDetailMatch[3];
+    const fromName = ISO2_COUNTRY_NAMES[fromCode];
+    const toName = ISO2_COUNTRY_NAMES[toCode];
+    const metrics = getDeterministicCorridorMetrics(fromCode, toCode);
+
+    // 2c. Level-2 Category Route: /:from-to-:to-(tourist|work|student|family|business|pr)
+    //     Only indexable when both countries are canonical ACTIVE and destination has AVAILABLE_VERIFIED static catalog program(s) in that category (and slug is not a draft).
+    if (['tourist', 'work', 'student', 'family', 'business', 'pr'].includes(restSlug)) {
+      const verifiedCatPrograms =
+        CANONICAL_ACTIVE_COUNTRY_SET.has(fromCode) && CANONICAL_ACTIVE_COUNTRY_SET.has(toCode)
+          ? getCanonicalStaticCatalogProgramsForDestinationCategory(toCode, restSlug)
+          : [];
+      const isVerifiedCategoryCorridor = verifiedCatPrograms.length > 0;
+      const catLabel = CATEGORY_LABELS[restSlug] || `${restSlug.toUpperCase()} Visa`;
+      const catShort = restSlug === 'pr' ? 'Permanent Residency (PR)' : `${restSlug.charAt(0).toUpperCase() + restSlug.slice(1)} Visa`;
+      const title = isVerifiedCategoryCorridor
+        ? `${toName} ${catShort} for ${fromName} Citizens (2026) – Requirements & Fees | VisaApply.org`
+        : `${toName} ${catShort} for ${fromName} Citizens (2026 Overview) – VisaApply.org`;
+      const description = isVerifiedCategoryCorridor
+        ? `2026 ${toName} ${catShort} guide for ${fromName} citizens: verified ${verifiedCatPrograms[0].name} requirements, document checklist, and official portal links.`
+        : `2026 ${toName} ${catShort} overview for ${fromName} citizens. Review general category requirements, required documents, and official embassy portal links.`;
+      const ogImage = resolveValidOgImageUrl(toCode);
+
+      const jsonLdGraph = buildBilateralJsonLd({
+        canonicalUrl,
+        title,
+        description,
+        fromCode,
+        fromName,
+        toCode,
+        toName,
+        categorySlug: restSlug,
+        categoryLabel: catLabel,
+        metrics,
+        inLanguage: langCtx.htmlLang,
+        includeFaqSchema: isVerifiedCategoryCorridor,
+      });
+
+      const ssrBodyHtml = prependLanguageContextBanner(
+        buildBilateralSsrHtml({
+          cleanPath,
+          canonicalUrl,
+          heading: isVerifiedCategoryCorridor
+            ? `${toName} ${catShort} for ${fromName} Citizens (2026 Official Pathway Reference)`
+            : `${toName} ${catShort} for ${fromName} Citizens (Corridor Overview — Awaiting Bilateral Verification)`,
+          subheading: isVerifiedCategoryCorridor
+            ? `Verified ${catLabel} pathway reference (${verifiedCatPrograms.map((p) => p.name).join(', ')}) for ${fromName} (${fromCode.toUpperCase()}) citizens traveling to ${toName} (${toCode.toUpperCase()}).`
+            : `General ${catLabel} reference for ${fromName} (${fromCode.toUpperCase()}) passport holders traveling to ${toName} (${toCode.toUpperCase()}). Confirm current statutory rules directly on the official destination government portal.`,
+          fromCode,
+          fromName,
+          toCode,
+          toName,
+          categorySlug: restSlug,
+          categoryLabel: catLabel,
+          metrics,
+          isVerifiedRoute: isVerifiedCategoryCorridor,
+          scopeNote: isVerifiedCategoryCorridor
+            ? `Backed by verified ${toName} statutory program(s): ${verifiedCatPrograms.map((p) => `${p.name} (${p.id})`).join(', ')}.`
+            : undefined,
+        }),
+        langCtx,
+        cleanPath
+      );
+
+      return {
+        statusCode: 200,
+        canonicalUrl,
+        cleanPath,
+        title,
+        description,
+        ogImage,
+        ogType: 'article',
+        robots: isVerifiedCategoryCorridor ? indexableRobots : 'noindex, follow',
+        htmlLang: langCtx.htmlLang,
+        htmlDir: langCtx.htmlDir,
+        ogLocale: langCtx.ogLocale,
+        requestedLang: langCtx.requestedLang,
+        isEnglishFallback: langCtx.isEnglishFallback,
+        jsonLdGraph,
+        ssrBodyHtml,
+      };
+    }
+
+    // 2d. Unverified Level-3 Visa Subtype Route: emit noindex, follow and honest awaiting-verification disclosure
     const tokens = restSlug.split('-');
     const firstToken = tokens[0];
-    const detectedCategoryLabel = CATEGORY_LABELS[firstToken] || 'Official Visa & Immigration Pathway';
+    const detectedCategoryLabel = CATEGORY_LABELS[firstToken] || 'Visa & Immigration Pathway';
     const subtypeRemainder = CATEGORY_LABELS[firstToken] && tokens.length > 1 ? tokens.slice(1).join('-') : restSlug;
     const visaTitleReadable = humanizeSlug(subtypeRemainder, toCode);
 
     const title = `${toName} ${visaTitleReadable} Visa for ${fromName} Citizens (2026) – VisaApply.org`;
-    const description = `2026 ${toName} ${visaTitleReadable} guide for ${fromName} citizens. Check eligibility rules, required documents, and official government portal links.`;
+    const description = `2026 ${toName} ${visaTitleReadable} overview for ${fromName} citizens. Check eligibility rules, required documents, and official government portal links.`;
     const ogImage = resolveValidOgImageUrl(toCode);
 
     const parentCategory = ['tourist', 'work', 'student', 'family', 'business', 'pr'].includes(firstToken)
@@ -492,15 +609,15 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       visaSubtypeName: visaTitleReadable,
       metrics,
       inLanguage: langCtx.htmlLang,
-      includeFaqSchema: true,
+      includeFaqSchema: false,
     });
 
     const ssrBodyHtml = prependLanguageContextBanner(
       buildBilateralSsrHtml({
         cleanPath,
         canonicalUrl,
-        heading: `${toName} ${visaTitleReadable} for ${fromName} Citizens (2026 Requirements & Checklist)`,
-        subheading: `Authoritative 2026 step-by-step application guide, statutory eligibility criteria, consular fees, and document checklist for ${fromName} citizens applying for the ${toName} ${visaTitleReadable} (${detectedCategoryLabel}).`,
+        heading: `${toName} ${visaTitleReadable} for ${fromName} Citizens (Corridor Overview — Awaiting Bilateral Verification)`,
+        subheading: `Informational overview for ${fromName} citizens researching the ${toName} ${visaTitleReadable} (${detectedCategoryLabel}). Verify current statutory requirements on the official ${toName} immigration portal.`,
         fromCode,
         fromName,
         toCode,
@@ -509,6 +626,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
         categoryLabel: `${visaTitleReadable} — ${detectedCategoryLabel}`,
         visaSubtypeName: visaTitleReadable,
         metrics,
+        isVerifiedRoute: false,
       }),
       langCtx,
       cleanPath
@@ -522,7 +640,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       description,
       ogImage,
       ogType: 'article',
-      robots,
+      robots: 'noindex, follow',
       htmlLang: langCtx.htmlLang,
       htmlDir: langCtx.htmlDir,
       ogLocale: langCtx.ogLocale,
@@ -533,7 +651,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
     };
   }
 
-  // 3. Check Level-1 Bilateral Route: /:from-to-:to (e.g. /am-to-ba, /au-to-my, /in-to-us, /zw-to-gb) or short /:to-visa
+  // 3. Check Level-1 Bilateral Route: /:from-to-:to (e.g. /in-to-us, /us-to-gb, /br-to-jp) or short /:to-visa
   const bilateralMatch = cleanPath.match(/^\/([a-z]{2})-to-([a-z]{2})$/);
   const shortCountryVisaMatch = !bilateralMatch ? cleanPath.match(/^\/([a-z]{2})-visa$/) : null;
   const lvl1FromCode = bilateralMatch ? normalizeBilateralIso(bilateralMatch[1]) : 'in';
@@ -550,11 +668,19 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
     const toCode = lvl1ToCode;
     const fromName = ISO2_COUNTRY_NAMES[fromCode];
     const toName = ISO2_COUNTRY_NAMES[toCode];
+    const corridorKey = `${fromCode}-to-${toCode}`;
+    const verifiedOverride = CANONICAL_BILATERAL_ROUTE_OVERRIDES[corridorKey];
+    const isVerifiedCorridor = Boolean(verifiedOverride) && !shortCountryVisaMatch;
     const metrics = getDeterministicCorridorMetrics(fromCode, toCode);
 
-    const title = `${toName} Visa for ${fromName} Citizens – 2026 Requirements & Official Guide | VisaApply.org`;
-    const description = `Check 2026 ${toName} visa requirements for ${fromName} citizens. Review tourist, work, student, family, and residency pathways with official portal links.`;
+    const title = isVerifiedCorridor
+      ? `${toName} Visa for ${fromName} Citizens – 2026 Requirements & Official Guide | VisaApply.org`
+      : `${toName} Visa Information for ${fromName} Citizens (2026 Corridor Overview) | VisaApply.org`;
+    const description = isVerifiedCorridor
+      ? `Check 2026 ${toName} visa requirements for ${fromName} citizens. Review tourist, work, student, family, and residency pathways with official portal links.`
+      : `2026 ${toName} travel and visa overview for ${fromName} citizens. Bilateral requirements for this corridor are awaiting official verification; confirm on the embassy portal.`;
     const ogImage = resolveValidOgImageUrl(toCode);
+    const bilateralRobots = isVerifiedCorridor ? indexableRobots : 'noindex, follow';
 
     const jsonLdGraph = buildBilateralJsonLd({
       canonicalUrl,
@@ -566,20 +692,25 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       toName,
       metrics,
       inLanguage: langCtx.htmlLang,
-      includeFaqSchema: true,
+      includeFaqSchema: isVerifiedCorridor,
     });
 
     const ssrBodyHtml = prependLanguageContextBanner(
       buildBilateralSsrHtml({
         cleanPath,
         canonicalUrl,
-        heading: `${toName} Visa Requirements for ${fromName} Citizens (2026 Official Guide)`,
-        subheading: `Complete bilateral immigration & travel verification for ${fromName} (${fromCode.toUpperCase()}) passport holders traveling to ${toName} (${toCode.toUpperCase()}): entry regime, tourist & business visas, work permits, student visas, family reunification, and permanent residency.`,
+        heading: isVerifiedCorridor
+          ? `${toName} Visa Requirements for ${fromName} Citizens (2026 Verified Corridor Guide)`
+          : `${toName} Visa Information for ${fromName} Citizens (Awaiting Bilateral Source Verification)`,
+        subheading: isVerifiedCorridor
+          ? `Verified bilateral immigration & travel reference for ${fromName} (${fromCode.toUpperCase()}) passport holders traveling to ${toName} (${toCode.toUpperCase()}): ${verifiedOverride.eligibilitySummary}`
+          : `Bilateral passport rules for ${fromName} (${fromCode.toUpperCase()}) to ${toName} (${toCode.toUpperCase()}) are awaiting primary government source verification. Verify current visa requirements directly on the official destination embassy portal.`,
         fromCode,
         fromName,
         toCode,
         toName,
         metrics,
+        isVerifiedRoute: isVerifiedCorridor,
       }),
       langCtx,
       cleanPath
@@ -593,7 +724,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       description,
       ogImage,
       ogType: 'website',
-      robots,
+      robots: bilateralRobots,
       htmlLang: langCtx.htmlLang,
       htmlDir: langCtx.htmlDir,
       ogLocale: langCtx.ogLocale,
@@ -609,9 +740,98 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
   if (immMatch && ISO2_COUNTRY_NAMES[immMatch[1]]) {
     const code = immMatch[1];
     const countryName = ISO2_COUNTRY_NAMES[code];
+    const ogImage = resolveValidOgImageUrl(code);
+
+    // 4.1 Uninhabited territory (7 territories: aq, bv, gs, hm, io, tf, um) -> noindex, follow + honest status
+    if (UNINHABITED_TERRITORY_CODES.has(code)) {
+      const title = `${countryName} (${code.toUpperCase()}) – Uninhabited Territory Status | VisaApply.org`;
+      const description = `${countryName} (${code.toUpperCase()}) is an uninhabited territory. Standard civilian immigration, residency, and work visa programs do not apply.`;
+      const jsonLdGraph = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebPage',
+            '@id': `${canonicalUrl}#webpage`,
+            url: canonicalUrl,
+            name: title,
+            description,
+            inLanguage: langCtx.htmlLang,
+            isPartOf: { '@id': 'https://www.visaapply.org/#website' },
+          },
+        ],
+      };
+      const ssrBodyHtml = prependLanguageContextBanner(
+        buildUninhabitedCountryHubSsrHtml({ code, countryName }),
+        langCtx,
+        cleanPath
+      );
+
+      return {
+        statusCode: 200,
+        canonicalUrl,
+        cleanPath,
+        title,
+        description,
+        ogImage,
+        ogType: 'website',
+        robots: 'noindex, follow',
+        htmlLang: langCtx.htmlLang,
+        htmlDir: langCtx.htmlDir,
+        ogLocale: langCtx.ogLocale,
+        requestedLang: langCtx.requestedLang,
+        isEnglishFallback: langCtx.isEnglishFallback,
+        jsonLdGraph,
+        ssrBodyHtml,
+      };
+    }
+
+    // 4.2 Quarantined country (228 countries awaiting primary official source verification) -> noindex, follow
+    if (!CANONICAL_ACTIVE_COUNTRY_SET.has(code)) {
+      const title = `${countryName} (${code.toUpperCase()}) Immigration – Verification Pending | VisaApply.org`;
+      const description = `${countryName} (${code.toUpperCase()}) immigration records are currently quarantined pending primary sovereign government HTTPS portal verification on VisaApply.org.`;
+      const jsonLdGraph = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebPage',
+            '@id': `${canonicalUrl}#webpage`,
+            url: canonicalUrl,
+            name: title,
+            description,
+            inLanguage: langCtx.htmlLang,
+            isPartOf: { '@id': 'https://www.visaapply.org/#website' },
+          },
+        ],
+      };
+      const ssrBodyHtml = prependLanguageContextBanner(
+        buildQuarantinedCountryHubSsrHtml({ code, countryName }),
+        langCtx,
+        cleanPath
+      );
+
+      return {
+        statusCode: 200,
+        canonicalUrl,
+        cleanPath,
+        title,
+        description,
+        ogImage,
+        ogType: 'website',
+        robots: 'noindex, follow',
+        htmlLang: langCtx.htmlLang,
+        htmlDir: langCtx.htmlDir,
+        ogLocale: langCtx.ogLocale,
+        requestedLang: langCtx.requestedLang,
+        isEnglishFallback: langCtx.isEnglishFallback,
+        jsonLdGraph,
+        ssrBodyHtml,
+      };
+    }
+
+    // 4.3 Canonical Active Verified Country (14 countries) -> index, follow
+    const activePortal = CANONICAL_ACTIVE_COUNTRY_PORTALS[code];
     const title = `${countryName} Immigration & Visa Pathways (2026 Official Portal Guide) – VisaApply.org`;
     const description = `Explore official 2026 ${countryName} visa categories, work permits, permanent residency pathways, citizenship rules, and government links on VisaApply.org.`;
-    const ogImage = resolveValidOgImageUrl(code);
     const metrics = getDeterministicCorridorMetrics('in', code);
 
     const jsonLdGraph = buildBilateralJsonLd({
@@ -633,7 +853,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
         canonicalUrl,
         code,
         countryName,
-        metrics,
+        portal: activePortal,
       }),
       langCtx,
       cleanPath
@@ -647,7 +867,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       description,
       ogImage,
       ogType: 'website',
-      robots,
+      robots: indexableRobots,
       htmlLang: langCtx.htmlLang,
       htmlDir: langCtx.htmlDir,
       ogLocale: langCtx.ogLocale,
@@ -663,10 +883,10 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
   if (interviewMatch && ISO2_COUNTRY_NAMES[interviewMatch[1]]) {
     const code = interviewMatch[1];
     const countryName = ISO2_COUNTRY_NAMES[code];
+    const isVerifiedCountry = CANONICAL_ACTIVE_COUNTRY_SET.has(code);
     const title = `${countryName} Consular Visa Interview Prep & Questions (2026) – VisaApply.org`;
     const description = `Prepare for your ${countryName} embassy or consular visa interview with common questions, documentation reminders, and official links on VisaApply.org.`;
     const ogImage = resolveValidOgImageUrl(code);
-    const metrics = getDeterministicCorridorMetrics('in', code);
 
     const jsonLdGraph = {
       '@context': 'https://schema.org',
@@ -689,7 +909,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
         canonicalUrl,
         code,
         countryName: `${countryName} Consular Interview Preparation`,
-        metrics,
+        portal: CANONICAL_ACTIVE_COUNTRY_PORTALS[code],
       }),
       langCtx,
       cleanPath
@@ -703,7 +923,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       description,
       ogImage,
       ogType: 'website',
-      robots,
+      robots: isVerifiedCountry ? indexableRobots : 'noindex, follow',
       htmlLang: langCtx.htmlLang,
       htmlDir: langCtx.htmlDir,
       ogLocale: langCtx.ogLocale,
@@ -715,13 +935,67 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
   }
 
   // 4b. Check Static Catalog or Canonical Sovereign Program Route (/visa/:country/:programId)
+  //     Strictly validates against CANONICAL_VERIFIED_SSR_PROGRAMS (AVAILABLE_VERIFIED programs & pathways).
+  //     Unknown, expired (e.g. pt-golden-visa-expired-realestate), quarantined, or nonexistent program IDs return HTTP 404 + noindex, nofollow.
   const staticProgMatch = cleanPath.match(/^\/visa\/([a-z0-9-]+)\/([a-z0-9-]+)$/);
-  const resolvedProgIso = staticProgMatch ? COUNTRY_SLUG_TO_ISO2[staticProgMatch[1]] : undefined;
-  if (staticProgMatch && resolvedProgIso && ISO2_COUNTRY_NAMES[resolvedProgIso]) {
-    const code = resolvedProgIso;
+  if (staticProgMatch) {
+    const rawCountryToken = staticProgMatch[1];
     const progSlug = staticProgMatch[2];
-    const countryName = ISO2_COUNTRY_NAMES[code];
-    const readableProgram = humanizeSlug(progSlug, code);
+    const resolvedProgIso = COUNTRY_SLUG_TO_ISO2[rawCountryToken];
+
+    if (CANONICAL_EXPIRED_OR_QUARANTINED_PROGRAM_IDS.has(progSlug)) {
+      return {
+        statusCode: 404,
+        canonicalUrl: '',
+        cleanPath,
+        title: '404 – Expired or Quarantined Immigration Program | VisaApply.org',
+        description:
+          'This immigration program is expired or quarantined in the VisaApply.org canonical catalog and is not available as an active pathway.',
+        ogImage: 'https://www.visaapply.org/og-image.jpg',
+        ogType: 'website',
+        robots: 'noindex, nofollow',
+        htmlLang: 'en',
+        htmlDir: 'ltr',
+        ogLocale: 'en_US',
+        requestedLang: langCtx.requestedLang,
+        isEnglishFallback: false,
+        jsonLdGraph: {},
+        ssrBodyHtml: buildNotFoundSsrHtml(rawRequestPath),
+      };
+    }
+
+    const normalizedLookupUrl =
+      resolvedProgIso && rawCountryToken.length === 2
+        ? `/visa/${resolvedProgIso}/${progSlug}`
+        : cleanPath;
+    const verifiedProgram =
+      CANONICAL_VERIFIED_SSR_PROGRAMS[cleanPath] ||
+      CANONICAL_VERIFIED_SSR_PROGRAMS[normalizedLookupUrl];
+
+    if (!verifiedProgram || !resolvedProgIso || !ISO2_COUNTRY_NAMES[resolvedProgIso]) {
+      return {
+        statusCode: 404,
+        canonicalUrl: '',
+        cleanPath,
+        title: '404 – Immigration Program Not Found | VisaApply.org',
+        description:
+          'The requested immigration program or visa pathway could not be found in the verified VisaApply.org catalog.',
+        ogImage: 'https://www.visaapply.org/og-image.jpg',
+        ogType: 'website',
+        robots: 'noindex, nofollow',
+        htmlLang: 'en',
+        htmlDir: 'ltr',
+        ogLocale: 'en_US',
+        requestedLang: langCtx.requestedLang,
+        isEnglishFallback: false,
+        jsonLdGraph: {},
+        ssrBodyHtml: buildNotFoundSsrHtml(rawRequestPath),
+      };
+    }
+
+    const code = verifiedProgram.code || resolvedProgIso;
+    const countryName = ISO2_COUNTRY_NAMES[code] || code.toUpperCase();
+    const readableProgram = verifiedProgram.name || humanizeSlug(progSlug, code);
     const title = `${countryName} ${readableProgram} – Verified Official Pathway Guide | VisaApply.org`;
     const description = `Verified official ${countryName} immigration pathway (${readableProgram}) backed by sovereign HTTPS government sources on VisaApply.org.`;
     const ogImage = resolveValidOgImageUrl(code);
@@ -742,12 +1016,12 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
     });
 
     const ssrBodyHtml = prependLanguageContextBanner(
-      buildCountryHubSsrHtml({
+      buildVerifiedProgramSsrHtml({
         cleanPath,
         canonicalUrl,
         code,
-        countryName: `${countryName} — ${readableProgram}`,
-        metrics,
+        countryName,
+        program: verifiedProgram,
       }),
       langCtx,
       cleanPath
@@ -761,7 +1035,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       description,
       ogImage,
       ogType: 'article',
-      robots,
+      robots: indexableRobots,
       htmlLang: langCtx.htmlLang,
       htmlDir: langCtx.htmlDir,
       ogLocale: langCtx.ogLocale,
@@ -772,11 +1046,21 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
     };
   }
 
-  // 5. Check Static Route Registry
+  // 5. Check Static Route Registry (including localized homepage metadata for /:lang)
   const staticEntry = resolveStaticRouteSeoMetadata(cleanPath);
   if (staticEntry) {
-    const title = staticEntry.title;
-    const description = staticEntry.description;
+    let title = staticEntry.title;
+    let description = staticEntry.description;
+
+    // P2-2: Localized Homepage SEO Metadata using verified UI_TRANSLATIONS_15 strings
+    if (cleanPath === '/' && langCtx.requestedLang !== 'en' && !langCtx.isEnglishFallback) {
+      const ui = UI_TRANSLATIONS_15[langCtx.requestedLang as SupportedLangCode];
+      if (ui) {
+        title = `${ui.heroTitle} – ${ui.allDestinations} (2026) | VisaApply.org`;
+        description = `${ui.heroTitle} — ${ui.heroSubtitle}. ${ui.allDestinationsSub} (${ui.nonGovDisclaimer})`;
+      }
+    }
+
     const ogImage = resolveValidOgImageUrl(staticEntry.ogImage);
     const ogType = staticEntry.ogType || 'website';
 
@@ -826,48 +1110,86 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
   }
 
   // 5b. Explicit Blog Article Routes (/blog/:slug or /blogs/:slug)
+  //     Only published editorial guides in CANONICAL_PUBLISHED_EDITORIAL_GUIDES resolve HTTP 200;
+  //     draft or nonexistent blog slugs return HTTP 404 with noindex, nofollow.
   const explicitBlogMatch = cleanPath.match(/^\/(?:blog|blogs)\/([a-z0-9-]+)$/);
   if (explicitBlogMatch) {
-    const readableSlug = humanizeSlug(explicitBlogMatch[1]);
-    const title = `${readableSlug} – Official Visa Guide | VisaApply.org`;
-    const description = `Read the ${readableSlug} visa guide on VisaApply.org with official government portal links, eligibility summaries, and preparation checklists.`;
-    const ogImage = resolveValidOgImageUrl(undefined);
+    const blogSlug = explicitBlogMatch[1];
+    const publishedGuide = CANONICAL_PUBLISHED_EDITORIAL_GUIDES[blogSlug];
+    if (publishedGuide && !CANONICAL_DRAFT_EDITORIAL_SLUGS.has(blogSlug)) {
+      const fromCode = publishedGuide.originIso;
+      const toCode = publishedGuide.destinationIso;
+      const fromName = ISO2_COUNTRY_NAMES[fromCode] || fromCode.toUpperCase();
+      const toName = ISO2_COUNTRY_NAMES[toCode] || toCode.toUpperCase();
+      const title = `${publishedGuide.title} – Official Visa Guide | VisaApply.org`;
+      const description = publishedGuide.description;
+      const ogImage = resolveValidOgImageUrl(toCode);
+      const metrics = getDeterministicCorridorMetrics(fromCode, toCode);
 
-    const jsonLdGraph = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'Article',
-          headline: readableSlug,
-          description,
-          mainEntityOfPage: canonicalUrl,
-          publisher: { '@id': 'https://www.visaapply.org/#organization' },
-          author: { '@id': 'https://www.visaapply.org/#organization' },
-          inLanguage: 'en',
-        },
-      ],
-    };
+      const jsonLdGraph = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Article',
+            headline: publishedGuide.title,
+            description,
+            mainEntityOfPage: canonicalUrl,
+            publisher: { '@id': 'https://www.visaapply.org/#organization' },
+            author: { '@id': 'https://www.visaapply.org/#organization' },
+            inLanguage: 'en',
+          },
+        ],
+      };
+
+      return {
+        statusCode: 200,
+        canonicalUrl,
+        cleanPath,
+        title,
+        description,
+        ogImage,
+        ogType: 'article',
+        robots: indexableRobots,
+        htmlLang: langCtx.htmlLang,
+        htmlDir: langCtx.htmlDir,
+        ogLocale: langCtx.ogLocale,
+        requestedLang: langCtx.requestedLang,
+        isEnglishFallback: langCtx.isEnglishFallback,
+        jsonLdGraph,
+        ssrBodyHtml: prependLanguageContextBanner(
+          buildPublishedEditorialSsrHtml({
+            cleanPath,
+            canonicalUrl,
+            editorial: publishedGuide,
+            fromCode,
+            fromName,
+            toCode,
+            toName,
+            metrics,
+          }),
+          langCtx,
+          cleanPath
+        ),
+      };
+    }
 
     return {
-      statusCode: 200,
-      canonicalUrl,
+      statusCode: 404,
+      canonicalUrl: '',
       cleanPath,
-      title,
-      description,
-      ogImage,
-      ogType: 'article',
-      robots,
-      htmlLang: langCtx.htmlLang,
-      htmlDir: langCtx.htmlDir,
-      ogLocale: langCtx.ogLocale,
+      title: '404 – Editorial Article Not Found | VisaApply.org',
+      description:
+        'The requested editorial article or visa guide is not published in the verified VisaApply.org catalog.',
+      ogImage: 'https://www.visaapply.org/og-image.jpg',
+      ogType: 'website',
+      robots: 'noindex, nofollow',
+      htmlLang: 'en',
+      htmlDir: 'ltr',
+      ogLocale: 'en_US',
       requestedLang: langCtx.requestedLang,
-      isEnglishFallback: langCtx.isEnglishFallback,
-      jsonLdGraph,
-      ssrBodyHtml: prependLanguageContextBanner(
-        buildStaticDirectorySsrHtml({ cleanPath, canonicalUrl, title, description }),
-        langCtx,
-        cleanPath
-      ),
+      isEnglishFallback: false,
+      jsonLdGraph: {},
+      ssrBodyHtml: buildNotFoundSsrHtml(rawRequestPath),
     };
   }
 
@@ -1022,6 +1344,95 @@ function buildBilateralJsonLd(params: {
   };
 }
 
+function buildActiveCountryHubDirectoryLinksHtml(excludeCode?: string): string {
+  return CANONICAL_ACTIVE_COUNTRY_CODES_14.filter((c) => c !== excludeCode)
+    .map((code) => {
+      const name = ISO2_COUNTRY_NAMES[code] || code.toUpperCase();
+      return `<li><a href="/immigration/${code}">${escapeHtml(name)} (${escapeHtml(code.toUpperCase())}) Official Immigration Hub</a></li>`;
+    })
+    .join('\n');
+}
+
+function buildVerifiedBilateralDirectoryLinksHtml(): string {
+  return VERIFIED_BILATERAL_ROUTE_LINKS.map(
+    (item) => `<li><a href="${item.href}">${escapeHtml(item.label)}</a></li>`
+  ).join('\n');
+}
+
+function buildPublishedEditorialSsrHtml(params: {
+  cleanPath: string;
+  canonicalUrl: string;
+  editorial: CanonicalPublishedEditorialMeta;
+  fromCode: string;
+  fromName: string;
+  toCode: string;
+  toName: string;
+  metrics: ReturnType<typeof getDeterministicCorridorMetrics>;
+}): string {
+  const { editorial, fromCode, fromName, toCode, toName, metrics } = params;
+  const refsHtml = editorial.officialReferences
+    .map(
+      (url) =>
+        `<li><a href="${escapeHtml(url)}" rel="noopener noreferrer">${escapeHtml(url)}</a></li>`
+    )
+    .join('\n');
+  const pointsHtml = editorial.summaryPoints
+    .map((pt) => `<li>${escapeHtml(pt)}</li>`)
+    .join('\n');
+
+  return `<main class="ssr-editorial-guide" data-published-editorial="true" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,-apple-system,sans-serif;color:#0f172a;line-height:1.6;">
+  <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;color:#475569;">
+    <a href="/">Home</a> &rsaquo;
+    <a href="/blogs">Verified Editorial Visa Guides</a> &rsaquo;
+    <span>${escapeHtml(editorial.title)}</span>
+  </nav>
+
+  <header style="border-bottom:1px solid #e2e8f0;padding-bottom:20px;margin-bottom:24px;">
+    <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#047857;margin:0 0 8px 0;">
+      Published Editorial Guide • Verified Sovereign References • Corridor ${escapeHtml(fromCode.toUpperCase())} &rarr; ${escapeHtml(toCode.toUpperCase())}
+    </p>
+    <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;color:#0f172a;">${escapeHtml(editorial.title)}</h1>
+    <p style="font-size:16px;color:#334155;margin:0 0 8px 0;">${escapeHtml(editorial.description)}</p>
+    <p style="font-size:12px;color:#475569;margin:0;">Last Verified: ${escapeHtml(editorial.updatedDate)} • Independent Information Portal: VisaApply.org is not affiliated with any government, embassy, or VFS Global.</p>
+  </header>
+
+  <section aria-label="Verified Editorial Highlights" style="margin-bottom:28px;">
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 12px 0;">1. Key Statutory Requirements &amp; Fee Summary</h2>
+    <ul style="padding-left:20px;margin:0;color:#334155;">
+      ${pointsHtml}
+    </ul>
+  </section>
+
+  <section aria-label="Official Sovereign Government References" style="margin-bottom:28px;">
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 12px 0;">2. Primary Official Government Portals</h2>
+    <ul style="padding-left:20px;margin:0;color:#1e40af;">
+      ${refsHtml}
+    </ul>
+  </section>
+
+  <section aria-label="Frequently Asked Questions" style="margin-bottom:28px;">
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 12px 0;">3. Frequently Asked Questions (${escapeHtml(fromName)} &rarr; ${escapeHtml(toName)})</h2>
+    <div style="margin-bottom:12px;">
+      <h3 style="font-size:16px;font-weight:700;margin:0 0 4px 0;">Do ${escapeHtml(fromName)} citizens need a visa for ${escapeHtml(toName)} in 2026?</h3>
+      <p style="margin:0;color:#334155;">For ${escapeHtml(fromName)} passport holders traveling to ${escapeHtml(toName)}, the current regime is: ${escapeHtml(metrics.entryRegime)}.</p>
+    </div>
+    <div>
+      <h3 style="font-size:16px;font-weight:700;margin:0 0 4px 0;">How long does ${escapeHtml(toName)} visa processing take from ${escapeHtml(fromName)}?</h3>
+      <p style="margin:0;color:#334155;">Standard processing time is ${escapeHtml(metrics.processingWindow)}. Official fee guidance: ${escapeHtml(metrics.standardFeeUsd)}.</p>
+    </div>
+  </section>
+
+  <nav aria-label="Verified Immigration Hubs and Routes" style="border-top:1px solid #e2e8f0;padding-top:20px;margin-top:24px;">
+    <h2 style="font-size:18px;font-weight:700;margin:0 0 12px 0;">Explore Verified Immigration Hubs &amp; Bilateral Guides</h2>
+    <ul style="margin:0 0 20px 0;padding-left:20px;">
+      ${CANONICAL_ACTIVE_COUNTRY_SET.has(toCode) ? `<li><a href="/immigration/${toCode}">${escapeHtml(toName)} Official Immigration Hub</a></li>` : ''}
+      ${CANONICAL_ACTIVE_COUNTRY_SET.has(fromCode) ? `<li><a href="/immigration/${fromCode}">${escapeHtml(fromName)} Official Immigration Hub</a></li>` : ''}
+      ${buildVerifiedBilateralDirectoryLinksHtml()}
+    </ul>
+  </nav>
+</main>`;
+}
+
 function buildBilateralSsrHtml(params: {
   cleanPath: string;
   canonicalUrl: string;
@@ -1035,6 +1446,8 @@ function buildBilateralSsrHtml(params: {
   categoryLabel?: string;
   visaSubtypeName?: string;
   metrics: ReturnType<typeof getDeterministicCorridorMetrics>;
+  isVerifiedRoute?: boolean;
+  scopeNote?: string;
 }): string {
   const {
     heading,
@@ -1047,45 +1460,45 @@ function buildBilateralSsrHtml(params: {
     categoryLabel,
     visaSubtypeName,
     metrics,
+    isVerifiedRoute = false,
   } = params;
 
-  const categories = ['tourist', 'work', 'student', 'family', 'business', 'pr'];
-  const categoryLinksHtml = categories
-    .map((cat) => {
-      const label = CATEGORY_LABELS[cat] || cat;
-      const href = `/${fromCode}-to-${toCode}-${cat}`;
-      return `<li><a href="${href}">${escapeHtml(toName)} ${escapeHtml(label)} for ${escapeHtml(fromName)} Citizens</a></li>`;
-    })
-    .join('\n');
+  const verifiedDestinationHubLinks = buildActiveCountryHubDirectoryLinksHtml();
+  const verifiedBilateralLinks = buildVerifiedBilateralDirectoryLinksHtml();
 
-  const relatedDestLinksHtml = POPULAR_DESTINATION_CODES.filter((c) => c !== fromCode && c !== toCode)
-    .slice(0, 12)
-    .map((dest) => {
-      const destName = ISO2_COUNTRY_NAMES[dest] || dest.toUpperCase();
-      return `<li><a href="/${fromCode}-to-${dest}">${escapeHtml(destName)} Visa for ${escapeHtml(fromName)} Citizens (${fromCode.toUpperCase()} to ${dest.toUpperCase()})</a></li>`;
-    })
-    .join('\n');
+  const faqSectionHtml = isVerifiedRoute
+    ? `  <section aria-label="Frequently Asked Questions" style="margin-bottom:28px;">
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 12px 0;">3. Frequently Asked Questions (${escapeHtml(fromName)} &rarr; ${escapeHtml(toName)})</h2>
+    <div style="margin-bottom:12px;">
+      <h3 style="font-size:16px;font-weight:700;margin:0 0 4px 0;">Do ${escapeHtml(fromName)} citizens need a visa for ${escapeHtml(toName)} in 2026?</h3>
+      <p style="margin:0;color:#334155;">For ${escapeHtml(fromName)} passport holders traveling to ${escapeHtml(toName)}, the current regime is: ${escapeHtml(metrics.entryRegime)}. Always verify your specific travel purpose before departure.</p>
+    </div>
+    <div style="margin-bottom:12px;">
+      <h3 style="font-size:16px;font-weight:700;margin:0 0 4px 0;">How long does ${escapeHtml(toName)} visa processing take from ${escapeHtml(fromName)}?</h3>
+      <p style="margin:0;color:#334155;">Standard processing time is ${escapeHtml(metrics.processingWindow)} from biometric completion or online submission.</p>
+    </div>
+    <div>
+      <h3 style="font-size:16px;font-weight:700;margin:0 0 4px 0;">Can ${escapeHtml(fromName)} citizens apply for work or permanent residency in ${escapeHtml(toName)}?</h3>
+      <p style="margin:0;color:#334155;">Work permits, skilled migration, student visas, family sponsorship, and permanent residency pathways are subject to ${escapeHtml(toName)} statutory eligibility criteria and official consular approval.</p>
+    </div>
+  </section>`
+    : `  <section aria-label="Verification Status Disclosure" style="margin-bottom:28px;padding:16px;background:#fffbeb;border:1px solid #f59e0b;border-radius:12px;">
+    <h2 style="font-size:18px;font-weight:700;margin:0 0 8px 0;color:#92400e;">2. Bilateral Verification Status: Awaiting Primary Official Source Verification</h2>
+    <p style="margin:0;color:#78350f;font-size:14px;">This bilateral corridor (${escapeHtml(fromName)} to ${escapeHtml(toName)}) does not yet have a published route override in the VisaApply.org canonical static catalog. No unverified consular fees, processing durations, or visa-free claims are fabricated. Please verify current entry rules directly with the official diplomatic mission of ${escapeHtml(toName)}.</p>
+  </section>`;
 
-  const relatedOriginLinksHtml = POPULAR_ORIGIN_CODES.filter((c) => c !== toCode && c !== fromCode)
-    .slice(0, 12)
-    .map((orig) => {
-      const origName = ISO2_COUNTRY_NAMES[orig] || orig.toUpperCase();
-      return `<li><a href="/${orig}-to-${toCode}">${escapeHtml(toName)} Visa for ${escapeHtml(origName)} Citizens (${orig.toUpperCase()} to ${toCode.toUpperCase()})</a></li>`;
-    })
-    .join('\n');
-
-  return `<main class="ssr-bilateral-guide" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,-apple-system,sans-serif;color:#0f172a;line-height:1.6;">
+  return `<main class="ssr-bilateral-guide" data-verified-route="${isVerifiedRoute ? 'true' : 'false'}" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,-apple-system,sans-serif;color:#0f172a;line-height:1.6;">
   <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;color:#475569;">
     <a href="/">Home</a> &rsaquo;
     <a href="/routes">All Bilateral Visa Routes</a> &rsaquo;
-    <a href="/${fromCode}-to-${toCode}">${escapeHtml(fromName)} to ${escapeHtml(toName)} Visa</a>
-    ${categorySlug ? `&rsaquo; <a href="/${fromCode}-to-${toCode}-${categorySlug}">${escapeHtml(toName)} ${escapeHtml(categorySlug.toUpperCase())} Visa</a>` : ''}
+    <span>${escapeHtml(fromName)} to ${escapeHtml(toName)} Visa</span>
+    ${categorySlug ? `&rsaquo; <span>${escapeHtml(toName)} ${escapeHtml(categorySlug.toUpperCase())} Visa</span>` : ''}
     ${visaSubtypeName ? `&rsaquo; <span>${escapeHtml(visaSubtypeName)}</span>` : ''}
   </nav>
 
   <header style="border-bottom:1px solid #e2e8f0;padding-bottom:20px;margin-bottom:24px;">
-    <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#2563eb;margin:0 0 8px 0;">
-      2026 Independent Visa Information Guide • Corridor ${escapeHtml(fromCode.toUpperCase())} &rarr; ${escapeHtml(toCode.toUpperCase())}
+    <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:${isVerifiedRoute ? '#047857' : '#b45309'};margin:0 0 8px 0;">
+      ${isVerifiedRoute ? 'Verified Bilateral Route Override' : 'Corridor Overview • Awaiting Bilateral Verification'} • ${escapeHtml(fromCode.toUpperCase())} &rarr; ${escapeHtml(toCode.toUpperCase())}
     </p>
     <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;color:#0f172a;">${escapeHtml(heading)}</h1>
     <p style="font-size:16px;color:#334155;margin:0 0 8px 0;">${escapeHtml(subheading)}</p>
@@ -1129,64 +1542,17 @@ function buildBilateralSsrHtml(params: {
     </table>
   </section>
 
-  <section aria-label="Mandatory Document Checklist" style="margin-bottom:28px;">
-    <h2 style="font-size:20px;font-weight:700;margin:0 0 12px 0;">2. Mandatory Document Checklist for ${escapeHtml(fromName)} Applicants to ${escapeHtml(toName)}</h2>
-    <ul style="padding-left:20px;margin:0;color:#334155;">
-      <li><strong>Valid ${escapeHtml(fromName)} Passport:</strong> ${escapeHtml(metrics.passportValidity)}.</li>
-      <li><strong>Completed ${escapeHtml(toName)} Visa Application Form:</strong> Signed official consular form or electronic e-Visa portal submission.</li>
-      <li><strong>Biometric Photographs:</strong> Two recent ICAO-compliant passport photos (35mm x 45mm or 2x2 inch, white background).</li>
-      <li><strong>Proof of Financial Means:</strong> Last 3 to 6 months certified bank statements, salary slips, or sponsor affidavit demonstrating sufficient funds for ${escapeHtml(toName)}.</li>
-      <li><strong>Accommodation &amp; Travel Itinerary:</strong> Confirmed return flight reservation and hotel booking or official host invitation in ${escapeHtml(toName)}.</li>
-      <li><strong>Purpose-Specific Supporting Evidence:</strong> Employment contract or work permit approval (for work visas), university admission letter (for student visas), marriage/birth certificate (for family visas), or company invitation letter (for business visas).</li>
-      <li><strong>Travel &amp; Medical Insurance:</strong> Comprehensive emergency medical and repatriation coverage valid throughout ${escapeHtml(toName)}.</li>
-    </ul>
-  </section>
+${faqSectionHtml}
 
-  <section aria-label="Step-by-Step Application Process" style="margin-bottom:28px;">
-    <h2 style="font-size:20px;font-weight:700;margin:0 0 12px 0;">3. How to Apply for a ${escapeHtml(toName)} Visa from ${escapeHtml(fromName)} (Step-by-Step)</h2>
-    <ol style="padding-left:20px;margin:0;color:#334155;">
-      <li><strong>Select Correct ${escapeHtml(toName)} Visa Subclass:</strong> Confirm whether your trip requires a Tourist, Business, Work, Student, Family, or Permanent Residency pathway.</li>
-      <li><strong>Prepare &amp; Legalize Documents:</strong> Gather all statutory documents required for ${escapeHtml(fromName)} nationals and arrange certified translations or Apostille/consular legalization where applicable.</li>
-      <li><strong>Complete Official Portal Filing:</strong> Submit the application via the official ${escapeHtml(toName)} immigration portal, e-Visa platform, or designated embassy/VAC in ${escapeHtml(fromName)}.</li>
-      <li><strong>Verify &amp; Pay Official Government Visa Fee:</strong> Confirm exact statutory fee (${escapeHtml(metrics.standardFeeUsd)}) and attend your biometric fingerprint and photo appointment if required.</li>
-      <li><strong>Track Decision &amp; Verify Visa Grant:</strong> Processing status: ${escapeHtml(metrics.processingWindow)}. Verify validity dates and entry conditions immediately upon grant.</li>
-    </ol>
-  </section>
-
-  <section aria-label="Frequently Asked Questions" style="margin-bottom:28px;">
-    <h2 style="font-size:20px;font-weight:700;margin:0 0 12px 0;">4. Frequently Asked Questions (${escapeHtml(fromName)} &rarr; ${escapeHtml(toName)})</h2>
-    <div style="margin-bottom:12px;">
-      <h3 style="font-size:16px;font-weight:700;margin:0 0 4px 0;">Do ${escapeHtml(fromName)} citizens need a visa for ${escapeHtml(toName)} in 2026?</h3>
-      <p style="margin:0;color:#334155;">For ${escapeHtml(fromName)} passport holders traveling to ${escapeHtml(toName)}, the current regime is: ${escapeHtml(metrics.entryRegime)}. Always verify your specific travel purpose before departure.</p>
-    </div>
-    <div style="margin-bottom:12px;">
-      <h3 style="font-size:16px;font-weight:700;margin:0 0 4px 0;">How long does ${escapeHtml(toName)} visa processing take from ${escapeHtml(fromName)}?</h3>
-      <p style="margin:0;color:#334155;">Standard processing time is ${escapeHtml(metrics.processingWindow)} from biometric completion or online e-Visa submission.</p>
-    </div>
-    <div>
-      <h3 style="font-size:16px;font-weight:700;margin:0 0 4px 0;">Can ${escapeHtml(fromName)} citizens apply for work or permanent residency in ${escapeHtml(toName)}?</h3>
-      <p style="margin:0;color:#334155;">Yes. ${escapeHtml(fromName)} nationals can apply for ${escapeHtml(toName)} work permits, skilled migration, student visas, family sponsorship, and permanent residency pathways subject to statutory eligibility criteria.</p>
-    </div>
-  </section>
-
-  <nav aria-label="Related Bilateral Visa Categories and Corridors" style="border-top:1px solid #e2e8f0;padding-top:20px;margin-top:24px;">
-    <h2 style="font-size:18px;font-weight:700;margin:0 0 12px 0;">Explore All ${escapeHtml(fromName)} to ${escapeHtml(toName)} Visa Categories</h2>
+  <nav aria-label="Verified Immigration Hubs and Corridors" style="border-top:1px solid #e2e8f0;padding-top:20px;margin-top:24px;">
+    <h2 style="font-size:18px;font-weight:700;margin:0 0 12px 0;">Explore Verified Bilateral Visa Routes</h2>
     <ul style="margin:0 0 20px 0;padding-left:20px;">
-      <li><a href="/${fromCode}-to-${toCode}">${escapeHtml(fromName)} to ${escapeHtml(toName)} Complete Visa Overview</a></li>
-      ${categoryLinksHtml}
-      <li><a href="/${toCode}-to-${fromCode}">Reverse Route: ${escapeHtml(fromName)} Visa for ${escapeHtml(toName)} Citizens (${toCode.toUpperCase()} to ${fromCode.toUpperCase()})</a></li>
-      <li><a href="/immigration/${toCode}">${escapeHtml(toName)} Global Immigration Hub</a></li>
-      <li><a href="/immigration/${fromCode}">${escapeHtml(fromName)} Global Immigration Hub</a></li>
+      ${verifiedBilateralLinks}
     </ul>
 
-    <h3 style="font-size:16px;font-weight:700;margin:0 0 8px 0;">Other Popular Destinations for ${escapeHtml(fromName)} Citizens</h3>
+    <h3 style="font-size:16px;font-weight:700;margin:0 0 8px 0;">Verified Active Country Immigration Hubs (14 Countries)</h3>
     <ul style="margin:0 0 20px 0;padding-left:20px;">
-      ${relatedDestLinksHtml}
-    </ul>
-
-    <h3 style="font-size:16px;font-weight:700;margin:0 0 8px 0;">${escapeHtml(toName)} Visa Requirements for Other Nationalities</h3>
-    <ul style="margin:0 0 20px 0;padding-left:20px;">
-      ${relatedOriginLinksHtml}
+      ${verifiedDestinationHubLinks}
     </ul>
 
     <p style="font-size:13px;color:#475569;">
@@ -1205,37 +1571,120 @@ function buildCountryHubSsrHtml(params: {
   canonicalUrl: string;
   code: string;
   countryName: string;
-  metrics: ReturnType<typeof getDeterministicCorridorMetrics>;
+  portal?: (typeof CANONICAL_ACTIVE_COUNTRY_PORTALS)[string];
 }): string {
-  const { code, countryName, metrics } = params;
-  const originLinks = POPULAR_ORIGIN_CODES.filter((orig) => orig !== code)
-    .map((orig) => {
-      const origName = ISO2_COUNTRY_NAMES[orig] || orig.toUpperCase();
-      return `<li><a href="/${orig}-to-${code}">${escapeHtml(countryName)} Visa for ${escapeHtml(origName)} Citizens (${orig.toUpperCase()} to ${code.toUpperCase()})</a></li>`;
-    })
+  const { code, countryName, portal } = params;
+  const verifiedProgramsForCountry = Object.values(CANONICAL_VERIFIED_SSR_PROGRAMS)
+    .filter((p) => p.code === code && p.sourceType === 'STATIC_CATALOG')
+    .map(
+      (p) =>
+        `<li><a href="${escapeHtml(p.url)}">${escapeHtml(p.name)} (${escapeHtml(p.id)})</a> — <a href="${escapeHtml(p.officialUrl)}" rel="noopener noreferrer">Official Government Source</a></li>`
+    )
     .join('\n');
 
-  const outboundLinks = POPULAR_DESTINATION_CODES.filter((dest) => dest !== code)
-    .map((dest) => {
-      const destName = ISO2_COUNTRY_NAMES[dest] || dest.toUpperCase();
-      return `<li><a href="/${code}-to-${dest}">${escapeHtml(destName)} Visa for ${escapeHtml(countryName)} Citizens (${code.toUpperCase()} to ${dest.toUpperCase()})</a></li>`;
-    })
-    .join('\n');
+  const otherActiveHubs = buildActiveCountryHubDirectoryLinksHtml(code);
+  const verifiedBilateralLinks = buildVerifiedBilateralDirectoryLinksHtml();
 
-  return `<main style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
+  return `<main class="ssr-active-country" data-active-country="true" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
   <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;">
-    <a href="/">Home</a> &rsaquo; <a href="/routes">All Bilateral Routes</a> &rsaquo; <span>${escapeHtml(countryName)} Immigration Hub</span>
+    <a href="/">Home</a> &rsaquo; <a href="/immigration">Global Immigration Hub</a> &rsaquo; <span>${escapeHtml(countryName)} Immigration Hub</span>
   </nav>
-  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(countryName)} Immigration, Visa Categories &amp; Bilateral Travel Corridors (2026)</h1>
+  <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#047857;margin:0 0 8px 0;">
+    Verified Active Country Record • Tier-1 Sovereign Government Sources (${escapeHtml(code.toUpperCase())})
+  </p>
+  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(countryName)} Immigration, Visa Categories &amp; Official Portal Guide (2026)</h1>
   <p style="font-size:16px;color:#334155;margin:0 0 12px 0;">
-    2026 immigration pathway overview for ${escapeHtml(countryName)} (${escapeHtml(code.toUpperCase())}). Standard processing window: ${escapeHtml(metrics.processingWindow)}. Base consular fee benchmark: ${escapeHtml(metrics.standardFeeUsd)}.
+    Verified 2026 immigration pathway directory for ${escapeHtml(countryName)} (${escapeHtml(code.toUpperCase())}).${portal ? ` Official Immigration Authority: ${escapeHtml(portal.authorityName)} (${escapeHtml(portal.officialDomain)}).` : ''}
+  </p>
+  ${portal ? `<p style="font-size:14px;color:#1e40af;margin:0 0 16px 0;">Primary Official Government Portal: <a href="${escapeHtml(portal.primaryPortalUrl)}" rel="noopener noreferrer">${escapeHtml(portal.primaryPortalUrl)}</a> • Consular Portal: <a href="${escapeHtml(portal.consularPortalUrl)}" rel="noopener noreferrer">${escapeHtml(portal.consularPortalUrl)}</a></p>` : ''}
+  <p style="font-size:12px;color:#475569;margin:0 0 20px 0;">Independent Information Portal: VisaApply.org is not affiliated with any government, embassy, or VFS Global.</p>
+  ${verifiedProgramsForCountry ? `<h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Statutory Immigration Programs in ${escapeHtml(countryName)}</h2>\n  <ul style="padding-left:20px;margin:0 0 24px 0;">${verifiedProgramsForCountry}</ul>` : ''}
+  <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Other Verified Active Country Immigration Hubs</h2>
+  <ul style="padding-left:20px;margin:0 0 24px 0;">${otherActiveHubs}</ul>
+  <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Bilateral Travel &amp; Visa Guides</h2>
+  <ul style="padding-left:20px;margin:0 0 24px 0;">${verifiedBilateralLinks}</ul>
+  <p><a href="/immigration">Global Immigration Hub</a> • <a href="/routes">Browse All Bilateral Routes</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
+</main>`;
+}
+
+function buildQuarantinedCountryHubSsrHtml(params: { code: string; countryName: string }): string {
+  const { code, countryName } = params;
+  const activeHubs = buildActiveCountryHubDirectoryLinksHtml();
+  return `<main class="ssr-quarantined-country" data-quarantined-country="true" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
+  <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;">
+    <a href="/">Home</a> &rsaquo; <a href="/immigration">Global Immigration Hub</a> &rsaquo; <span>${escapeHtml(countryName)} (${escapeHtml(code.toUpperCase())})</span>
+  </nav>
+  <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#b45309;margin:0 0 8px 0;">
+    Record Status: QUARANTINED • Awaiting Primary Official Source Verification
+  </p>
+  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(countryName)} (${escapeHtml(code.toUpperCase())}) — Immigration Verification Pending</h1>
+  <div style="padding:16px;background:#fffbeb;border:1px solid #f59e0b;border-radius:12px;margin-bottom:20px;">
+    <p style="margin:0 0 8px 0;font-weight:700;color:#92400e;">Awaiting Primary Sovereign Government HTTPS Portal Verification</p>
+    <p style="margin:0;color:#78350f;font-size:14px;">
+      Immigration pathways for ${escapeHtml(countryName)} (${escapeHtml(code.toUpperCase())}) are currently quarantined in the VisaApply.org canonical static catalog pending primary official government source verification. In accordance with our zero-fabrication governance policy, no unverified visa fees, processing windows, or program claims are displayed.
+    </p>
+  </div>
+  <p style="font-size:12px;color:#475569;margin:0 0 20px 0;">Independent Information Portal: VisaApply.org is not affiliated with any government, embassy, or VFS Global.</p>
+  <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Explore Verified Active Country Immigration Hubs (14 Countries)</h2>
+  <ul style="padding-left:20px;margin:0 0 24px 0;">${activeHubs}</ul>
+  <p><a href="/immigration">Return to Global Immigration Hub</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
+</main>`;
+}
+
+function buildUninhabitedCountryHubSsrHtml(params: { code: string; countryName: string }): string {
+  const { code, countryName } = params;
+  const activeHubs = buildActiveCountryHubDirectoryLinksHtml();
+  return `<main class="ssr-uninhabited-territory" data-uninhabited-territory="true" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
+  <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;">
+    <a href="/">Home</a> &rsaquo; <a href="/immigration">Global Immigration Hub</a> &rsaquo; <span>${escapeHtml(countryName)} (${escapeHtml(code.toUpperCase())})</span>
+  </nav>
+  <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#475569;margin:0 0 8px 0;">
+    Record Status: UNINHABITED_TERRITORY • Confirmed Not Available
+  </p>
+  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(countryName)} (${escapeHtml(code.toUpperCase())}) — Uninhabited Territory Status</h1>
+  <div style="padding:16px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;margin-bottom:20px;">
+    <p style="margin:0 0 8px 0;font-weight:700;color:#0f172a;">Standard Civilian Immigration Programs Do Not Apply</p>
+    <p style="margin:0;color:#334155;font-size:14px;">
+      ${escapeHtml(countryName)} (${escapeHtml(code.toUpperCase())}) is an uninhabited or special scientific/military territory with no permanent civilian population or sovereign public immigration portal. Standard tourist, work, student, family, or permanent residency visa programs are confirmed not available.
+    </p>
+  </div>
+  <p style="font-size:12px;color:#475569;margin:0 0 20px 0;">Independent Information Portal: VisaApply.org is not affiliated with any government, embassy, or VFS Global.</p>
+  <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Explore Verified Active Country Immigration Hubs (14 Countries)</h2>
+  <ul style="padding-left:20px;margin:0 0 24px 0;">${activeHubs}</ul>
+  <p><a href="/immigration">Return to Global Immigration Hub</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
+</main>`;
+}
+
+function buildVerifiedProgramSsrHtml(params: {
+  cleanPath: string;
+  canonicalUrl: string;
+  code: string;
+  countryName: string;
+  program: (typeof CANONICAL_VERIFIED_SSR_PROGRAMS)[string];
+}): string {
+  const { code, countryName, program } = params;
+  const activeHubs = buildActiveCountryHubDirectoryLinksHtml(code);
+  return `<main class="ssr-verified-program" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
+  <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;">
+    <a href="/">Home</a> &rsaquo; <a href="/immigration">Global Immigration Hub</a> &rsaquo; <a href="/immigration/${escapeHtml(code)}">${escapeHtml(countryName)}</a> &rsaquo; <span>${escapeHtml(program.name)}</span>
+  </nav>
+  <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#047857;margin:0 0 8px 0;">
+    Verification Status: AVAILABLE_VERIFIED • Program ID: ${escapeHtml(program.id)}
+  </p>
+  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(countryName)} — ${escapeHtml(program.name)} (2026 Official Pathway Guide)</h1>
+  <p style="font-size:16px;color:#334155;margin:0 0 12px 0;">
+    Verified statutory immigration pathway for ${escapeHtml(countryName)} (${escapeHtml(code.toUpperCase())}) in category <strong>${escapeHtml(program.category)}</strong>.
+  </p>
+  <p style="font-size:14px;color:#1e40af;margin:0 0 16px 0;">
+    Direct Sovereign Government Reference: <a href="${escapeHtml(program.officialUrl)}" rel="noopener noreferrer">${escapeHtml(program.officialUrl)}</a>
   </p>
   <p style="font-size:12px;color:#475569;margin:0 0 20px 0;">Independent Information Portal: VisaApply.org is not affiliated with any government, embassy, or VFS Global.</p>
-  <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Inbound Visa Guides to ${escapeHtml(countryName)} by Nationality</h2>
-  <ul style="padding-left:20px;margin:0 0 24px 0;">${originLinks}</ul>
-  <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Outbound Visa Requirements for ${escapeHtml(countryName)} Citizens</h2>
-  <ul style="padding-left:20px;margin:0 0 24px 0;">${outboundLinks}</ul>
-  <p><a href="/routes">Browse All Bilateral Routes</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
+  <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Explore Verified Active Country Immigration Hubs</h2>
+  <ul style="padding-left:20px;margin:0 0 24px 0;">
+    ${CANONICAL_ACTIVE_COUNTRY_SET.has(code) ? `<li><a href="/immigration/${escapeHtml(code)}">${escapeHtml(countryName)} Official Immigration Hub</a></li>` : ''}
+    ${activeHubs}
+  </ul>
+  <p><a href="/immigration">Global Immigration Hub</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
 </main>`;
 }
 
@@ -1246,11 +1695,8 @@ function buildStaticDirectorySsrHtml(params: {
   description: string;
 }): string {
   const { title, description } = params;
-  const hubLinks = Object.entries(ISO2_COUNTRY_NAMES)
-    .filter(([code]) => !UNINHABITED_TERRITORY_CODES.has(code))
-    .slice(0, 60)
-    .map(([code, name]) => `<li><a href="/in-to-${code}">${escapeHtml(name)} Visa for Indian Citizens</a> • <a href="/immigration/${code}">${escapeHtml(name)} Immigration Hub</a></li>`)
-    .join('\n');
+  const hubLinks = buildActiveCountryHubDirectoryLinksHtml();
+  const verifiedRouteLinks = buildVerifiedBilateralDirectoryLinksHtml();
 
   return `<main style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
   <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(title)}</h1>
@@ -1267,8 +1713,10 @@ function buildStaticDirectorySsrHtml(params: {
       <li><a href="/golden-visa">Golden Visa &amp; Residency by Investment Guide</a></li>
       <li><a href="/sitemap">Complete HTML Sitemap</a></li>
     </ul>
-    <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Featured Country Visa &amp; Immigration Hubs</h2>
-    <ul style="padding-left:20px;margin:0;">${hubLinks}</ul>
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Active Country Immigration Hubs (14 Countries)</h2>
+    <ul style="padding-left:20px;margin:0 0 20px 0;">${hubLinks}</ul>
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Bilateral Routes &amp; Editorial Visa Guides</h2>
+    <ul style="padding-left:20px;margin:0;">${verifiedRouteLinks}</ul>
   </nav>
 </main>`;
 }

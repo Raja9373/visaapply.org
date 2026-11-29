@@ -464,9 +464,9 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
     breadcrumbName: 'About Us & Editorial Policy',
   },
   '/backlink-widget': {
-    title: 'Free Live 249-Country Visa Status Backlink Widget – VisaApply.org',
+    title: 'Free Country Immigration Reference Badge Widget – VisaApply.org',
     description:
-      'Embed our free live 249-country visa status widget on your travel blog or university portal. Verified daily against official government immigration portals.',
+      'Embed our free country immigration reference badge on your website displaying canonical verification status and official government portal links.',
     breadcrumbName: 'Free Visa Backlink Widget',
   },
   '/contact': {
@@ -490,7 +490,7 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
   '/sitemap': {
     title: 'Global Visa Guides & 61,752 Routes Directory [2026] | VisaApply.org',
     description:
-      'Explore complete visa requirements, official fees, and document checklists across all 249 global destination countries, 61,752 bilateral routes, and 6 visa categories.',
+      'Explore complete visa requirements, official portal references, and document checklists across 249 tracked ISO countries, 14 active verified country hubs, and 6 visa categories.',
     breadcrumbName: 'Visa Guides & Routes Directory',
   },
   '/audit': {
@@ -503,12 +503,12 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
   '/verification': {
     title: 'Consular Data Verification & Official Sources Directory – VisaApply.org',
     description:
-      'Verify official government immigration portals, consular fee schedules, and real-time database integrity across all 249 countries on VisaApply.org.',
+      'Verify official government immigration portals, verification statuses, and canonical static catalog integrity across 249 tracked ISO countries on VisaApply.org.',
     breadcrumbName: 'Consular Data Verification',
   },
   '/admin': {
     title: 'Admin Editorial Portal – VisaApply.org',
-    description: 'Manage AI-generated visa guide drafts and publish official immigration content.',
+    description: 'Manage editorial visa guide drafts and review primary-source verification records.',
     noindex: true,
     breadcrumbName: 'Admin Portal',
   },
@@ -519,9 +519,9 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
     breadcrumbName: 'Admin Login',
   },
   '/admin/updates': {
-    title: 'Last 30 Days Immigration Changes (Auto-Synced Daily) – VisaApply.org',
+    title: 'Immigration Policy & Source Change Log – Admin Portal – VisaApply.org',
     description:
-      'Real-time immigration policy changes, visa fee updates, processing time shifts, and new visa announcements across 249 official government portals.',
+      'Restricted administrator changelog tracking verified immigration policy updates across official government portals.',
     noindex: true,
     breadcrumbName: 'Admin Immigration Updates',
   },

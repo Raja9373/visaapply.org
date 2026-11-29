@@ -156,98 +156,10 @@ export const VISA_TYPES = [
   { id: 'pr', name: 'PR / Golden Visa', icon: 'Award', desc: 'Permanent residency, investor visas, and citizenship paths.' }
 ];
 
-// Seed initial markdown articles if none exist
+// Canonical published editorial articles reside in data/editorial/published/*.md;
+// do not seed legacy unverified duplicates into content/ on startup.
 function seedInitialArticles() {
-  const existing = fs.readdirSync(CONTENT_DIR).filter(f => f.endsWith('.md'));
-  if (existing.length === 0) {
-    const sampleArticles = [
-      {
-        slug: 'in-to-ca-tourist',
-        frontmatter: {
-          title: 'India to Canada Tourist Visa Guide (Visitor Visa)',
-          from: 'IN',
-          to: 'CA',
-          type: 'tourist',
-          date: new Date().toISOString().split('T')[0],
-          fees: 'CAD $100 + CAD $85 Biometrics',
-          docs: 'Valid Passport, Bank Statements ($10,000+ CAD), Return Flight Itinerary, Travel Insurance, Cover Letter'
-        },
-        content: `# India to Canada Tourist Visa (Visitor Visa) Complete Guide
-
-Planning a trip from India to Canada? This comprehensive guide covers everything you need to successfully apply for a Canadian Visitor Visa (Temporary Resident Visa - TRV).
-
-## 1. Overview & Eligibility
-Citizens of India holding an ordinary passport require a TRV to enter Canada for tourism, visiting family, or short business trips. You must prove you will leave Canada at the end of your authorized stay.
-
-## 2. Official Visa Fees
-* **Application Processing Fee:** CAD $100 per person
-* **Biometric Fee:** CAD $85 per person (mandatory for applicants aged 14-79)
-* **Total Estimated Cost:** CAD $185 (~₹11,500 INR)
-
-## 3. Required Document Checklist
-1. **Valid Passport:** Must be valid for at least 6 months beyond your planned departure from Canada.
-2. **Proof of Financial Support:** Recent bank statements for the last 4-6 months showing at least CAD $10,000 (~₹6 Lakhs INR) for personal maintenance.
-3. **Travel Itinerary:** Flight reservations, hotel bookings, and a detailed day-by-day travel plan.
-4. **Employment / Ties to Home Country:** Leave sanction letter, salary slips (last 3 months), tax returns (ITR for past 2 years), and business ownership proof if self-employed.
-5. **Cover Letter:** Explaining the purpose of your visit and your itinerary.
-6. **Medical & Police Clearance:** If requested by the visa officer.
-
-## 4. Application Process (Step-by-Step)
-1. **Create an IRCC Account:** Register online on the official Government of Canada Immigration portal.
-2. **Complete Application Forms:** Fill out IMM 5257 and supporting questionnaires.
-3. **Upload Documents:** Scan and upload all required PDFs (passport, financials, itinerary).
-4. **Pay Fees Online:** Pay CAD $185 securely via credit card.
-5. **Biometric Appointment:** Book and attend your biometrics collection at the nearest VFS Global center in India (New Delhi, Mumbai, Bengaluru, Chennai, etc.).
-6. **Passport Submission:** Once approved, submit your physical passport for visa stamping.
-
-## 5. Processing Times
-Average processing time for Indian applicants ranges between **30 to 60 days**. Apply at least 3 months prior to your intended travel date.
-
-## 6. Frequently Asked Questions (FAQ)
-* **Can I work in Canada on a visitor visa?** No, unauthorized employment is strictly prohibited.
-* **Can I extend my stay while in Canada?** Yes, you can apply for a visitor record extension at least 30 days before your status expires.`
-      },
-      {
-        slug: 'us-to-uk-tourist',
-        frontmatter: {
-          title: 'United States to United Kingdom Standard Visitor Visa',
-          from: 'US',
-          to: 'UK',
-          type: 'tourist',
-          date: new Date().toISOString().split('T')[0],
-          fees: '£115 (Standard 6 Months)',
-          docs: 'Valid US Passport, Proof of Employment/Funds, Travel Itinerary'
-        },
-        content: `# US to UK Standard Visitor Visa Guide
-
-Traveling from the United States to the United Kingdom? US passport holders do not require a pre-arrival visa for tourist visits under 6 months, but green card holders and other nationalities residing in the US may require a Standard Visitor Visa.
-
-## 1. Visa Fees & Options
-* **6-Month Standard Visitor:** £115
-* **2-Year Long-Term Visitor:** £400
-* **5-Year Long-Term Visitor:** £771
-* **10-Year Long-Term Visitor:** £963
-
-## 2. Required Documents
-* Valid Passport or US Green Card / US Visa stamp
-* Proof of funds (bank statements)
-* Accommodation and flight booking details
-* Employer letter confirming leave of absence
-
-## 3. Step-by-Step Application Process
-1. Apply online via GOV.UK.
-2. Pay visa fee and healthcare surcharge (if applicable).
-3. Book biometrics appointment at a US CISAC or VFS center.
-4. Mail or submit passport for vignette sticker.`
-      }
-    ];
-
-    sampleArticles.forEach(art => {
-      const filePath = path.join(CONTENT_DIR, `${art.slug}.md`);
-      const fileContent = `---\ntitle: "${art.frontmatter.title}"\nfrom: "${art.frontmatter.from}"\nto: "${art.frontmatter.to}"\ntype: "${art.frontmatter.type}"\ndate: "${art.frontmatter.date}"\nfees: "${art.frontmatter.fees}"\ndocs: "${art.frontmatter.docs}"\n---\n\n${art.content}`;
-      fs.writeFileSync(filePath, fileContent);
-    });
-  }
+  return;
 }
 
 import { getDatabaseRuntimeDiagnostics } from './src/db/databaseProvider';
@@ -343,7 +255,9 @@ app.get('/api/articles/:slug', (req, res) => {
         rawContent: parsed.content,
         contentHtml: htmlContent
       });
-      return res.json(hydrated);
+      if (hydrated) {
+        return res.json(hydrated);
+      }
     }
 
     const fallbackGuide = findDefaultGuideMatch(cleanSlug);
@@ -352,12 +266,9 @@ app.get('/api/articles/:slug', (req, res) => {
         ...fallbackGuide,
         slug: cleanSlug
       }, fallbackGuide);
-      return res.json(hydrated);
-    }
-
-    const synthesized = hydrateArticleWithCacheAndFallback({ slug: cleanSlug });
-    if (synthesized) {
-      return res.json(synthesized);
+      if (hydrated) {
+        return res.json(hydrated);
+      }
     }
 
     return res.status(404).json({ error: 'Article not found' });
@@ -534,30 +445,14 @@ Provide a concise, highly accurate, and helpful official consular answer address
   }
 });
 
-// Guides endpoint for local dev
-app.get('/api/guides', (req, res) => {
-  try {
-    const files = fs.readdirSync(CONTENT_DIR).filter(f => f.endsWith('.md'));
-    const diskPublished = files.map(file => {
-      const filePath = path.join(CONTENT_DIR, file);
-      const raw = fs.readFileSync(filePath, 'utf-8');
-      const parsed = matter(raw);
-      const slug = file.replace('.md', '');
-      const htmlContent = sanitizeHtml(String(marked.parse(parsed.content || '')));
-      return {
-        slug,
-        ...parsed.data,
-        excerpt: parsed.content.substring(0, 160).replace(/[#*`]/g, '').trim() + '...',
-        content: parsed.content,
-        rawContent: parsed.content,
-        contentHtml: htmlContent
-      };
-    });
-    const published = mergeArticleCollections(DEFAULT_PUBLISHED_GUIDES, diskPublished);
-    res.json({ published, drafts: [], total: published.length });
-  } catch (err: any) {
-    res.json({ published: DEFAULT_PUBLISHED_GUIDES, drafts: [], total: DEFAULT_PUBLISHED_GUIDES.length });
+// Guides endpoint for local dev (strictly returns canonical published editorial records)
+app.all('/api/guides', (req, res) => {
+  if (req.method === 'OPTIONS') return res.status(200).end();
+  if (req.method !== 'GET') {
+    return res.status(405).json({ error: 'Method not allowed' });
   }
+  const published = mergeArticleCollections(DEFAULT_PUBLISHED_GUIDES);
+  return res.status(200).json({ published, drafts: [], total: published.length });
 });
 
 // FAQ endpoint for local dev

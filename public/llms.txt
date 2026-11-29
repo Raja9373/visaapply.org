@@ -1,29 +1,54 @@
 # VisaApply.org
 
-> VisaApply.org is the world's largest independent visa intelligence portal covering 249 ISO countries and territories, 14,084+ official visa categories, and 61,752 bilateral any-to-any routes with live processing times, fees, document checklists, and daily government auto-sync.
+> VisaApply.org is an independent global visa and immigration pathway reference portal tracking 249 ISO countries and territories across 6 statutory categories (Tourist, Business, Work, Student, Family, and Permanent Residency). Under our strict primary-source verification governance, the canonical static catalog currently provides 14 active countries with verified immigration records, 28 verified statutory immigration programs (`AVAILABLE_VERIFIED`), 61 verified official HTTPS government sources, 6 verified bilateral route guides, and 2 published editorial guides, while 228 countries remain quarantined awaiting primary official source verification and 7 uninhabited territories are classified as non-applicable. VisaApply.org is an independent informational portal and is NOT affiliated with VFS Global, USCIS, IRCC, UKVI, or any government agency or embassy.
 
-## Core Portal & Tools
+## Primary Navigation & Core Resources
+- [Home & Global Visa Directory](https://www.visaapply.org/): Browse 249 tracked ISO countries and territories with verification status and official government portal links.
+- [Global Immigration & Residency Hub](https://www.visaapply.org/immigration): Explore verified statutory immigration programs across 14 active countries and 6 immigration categories.
+- [61,752 Any-to-Any Bilateral Visa Routes](https://www.visaapply.org/routes): Full 249 x 248 country-to-country route matrix with explicit verification status indicators.
+- [Verified Editorial Visa Guides](https://www.visaapply.org/blogs): 2 canonical published editorial guides verified against official government HTTPS sources (3 draft articles excluded pending verification).
+- [Consular Visa Interview Simulator](https://www.visaapply.org/interview-prep/us): Interactive consular interview preparation for US, UK, Canada, and Schengen visa applicants.
+- [HTML Sitemap Directory](https://www.visaapply.org/sitemap): Complete index of verified country hubs, statutory programs, bilateral routes, and editorial guides.
+- [XML Sitemap Index](https://www.visaapply.org/sitemap.xml): Search engine XML sitemap indexing the 56 canonical verified public URLs.
 
-- [VisaApply.org Homepage & 249-Country Directory](https://www.visaapply.org/): Explore all 249 global destinations, 30-second visa eligibility checker, and side-by-side visa comparison.
-- [61,752 Any-to-Any Bilateral Visa Routes](https://www.visaapply.org/routes): Check Visa-Free, e-Visa, Visa on Arrival (VOA), and Embassy Visa rules between any two countries.
-- [Cheap International Flights Search (249 Countries)](https://www.visaapply.org/flights): Compare flight routes and airfares for visa itineraries across 249 destinations.
-- [2,490+ Official Visa Blogs & 2026 Guides](https://www.visaapply.org/blogs): Daily updated visa guides covering fees, rejection reasons, work permits, and student visas.
-- [Consular Interview Prep & Mock Simulator](https://www.visaapply.org/interview-prep/us): Top 20 consular officer questions and winning answers for all 249 countries.
-- [Full HTML Sitemap (14,084+ Visa Guides)](https://www.visaapply.org/sitemap): Complete index of all destination countries and visa subclasses.
-- [XML Sitemap](https://www.visaapply.org/sitemap.xml): Machine-readable XML sitemap for search engines and AI crawlers.
-- [About Us, Editorial Policy & Free Visa Widget](https://www.visaapply.org/about): Editorial verification methodology and embeddable visa status widget.
+## Canonical Verification Summary (Evidence-Based Metrics)
+- **ISO Countries & Territories Tracked:** 249 (`61,752` potential bilateral routes; `1,743` tracked coverage slots)
+- **Active Verified Countries:** 14 (`AE, AU, CA, DE, ES, FR, GB, IN, IT, JP, NZ, PT, SG, US`)
+- **Countries Awaiting Primary Official Source Verification (Quarantined):** 228
+- **Uninhabited / Non-Applicable Territories:** 7 (`AQ, BV, GS, HM, IO, TF, UM`)
+- **Verified Statutory Immigration Programs (`AVAILABLE_VERIFIED`):** 28 (plus 1 expired historical program excluded from active recommendations)
+- **Verified Official HTTPS Government Sources:** 61
+- **Verified Bilateral Route Guides:** 6 (`in-to-us`, `in-to-ca`, `us-to-gb`, `us-to-ae`, `us-to-in`, `ae-to-us`)
+- **Published Editorial Guides:** 2 (`in-to-ca-tourist`, `us-to-uk-tourist`; 3 draft guides excluded from public catalog)
 
-## Top Destination Visa Guides
+## Active Verified Country Immigration Hubs (14 Countries)
+- [United States Immigration Hub](https://www.visaapply.org/immigration/us): 2 verified statutory programs (`uscis.gov`, `travel.state.gov`).
+- [Canada Immigration Hub](https://www.visaapply.org/immigration/ca): 2 verified statutory programs (`canada.ca`).
+- [United Kingdom Immigration Hub](https://www.visaapply.org/immigration/gb): 2 verified statutory programs (`gov.uk`).
+- [Australia Immigration Hub](https://www.visaapply.org/immigration/au): 2 verified statutory programs (`immi.homeaffairs.gov.au`).
+- [Germany Immigration Hub](https://www.visaapply.org/immigration/de): 2 verified statutory programs (`make-it-in-germany.com`, `auswaertiges-amt.de`).
+- [United Arab Emirates Immigration Hub](https://www.visaapply.org/immigration/ae): 2 verified statutory programs (`u.ae`, `icp.gov.ae`).
+- [Singapore Immigration Hub](https://www.visaapply.org/immigration/sg): 2 verified statutory programs (`mom.gov.sg`, `ica.gov.sg`).
+- [Japan Immigration Hub](https://www.visaapply.org/immigration/jp): 2 verified statutory programs (`moj.go.jp`, `mofa.go.jp`).
+- [France Immigration Hub](https://www.visaapply.org/immigration/fr): 2 verified statutory programs (`france-visas.gouv.fr`).
+- [Spain Immigration Hub](https://www.visaapply.org/immigration/es): 2 verified statutory programs (`inclusion.gob.es`, `exteriores.gob.es`).
+- [Italy Immigration Hub](https://www.visaapply.org/immigration/it): 2 verified statutory programs (`vistoperitalia.esteri.it`).
+- [Portugal Immigration Hub](https://www.visaapply.org/immigration/pt): 2 active verified statutory programs (`vistos.mne.gov.pt`, `aima.gov.pt`).
+- [New Zealand Immigration Hub](https://www.visaapply.org/immigration/nz): 2 verified statutory programs (`immigration.govt.nz`).
+- [India Immigration Hub](https://www.visaapply.org/immigration/in): 2 verified statutory programs (`indianvisaonline.gov.in`, `mha.gov.in`).
 
-- [United States Visa Guide (278 Visa Types)](https://www.visaapply.org/in-to-us): B1/B2 Tourist, F-1 Student, H-1B Work, L-1, O-1, and EB-5 Green Card requirements.
-- [United Kingdom Visa Guide (222 Visa Types)](https://www.visaapply.org/in-to-gb): Standard Visitor, Skilled Worker, Health & Care, Student, and Global Talent visas.
-- [Canada Visa Guide (151 Visa Types)](https://www.visaapply.org/in-to-ca): Temporary Resident Visa (TRV), Super Visa, Study Permit, Express Entry, and PNP pathways.
-- [Germany & Schengen Visa Guide (138 Visa Types)](https://www.visaapply.org/in-to-de): Schengen C-Type Visitor, Opportunity Card (Chancenkarte), EU Blue Card, and Student visas.
-- [Australia Visa Guide (135 Visa Types)](https://www.visaapply.org/in-to-au): Subclass 600 Visitor, Subclass 500 Student, Subclass 482 Skills in Demand, and 189/190/491 PR.
-- [United Arab Emirates / Dubai Visa Guide (135 Visa Types)](https://www.visaapply.org/in-to-ae): 30/60-Day Tourist e-Visa, 5-Year Multi-Entry, Green Visa, and 10-Year Golden Visa.
-- [Singapore Visa Guide (109 Visa Types)](https://www.visaapply.org/in-to-sg): Authorised Visa Agent e-Visa, Employment Pass, S Pass, and ONE Pass.
-- [Japan Visa Guide (109 Visa Types)](https://www.visaapply.org/in-to-jp): Japan e-Visa, Short-Term Tourism, Engineer/Specialist in Humanities, and J-Skip.
-- [Thailand Visa Guide (98 Visa Types)](https://www.visaapply.org/in-to-th): 60-Day Visa Exemption, Destination Thailand Visa (DTV), LTR Visa, and Non-Immigrant B/ED.
-- [France Visa Guide (112 Visa Types)](https://www.visaapply.org/in-to-fr): France-Visas Schengen Tourist, 2/5-Year Cascade Multi-Entry, Passeport Talent, and Student visas.
-- [Poland Visa Guide (92 Visa Types)](https://www.visaapply.org/in-to-pl): Poland Schengen C-Visa, Type D National Work Permit, Student Visa, and Karta Pobytu.
-- [Spain Visa Guide (130 Visa Types)](https://www.visaapply.org/in-to-es): Spain Schengen Tourist Visa, Digital Nomad Visa, Non-Lucrative Visa, and Student Visa.
+## Verified Bilateral Route Guides (6 Routes) & Published Editorial Guides (2 Guides)
+- [India to United States Verified Route](https://www.visaapply.org/in-to-us): Official US Department of State & USCIS links (`travel.state.gov`).
+- [India to Canada Verified Route](https://www.visaapply.org/in-to-ca): Official IRCC Visit & Immigrate portal links (`canada.ca`).
+- [United States to United Kingdom Verified Route](https://www.visaapply.org/us-to-gb): Official GOV.UK ETA & Standard Visitor links (`gov.uk`).
+- [United States to UAE Verified Route](https://www.visaapply.org/us-to-ae): Official UAE Government & ICP portal links (`u.ae`).
+- [United States to India Verified Route](https://www.visaapply.org/us-to-in): Official Government of India e-Visa links (`indianvisaonline.gov.in`).
+- [UAE to United States Verified Route](https://www.visaapply.org/ae-to-us): Official US nonimmigrant visa guidance (`travel.state.gov`).
+- [India to Canada Tourist Visa Guide (Published Editorial)](https://www.visaapply.org/in-to-ca-tourist): Verified IRCC Temporary Resident Visa (TRV) guide.
+- [US to UK Standard Visitor & ETA Guide (Published Editorial)](https://www.visaapply.org/us-to-uk-tourist): Verified UKVI Standard Visitor & ETA guide.
+
+## API & Structured Data Endpoints
+- [Curated Countries API](https://www.visaapply.org/api/countries): JSON directory of 86 curated country records with ISO codes, names, and flags.
+- [Published Editorial Guides API](https://www.visaapply.org/api/guides): JSON endpoint returning the 2 canonical published editorial guides (`in-to-ca-tourist`, `us-to-uk-tourist`).
+- [Canonical Static Catalog Manifest](https://www.visaapply.org/catalog/manifest.json): Immutable hashed static catalog manifest for verified countries, programs, editorial guides, and verification summary.
+- [Contact & Editorial Verification Policy](https://www.visaapply.org/about): Non-governmental affiliation notice, verification governance, and editorial standards (`contact@visaapply.org`).

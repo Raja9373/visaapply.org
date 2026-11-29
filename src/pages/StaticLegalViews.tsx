@@ -160,24 +160,30 @@ export function AboutView({ navigate }: { navigate: (path: string) => void }) {
   const [selectedCode, setSelectedCode] = useState('us');
   const [copiedWidget, setCopiedWidget] = useState(false);
 
+  const activeVerifiedCountrySet = new Set([
+    'ae', 'au', 'ca', 'de', 'es', 'fr', 'gb', 'in', 'it', 'jp', 'nz', 'pt', 'sg', 'us',
+  ]);
   const cName = getDisplayName(selectedCode);
   const cFlag = getFlag(selectedCode);
   const cMeta = getCountryMeta(selectedCode);
-  const cCount = getLiveVisaCount(selectedCode);
+  const isVerifiedCountry = activeVerifiedCountrySet.has(selectedCode.toLowerCase());
+  const verificationBadgeLabel = isVerifiedCountry
+    ? 'Verified Official Sources (2 Programs)'
+    : 'Awaiting Primary Source Verification';
 
-  const embedCode = `<!-- VisaApply.org Official Live Visa Badge (Dofollow Backlink) -->
+  const embedCode = `<!-- VisaApply.org Official Visa Reference Badge -->
 <div style="font-family:system-ui,-apple-system,sans-serif;max-width:380px;border:1px solid #cbd5e1;border-radius:16px;padding:16px;background:#ffffff;box-shadow:0 4px 12px rgba(0,0,0,0.05);">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-    <span style="font-size:18px;font-weight:800;color:#0f172a;">${cFlag} ${cName} Visa Guide 2026</span>
-    <span style="background:#dbeafe;color:#1e40af;font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;">${cCount} Visas</span>
+    <span style="font-size:18px;font-weight:800;color:#0f172a;">${cFlag} ${cName} Immigration Reference</span>
+    <span style="background:#dbeafe;color:#1e40af;font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;">${isVerifiedCountry ? 'Verified Active' : 'Pending Audit'}</span>
   </div>
   <div style="font-size:12px;color:#475569;line-height:1.6;margin-bottom:12px;">
-    • <strong>Processing Time:</strong> ${cMeta.processing}<br/>
-    • <strong>Approval Rate:</strong> ${cMeta.successRate}<br/>
-    • <strong>Capital & Currency:</strong> ${cMeta.capital} (${cMeta.currency})
+    • <strong>Verification Status:</strong> ${verificationBadgeLabel}<br/>
+    • <strong>Capital &amp; Currency:</strong> ${cMeta.capital} (${cMeta.currency})<br/>
+    • <strong>Affiliation:</strong> Independent Portal (Not a Government Agency)
   </div>
-  <a href="https://www.visaapply.org/in-to-${selectedCode}" target="_blank" rel="noopener" style="display:block;text-align:center;background:#0B3D91;color:#ffffff;text-decoration:none;font-size:12px;font-weight:700;padding:10px 14px;border-radius:10px;">
-    Check ${cName} Visa Fees &amp; Free PDF Checklist on VisaApply.org →
+  <a href="https://www.visaapply.org/immigration/${selectedCode}" target="_blank" rel="noopener" style="display:block;text-align:center;background:#0B3D91;color:#ffffff;text-decoration:none;font-size:12px;font-weight:700;padding:10px 14px;border-radius:10px;">
+    Review ${cName} Official Government Portal Links on VisaApply.org →
   </a>
 </div>`;
 
@@ -192,46 +198,55 @@ export function AboutView({ navigate }: { navigate: (path: string) => void }) {
       <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
         <button onClick={() => navigate('/')} className="hover:underline cursor-pointer">Home</button>
         <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-        <span>About Us, Editorial Policy & Backlink Tools</span>
+        <span>About Us, Editorial Policy &amp; Verification Transparency</span>
       </div>
 
       {/* E-E-A-T Editorial & Mission Card */}
       <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-8 sm:p-12 space-y-6">
         <div className="inline-flex items-center gap-2 bg-blue-50 text-[#0B3D91] border border-blue-200 px-3 py-1 rounded-full text-xs font-extrabold">
-          <span>🏛️ E-E-A-T Verified Global Immigration Intelligence</span>
+          <span>🏛️ Evidence-Based Global Immigration Verification</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          About VisaApply.org & Our Editorial Standards
+          About VisaApply.org &amp; Our Editorial Verification Standards
         </h1>
         <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-          <strong>VisaApply.org</strong> is a comprehensive, independent global visa intelligence platform engineered to simplify cross-border travel, work permits, study visas, and permanent residency pathways across all <strong>249 ISO-recognized countries and territories</strong> across 6 statutory visa categories.
+          <strong>VisaApply.org</strong> is an independent global visa and immigration reference portal tracking all <strong>249 ISO-recognized countries and territories</strong> across 6 statutory immigration categories. We enforce a strict distinction between <strong>registry coverage</strong> and <strong>primary-source verification</strong>: only records verified directly against official sovereign HTTPS government portals are published as active guidance.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
           <div className="p-5 bg-slate-50 rounded-xl border border-slate-200">
-            <div className="text-2xl font-extrabold text-[#0B3D91]">249 Countries</div>
-            <div className="text-xs font-bold text-slate-700 mt-1">100% Complete ISO Coverage</div>
-            <p className="text-xs text-slate-500 mt-1">Every sovereign state and dependent territory mapped across 7 continents.</p>
+            <div className="text-2xl font-extrabold text-[#0B3D91]">14 Active / 249 ISO</div>
+            <div className="text-xs font-bold text-slate-700 mt-1">Coverage vs. Verification Transparency</div>
+            <p className="text-xs text-slate-500 mt-1">
+              249 ISO countries &amp; territories tracked in registry: <strong>14 active verified countries</strong>, <strong>228 countries quarantined</strong> awaiting primary official source verification, and <strong>7 uninhabited territories</strong>.
+            </p>
           </div>
           <div className="p-5 bg-slate-50 rounded-xl border border-slate-200">
-            <div className="text-2xl font-extrabold text-emerald-700">6 Categories</div>
-            <div className="text-xs font-bold text-slate-700 mt-1">Statutory Visa Classifications</div>
-            <p className="text-xs text-slate-500 mt-1">Covers Tourist, Business, Work, Student, Family, and Permanent Residency statutory subclasses.</p>
+            <div className="text-2xl font-extrabold text-emerald-700">28 Verified Programs</div>
+            <div className="text-xs font-bold text-slate-700 mt-1">61 Official HTTPS Government Sources</div>
+            <p className="text-xs text-slate-500 mt-1">
+              <strong>28 verified statutory immigration programs</strong> across 14 active countries (plus 1 expired program excluded from active recommendations) backed by 61 official government URLs.
+            </p>
           </div>
           <div className="p-5 bg-slate-50 rounded-xl border border-slate-200">
-            <div className="text-2xl font-extrabold text-amber-700">Daily Audit</div>
-            <div className="text-xs font-bold text-slate-700 mt-1">Consular & VFS Cross-Checked</div>
-            <p className="text-xs text-slate-500 mt-1">Fees, processing times, embassy addresses in India, and document checklists updated for 2026.</p>
+            <div className="text-2xl font-extrabold text-amber-700">2 Published Guides</div>
+            <div className="text-xs font-bold text-slate-700 mt-1">6 Verified Bilateral Routes</div>
+            <p className="text-xs text-slate-500 mt-1">
+              <strong>2 published editorial guides</strong> (<code>in-to-ca-tourist</code>, <code>us-to-uk-tourist</code>) and <strong>6 verified bilateral route guides</strong>. 3 draft guides remain excluded pending verification.
+            </p>
           </div>
         </div>
 
         <div className="space-y-4 text-sm text-slate-700 leading-relaxed pt-4 border-t border-slate-100">
-          <h2 className="text-lg font-bold text-slate-900">Our Editorial & Fact-Checking Policy</h2>
+          <h2 className="text-lg font-bold text-slate-900">Our Editorial &amp; Primary-Source Verification Policy</h2>
           <p>
-            Every visa guide, fee table, and document checklist published on VisaApply.org is compiled from primary legislative sources—including the US Foreign Affairs Manual (9 FAM), UK Home Office Immigration Rules, Canada IRCC operational bulletins, European Commission Schengen Visa Code, and official High Commission/Embassy notices in New Delhi, Mumbai, Bengaluru, Chennai, Hyderabad, and Kolkata.
+            Every active immigration program, bilateral route override, and published editorial guide in our canonical catalog is verified against primary sovereign government portals—such as USCIS and the US Department of State (<code>uscis.gov</code>, <code>travel.state.gov</code>), UK Visas and Immigration (<code>gov.uk</code>), Immigration, Refugees and Citizenship Canada (<code>canada.ca</code>), Australia Department of Home Affairs (<code>immi.homeaffairs.gov.au</code>), and official ministries of foreign affairs.
           </p>
           <p>
-            <strong>Non-Affiliation Notice:</strong> VisaApply.org is an independent informational publication and is not affiliated with any government agency, embassy, or VFS Global. We never charge government visa fees; applicants are always directed to official consular portals.
+            Destination countries and routes that have not yet completed primary-source audit are explicitly quarantined as <code>AWAITING_OFFICIAL_SOURCE_VERIFICATION</code> and marked <code>noindex, follow</code> so unverified or synthetic data is never presented as confirmed legal guidance. We never publish visa approval percentages or guaranteed outcome claims.
+          </p>
+          <p>
+            <strong>Non-Affiliation Notice:</strong> VisaApply.org is an independent informational publication and is <strong>not affiliated with any government agency, embassy, consulate, USCIS, IRCC, UKVI, or VFS Global</strong>. We do not issue visas, provide legal representation, or guarantee eligibility or visa approval. All official visa applications and fee payments must be submitted directly through official government portals.
           </p>
         </div>
       </div>
@@ -241,13 +256,13 @@ export function AboutView({ navigate }: { navigate: (path: string) => void }) {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-3 py-1 rounded-full text-xs font-extrabold uppercase">
-              🔗 Free SEO Backlink & Partner Widget Tool
+              🔗 Free Reference Badge &amp; Partner Widget Tool
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold mt-2">
-              Embed Our Live 2026 Visa Requirement Badge on Your Blog or Agency Website
+              Embed Our Country Immigration Verification Badge on Your Website
             </h2>
             <p className="text-xs sm:text-sm text-blue-100 mt-1 max-w-2xl">
-              Are you a travel blogger, university international office, or study-abroad consultant? Select any country below and copy the HTML snippet to display live 2026 visa requirements on your site.
+              Select any destination country below to copy an HTML reference badge displaying its current canonical verification status and direct link to official government portal references.
             </p>
           </div>
         </div>
@@ -257,7 +272,7 @@ export function AboutView({ navigate }: { navigate: (path: string) => void }) {
           <div className="space-y-4">
             <div>
               <label htmlFor="about-country-select" className="block text-xs font-bold uppercase tracking-wider text-blue-200 mb-2">
-                1. Choose Destination Country (249 Countries)
+                1. Choose Destination Country (14 Active Verified / 249 Tracked ISO)
               </label>
               <select
                 id="about-country-select"
@@ -267,7 +282,7 @@ export function AboutView({ navigate }: { navigate: (path: string) => void }) {
               >
                 {Object.keys(NAME_MAP_249).map((code) => (
                   <option key={code} value={code}>
-                    {getFlag(code)} {getDisplayName(code)} ({getLiveVisaCount(code)} Visas)
+                    {getFlag(code)} {getDisplayName(code)} ({activeVerifiedCountrySet.has(code.toLowerCase()) ? 'Verified Active' : 'Awaiting Verification'})
                   </option>
                 ))}
               </select>
@@ -304,23 +319,23 @@ export function AboutView({ navigate }: { navigate: (path: string) => void }) {
             <div className="bg-white text-slate-900 rounded-2xl p-5 shadow-lg border border-slate-200 max-w-sm">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-base font-extrabold text-slate-900">
-                  {cFlag} {cName} Visa Guide 2026
+                  {cFlag} {cName} Immigration Reference
                 </span>
                 <span className="bg-blue-100 text-[#0B3D91] text-xs font-extrabold px-2.5 py-0.5 rounded-full">
-                  {cCount} Visas
+                  {isVerifiedCountry ? 'Verified Active' : 'Pending Audit'}
                 </span>
               </div>
               <div className="text-xs text-slate-600 space-y-1 mb-4">
-                <div>• <strong>Processing Time:</strong> {cMeta.processing}</div>
-                <div>• <strong>Approval Rate:</strong> {cMeta.successRate}</div>
-                <div>• <strong>Capital & Currency:</strong> {cMeta.capital} ({cMeta.currency})</div>
+                <div>• <strong>Verification Status:</strong> {verificationBadgeLabel}</div>
+                <div>• <strong>Capital &amp; Currency:</strong> {cMeta.capital} ({cMeta.currency})</div>
+                <div>• <strong>Affiliation:</strong> Independent Portal (Not a Government Agency)</div>
               </div>
               <button
                 type="button"
-                onClick={() => navigate(`/in-to-${selectedCode}`)}
+                onClick={() => navigate(`/immigration/${selectedCode}`)}
                 className="w-full py-2.5 px-4 bg-[#0B3D91] hover:bg-[#09327a] text-white font-bold text-xs rounded-xl transition-colors cursor-pointer"
               >
-                Check {cName} Visa Fees & Free PDF Checklist →
+                Review {cName} Official Portal Links →
               </button>
             </div>
           </div>

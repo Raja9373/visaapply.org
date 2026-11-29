@@ -83,9 +83,9 @@ export const AtlysVsVisaApplyPage: React.FC<AtlysVsVisaApplyPageProps> = ({ onNa
       category: 'Preparation'
     },
     {
-      feature: 'Government Policy Auto-Sync',
+      feature: 'Government Source Verification',
       atlys: 'Proprietary manual updates by internal catalog teams',
-      visaapply: 'Daily 3:00 AM IST automated sync tracking policy & fee shifts across 249 official gov portals',
+      visaapply: 'Primary-source verification tracking 249 ISO countries (14 active verified countries across 61 official HTTPS government portals; unverified countries explicitly quarantined)',
       winner: 'visaapply',
       category: 'Intelligence'
     },

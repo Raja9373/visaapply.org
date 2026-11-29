@@ -680,13 +680,13 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     const vCount = calculateVisaCount(from, to);
     const proc = getBilateralProcessingTime(from, to);
     ogImageUrl = resolveValidOgImageUrl(toLower);
-    ogImageAlt = `${toName} Visa for ${fromName} - ${vCount} Visa Types - VisaApply.org`;
+    ogImageAlt = `${toName} ${type} Visa Guide for ${fromName} - VisaApply.org`;
     if (article && article.title) {
-      title = `${article.title} [2026 Updated] | VisaApply.org`;
-      description = `Official 2026 guide for ${fromName} applying for a ${type} visa to ${toName}. Fees: ${article.fees}. Processing: ${proc}. Download free PDF document checklist.`;
+      title = `${article.title} | VisaApply.org`;
+      description = article.excerpt || `Official immigration and visa pathway reference for ${fromName} applying for a ${type} visa to ${toName}. Direct official government portal references.`;
     } else {
-      title = `${toName} ${type.charAt(0).toUpperCase() + type.slice(1)} Visa for ${fromName} 2026 - ${vCount} Visa Types - VisaApply.org`;
-      description = `${toName} ${type} visa for ${fromName} - ${vCount} types, processing ${proc}, hotel from ${meta.hotelPrice} Booking.com, flights from ${meta.flightPrice}`;
+      title = `${toName} ${type.charAt(0).toUpperCase() + type.slice(1)} Visa Guide for ${fromName} | VisaApply.org`;
+      description = `${toName} ${type} visa reference for ${fromName} — official government portal links, documentation overview, and travel reference. Not affiliated with any government agency.`;
     }
   } else if (quizMatch) {
     const from = (quizMatch[1] || 'IN').toUpperCase();
@@ -694,19 +694,10 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     const toLower = to.toLowerCase();
     const fromLabel = from === 'IN' ? 'Indians' : getCountryDisplayName(from);
     const toName = to === 'US' ? 'USA' : getCountryDisplayName(to);
-    const meta = getCountryMeta(to);
-    const vCount = calculateVisaCount(from, to);
-    const proc = getBilateralProcessingTime(from, to);
     ogImageUrl = resolveValidOgImageUrl(toLower);
-    ogImageAlt = `${toName} Visa for ${fromLabel} 2026 - ${vCount} Visa Types`;
-
-    if (from === 'IN' && to === 'US') {
-      title = 'USA Visa for Indians 2026 - 278 Visa Types, $185, 15-20 Days - VisaApply.org';
-      description = 'USA visa for Indians - 278 types, fees $185, processing 15-20 days, success 92%, hotel from $120/night Booking.com, flights from ₹45,200';
-    } else {
-      title = `${toName} Visa for ${fromLabel} 2026 - ${vCount} Visa Types - VisaApply.org`;
-      description = `${toName} visa for ${fromLabel} - ${vCount} types, processing ${proc}, success ${meta.successRate}, hotel from ${meta.hotelPrice} Booking.com, flights from ${meta.flightPrice}`;
-    }
+    ogImageAlt = `${toName} Visa & Official Portal Guide for ${fromLabel} - VisaApply.org`;
+    title = `${toName} Visa & Official Portal Guide for ${fromLabel} | VisaApply.org`;
+    description = `Official immigration and visa pathway reference for ${fromLabel} traveling to ${toName}. Direct links to sovereign government portals and document checklists. Not affiliated with any government agency.`;
   } else if (path !== '/' && path.includes('-to-')) {
     const clean = path.replace(/^\//, '').replace(/-/g, ' ');
     const formatted = clean.charAt(0).toUpperCase() + clean.slice(1);
@@ -752,7 +743,12 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     );
   }
 
-  // Inject Schema.org JSON-LD for AEO, GEO & SEO Knowledge Graph (Organization, WebSite, WebApplication, BreadcrumbList, FAQPage, HowTo)
+  // Inject Schema.org JSON-LD and deduplicate any SSR/static Organization JSON-LD script blocks
+  document.querySelectorAll('script[type="application/ld+json"]:not(#seo-ld-json)').forEach((el) => {
+    if (el.id !== 'canonical-pathway-jsonld') {
+      el.remove();
+    }
+  });
   let ldScript = document.getElementById('seo-ld-json');
   if (!ldScript) {
     ldScript = document.createElement('script');
@@ -967,14 +963,15 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     });
   }
 
-  const schemas = [
+  const isNoindexRoute = isAdminRoute || isAudit || isUnregisteredUnknownRoute;
+  const schemas: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "VisaApply.org",
       "url": "https://www.visaapply.org",
       "email": "contact@visaapply.org",
-      "description": "Independent global visa intelligence and immigration pathway reference portal covering 249 countries and territories. Not affiliated with any government agency, embassy, or VFS Global.",
+      "description": "Independent global visa intelligence and immigration pathway reference portal tracking 249 ISO countries and territories (14 active verified countries, 28 verified statutory immigration programs, 61 official HTTPS government sources). Not affiliated with any government agency, embassy, or VFS Global.",
       "sameAs": [
         "https://www.visaapply.org/about",
         "https://www.visaapply.org/sitemap"
@@ -990,26 +987,15 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
         "target": "https://www.visaapply.org/?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "VisaApply.org",
-      "applicationCategory": "TravelApplication",
-      "operatingSystem": "All",
-      "description": description,
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    },
-    {
+    }
+  ];
+  if (!isNoindexRoute) {
+    schemas.push({
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": breadcrumbItems
-    }
-  ];
+    });
+  }
   ldScript.textContent = JSON.stringify(schemas);
 }
 
@@ -1144,8 +1130,12 @@ function CountryLiveHero({ fromCode, toCode, toName, toFlag, count, navigate }: 
               <span className="font-bold text-sm text-slate-900 mt-0.5 block truncate">{getBilateralProcessingTime(fromCode, toCode)}</span>
             </div>
             <div className="bg-white px-3.5 py-2.5 rounded-xl border border-[#bbf7d0]">
-              <span className="text-[11px] text-[#15803d] font-bold block">💰 SUCCESS RATE</span>
-              <span className="font-extrabold text-sm text-[#15803d] mt-0.5 block">{meta.successRate}</span>
+              <span className="text-[11px] text-[#15803d] font-bold block">🏛️ VERIFICATION</span>
+              <span className="font-extrabold text-sm text-[#15803d] mt-0.5 block">
+                {['ae', 'au', 'ca', 'de', 'es', 'fr', 'gb', 'in', 'it', 'jp', 'nz', 'pt', 'sg', 'us'].includes(codeLower)
+                  ? 'Verified Active'
+                  : 'Pending Audit'}
+              </span>
             </div>
           </div>
         </div>
@@ -4447,7 +4437,6 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
             <option>Sort by Visa Count (High to Low)</option>
             <option>Sort by Hotel Price (Low to High)</option>
             <option>Sort by Processing Time (Fast to Slow)</option>
-            <option>Sort by Success Rate (High to Low)</option>
             <option>Sort by Name A-Z</option>
           </select>
         </div>
@@ -4698,18 +4687,18 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
           Showing {filteredCountries.length} of {uniqueCountries.length} destinations • {activeContinent === 'all' ? 'All Continents' : (CONTINENT_MAP_249[activeContinent]?.label || activeContinent)} • Updated Oct 2026 • 249 ISO FULL
         </div>
 
-        {/* AEO (Answer Engine Optimization) & High-CTR 2026 Quick Comparison Cheat-Sheet */}
+        {/* Canonical Verification & Official Government Portals Matrix */}
         <div className="mt-12 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
             <div>
               <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide">
-                ⚡ 2026 Official Consular Quick-Answer Matrix (AEO & Featured Snippet Ready)
+                🏛️ Canonical Static Catalog • 14 Active Verified Countries / 249 Tracked ISO
               </span>
               <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
-                Top 12 High-Demand Destinations for Indian Citizens (2026 Fees, Processing & Success Rate)
+                14 Active Verified Destination Countries (28 Verified Statutory Programs &amp; 61 Official HTTPS Sources)
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                Direct comparison of official visa counts, standard consular processing times, approval rates, and refundable hotel rates for visa applications.
+                249 ISO countries &amp; territories tracked in registry: <strong>14 active countries</strong> with verified immigration records, <strong>228 countries quarantined</strong> awaiting primary official source verification, and <strong>7 uninhabited territories</strong>. Independent portal — not affiliated with any government agency.
               </p>
             </div>
             <button
@@ -4717,7 +4706,7 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
               onClick={() => navigate('/about')}
               className="px-4 py-2.5 bg-blue-50 hover:bg-blue-100 text-[#0B3D91] font-bold text-xs rounded-xl border border-blue-200 transition-colors cursor-pointer shrink-0"
             >
-              🔗 Embed Free Visa Widget on Your Site →
+              🏛️ Editorial Verification Policy →
             </button>
           </div>
 
@@ -4725,18 +4714,16 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr className="bg-slate-900 text-white font-bold">
-                  <th scope="col" className="p-3 rounded-tl-xl">Destination Country</th>
-                  <th scope="col" className="p-3">Official Visas</th>
-                  <th scope="col" className="p-3">Processing Time</th>
-                  <th scope="col" className="p-3">Approval Rate</th>
-                  <th scope="col" className="p-3">Capital &amp; Hotel/Night</th>
-                  <th scope="col" className="p-3 rounded-tr-xl text-right">Action</th>
+                  <th scope="col" className="p-3 rounded-tl-xl">Active Verified Country</th>
+                  <th scope="col" className="p-3">Verified Statutory Programs</th>
+                  <th scope="col" className="p-3">Verification Status</th>
+                  <th scope="col" className="p-3">Capital &amp; Currency</th>
+                  <th scope="col" className="p-3 rounded-tr-xl text-right">Official Hub</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
-                {['us', 'gb', 'ca', 'de', 'au', 'ae', 'sg', 'th', 'jp', 'fr', 'ch', 'vn'].map((code) => {
+                {['us', 'ca', 'gb', 'au', 'de', 'ae', 'sg', 'jp', 'fr', 'es', 'it', 'pt', 'nz', 'in'].map((code) => {
                   const meta = getCountryMeta(code);
-                  const count = getLiveVisaCount(code);
                   const name = getCountryDisplayName(code);
                   const flag = getCountryFlag(code);
                   return (
@@ -4748,21 +4735,20 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
                         <span className="text-lg" aria-hidden="true">{flag}</span>
                         <span>{name}</span>
                       </td>
-                      <td className="p-3 font-extrabold text-[#0B3D91]">{count} Subclasses</td>
-                      <td className="p-3 text-amber-800 font-semibold">{meta.processing}</td>
+                      <td className="p-3 font-extrabold text-[#0B3D91]">2 Verified Programs</td>
                       <td className="p-3">
                         <span className="bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded text-xs">
-                          {meta.successRate}
+                          AVAILABLE_VERIFIED
                         </span>
                       </td>
-                      <td className="p-3 text-slate-600">{meta.capital} ({meta.hotelPrice})</td>
+                      <td className="p-3 text-slate-600">{meta.capital} ({meta.currency})</td>
                       <td className="p-3 text-right">
                         <button
                           type="button"
-                          onClick={() => navigate(`/in-to-${code}`)}
+                          onClick={() => navigate(`/immigration/${code}`)}
                           className="text-[#0B3D91] font-extrabold hover:underline cursor-pointer"
                         >
-                          Checklist &amp; Apply →
+                          Official Hub →
                         </button>
                       </td>
                     </tr>
@@ -4787,28 +4773,22 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-end mb-8">
             <div>
-              <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Recently Published Visa Guides</h2>
-              <p className="text-sm text-slate-700 mt-1">Verified official requirements, fees, and document checklists</p>
+              <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Verified Published Editorial Guides</h2>
+              <p className="text-sm text-slate-700 mt-1">Human-verified guides backed by official government HTTPS sources (drafts excluded)</p>
             </div>
             <button
               onClick={() => navigate('/blogs')}
               className="text-sm font-bold text-[#0B3D91] hover:underline cursor-pointer"
             >
-              View All 2,490+ Blogs →
+              View All Published Guides ({articles.length}) →
             </button>
           </div>
 
           {articles.length === 0 ? (
             <div className="bg-white rounded-2xl p-12 text-center border border-slate-200">
               <FileText className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-              <h3 className="font-semibold text-slate-700 text-base">No published guides yet</h3>
-              <p className="text-sm text-slate-500 mt-1">Trigger the AI auto-blogger cron in the Admin Portal to generate guides.</p>
-              <button 
-                onClick={() => navigate('/admin')}
-                className="mt-4 px-4 py-2 bg-[#0B3D91] text-white text-xs font-semibold rounded-lg hover:bg-[#09327a] transition-colors"
-              >
-                Go to Admin Portal
-              </button>
+              <h3 className="font-semibold text-slate-700 text-base">No published guides available</h3>
+              <p className="text-sm text-slate-500 mt-1">Only human-verified editorial guides promoted to published status appear here.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

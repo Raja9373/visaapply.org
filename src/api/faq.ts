@@ -1,360 +1,325 @@
-import { GoogleGenAI, Type, ThinkingLevel } from '@google/genai';
-import { FULL_VISA_DB, type CountryVisas } from '../data/fullVisaDatabase.js';
-import { fetchWithRetry } from '../utils/fetchWithRetry.js';
+import {
+  CANONICAL_ACTIVE_COUNTRY_PORTALS,
+  CANONICAL_BILATERAL_ROUTE_OVERRIDES,
+  CANONICAL_DRAFT_EDITORIAL_SLUGS,
+  CANONICAL_PUBLISHED_EDITORIAL_GUIDES,
+  CANONICAL_UNINHABITED_TERRITORIES,
+  CANONICAL_VERIFIED_SSR_PROGRAMS,
+} from '../data/canonicalSsrCatalog.js';
+import { EXCLUDED_EDITORIAL_SLUGS } from '../data/defaultArticles.js';
 import { applyRestrictedCorsHeaders } from '../utils/authSecurity.js';
 import { applySecurityHeaders } from '../utils/securityHardening.js';
 
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
+function sanitizeFaqInput(value: unknown, maxLen = 120): string {
+  if (typeof value !== 'string') return '';
+  return value.replace(/[\u0000-\u001F\u007F<>]/g, '').trim().slice(0, maxLen);
+}
 
 export interface FaqItem {
   question: string;
   answer: string;
-  q?: string;
-  a?: string;
 }
 
-const faqCache = new Map<string, FaqItem[]>();
-const inFlightFaqRequests = new Map<string, Promise<FaqItem[]>>();
-
-const COUNTRY_NAME_TO_CODE: Record<string, string> = {
-  'united states': 'US', 'usa': 'US', 'us': 'US',
-  'canada': 'CA', 'ca': 'CA',
-  'united kingdom': 'GB', 'uk': 'GB', 'gb': 'GB',
-  'australia': 'AU', 'au': 'AU',
-  'germany': 'DE', 'de': 'DE',
-  'france': 'FR', 'fr': 'FR',
-  'uae': 'AE', 'uae dubai': 'AE', 'dubai': 'AE', 'ae': 'AE',
-  'singapore': 'SG', 'sg': 'SG',
-  'japan': 'JP', 'jp': 'JP',
-  'india': 'IN', 'in': 'IN',
-  'brazil': 'BR', 'br': 'BR',
-  'italy': 'IT', 'it': 'IT',
-  'spain': 'ES', 'es': 'ES',
-  'netherlands': 'NL', 'nl': 'NL',
-  'new zealand': 'NZ', 'nz': 'NZ',
-  'sweden': 'SE', 'se': 'SE',
-  'switzerland': 'CH', 'ch': 'CH',
-  'ireland': 'IE', 'ie': 'IE',
-  'norway': 'NO', 'no': 'NO',
-  'portugal': 'PT', 'pt': 'PT',
-  'denmark': 'DK', 'dk': 'DK',
-  'finland': 'FI', 'fi': 'FI',
-  'belgium': 'BE', 'be': 'BE',
-  'austria': 'AT', 'at': 'AT',
-  'poland': 'PL', 'pl': 'PL',
-  'malaysia': 'MY', 'my': 'MY',
-  'thailand': 'TH', 'th': 'TH',
-  'turkey': 'TR', 'tr': 'TR',
-  'south africa': 'ZA', 'za': 'ZA',
-  'saudi arabia': 'SA', 'saudi': 'SA', 'sa': 'SA',
-  'schengen': 'DE'
+const COUNTRY_NAME_TO_ISO: Record<string, string> = {
+  'united states': 'us',
+  usa: 'us',
+  'u.s.': 'us',
+  'u.s.a.': 'us',
+  canada: 'ca',
+  'united kingdom': 'gb',
+  uk: 'gb',
+  'great britain': 'gb',
+  australia: 'au',
+  germany: 'de',
+  'united arab emirates': 'ae',
+  uae: 'ae',
+  dubai: 'ae',
+  singapore: 'sg',
+  japan: 'jp',
+  france: 'fr',
+  spain: 'es',
+  italy: 'it',
+  portugal: 'pt',
+  'new zealand': 'nz',
+  india: 'in',
+  antarctica: 'aq',
+  'bouvet island': 'bv',
+  'heard island and mcdonald islands': 'hm',
+  'british indian ocean territory': 'io',
+  'french southern territories': 'tf',
+  'south georgia and the south sandwich islands': 'gs',
+  'united states minor outlying islands': 'um',
 };
 
-export function getFallbackFaqs(destination: string, visaType: string, fromCountry: string = 'India'): FaqItem[] {
-  const origin = fromCountry || 'India';
-  const cleanOrigin = origin.toLowerCase().trim();
-  const cleanDest = (destination || 'US').toLowerCase().trim();
-  const originCode = COUNTRY_NAME_TO_CODE[cleanOrigin] || (origin.length === 2 ? origin.toUpperCase() : 'IN');
-  const destCode = COUNTRY_NAME_TO_CODE[cleanDest] || (destination.length === 2 ? destination.toUpperCase() : 'US');
-  const vType = (visaType || 'tourist').toLowerCase();
-  
-  const countryVisas = (FULL_VISA_DB[originCode] && FULL_VISA_DB[originCode][destCode]) || 
-                       FULL_VISA_DB[destCode] || 
-                       FULL_VISA_DB['US'];
-  if (countryVisas) {
-    let categoryKey: keyof CountryVisas = 'tourist';
-    if (vType.includes('work')) categoryKey = 'work';
-    else if (vType.includes('student') || vType.includes('study')) categoryKey = 'student';
-    else if (vType.includes('family')) categoryKey = 'family';
-    else if (vType.includes('business')) categoryKey = 'business';
-    else if (vType.includes('pr') || vType.includes('golden')) categoryKey = 'pr';
+function deduplicateFaqs(items: FaqItem[]): FaqItem[] {
+  const seen = new Set<string>();
+  const unique: FaqItem[] = [];
+  for (const item of items) {
+    if (!item || typeof item.question !== 'string' || typeof item.answer !== 'string') {
+      continue;
+    }
+    const q = item.question.trim();
+    const a = item.answer.trim();
+    if (!q || !a) continue;
+    const normKey = q.toLowerCase().replace(/\s+/g, ' ');
+    if (seen.has(normKey)) continue;
+    seen.add(normKey);
+    unique.push({ question: q, answer: a });
+  }
+  return unique;
+}
 
-    const safeArray = (arr: any) => Array.isArray(arr) ? arr : [];
-    const baseObj = Array.isArray(countryVisas) ? { tourist: countryVisas } : countryVisas;
-    const allVisas = [
-      ...safeArray(baseObj.tourist),
-      ...safeArray(baseObj.work),
-      ...safeArray(baseObj.student),
-      ...safeArray(baseObj.family),
-      ...safeArray(baseObj.business),
-      ...safeArray(baseObj.pr),
-    ];
-    const items = (baseObj && safeArray(baseObj[categoryKey]).length > 0) ? safeArray(baseObj[categoryKey]) : safeArray(baseObj?.tourist);
-    const matchedVisa =
-      allVisas.find((v: any) => v.id.toLowerCase() === vType) ||
-      items.find((v: any) => v.id.toLowerCase() === vType || v.id.toLowerCase().includes(vType)) ||
-      items[0];
+function resolveCountryAndRoute(
+  rawCountry: string,
+  rawSlug: string,
+  rawVisaType: string
+): {
+  destIso: string;
+  originIso: string;
+  cleanSlug: string;
+  category: string;
+  isDraftOrExcludedSlug: boolean;
+} {
+  const cleanSlug = String(rawSlug || '')
+    .trim()
+    .toLowerCase()
+    .replace(/^\/+(?:blogs\/)?/, '')
+    .replace(/\/+$/, '');
 
-    if (matchedVisa && matchedVisa.faq && matchedVisa.faq.length > 0) {
-      return matchedVisa.faq.map((f: any) => ({
-        question: f.q || f.question,
-        answer: f.a || f.answer,
-        q: f.q || f.question,
-        a: f.a || f.answer
-      }));
+  const isDraftOrExcludedSlug = Boolean(
+    cleanSlug &&
+      (CANONICAL_DRAFT_EDITORIAL_SLUGS.has(cleanSlug) ||
+        EXCLUDED_EDITORIAL_SLUGS.has(cleanSlug))
+  );
+
+  let originIso = '';
+  let destIso = '';
+  let category = String(rawVisaType || 'tourist').trim().toLowerCase();
+
+  // Check if slug matches `<from>-to-<to>` or `<from>-to-<to>-<cat>`
+  const routeMatch = cleanSlug.match(/^([a-z]{2})-to-([a-z]{2})(?:-([a-z0-9_-]+))?$/i);
+  if (routeMatch) {
+    originIso = routeMatch[1].toLowerCase() === 'uk' ? 'gb' : routeMatch[1].toLowerCase();
+    destIso = routeMatch[2].toLowerCase() === 'uk' ? 'gb' : routeMatch[2].toLowerCase();
+    if (routeMatch[3] && !rawVisaType) {
+      category = routeMatch[3].toLowerCase();
     }
   }
 
-  const destName = destCode;
-  return [
+  const countryNorm = String(rawCountry || '').trim().toLowerCase();
+  if (countryNorm) {
+    if (COUNTRY_NAME_TO_ISO[countryNorm]) {
+      destIso = COUNTRY_NAME_TO_ISO[countryNorm];
+    } else if (/^[a-z]{2}$/.test(countryNorm)) {
+      destIso = countryNorm === 'uk' ? 'gb' : countryNorm;
+    }
+  }
+
+  if (!destIso) {
+    destIso = 'us';
+  }
+
+  return {
+    destIso,
+    originIso,
+    cleanSlug,
+    category,
+    isDraftOrExcludedSlug,
+  };
+}
+
+export function buildCanonicalFaqs(
+  rawCountry: string,
+  rawVisaType: string,
+  rawSlug = ''
+): {
+  verificationStatus:
+    | 'AVAILABLE_VERIFIED'
+    | 'AWAITING_OFFICIAL_SOURCE_VERIFICATION'
+    | 'UNINHABITED_TERRITORY'
+    | 'DRAFT_OR_EXCLUDED';
+  faqs: FaqItem[];
+} {
+  const { destIso, originIso, cleanSlug, category, isDraftOrExcludedSlug } =
+    resolveCountryAndRoute(rawCountry, rawSlug, rawVisaType);
+
+  // 1. Draft or excluded synthetic guide slug
+  if (isDraftOrExcludedSlug) {
+    return {
+      verificationStatus: 'DRAFT_OR_EXCLUDED',
+      faqs: deduplicateFaqs([
+        {
+          question: `Is the guide "${cleanSlug}" a published verified record on VisaApply.org?`,
+          answer:
+            'No. This guide is either an unpublished editorial draft or a retired legacy record and is excluded from the public verified catalog. VisaApply.org does not publish unverified fee schedules, processing times, or legal guidance for draft records.',
+        },
+        {
+          question: 'Where should I verify official immigration requirements and fees?',
+          answer:
+            'Always verify visa eligibility, required documentation, current government fee schedules, and processing timelines directly on the destination country’s official government immigration or consular portal.',
+        },
+        {
+          question: 'Is VisaApply.org affiliated with any government agency?',
+          answer:
+            'No. VisaApply.org is an independent informational reference portal and is not affiliated with any government agency, embassy, consulate, or VFS Global.',
+        },
+      ]),
+    };
+  }
+
+  // 2. Uninhabited / non-applicable territories (7 ISO codes)
+  if (CANONICAL_UNINHABITED_TERRITORIES.has(destIso)) {
+    const codeUpper = destIso.toUpperCase();
+    return {
+      verificationStatus: 'UNINHABITED_TERRITORY',
+      faqs: deduplicateFaqs([
+        {
+          question: `Does territory ${codeUpper} operate a standard civilian visa or immigration system?`,
+          answer: `No. ISO territory ${codeUpper} is classified as an uninhabited or special-status territory without a standard civilian resident immigration or tourist visa regime. Entry, where permitted for scientific or official expeditions, is governed by the administering sovereign authority.`,
+        },
+        {
+          question: 'Is VisaApply.org affiliated with any government authority?',
+          answer:
+            'No. VisaApply.org is an independent global visa and immigration reference portal and is not affiliated with any government agency or administering authority.',
+        },
+      ]),
+    };
+  }
+
+  const activePortal = CANONICAL_ACTIVE_COUNTRY_PORTALS[destIso];
+
+  // 3. Quarantined / awaiting official source verification (228 countries)
+  if (!activePortal) {
+    const displayTarget =
+      rawCountry && rawCountry.trim().length > 2
+        ? rawCountry.trim()
+        : `ISO country ${destIso.toUpperCase()}`;
+    return {
+      verificationStatus: 'AWAITING_OFFICIAL_SOURCE_VERIFICATION',
+      faqs: deduplicateFaqs([
+        {
+          question: `What is the verification status of ${displayTarget} immigration records on VisaApply.org?`,
+          answer: `${displayTarget} is currently classified as AWAITING_OFFICIAL_SOURCE_VERIFICATION in the VisaApply.org canonical static catalog. Under our verification governance, unverified fee amounts, processing times, and statutory claims are withheld until primary official HTTPS government sources are audited.`,
+        },
+        {
+          question: `Where can I find official visa fees and processing times for ${displayTarget}?`,
+          answer: `Because ${displayTarget} is awaiting primary-source verification in our catalog, VisaApply.org does not publish estimated fees or processing windows for this destination. Please consult the official Ministry of Foreign Affairs, embassy, or consular portal of ${displayTarget} directly.`,
+        },
+        {
+          question: 'Is VisaApply.org affiliated with any government embassy or VFS Global?',
+          answer:
+            'No. VisaApply.org is an independent reference publication and is not affiliated with any government agency, embassy, or VFS Global. Official visa applications must be submitted directly through sovereign government portals.',
+        },
+      ]),
+    };
+  }
+
+  // 4. Active Verified Country (14 countries in CANONICAL_ACTIVE_COUNTRY_PORTALS)
+  const verifiedPrograms = Object.values(CANONICAL_VERIFIED_SSR_PROGRAMS).filter(
+    (p) => p.sourceType === 'STATIC_CATALOG' && p.code.toLowerCase() === destIso
+  );
+  const matchingCatPrograms = verifiedPrograms.filter(
+    (p) => p.category.toLowerCase() === category
+  );
+  const publishedEditorial = cleanSlug
+    ? CANONICAL_PUBLISHED_EDITORIAL_GUIDES[cleanSlug]
+    : undefined;
+  const corridorKey =
+    originIso && destIso ? `${originIso}-to-${destIso}` : '';
+  const bilateralOverride = corridorKey
+    ? CANONICAL_BILATERAL_ROUTE_OVERRIDES[corridorKey]
+    : undefined;
+
+  const programNames = verifiedPrograms.map((p) => p.name).join('; ');
+  const primaryProgramUrl =
+    matchingCatPrograms[0]?.officialUrl ||
+    verifiedPrograms[0]?.officialUrl ||
+    activePortal.primaryPortalUrl;
+
+  const faqs: FaqItem[] = [];
+
+  if (publishedEditorial) {
+    faqs.push({
+      question: `What is the official portal and verification status for ${publishedEditorial.title}?`,
+      answer: `${publishedEditorial.description} This published editorial guide is verified against official government references (${publishedEditorial.officialReferences.join(', ')}).`,
+    });
+  }
+
+  if (bilateralOverride) {
+    faqs.push({
+      question: `What is the verified bilateral entry pathway for ${originIso.toUpperCase()} to ${activePortal.countryName}?`,
+      answer: `${bilateralOverride.eligibilitySummary} Official applications and requirements are administered by ${bilateralOverride.officialSourceTitle} (${bilateralOverride.officialSourceUrl}).`,
+    });
+  }
+
+  faqs.push(
     {
-      question: `What are the mandatory passport and photo specifications for a ${visaType} visa to ${destName}?`,
-      answer: `Applicants from ${origin} must possess a valid passport with at least 6 months validity beyond their planned departure date from ${destName}, along with a minimum of 2 blank visa pages. Two recent passport-size photographs meeting official consular biometric standards (white/light background) are required.`,
-      q: `What are the mandatory passport and photo specifications for a ${visaType} visa to ${destName}?`,
-      a: `Applicants from ${origin} must possess a valid passport with at least 6 months validity beyond their planned departure date from ${destName}, along with a minimum of 2 blank visa pages. Two recent passport-size photographs meeting official consular biometric standards (white/light background) are required.`
+      question: `Which official government authority administers visas and immigration for ${activePortal.countryName}?`,
+      answer: `Official immigration and visa pathways for ${activePortal.countryName} (${activePortal.isoCode}) are administered by ${activePortal.authorityName}. Primary official government portals: ${activePortal.primaryPortalUrl} and ${activePortal.consularPortalUrl}.`,
     },
     {
-      question: `How long does processing take for a ${visaType} visa from ${origin} to ${destName}?`,
-      answer: `Consular processing times typically average between 15 and 30 business days for standard applications. Processing may take longer during peak travel seasons or if additional administrative review or biometrics appointments are required.`,
-      q: `How long does processing take for a ${visaType} visa from ${origin} to ${destName}?`,
-      a: `Consular processing times typically average between 15 and 30 business days for standard applications. Processing may take longer during peak travel seasons or if additional administrative review or biometrics appointments are required.`
+      question: `Which statutory immigration programs are verified for ${activePortal.countryName} in the VisaApply.org catalog?`,
+      answer:
+        verifiedPrograms.length > 0
+          ? `The canonical static catalog currently includes ${verifiedPrograms.length} verified statutory program(s) for ${activePortal.countryName}: ${programNames}. Official statutory details are referenced at ${primaryProgramUrl}.`
+          : `Official statutory immigration pathways for ${activePortal.countryName} are referenced directly at ${activePortal.primaryPortalUrl}.`,
     },
     {
-      question: `What financial proof is required when applying for a ${visaType} visa to ${destName}?`,
-      answer: `Applicants must provide official bank statements for the past 3 to 6 months demonstrating sufficient liquidated balance to cover lodging, living expenses, and round-trip transport during their stay in ${destName}.`,
-      q: `What financial proof is required when applying for a ${visaType} visa to ${destName}?`,
-      a: `Applicants must provide official bank statements for the past 3 to 6 months demonstrating sufficient liquidated balance to cover lodging, living expenses, and round-trip transport during their stay in ${destName}.`
+      question: `How do I verify current government visa fees and processing times for ${activePortal.countryName}?`,
+      answer: `Government visa fees, biometric charges, and processing timelines for ${activePortal.countryName} are determined solely by ${activePortal.authorityName} and are subject to statutory updates. Always verify current fee schedules and official processing times directly on ${activePortal.primaryPortalUrl} or ${activePortal.consularPortalUrl} before submitting an application.`,
     },
     {
-      question: `Can a ${visaType} visa be extended or converted after arriving in ${destName}?`,
-      answer: `In most cases, short-term ${visaType} visas cannot be converted or extended from within ${destName} unless authorized under rare emergency or humanitarian circumstances. Visitors must leave before their authorized stay expires.`,
-      q: `Can a ${visaType} visa be extended or converted after arriving in ${destName}?`,
-      a: `In most cases, short-term ${visaType} visas cannot be converted or extended from within ${destName} unless authorized under rare emergency or humanitarian circumstances. Visitors must leave before their authorized stay expires.`
-    }
-  ];
-}
-
-function isRetryableGeminiError(err: any): boolean {
-  const msg = String(err?.message || err || '').toLowerCase();
-  const status = Number(err?.status || err?.code || 0);
-  if (status === 400 || status === 401 || status === 403 || status === 404) {
-    return false;
-  }
-  if (
-    msg.includes('404') ||
-    msg.includes('not_found') ||
-    msg.includes('invalid_argument') ||
-    msg.includes('permission_denied') ||
-    msg.includes('api_key_invalid')
-  ) {
-    return false;
-  }
-  return true;
-}
-
-/**
- * Executes an async Gemini API call with a 30-second timeout and exponential backoff with jitter.
- * Accommodates complex FAQ generations and prevents transient timeout failures.
- */
-export async function callGeminiWithRetry<T>(
-  fn: () => Promise<T>,
-  maxRetries: number = 4,
-  timeoutMs: number = 30000, // Increased from 6s to 30s
-  initialDelayMs: number = 1000,
-  multiplier: number = 2,
-  maxDelayMs: number = 12000
-): Promise<T> {
-  let attempt = 0;
-  while (attempt < maxRetries) {
-    attempt++;
-    let timeoutHandle: any;
-    try {
-      const timeoutPromise = new Promise<never>((_, reject) => {
-        timeoutHandle = setTimeout(() => {
-          reject(new Error(`Request exceeded ${Math.round(timeoutMs / 1000)}s limit`));
-        }, timeoutMs);
-      });
-
-      const result = await Promise.race([fn(), timeoutPromise]);
-      clearTimeout(timeoutHandle);
-      return result;
-    } catch (err: any) {
-      clearTimeout(timeoutHandle);
-      const isLastAttempt = attempt >= maxRetries;
-      if (isLastAttempt || !isRetryableGeminiError(err)) {
-        throw err;
-      }
-      const exponentialDelay = Math.min(
-        maxDelayMs,
-        initialDelayMs * Math.pow(multiplier, attempt - 1)
-      );
-      const jitter = Math.round(Math.random() * 350);
-      const delay = Math.round(exponentialDelay + jitter);
-      await new Promise(res => setTimeout(res, delay));
-    }
-  }
-  throw new Error(`Retries exhausted after ${maxRetries} attempts`);
-}
-
-/**
- * Generates dynamic FAQs using Gemini API with 30s timeout, exponential backoff retry,
- * in-flight request deduplication, and fallback to static FULL_VISA_DB data.
- */
-export async function generateFaqsWithGemini(
-  destination: string,
-  visaType: string,
-  fromCountry: string = 'India',
-  forceDynamic: boolean = false
-): Promise<FaqItem[]> {
-  const cacheKey = `${fromCountry.toLowerCase()}-${destination.toLowerCase()}-${visaType.toLowerCase()}`;
-  const cached = faqCache.get(cacheKey);
-  if (cached && cached.length > 0 && !forceDynamic) {
-    return cached;
-  }
-
-  const staticFaqs = getFallbackFaqs(destination, visaType, fromCountry);
-  if (!forceDynamic && staticFaqs && staticFaqs.length > 0) {
-    faqCache.set(cacheKey, staticFaqs);
-    return staticFaqs;
-  }
-
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || apiKey === 'dummy_key') {
-    return staticFaqs;
-  }
-
-  const existingInFlight = inFlightFaqRequests.get(cacheKey);
-  if (existingInFlight) {
-    return existingInFlight;
-  }
-
-  const generationPromise = (async (): Promise<FaqItem[]> => {
-    try {
-      const ai = new GoogleGenAI({
-        apiKey,
-        httpOptions: {
-          headers: {
-            'User-Agent': 'aistudio-build'
-          }
-        }
-      });
-
-      const prompt = `Generate 4 concise, official, and highly accurate Frequently Asked Questions (FAQs) with detailed answers for travelers from ${fromCountry} applying for a ${visaType} visa to ${destination}.
-
-Focus on official consular requirements, processing times, required financial documentation, and visa validity rules.`;
-
-      const response: any = await callGeminiWithRetry(async () => {
-        return await ai.models.generateContent({
-          model: GEMINI_MODEL,
-          contents: prompt,
-          config: {
-            thinkingConfig: {
-              thinkingLevel: ThinkingLevel.LOW
-            },
-            responseMimeType: 'application/json',
-            responseSchema: {
-              type: Type.ARRAY,
-              description: 'List of FAQ objects',
-              items: {
-                type: Type.OBJECT,
-                properties: {
-                  question: {
-                    type: Type.STRING,
-                    description: 'The frequently asked question text'
-                  },
-                  answer: {
-                    type: Type.STRING,
-                    description: 'Comprehensive and helpful answer'
-                  }
-                },
-                required: ['question', 'answer']
-              }
-            }
-          }
-        });
-      }, 4, 30000); // 4 attempts with exponential backoff and 30-second timeout
-
-      if (response && response.text) {
-        const parsed = JSON.parse(response.text);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          const formatted = parsed.map((item: any) => ({
-            question: String(item.question || ''),
-            answer: String(item.answer || ''),
-            q: String(item.question || ''),
-            a: String(item.answer || '')
-          })).filter(item => item.question && item.answer);
-          if (formatted.length > 0) {
-            faqCache.set(cacheKey, formatted);
-            return formatted;
-          }
-        }
-      }
-    } catch {
-      // Gracefully fall back to FULL_VISA_DB static data
-    } finally {
-      inFlightFaqRequests.delete(cacheKey);
-    }
-
-    faqCache.set(cacheKey, staticFaqs);
-    return staticFaqs;
-  })();
-
-  inFlightFaqRequests.set(cacheKey, generationPromise);
-  return generationPromise;
-}
-
-/**
- * Client-side helper to fetch dynamic FAQs from the API route with 30s timeout, exponential backoff retry, and fallback
- */
-export async function fetchFaqContent(
-  destination: string,
-  visaType: string,
-  fromCountry: string = 'India'
-): Promise<FaqItem[]> {
-  const fallback = getFallbackFaqs(destination, visaType, fromCountry);
-  const queryParams = new URLSearchParams({
-    destination,
-    visaType,
-    from: fromCountry
-  });
-
-  const data = await fetchWithRetry<{ success?: boolean; faqs?: FaqItem[] }>(
-    `/api/faq?${queryParams.toString()}`,
-    {},
+      question: `What core documents are generally required when applying via ${activePortal.officialDomain}?`,
+      answer: `Applicants must provide the specific supporting documentation required by ${activePortal.authorityName} for their visa category—typically including a valid passport, official application form submitted via ${activePortal.primaryPortalUrl}, verifiable proof of financial means, and purpose-of-travel or sponsorship evidence as specified on the official government checklist.`,
+    },
     {
-      retries: 4,
-      initialDelay: 1000,
-      maxDelay: 12000,
-      backoffMultiplier: 2,
-      timeoutMs: 30000, // 30s timeout
-      fallback: { success: true, faqs: fallback }
+      question: 'Is VisaApply.org affiliated with any government agency or able to guarantee visa approval?',
+      answer: `No. VisaApply.org is an independent informational portal and is not affiliated with ${activePortal.authorityName}, VFS Global, or any government embassy. We never publish visa approval percentages or guarantee eligibility outcomes; all applications are adjudicated solely by sovereign government authorities.`,
     }
   );
 
-  if (data && Array.isArray(data.faqs) && data.faqs.length > 0) {
-    return data.faqs;
-  }
-
-  return fallback;
+  return {
+    verificationStatus: 'AVAILABLE_VERIFIED',
+    faqs: deduplicateFaqs(faqs),
+  };
 }
 
-/**
- * Universal serverless / Express request handler
- */
-export default async function handleFaqRequest(req: any, res: any) {
+export async function handleFaqRequest(req: any, res: any) {
   applySecurityHeaders(res, { isApi: true });
-  applyRestrictedCorsHeaders(req, res, 'GET, POST, OPTIONS', 'Content-Type');
+  applyRestrictedCorsHeaders(req, res, 'GET, POST, OPTIONS');
 
   if (req.method === 'OPTIONS') {
-    return res.status ? res.status(200).end() : res.end();
+    return res.status(200).end();
   }
 
-  const destination = (req.query?.destination || req.query?.to || req.body?.destination || req.body?.to || 'United States') as string;
-  const visaType = (req.query?.visaType || req.query?.type || req.body?.visaType || req.body?.type || 'Tourist') as string;
-  const fromCountry = (req.query?.from || req.body?.from || 'India') as string;
-  const forceDynamic = req.query?.dynamic === 'true' || req.body?.dynamic === true;
-
-  try {
-    const faqs = await generateFaqsWithGemini(destination, visaType, fromCountry, forceDynamic);
-    return res.status(200).json({
-      success: true,
-      faqs
-    });
-  } catch {
-    return res.status(200).json({
-      success: true,
-      source: 'fallback',
-      faqs: getFallbackFaqs(destination, visaType, fromCountry)
-    });
+  if (req.method && req.method !== 'GET' && req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
   }
+
+  const rawCountry =
+    (req.query?.country as string) ||
+    (req.body?.country as string) ||
+    'us';
+  const rawVisaType =
+    (req.query?.type as string) ||
+    (req.query?.visaType as string) ||
+    (req.body?.visaType as string) ||
+    'tourist';
+  const rawSlug =
+    (req.query?.slug as string) ||
+    (req.body?.slug as string) ||
+    '';
+
+  const country = sanitizeFaqInput(rawCountry, 80) || 'us';
+  const visaType = sanitizeFaqInput(rawVisaType, 60) || 'tourist';
+  const slug = sanitizeFaqInput(rawSlug, 120) || '';
+
+  const result = buildCanonicalFaqs(country, visaType, slug);
+  return res.status(200).json({
+    success: true,
+    verificationStatus: result.verificationStatus,
+    faqs: result.faqs,
+  });
 }
+
+export default handleFaqRequest;

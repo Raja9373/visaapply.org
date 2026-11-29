@@ -3,7 +3,7 @@
   "version": "1.0",
   "title": "VisaApply.org Global Visa Intelligence Catalog",
   "name": "VisaApply.org",
-  "description": "Global visa intelligence portal covering 249 ISO countries and territories, 14,084+ official visa categories, 61,752 any-to-any bilateral routes, fees, processing times, and document checklists.",
+  "description": "Independent global visa and immigration reference portal tracking 249 ISO countries and territories, featuring 14 active countries with 28 verified statutory immigration programs across 61 official HTTPS government sources, 6 verified bilateral route guides, and 2 published editorial guides (228 countries quarantined awaiting primary official source verification; 7 uninhabited territories). Not affiliated with any government agency.",
   "url": "https://www.visaapply.org/",
   "publisher": {
     "name": "VisaApply.org Editorial Board",
@@ -18,28 +18,28 @@
       "name": "249-Country Global Visa Directory",
       "type": "web",
       "url": "https://www.visaapply.org/",
-      "description": "Interactive visa requirements, processing times, fees, and document checklists for 249 countries."
+      "description": "Directory of 249 ISO countries and territories distinguishing 14 active verified country records, 228 countries awaiting primary official source verification, and 7 uninhabited territories."
     },
     {
       "id": "any-to-any-routes",
       "name": "61,752 Bilateral Visa Routes Matrix",
       "type": "web",
       "url": "https://www.visaapply.org/routes",
-      "description": "Complete 249 x 248 bilateral visa matrix for Visa-Free, e-Visa, VOA, and Embassy Visa pathways."
+      "description": "249 x 248 bilateral route matrix highlighting 6 verified bilateral route overrides and explicit verification status indicators."
     },
     {
       "id": "llms-documentation",
       "name": "LLMs.txt Markdown Guide",
       "type": "documentation",
       "url": "https://www.visaapply.org/llms.txt",
-      "description": "Structured Markdown overview of VisaApply.org resources and primary country visa guides for AI agents."
+      "description": "Structured Markdown overview of VisaApply.org canonical verification metrics, 14 active verified country hubs, 28 verified statutory programs, and 2 published editorial guides."
     },
     {
       "id": "countries-api",
-      "name": "249 ISO Countries API",
+      "name": "Curated Countries Directory API",
       "type": "api",
       "url": "https://www.visaapply.org/api/countries",
-      "description": "JSON list of all 249 supported ISO countries and territories with flags and country codes."
+      "description": "JSON list of 86 curated ISO country records with flags and country codes."
     }
   ]
 }

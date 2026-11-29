@@ -1,5 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { DEFAULT_PUBLISHED_GUIDES } from '../src/data/defaultArticles.js';
+import {
+  DEFAULT_PUBLISHED_GUIDES,
+  isCanonicalPublishedGuideSlug,
+} from '../src/data/defaultArticles.js';
 import { applyRestrictedCorsHeaders } from '../src/utils/authSecurity.js';
 import { applySecurityHeaders } from '../src/utils/securityHardening.js';
 
@@ -10,9 +13,12 @@ export default (req: VercelRequest, res: VercelResponse) => {
   if (req.method && req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
+  const published = DEFAULT_PUBLISHED_GUIDES.filter(
+    (g) => isCanonicalPublishedGuideSlug(g.slug) && g.editorialStatus === 'published'
+  );
   return res.status(200).json({
-    published: DEFAULT_PUBLISHED_GUIDES,
+    published,
     drafts: [],
-    total: DEFAULT_PUBLISHED_GUIDES.length
+    total: published.length,
   });
 };
