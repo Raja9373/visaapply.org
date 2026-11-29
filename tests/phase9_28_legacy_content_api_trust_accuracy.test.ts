@@ -182,12 +182,35 @@ test('Phase 9.28 (5, 7, 8, 9): llms.txt and ai-catalog.json match canonical veri
   assert.ok(llmsTxt.includes('14'), 'llms.txt must reference 14 active verified countries');
   assert.ok(llmsTxt.includes('228'), 'llms.txt must reference 228 countries awaiting verification');
   assert.ok(llmsTxt.includes('7'), 'llms.txt must reference 7 uninhabited territories');
-  assert.ok(llmsTxt.includes('28'), 'llms.txt must reference 28 verified statutory programs');
+  assert.ok(
+    llmsTxt.includes('28 verified statutory immigration programs across 9 of 14 active countries'),
+    'llms.txt must reference 28 verified statutory immigration programs across 9 of 14 active countries'
+  );
   assert.ok(llmsTxt.includes('61'), 'llms.txt must reference 61 verified official HTTPS sources');
+  assert.ok(
+    llmsTxt.includes('3 verified bilateral route overrides') &&
+      llmsTxt.includes('**Verified Bilateral Route Overrides:** 3 (`us-to-ae`, `us-to-in`, `ae-to-us`)'),
+    'llms.txt must reference strictly 3 verified bilateral route overrides'
+  );
   assert.ok(llmsTxt.includes('in-to-ca-tourist') && llmsTxt.includes('us-to-uk-tourist'));
   assert.ok(/not affiliated with/i.test(llmsTxt), 'llms.txt must include non-governmental affiliation disclaimer');
 
-  // Must not contain inflated legacy claims
+  // Verify exact per-country program & official source counts in llms.txt
+  for (const expectedLine of [
+    '7 verified statutory programs • 8 official HTTPS sources',
+    '4 verified statutory programs • 5 official HTTPS sources',
+    '4 verified statutory programs • 6 official HTTPS sources',
+    '3 verified statutory programs • 3 official HTTPS sources',
+    '3 verified statutory programs • 6 official HTTPS sources',
+    '2 verified statutory programs • 5 official HTTPS sources',
+    '2 verified statutory programs • 4 official HTTPS sources',
+    '1 verified statutory program • 4 official HTTPS sources',
+    '0 verified statutory programs • 3 official HTTPS sources',
+  ]) {
+    assert.ok(llmsTxt.includes(expectedLine), `llms.txt must include "${expectedLine}"`);
+  }
+
+  // Must not contain inflated legacy claims or 6 verified bilateral overrides
   for (const forbidden of [
     '14,084',
     '2,490',
@@ -196,6 +219,8 @@ test('Phase 9.28 (5, 7, 8, 9): llms.txt and ai-catalog.json match canonical veri
     '151 Visa Types',
     'Approval Rate',
     'daily government auto-sync',
+    '6 verified bilateral',
+    '6 Verified Bilateral',
   ]) {
     assert.equal(llmsTxt.includes(forbidden), false, `llms.txt must not contain "${forbidden}"`);
     assert.equal(
@@ -209,6 +234,20 @@ test('Phase 9.28 (5, 7, 8, 9): llms.txt and ai-catalog.json match canonical veri
       `public/.well-known/ai-catalog.json must not contain "${forbidden}"`
     );
   }
+
+  // Verify ai-catalog.json files explicitly state 3 verified bilateral route overrides and 28 programs across 9 of 14 active countries
+  assert.ok(
+    JSON.stringify(aiCatalogRoot).includes('28 verified statutory immigration programs across 9 of 14 active countries')
+  );
+  assert.ok(
+    JSON.stringify(aiCatalogRoot).includes('3 verified bilateral route overrides (us-to-ae, us-to-in, ae-to-us)')
+  );
+  assert.ok(
+    JSON.stringify(aiCatalogWellKnown).includes('28 verified statutory immigration programs across 9 of 14 active countries')
+  );
+  assert.ok(
+    JSON.stringify(aiCatalogWellKnown).includes('3 verified bilateral route overrides (us-to-ae, us-to-in, ae-to-us)')
+  );
 });
 
 test('Phase 9.28 (6, 7, 8, 9): About page and homepage statistics reflect canonical metrics and remove approval-rate/inflated claims', () => {
@@ -219,29 +258,37 @@ test('Phase 9.28 (6, 7, 8, 9): About page and homepage statistics reflect canoni
   assert.ok(staticLegalSrc.includes('14 active verified countries'));
   assert.ok(staticLegalSrc.includes('228 countries quarantined'));
   assert.ok(staticLegalSrc.includes('7 uninhabited territories'));
-  assert.ok(staticLegalSrc.includes('28 verified statutory immigration programs'));
+  assert.ok(staticLegalSrc.includes('28 verified statutory immigration programs across 9 of 14 active countries'));
   assert.ok(staticLegalSrc.includes('61 Official HTTPS Government Sources'));
+  assert.ok(staticLegalSrc.includes('3 Verified Bilateral Route Overrides'));
+  assert.ok(
+    staticLegalSrc.includes('<strong>3 verified bilateral route overrides</strong> (<code>us-to-ae</code>, <code>us-to-in</code>, <code>ae-to-us</code>)')
+  );
   assert.ok(staticLegalSrc.includes('2 published editorial guides'));
   assert.ok(staticLegalSrc.includes('Non-Affiliation Notice:'));
   assert.ok(staticLegalSrc.includes('not affiliated with any government agency'));
 
-  // About page must not contain unsupported approval rate or 100% Complete ISO Coverage claims
+  // About page must not contain unsupported approval rate, 100% Complete ISO Coverage, or hardcoded 2 Programs claims
   assert.equal(staticLegalSrc.includes('Approval Rate:'), false);
   assert.equal(staticLegalSrc.includes('cMeta.successRate'), false);
   assert.equal(staticLegalSrc.includes('100% Complete ISO Coverage'), false);
   assert.equal(staticLegalSrc.includes('Consular & VFS Cross-Checked'), false);
+  assert.equal(staticLegalSrc.includes('Verified Official Sources (2 Programs)'), false);
+  assert.equal(staticLegalSrc.includes('6 Verified Bilateral'), false);
 
-  // Homepage / App.tsx must not display approval rates, 278 Visa Types, or 2,490+ Blogs
+  // Homepage / App.tsx must not display approval rates, 278 Visa Types, 2,490+ Blogs, or hardcoded "2 Verified Programs"
   assert.equal(appSrc.includes('View All 2,490+ Blogs'), false);
   assert.equal(appSrc.includes('278 Visa Types'), false);
   assert.equal(appSrc.includes('success 92%'), false);
   assert.equal(appSrc.includes('💰 SUCCESS RATE'), false);
   assert.equal(appSrc.includes('<option>Sort by Success Rate (High to Low)</option>'), false);
   assert.equal(appSrc.includes('<th scope="col" className="p-3">Approval Rate</th>'), false);
+  assert.equal(appSrc.includes('>2 Verified Programs<'), false);
 
-  // Homepage must display canonical 14 active verified destination countries and non-affiliation disclaimer
+  // Homepage must display canonical 14 active verified destination countries, dynamic portal counts, and non-affiliation disclaimer
   assert.ok(appSrc.includes('14 Active Verified Destination Countries'));
   assert.ok(appSrc.includes('28 Verified Statutory Programs'));
+  assert.ok(appSrc.includes('CANONICAL_ACTIVE_COUNTRY_PORTALS[code]'));
   assert.ok(appSrc.includes('Disclaimer: We are not affiliated with VFS Global, IRCC, USCIS, UKVI, or any government embassy.'));
 });
 

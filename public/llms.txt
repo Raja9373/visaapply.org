@@ -1,11 +1,11 @@
 # VisaApply.org
 
-> VisaApply.org is an independent global visa and immigration pathway reference portal tracking 249 ISO countries and territories across 6 statutory categories (Tourist, Business, Work, Student, Family, and Permanent Residency). Under our strict primary-source verification governance, the canonical static catalog currently provides 14 active countries with verified immigration records, 28 verified statutory immigration programs (`AVAILABLE_VERIFIED`), 61 verified official HTTPS government sources, 6 verified bilateral route guides, and 2 published editorial guides, while 228 countries remain quarantined awaiting primary official source verification and 7 uninhabited territories are classified as non-applicable. VisaApply.org is an independent informational portal and is NOT affiliated with VFS Global, USCIS, IRCC, UKVI, or any government agency or embassy.
+> VisaApply.org is an independent global visa and immigration pathway reference portal tracking 249 ISO countries and territories across 6 statutory categories (Tourist, Business, Work, Student, Family, and Permanent Residency). Under our strict primary-source verification governance, the canonical static catalog currently provides 14 active countries with 61 verified official HTTPS government sources, 28 verified statutory immigration programs (`AVAILABLE_VERIFIED`) across 9 of 14 active countries, 3 verified bilateral route overrides, and 2 published editorial guides, while 228 countries remain quarantined awaiting primary official source verification and 7 uninhabited territories are classified as non-applicable. VisaApply.org is an independent informational portal and is NOT affiliated with VFS Global, USCIS, IRCC, UKVI, or any government agency or embassy.
 
 ## Primary Navigation & Core Resources
 - [Home & Global Visa Directory](https://www.visaapply.org/): Browse 249 tracked ISO countries and territories with verification status and official government portal links.
-- [Global Immigration & Residency Hub](https://www.visaapply.org/immigration): Explore verified statutory immigration programs across 14 active countries and 6 immigration categories.
-- [61,752 Any-to-Any Bilateral Visa Routes](https://www.visaapply.org/routes): Full 249 x 248 country-to-country route matrix with explicit verification status indicators.
+- [Global Immigration & Residency Hub](https://www.visaapply.org/immigration): Explore 28 verified statutory immigration programs across 9 of 14 active countries and 61 official government HTTPS sources across all 14 active countries.
+- [61,752 Any-to-Any Bilateral Visa Routes](https://www.visaapply.org/routes): Full 249 x 248 country-to-country route matrix with 3 verified bilateral route overrides and explicit verification status indicators.
 - [Verified Editorial Visa Guides](https://www.visaapply.org/blogs): 2 canonical published editorial guides verified against official government HTTPS sources (3 draft articles excluded pending verification).
 - [Consular Visa Interview Simulator](https://www.visaapply.org/interview-prep/us): Interactive consular interview preparation for US, UK, Canada, and Schengen visa applicants.
 - [HTML Sitemap Directory](https://www.visaapply.org/sitemap): Complete index of verified country hubs, statutory programs, bilateral routes, and editorial guides.
@@ -16,34 +16,31 @@
 - **Active Verified Countries:** 14 (`AE, AU, CA, DE, ES, FR, GB, IN, IT, JP, NZ, PT, SG, US`)
 - **Countries Awaiting Primary Official Source Verification (Quarantined):** 228
 - **Uninhabited / Non-Applicable Territories:** 7 (`AQ, BV, GS, HM, IO, TF, UM`)
-- **Verified Statutory Immigration Programs (`AVAILABLE_VERIFIED`):** 28 (plus 1 expired historical program excluded from active recommendations)
-- **Verified Official HTTPS Government Sources:** 61
-- **Verified Bilateral Route Guides:** 6 (`in-to-us`, `in-to-ca`, `us-to-gb`, `us-to-ae`, `us-to-in`, `ae-to-us`)
+- **Verified Statutory Immigration Programs (`AVAILABLE_VERIFIED`):** 28 across 9 of 14 active countries (`US: 7, CA: 4, GB: 4, AU: 3, DE: 3, AE: 2, ES: 2, PT: 2, FR: 1`; `IN, IT, JP, NZ, SG: 0`; plus 1 expired historical program excluded from active recommendations)
+- **Verified Official HTTPS Government Sources:** 61 across all 14 active countries (`US: 8, DE: 6, GB: 6, AE: 5, CA: 5, PT: 5, ES: 4, FR: 4, AU: 3, IN: 3, IT: 3, JP: 3, NZ: 3, SG: 3`)
+- **Verified Bilateral Route Overrides:** 3 (`us-to-ae`, `us-to-in`, `ae-to-us`)
 - **Published Editorial Guides:** 2 (`in-to-ca-tourist`, `us-to-uk-tourist`; 3 draft guides excluded from public catalog)
 
 ## Active Verified Country Immigration Hubs (14 Countries)
-- [United States Immigration Hub](https://www.visaapply.org/immigration/us): 2 verified statutory programs (`uscis.gov`, `travel.state.gov`).
-- [Canada Immigration Hub](https://www.visaapply.org/immigration/ca): 2 verified statutory programs (`canada.ca`).
-- [United Kingdom Immigration Hub](https://www.visaapply.org/immigration/gb): 2 verified statutory programs (`gov.uk`).
-- [Australia Immigration Hub](https://www.visaapply.org/immigration/au): 2 verified statutory programs (`immi.homeaffairs.gov.au`).
-- [Germany Immigration Hub](https://www.visaapply.org/immigration/de): 2 verified statutory programs (`make-it-in-germany.com`, `auswaertiges-amt.de`).
-- [United Arab Emirates Immigration Hub](https://www.visaapply.org/immigration/ae): 2 verified statutory programs (`u.ae`, `icp.gov.ae`).
-- [Singapore Immigration Hub](https://www.visaapply.org/immigration/sg): 2 verified statutory programs (`mom.gov.sg`, `ica.gov.sg`).
-- [Japan Immigration Hub](https://www.visaapply.org/immigration/jp): 2 verified statutory programs (`moj.go.jp`, `mofa.go.jp`).
-- [France Immigration Hub](https://www.visaapply.org/immigration/fr): 2 verified statutory programs (`france-visas.gouv.fr`).
-- [Spain Immigration Hub](https://www.visaapply.org/immigration/es): 2 verified statutory programs (`inclusion.gob.es`, `exteriores.gob.es`).
-- [Italy Immigration Hub](https://www.visaapply.org/immigration/it): 2 verified statutory programs (`vistoperitalia.esteri.it`).
-- [Portugal Immigration Hub](https://www.visaapply.org/immigration/pt): 2 active verified statutory programs (`vistos.mne.gov.pt`, `aima.gov.pt`).
-- [New Zealand Immigration Hub](https://www.visaapply.org/immigration/nz): 2 verified statutory programs (`immigration.govt.nz`).
-- [India Immigration Hub](https://www.visaapply.org/immigration/in): 2 verified statutory programs (`indianvisaonline.gov.in`, `mha.gov.in`).
+- [United States Immigration Hub](https://www.visaapply.org/immigration/us): 7 verified statutory programs • 8 official HTTPS sources (`uscis.gov`, `travel.state.gov`).
+- [Canada Immigration Hub](https://www.visaapply.org/immigration/ca): 4 verified statutory programs • 5 official HTTPS sources (`canada.ca`, `ircc.canada.ca`).
+- [United Kingdom Immigration Hub](https://www.visaapply.org/immigration/gb): 4 verified statutory programs • 6 official HTTPS sources (`gov.uk`).
+- [Australia Immigration Hub](https://www.visaapply.org/immigration/au): 3 verified statutory programs • 3 official HTTPS sources (`immi.homeaffairs.gov.au`).
+- [Germany Immigration Hub](https://www.visaapply.org/immigration/de): 3 verified statutory programs • 6 official HTTPS sources (`make-it-in-germany.com`, `auswaertiges-amt.de`).
+- [United Arab Emirates Immigration Hub](https://www.visaapply.org/immigration/ae): 2 verified statutory programs • 5 official HTTPS sources (`u.ae`, `icp.gov.ae`).
+- [Spain Immigration Hub](https://www.visaapply.org/immigration/es): 2 verified statutory programs • 4 official HTTPS sources (`inclusion.gob.es`, `exteriores.gob.es`).
+- [Portugal Immigration Hub](https://www.visaapply.org/immigration/pt): 2 active verified statutory programs • 5 official HTTPS sources (`aima.gov.pt`, `vistos.mne.gov.pt`).
+- [France Immigration Hub](https://www.visaapply.org/immigration/fr): 1 verified statutory program • 4 official HTTPS sources (`service-public.fr`, `france-visas.gouv.fr`).
+- [Singapore Immigration Hub](https://www.visaapply.org/immigration/sg): 0 verified statutory programs • 3 official HTTPS sources (`ica.gov.sg`, `mom.gov.sg`).
+- [Japan Immigration Hub](https://www.visaapply.org/immigration/jp): 0 verified statutory programs • 3 official HTTPS sources (`moj.go.jp`, `mofa.go.jp`).
+- [Italy Immigration Hub](https://www.visaapply.org/immigration/it): 0 verified statutory programs • 3 official HTTPS sources (`vistoperitalia.esteri.it`, `interno.gov.it`).
+- [New Zealand Immigration Hub](https://www.visaapply.org/immigration/nz): 0 verified statutory programs • 3 official HTTPS sources (`immigration.govt.nz`).
+- [India Immigration Hub](https://www.visaapply.org/immigration/in): 0 verified statutory programs • 3 official HTTPS sources (`indianvisaonline.gov.in`, `mha.gov.in`).
 
-## Verified Bilateral Route Guides (6 Routes) & Published Editorial Guides (2 Guides)
-- [India to United States Verified Route](https://www.visaapply.org/in-to-us): Official US Department of State & USCIS links (`travel.state.gov`).
-- [India to Canada Verified Route](https://www.visaapply.org/in-to-ca): Official IRCC Visit & Immigrate portal links (`canada.ca`).
-- [United States to United Kingdom Verified Route](https://www.visaapply.org/us-to-gb): Official GOV.UK ETA & Standard Visitor links (`gov.uk`).
-- [United States to UAE Verified Route](https://www.visaapply.org/us-to-ae): Official UAE Government & ICP portal links (`u.ae`).
-- [United States to India Verified Route](https://www.visaapply.org/us-to-in): Official Government of India e-Visa links (`indianvisaonline.gov.in`).
-- [UAE to United States Verified Route](https://www.visaapply.org/ae-to-us): Official US nonimmigrant visa guidance (`travel.state.gov`).
+## Verified Bilateral Route Overrides (3 Routes) & Published Editorial Guides (2 Guides)
+- [United States to UAE Verified Route](https://www.visaapply.org/us-to-ae): Official UAE Government & ICP portal links (`u.ae`, `icp.gov.ae`).
+- [United States to India Verified Route](https://www.visaapply.org/us-to-in): Official Government of India e-Visa & MHA links (`indianvisaonline.gov.in`, `mha.gov.in`).
+- [UAE to United States Verified Route](https://www.visaapply.org/ae-to-us): Official US nonimmigrant visa guidance (`travel.state.gov`, `uscis.gov`).
 - [India to Canada Tourist Visa Guide (Published Editorial)](https://www.visaapply.org/in-to-ca-tourist): Verified IRCC Temporary Resident Visa (TRV) guide.
 - [US to UK Standard Visitor & ETA Guide (Published Editorial)](https://www.visaapply.org/us-to-uk-tourist): Verified UKVI Standard Visitor & ETA guide.
 

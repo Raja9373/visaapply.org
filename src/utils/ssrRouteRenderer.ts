@@ -252,14 +252,9 @@ export const VERIFIED_BILATERAL_ROUTE_LINKS: ReadonlyArray<{
   fromCode: string;
   toCode: string;
 }> = [
-  { href: '/in-to-us', label: 'United States Visa for Indian Citizens (IN to US)', fromCode: 'in', toCode: 'us' },
-  { href: '/in-to-ca', label: 'Canada Visa for Indian Citizens (IN to CA)', fromCode: 'in', toCode: 'ca' },
-  { href: '/us-to-gb', label: 'United Kingdom Visa for United States Citizens (US to GB)', fromCode: 'us', toCode: 'gb' },
   { href: '/us-to-ae', label: 'United Arab Emirates Visa for United States Citizens (US to AE)', fromCode: 'us', toCode: 'ae' },
   { href: '/us-to-in', label: 'India Visa for United States Citizens (US to IN)', fromCode: 'us', toCode: 'in' },
   { href: '/ae-to-us', label: 'United States Visa for United Arab Emirates Citizens (AE to US)', fromCode: 'ae', toCode: 'us' },
-  { href: '/in-to-ca-tourist', label: 'India to Canada Tourist Visa Guide (Visitor Visa)', fromCode: 'in', toCode: 'ca' },
-  { href: '/us-to-uk-tourist', label: 'United States to United Kingdom Standard Visitor Visa Guide', fromCode: 'us', toCode: 'gb' },
 ];
 
 function escapeHtml(str: string): string {
@@ -678,7 +673,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       : `${toName} Visa Information for ${fromName} Citizens (2026 Corridor Overview) | VisaApply.org`;
     const description = isVerifiedCorridor
       ? `Check 2026 ${toName} visa requirements for ${fromName} citizens. Review tourist, work, student, family, and residency pathways with official portal links.`
-      : `2026 ${toName} travel and visa overview for ${fromName} citizens. Bilateral requirements for this corridor are awaiting official verification; confirm on the embassy portal.`;
+      : `2026 ${toName} travel and visa overview for ${fromName} citizens. Bilateral requirements for this corridor await official verification; confirm on the embassy portal.`;
     const ogImage = resolveValidOgImageUrl(toCode);
     const bilateralRobots = isVerifiedCorridor ? indexableRobots : 'noindex, follow';
 
@@ -964,15 +959,15 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       };
     }
 
-    const normalizedLookupUrl =
-      resolvedProgIso && rawCountryToken.length === 2
-        ? `/visa/${resolvedProgIso}/${progSlug}`
-        : cleanPath;
-    const verifiedProgram =
-      CANONICAL_VERIFIED_SSR_PROGRAMS[cleanPath] ||
-      CANONICAL_VERIFIED_SSR_PROGRAMS[normalizedLookupUrl];
+    const verifiedProgram = CANONICAL_VERIFIED_SSR_PROGRAMS[cleanPath];
 
-    if (!verifiedProgram || !resolvedProgIso || !ISO2_COUNTRY_NAMES[resolvedProgIso]) {
+    if (
+      !verifiedProgram ||
+      verifiedProgram.sourceType !== 'STATIC_CATALOG' ||
+      !CANONICAL_ACTIVE_COUNTRY_SET.has(verifiedProgram.code) ||
+      !resolvedProgIso ||
+      !ISO2_COUNTRY_NAMES[resolvedProgIso]
+    ) {
       return {
         statusCode: 404,
         canonicalUrl: '',

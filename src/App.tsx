@@ -20,6 +20,7 @@ import {
   setAdminCsrfToken
 } from './utils/adminAuth';
 import { isStaticCatalogEnabled, staticCatalogClient } from './services/staticCatalogClient';
+import { CANONICAL_ACTIVE_COUNTRY_PORTALS } from './data/canonicalSsrCatalog';
 const VerificationView = React.lazy(() => import('./components/VerificationView').then(m => ({ default: m.VerificationView })));
 const BlogArticleView = React.lazy(() => import('./components/BlogArticleView').then(m => ({ default: m.BlogArticleView })));
 const EligibilityChecker = React.lazy(() => import('./components/EligibilityChecker').then(m => ({ default: m.EligibilityChecker })));
@@ -4715,7 +4716,7 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
               <thead>
                 <tr className="bg-slate-900 text-white font-bold">
                   <th scope="col" className="p-3 rounded-tl-xl">Active Verified Country</th>
-                  <th scope="col" className="p-3">Verified Statutory Programs</th>
+                  <th scope="col" className="p-3">Verified Programs &amp; Official Sources</th>
                   <th scope="col" className="p-3">Verification Status</th>
                   <th scope="col" className="p-3">Capital &amp; Currency</th>
                   <th scope="col" className="p-3 rounded-tr-xl text-right">Official Hub</th>
@@ -4726,6 +4727,9 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
                   const meta = getCountryMeta(code);
                   const name = getCountryDisplayName(code);
                   const flag = getCountryFlag(code);
+                  const portal = CANONICAL_ACTIVE_COUNTRY_PORTALS[code];
+                  const progCount = portal?.verifiedProgramCount ?? 0;
+                  const srcCount = portal?.officialSourceCount ?? 0;
                   return (
                     <tr
                       key={code}
@@ -4735,7 +4739,9 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
                         <span className="text-lg" aria-hidden="true">{flag}</span>
                         <span>{name}</span>
                       </td>
-                      <td className="p-3 font-extrabold text-[#0B3D91]">2 Verified Programs</td>
+                      <td className="p-3 font-extrabold text-[#0B3D91]">
+                        {progCount} Verified {progCount === 1 ? 'Program' : 'Programs'} • {srcCount} Official Sources
+                      </td>
                       <td className="p-3">
                         <span className="bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded text-xs">
                           AVAILABLE_VERIFIED

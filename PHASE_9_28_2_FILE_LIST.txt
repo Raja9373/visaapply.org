@@ -1,0 +1,12 @@
+src/data/canonicalSsrCatalog.ts
+src/utils/ssrRouteRenderer.ts
+src/App.tsx
+src/pages/StaticLegalViews.tsx
+public/llms.txt
+public/ai-catalog.json
+public/.well-known/ai-catalog.json
+tests/phase9_27_ssr_catalog_indexing_parity.test.ts
+tests/phase9_28_legacy_content_api_trust_accuracy.test.ts
+tests/phase7_audit_seo_perf_a11y_security.test.ts
+tests/phase9_8_master_remediation.test.ts
+tests/phase43_remediation.test.ts

@@ -75,8 +75,8 @@ test('Workstream A1: Every OG image URL resolves exclusively to an existing file
 });
 
 test('Workstream A2: SSR schema omits GovernmentService, adds non-gov disclosure, and emits FAQPage only when FAQ DOM is rendered', () => {
-  const bilateralSsr = renderRouteSsrPayload('/in-to-us');
-  assert.ok(bilateralSsr, 'Expected SSR payload for /in-to-us');
+  const bilateralSsr = renderRouteSsrPayload('/us-to-in');
+  assert.ok(bilateralSsr, 'Expected SSR payload for /us-to-in');
   assert.ok(bilateralSsr.robots.startsWith('index, follow'), `Expected index, follow directive, got: ${bilateralSsr.robots}`);
   const biGraph = Array.isArray((bilateralSsr.jsonLdGraph as any)?.['@graph']) ? (bilateralSsr.jsonLdGraph as any)['@graph'] : [];
   assert.equal(biGraph.some((s: any) => s['@type'] === 'GovernmentService'), false);

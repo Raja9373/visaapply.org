@@ -11,9 +11,12 @@ import {
 } from '../src/utils/ssrRouteRenderer.js';
 import {
   CANONICAL_ACTIVE_COUNTRY_CODES_14,
+  CANONICAL_ACTIVE_COUNTRY_PORTALS,
   CANONICAL_ACTIVE_COUNTRY_SET,
+  CANONICAL_BILATERAL_ROUTE_OVERRIDES,
   CANONICAL_DRAFT_EDITORIAL_SLUGS,
   CANONICAL_EXPIRED_OR_QUARANTINED_PROGRAM_IDS,
+  CANONICAL_VERIFIED_SSR_PROGRAMS,
 } from '../src/data/canonicalSsrCatalog.js';
 import { UI_TRANSLATIONS_15 } from '../src/i18n/config.js';
 
@@ -200,8 +203,11 @@ test('Phase 9.27 (12): /jp-to-ae-business (draft editorial) → HTTP 404, noinde
   }
 });
 
-test('Phase 9.27 (13): /in-to-us and all 6 verified bilateral overrides → HTTP 200, index, follow', () => {
-  for (const verifiedCorridor of ['/in-to-us', '/in-to-ca', '/us-to-gb', '/us-to-ae', '/us-to-in', '/ae-to-us']) {
+test('Phase 9.27 (13): Strictly 3 canonical verified bilateral overrides (us-to-ae, us-to-in, ae-to-us) → HTTP 200, index, follow', () => {
+  const overrideKeys = Object.keys(CANONICAL_BILATERAL_ROUTE_OVERRIDES).sort();
+  assert.deepEqual(overrideKeys, ['ae-to-us', 'us-to-ae', 'us-to-in']);
+
+  for (const verifiedCorridor of ['/us-to-ae', '/us-to-in', '/ae-to-us']) {
     const res = invokeRenderApi(verifiedCorridor);
     assert.equal(res.statusCode, 200, `Expected HTTP 200 for verified bilateral override ${verifiedCorridor}`);
     assert.ok(res.headers['x-robots-tag']?.startsWith('index, follow'));
@@ -210,8 +216,17 @@ test('Phase 9.27 (13): /in-to-us and all 6 verified bilateral overrides → HTTP
   }
 });
 
-test('Phase 9.27 (14): /ga-to-fj and unverified bilateral routes → noindex, follow, no Verified Official Guide claim', () => {
-  for (const unverifiedCorridor of ['/ga-to-fj', '/br-to-jp', '/af-to-us', '/ga-to-fj-tourist', '/br-to-jp-work']) {
+test('Phase 9.27 (14): /in-to-us, /in-to-ca, /us-to-gb, /ga-to-fj and unverified bilateral routes → noindex, follow, no Verified Official Guide claim', () => {
+  for (const unverifiedCorridor of [
+    '/in-to-us',
+    '/in-to-ca',
+    '/us-to-gb',
+    '/ga-to-fj',
+    '/br-to-jp',
+    '/af-to-us',
+    '/ga-to-fj-tourist',
+    '/br-to-jp-work',
+  ]) {
     const res = invokeRenderApi(unverifiedCorridor);
     assert.equal(res.statusCode, 200);
     assert.equal(res.headers['x-robots-tag'], 'noindex, follow', `Expected noindex, follow on ${unverifiedCorridor}`);
@@ -271,7 +286,7 @@ test('Phase 9.27 (17 / P1-1): SSR internal directory links never point to quaran
     );
   }
 
-  const directoryRoutesToInspect = ['/', '/immigration', '/routes', '/blogs', '/in-to-us', '/immigration/us'];
+  const directoryRoutesToInspect = ['/', '/immigration', '/routes', '/blogs', '/us-to-ae', '/immigration/us'];
   for (const route of directoryRoutesToInspect) {
     const html = injectSsrPayloadIntoHtml(BASE_HTML, renderRouteSsrPayload(route));
     const hrefMatches = [...html.matchAll(/href="(\/[^"?#]+)"/g)].map((m) => m[1]);
@@ -294,3 +309,96 @@ test('Phase 9.27 (17 / P1-1): SSR internal directory links never point to quaran
     }
   }
 });
+
+test('Phase 9.27 (18 / 9.28.2-A): Program indexing parity — strictly 28 canonical programs indexable; legacy quarantined-country & duplicate aliases return 404 + noindex, nofollow', () => {
+  const programUrls = Object.keys(CANONICAL_VERIFIED_SSR_PROGRAMS);
+  assert.equal(programUrls.length, 28, 'CANONICAL_VERIFIED_SSR_PROGRAMS must contain strictly 28 canonical program URLs');
+
+  // Verify all 28 canonical programs resolve with HTTP 200 and index, follow
+  for (const url of programUrls) {
+    const res = invokeRenderApi(url);
+    assert.equal(res.statusCode, 200, `Expected HTTP 200 for canonical program ${url}`);
+    assert.ok(res.headers['x-robots-tag']?.startsWith('index, follow'));
+    assert.equal(res.headers['x-robots-tag']?.includes('noindex'), false);
+    assert.ok(res.body.includes('Verification Status: AVAILABLE_VERIFIED'));
+  }
+
+  // Legacy PRIORITY_1 / PRIORITY_2 programs and duplicate aliases must NOT be indexable (must return 404 + noindex, nofollow)
+  for (const legacyOrAliasUrl of [
+    '/visa/brazil/vitem-xiv-digital-nomad-visa',
+    '/visa/south-africa/critical-skills-work-visa',
+    '/visa/switzerland/b-permit-work-residence',
+    '/visa/th/th-ltr-wealthy-pensioner',
+    '/visa/japan/digital-nomad-visa',
+    '/visa/norway/self-employed-visa',
+    '/visa/us/us-pr-eb2-niw',
+  ]) {
+    const res = invokeRenderApi(legacyOrAliasUrl);
+    assert.equal(res.statusCode, 404, `Expected HTTP 404 for non-canonical/legacy program ${legacyOrAliasUrl}`);
+    assert.equal(res.headers['x-robots-tag'], 'noindex, nofollow');
+    assert.ok(res.body.includes('<meta name="robots" content="noindex, nofollow" />'));
+    assert.equal(/<link\s+rel="canonical"/i.test(res.body), false);
+  }
+});
+
+test('Phase 9.27 (19 / 9.28.2-C): Country metadata parity — 14 active portals match canonical categories, program counts sum to 28, official source counts sum to 61', () => {
+  const portalCodes = Object.keys(CANONICAL_ACTIVE_COUNTRY_PORTALS).sort();
+  assert.equal(portalCodes.length, 14);
+  assert.deepEqual(portalCodes, [...CANONICAL_ACTIVE_COUNTRY_CODES_14].sort());
+
+  const indexCountries = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public/catalog/index-countries.7a9ed9bf96.json'), 'utf8')
+  );
+
+  let totalPrograms = 0;
+  let totalSources = 0;
+
+  for (const code of portalCodes) {
+    const portal = CANONICAL_ACTIVE_COUNTRY_PORTALS[code];
+    const countryJson = JSON.parse(
+      fs.readFileSync(path.join(ROOT, `data/countries/${code}.json`), 'utf8')
+    );
+    const catalogEntry = indexCountries.countries.find(
+      (c: any) => c.iso.toLowerCase() === code
+    );
+
+    assert.ok(catalogEntry, `Missing ${code} in index-countries`);
+    assert.equal(catalogEntry.status, 'ACTIVE');
+    assert.deepEqual(
+      portal.availableCategories,
+      countryJson.availableImmigrationCategories,
+      `Category mismatch for ${code} against data/countries/${code}.json`
+    );
+    assert.deepEqual(
+      portal.availableCategories,
+      catalogEntry.categories,
+      `Category mismatch for ${code} against index-countries`
+    );
+    assert.equal(
+      portal.verifiedProgramCount,
+      catalogEntry.verifiedProgramCount,
+      `verifiedProgramCount mismatch for ${code}`
+    );
+    assert.equal(
+      portal.officialSourceCount,
+      catalogEntry.officialSourceCount,
+      `officialSourceCount mismatch for ${code}`
+    );
+
+    totalPrograms += portal.verifiedProgramCount;
+    totalSources += portal.officialSourceCount;
+  }
+
+  for (const zeroProgCountry of ['in', 'it', 'jp', 'nz', 'sg']) {
+    assert.deepEqual(
+      CANONICAL_ACTIVE_COUNTRY_PORTALS[zeroProgCountry].availableCategories,
+      [],
+      `${zeroProgCountry.toUpperCase()} must have empty availableCategories []`
+    );
+    assert.equal(CANONICAL_ACTIVE_COUNTRY_PORTALS[zeroProgCountry].verifiedProgramCount, 0);
+  }
+
+  assert.equal(totalPrograms, 28, 'Verified program counts across 14 active countries must sum to 28');
+  assert.equal(totalSources, 61, 'Official source counts across 14 active countries must sum to 61');
+});
+

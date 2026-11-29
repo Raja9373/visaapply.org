@@ -9,6 +9,11 @@ import {
 } from 'lucide-react';
 import { NAME_MAP_249, FLAG_MAP_249, getLiveVisaCount } from '../data/countryLightRegistry';
 import { getCountryMeta } from '../data/countryMetaData';
+import {
+  CANONICAL_ACTIVE_COUNTRY_PORTALS,
+  CANONICAL_ACTIVE_COUNTRY_SET,
+  CANONICAL_UNINHABITED_TERRITORIES,
+} from '../data/canonicalSsrCatalog';
 
 function getDisplayName(code: string): string {
   if (!code) return '';
@@ -160,22 +165,25 @@ export function AboutView({ navigate }: { navigate: (path: string) => void }) {
   const [selectedCode, setSelectedCode] = useState('us');
   const [copiedWidget, setCopiedWidget] = useState(false);
 
-  const activeVerifiedCountrySet = new Set([
-    'ae', 'au', 'ca', 'de', 'es', 'fr', 'gb', 'in', 'it', 'jp', 'nz', 'pt', 'sg', 'us',
-  ]);
+  const activeVerifiedCountrySet = CANONICAL_ACTIVE_COUNTRY_SET;
+  const cleanCode = selectedCode.toLowerCase();
   const cName = getDisplayName(selectedCode);
   const cFlag = getFlag(selectedCode);
   const cMeta = getCountryMeta(selectedCode);
-  const isVerifiedCountry = activeVerifiedCountrySet.has(selectedCode.toLowerCase());
-  const verificationBadgeLabel = isVerifiedCountry
-    ? 'Verified Official Sources (2 Programs)'
-    : 'Awaiting Primary Source Verification';
+  const activePortal = CANONICAL_ACTIVE_COUNTRY_PORTALS[cleanCode];
+  const isVerifiedCountry = activeVerifiedCountrySet.has(cleanCode);
+  const isUninhabited = CANONICAL_UNINHABITED_TERRITORIES.has(cleanCode);
+  const verificationBadgeLabel = isVerifiedCountry && activePortal
+    ? `${activePortal.verifiedProgramCount} Verified ${activePortal.verifiedProgramCount === 1 ? 'Program' : 'Programs'} • ${activePortal.officialSourceCount} Official Sources`
+    : isUninhabited
+      ? 'Uninhabited Territory (Non-Applicable)'
+      : 'Awaiting Primary Source Verification';
 
   const embedCode = `<!-- VisaApply.org Official Visa Reference Badge -->
 <div style="font-family:system-ui,-apple-system,sans-serif;max-width:380px;border:1px solid #cbd5e1;border-radius:16px;padding:16px;background:#ffffff;box-shadow:0 4px 12px rgba(0,0,0,0.05);">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
     <span style="font-size:18px;font-weight:800;color:#0f172a;">${cFlag} ${cName} Immigration Reference</span>
-    <span style="background:#dbeafe;color:#1e40af;font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;">${isVerifiedCountry ? 'Verified Active' : 'Pending Audit'}</span>
+    <span style="background:#dbeafe;color:#1e40af;font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;">${isVerifiedCountry ? 'Verified Active' : isUninhabited ? 'Uninhabited' : 'Pending Audit'}</span>
   </div>
   <div style="font-size:12px;color:#475569;line-height:1.6;margin-bottom:12px;">
     • <strong>Verification Status:</strong> ${verificationBadgeLabel}<br/>
@@ -225,14 +233,14 @@ export function AboutView({ navigate }: { navigate: (path: string) => void }) {
             <div className="text-2xl font-extrabold text-emerald-700">28 Verified Programs</div>
             <div className="text-xs font-bold text-slate-700 mt-1">61 Official HTTPS Government Sources</div>
             <p className="text-xs text-slate-500 mt-1">
-              <strong>28 verified statutory immigration programs</strong> across 14 active countries (plus 1 expired program excluded from active recommendations) backed by 61 official government URLs.
+              <strong>28 verified statutory immigration programs across 9 of 14 active countries</strong> (plus 1 expired program excluded from active recommendations) backed by 61 official government HTTPS URLs across all 14 active countries.
             </p>
           </div>
           <div className="p-5 bg-slate-50 rounded-xl border border-slate-200">
             <div className="text-2xl font-extrabold text-amber-700">2 Published Guides</div>
-            <div className="text-xs font-bold text-slate-700 mt-1">6 Verified Bilateral Routes</div>
+            <div className="text-xs font-bold text-slate-700 mt-1">3 Verified Bilateral Route Overrides</div>
             <p className="text-xs text-slate-500 mt-1">
-              <strong>2 published editorial guides</strong> (<code>in-to-ca-tourist</code>, <code>us-to-uk-tourist</code>) and <strong>6 verified bilateral route guides</strong>. 3 draft guides remain excluded pending verification.
+              <strong>2 published editorial guides</strong> (<code>in-to-ca-tourist</code>, <code>us-to-uk-tourist</code>) and <strong>3 verified bilateral route overrides</strong> (<code>us-to-ae</code>, <code>us-to-in</code>, <code>ae-to-us</code>). 3 draft guides remain excluded pending verification.
             </p>
           </div>
         </div>
