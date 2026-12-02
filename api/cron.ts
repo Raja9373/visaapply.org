@@ -63,6 +63,26 @@ export function createCronHandler(deps: CronHandlerDependencies = {}) {
       });
     }
 
+    const reqUrl = String(req.url || '');
+    const jobParam =
+      typeof req.query?.job === 'string'
+        ? req.query.job
+        : Array.isArray(req.query?.job)
+          ? req.query.job[0]
+          : '';
+    if (
+      jobParam === 'immigration-sync' ||
+      reqUrl.startsWith('/api/cron/immigration-sync') ||
+      reqUrl.includes('job=immigration-sync')
+    ) {
+      return res.status(501).json({
+        success: false,
+        status: 'PERSISTENT_BACKEND_REQUIRED',
+        error:
+          'The /api/cron/immigration-sync job requires the persistent Express/SQLite backend runtime and is not active in stateless serverless deployment.'
+      });
+    }
+
     const startMs = Date.now();
     const runId = `vercel-cron-${crypto.randomUUID()}`;
 

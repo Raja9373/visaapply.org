@@ -17,6 +17,7 @@ import type {
 } from '../data/globalImmigrationHubData';
 import type { SupportedLangCode } from '../i18n/config';
 import { NAME_MAP_249, FLAG_MAP_249 } from '../data/countryLightRegistry';
+import { CANONICAL_ACTIVE_COUNTRY_SET } from '../data/canonicalSsrCatalog';
 import { CountryPAAFaqSection } from '../components/CountryPAAFaqSection';
 import {
   buildCountryImmigrationUrl,
@@ -247,31 +248,34 @@ export function CountryImmigrationDetailPage({
       ) || null
     : null;
 
-  const hasVerifiedInCategory = legacyProfile
-    ? legacyProgramsInCategory.some((p) => p.verificationStatus === 'AVAILABLE_VERIFIED')
-    : chunkState === 'ok' && staticProgramsInCategory.length > 0;
+  const isCanonicalActiveCountry = CANONICAL_ACTIVE_COUNTRY_SET.has(normCode.toLowerCase());
 
-  // SEO robots guard: quarantined, uninhabited, or unverified categories MUST emit noindex, follow
+  // SEO robots guard: ONLY quarantined, uninhabited, non-active, or unavailable country hubs emit noindex, follow.
+  // Active canonical country hubs (/immigration/us, /immigration/in, etc.) stay indexable regardless of default category tab.
   useEffect(() => {
     if (typeof document === 'undefined') return;
     let existingMeta = document.querySelector('meta[name="robots"]');
-    if (!hasVerifiedInCategory || chunkState !== 'ok') {
-      if (!existingMeta) {
-        existingMeta = document.createElement('meta');
-        existingMeta.setAttribute('name', 'robots');
-        document.head.appendChild(existingMeta);
-      }
-      existingMeta.setAttribute('content', 'noindex, follow');
-    } else if (existingMeta) {
-      existingMeta.setAttribute('content', 'index, follow');
+    if (!existingMeta) {
+      existingMeta = document.createElement('meta');
+      existingMeta.setAttribute('name', 'robots');
+      document.head.appendChild(existingMeta);
     }
 
-    return () => {
-      if (existingMeta) {
-        existingMeta.setAttribute('content', 'index, follow');
-      }
-    };
-  }, [hasVerifiedInCategory, chunkState, normCode, activeCategory]);
+    const shouldNoindex =
+      !isCanonicalActiveCountry ||
+      chunkState === 'quarantined' ||
+      chunkState === 'uninhabited' ||
+      chunkState === 'unavailable';
+
+    if (shouldNoindex) {
+      existingMeta.setAttribute('content', 'noindex, follow');
+    } else if (chunkState === 'ok' || isCanonicalActiveCountry) {
+      existingMeta.setAttribute(
+        'content',
+        'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      );
+    }
+  }, [isCanonicalActiveCountry, chunkState, normCode]);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 pb-16">
@@ -508,8 +512,8 @@ export function CountryImmigrationDetailPage({
                     }`}
                   >
                     <div>
-                      <div className="text-2xl mb-1.5">{cat.icon}</div>
-                      <h3 className="font-bold text-xs sm:text-sm tracking-tight">{cat.label}</h3>
+                      <div className="text-2xl mb-1.5" aria-hidden="true">{cat.icon}</div>
+                      <span className="block font-bold text-xs sm:text-sm tracking-tight">{cat.label}</span>
                     </div>
                     <div className="mt-3">
                       <span

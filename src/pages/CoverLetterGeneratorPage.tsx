@@ -52,15 +52,34 @@ export const CoverLetterGeneratorPage: React.FC<CoverLetterGeneratorPageProps> =
   });
 
   const [generatedLetter, setGeneratedLetter] = useState<string>('');
+  const [validationErrors, setValidationErrors] = useState<string[]>([]);
   const [copied, setCopied] = useState<boolean>(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const handleGenerate = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.fullName.trim() || !formData.destinationCountry) {
-      setGeneratedLetter('Error: Please enter your full name and select a destination country before generating.');
+    const missing: string[] = [];
+    if (!formData.fullName.trim()) missing.push('Full Name (As on Passport)');
+    if (!formData.passportNumber.trim()) missing.push('Passport Number');
+    if (!formData.destinationCountry) missing.push('Destination Country');
+    if (!formData.startDate) missing.push('Intended Departure Date');
+    if (!formData.endDate) missing.push('Intended Return Date');
+    if (formData.startDate && formData.endDate && formData.endDate < formData.startDate) {
+      missing.push('Intended Return Date must be on or after the Departure Date');
+    }
+    if (!formData.jobOccupation.trim()) missing.push('Job Title / Occupation');
+    if (!formData.monthlyIncome.trim()) missing.push('Monthly Income');
+    if (formData.payer === 'Sponsor') {
+      if (!formData.sponsorName.trim()) missing.push("Sponsor's Full Name");
+      if (!formData.sponsorRelation.trim()) missing.push('Relationship to Applicant');
+    }
+
+    if (missing.length > 0) {
+      setValidationErrors(missing);
+      setGeneratedLetter('');
       return;
     }
+    setValidationErrors([]);
 
     const todayStr = new Date().toLocaleDateString('en-GB', {
       day: 'numeric',
@@ -260,32 +279,57 @@ Contact: ${formData.homeAddress ? `${formData.homeAddress} • ` : ''}India
             </div>
           </div>
 
-          <form onSubmit={handleGenerate} className="space-y-5">
+          <form onSubmit={handleGenerate} noValidate className="space-y-5">
+            {validationErrors.length > 0 && (
+              <div
+                role="alert"
+                aria-live="assertive"
+                className="p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-xs sm:text-sm space-y-1.5"
+              >
+                <p className="font-extrabold">
+                  Please complete the required fields before generating your cover letter:
+                </p>
+                <ul className="list-disc pl-5 space-y-0.5 font-medium">
+                  {validationErrors.map((err, idx) => (
+                    <li key={idx}>{err}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {/* Row 1: Name & Passport */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                <label htmlFor="cl-full-name" className="block text-xs font-bold text-slate-700 uppercase mb-1">
                   Full Name (As on Passport) *
                 </label>
                 <input
+                  id="cl-full-name"
                   type="text"
                   required
                   placeholder="e.g. Vikram Malhotra"
                   value={formData.fullName}
-                  onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                  onChange={(e) => {
+                    setFormData({ ...formData, fullName: e.target.value });
+                    if (validationErrors.length) setValidationErrors([]);
+                  }}
                   className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0B3D91]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                <label htmlFor="cl-passport-number" className="block text-xs font-bold text-slate-700 uppercase mb-1">
                   Passport Number *
                 </label>
                 <input
+                  id="cl-passport-number"
                   type="text"
                   required
                   placeholder="e.g. M8765432"
                   value={formData.passportNumber}
-                  onChange={(e) => setFormData({ ...formData, passportNumber: e.target.value.toUpperCase() })}
+                  onChange={(e) => {
+                    setFormData({ ...formData, passportNumber: e.target.value.toUpperCase() });
+                    if (validationErrors.length) setValidationErrors([]);
+                  }}
                   className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0B3D91]"
                 />
               </div>
@@ -294,10 +338,11 @@ Contact: ${formData.homeAddress ? `${formData.homeAddress} • ` : ''}India
             {/* Row 2: Destination & Embassy City & Visa Type */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                <label htmlFor="cl-destination" className="block text-xs font-bold text-slate-700 uppercase mb-1">
                   Destination Country *
                 </label>
                 <select
+                  id="cl-destination"
                   value={formData.destinationCountry}
                   onChange={(e) => setFormData({ ...formData, destinationCountry: e.target.value })}
                   className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0B3D91]"
@@ -308,10 +353,11 @@ Contact: ${formData.homeAddress ? `${formData.homeAddress} • ` : ''}India
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                <label htmlFor="cl-embassy-city" className="block text-xs font-bold text-slate-700 uppercase mb-1">
                   Embassy / Consular City *
                 </label>
                 <select
+                  id="cl-embassy-city"
                   value={formData.embassyCity}
                   onChange={(e) => setFormData({ ...formData, embassyCity: e.target.value })}
                   className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0B3D91]"
@@ -325,10 +371,11 @@ Contact: ${formData.homeAddress ? `${formData.homeAddress} • ` : ''}India
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                <label htmlFor="cl-visa-type" className="block text-xs font-bold text-slate-700 uppercase mb-1">
                   Visa Category *
                 </label>
                 <select
+                  id="cl-visa-type"
                   value={formData.visaType}
                   onChange={(e) => setFormData({ ...formData, visaType: e.target.value })}
                   className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0B3D91]"
@@ -343,26 +390,34 @@ Contact: ${formData.homeAddress ? `${formData.homeAddress} • ` : ''}India
             {/* Row 3: Travel Dates */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                <label htmlFor="cl-start-date" className="block text-xs font-bold text-slate-700 uppercase mb-1">
                   Intended Departure Date *
                 </label>
                 <input
+                  id="cl-start-date"
                   type="date"
                   required
                   value={formData.startDate}
-                  onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
+                  onChange={(e) => {
+                    setFormData({ ...formData, startDate: e.target.value });
+                    if (validationErrors.length) setValidationErrors([]);
+                  }}
                   className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0B3D91]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                <label htmlFor="cl-end-date" className="block text-xs font-bold text-slate-700 uppercase mb-1">
                   Intended Return Date *
                 </label>
                 <input
+                  id="cl-end-date"
                   type="date"
                   required
                   value={formData.endDate}
-                  onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
+                  onChange={(e) => {
+                    setFormData({ ...formData, endDate: e.target.value });
+                    if (validationErrors.length) setValidationErrors([]);
+                  }}
                   className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0B3D91]"
                 />
               </div>
@@ -371,23 +426,28 @@ Contact: ${formData.homeAddress ? `${formData.homeAddress} • ` : ''}India
             {/* Row 4: Job & Income */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                <label htmlFor="cl-job-occupation" className="block text-xs font-bold text-slate-700 uppercase mb-1">
                   Job Title / Occupation *
                 </label>
                 <input
+                  id="cl-job-occupation"
                   type="text"
                   required
                   placeholder="e.g. Senior Software Architect"
                   value={formData.jobOccupation}
-                  onChange={(e) => setFormData({ ...formData, jobOccupation: e.target.value })}
+                  onChange={(e) => {
+                    setFormData({ ...formData, jobOccupation: e.target.value });
+                    if (validationErrors.length) setValidationErrors([]);
+                  }}
                   className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0B3D91]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                <label htmlFor="cl-company-name" className="block text-xs font-bold text-slate-700 uppercase mb-1">
                   Employer / Company Name
                 </label>
                 <input
+                  id="cl-company-name"
                   type="text"
                   placeholder="e.g. Tata Consultancy Services"
                   value={formData.companyName}
@@ -396,15 +456,19 @@ Contact: ${formData.homeAddress ? `${formData.homeAddress} • ` : ''}India
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                <label htmlFor="cl-monthly-income" className="block text-xs font-bold text-slate-700 uppercase mb-1">
                   Monthly Income *
                 </label>
                 <input
+                  id="cl-monthly-income"
                   type="text"
                   required
                   placeholder="e.g. ₹95,000 / month"
                   value={formData.monthlyIncome}
-                  onChange={(e) => setFormData({ ...formData, monthlyIncome: e.target.value })}
+                  onChange={(e) => {
+                    setFormData({ ...formData, monthlyIncome: e.target.value });
+                    if (validationErrors.length) setValidationErrors([]);
+                  }}
                   className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0B3D91]"
                 />
               </div>
@@ -413,10 +477,11 @@ Contact: ${formData.homeAddress ? `${formData.homeAddress} • ` : ''}India
             {/* Row 5: Who is Paying */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                <label htmlFor="cl-payer" className="block text-xs font-bold text-slate-700 uppercase mb-1">
                   Who is Funding the Trip? *
                 </label>
                 <select
+                  id="cl-payer"
                   value={formData.payer}
                   onChange={(e) => setFormData({ ...formData, payer: e.target.value })}
                   className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold text-[#0B3D91] focus:outline-none focus:ring-2 focus:ring-[#0B3D91]"
@@ -429,28 +494,36 @@ Contact: ${formData.homeAddress ? `${formData.homeAddress} • ` : ''}India
               {formData.payer === 'Sponsor' && (
                 <>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                      Sponsor's Full Name *
+                    <label htmlFor="cl-sponsor-name" className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                      Sponsor&apos;s Full Name *
                     </label>
                     <input
+                      id="cl-sponsor-name"
                       type="text"
                       required
                       placeholder="e.g. Ramesh Malhotra"
                       value={formData.sponsorName}
-                      onChange={(e) => setFormData({ ...formData, sponsorName: e.target.value })}
+                      onChange={(e) => {
+                        setFormData({ ...formData, sponsorName: e.target.value });
+                        if (validationErrors.length) setValidationErrors([]);
+                      }}
                       className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0B3D91]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                    <label htmlFor="cl-sponsor-relation" className="block text-xs font-bold text-slate-700 uppercase mb-1">
                       Relationship to Applicant *
                     </label>
                     <input
+                      id="cl-sponsor-relation"
                       type="text"
                       required
                       placeholder="e.g. Father / Corporate Employer"
                       value={formData.sponsorRelation}
-                      onChange={(e) => setFormData({ ...formData, sponsorRelation: e.target.value })}
+                      onChange={(e) => {
+                        setFormData({ ...formData, sponsorRelation: e.target.value });
+                        if (validationErrors.length) setValidationErrors([]);
+                      }}
                       className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0B3D91]"
                     />
                   </div>
@@ -464,7 +537,7 @@ Contact: ${formData.homeAddress ? `${formData.homeAddress} • ` : ''}India
                 type="submit"
                 className="w-full py-4 bg-[#0B3D91] hover:bg-[#082e6d] text-white font-black text-base rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
               >
-                <Sparkles className="w-5 h-5 text-amber-300" />
+                <Sparkles className="w-5 h-5 text-amber-300" aria-hidden="true" />
                 <span>Generate Official Visa Cover Letter (Free)</span>
               </button>
             </div>

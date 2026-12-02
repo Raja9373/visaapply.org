@@ -338,16 +338,26 @@ export function BlogArticleView({
     }
   }, [loading, status, staticChunk, legacyArticle, slug, fromCountry.name, toCountry.name, toCode]);
 
+  const normalizeArticleBodyHeadings = (html: string): string => {
+    if (!html) return '';
+    // Strip a leading Markdown <h1> (already rendered in <header><h1>...</h1></header>)
+    // and demote any remaining <h1> tags in body content to <h2> so each page emits exactly one <h1>.
+    return html
+      .replace(/^\s*<h1(?:\s[^>]*)?>[\s\S]*?<\/h1>\s*/i, '')
+      .replace(/<h1(\s[^>]*)?>/gi, '<h2$1>')
+      .replace(/<\/h1>/gi, '</h2>');
+  };
+
   const sanitizedHtml = (() => {
     if (staticChunk?.markdownContent) {
       const rawHtml = String(marked.parse(staticChunk.markdownContent, { async: false }));
-      return sanitizeHtml(rawHtml);
+      return sanitizeHtml(normalizeArticleBodyHeadings(rawHtml));
     }
     if (legacyArticle) {
       const rawHtml = legacyArticle.contentHtml
         ? legacyArticle.contentHtml
         : String(marked.parse(legacyArticle.content || legacyArticle.rawContent || '', { async: false }));
-      return sanitizeHtml(rawHtml);
+      return sanitizeHtml(normalizeArticleBodyHeadings(rawHtml));
     }
     return '';
   })();
@@ -552,23 +562,23 @@ export function BlogArticleView({
             {/* Accurate Publication & Verification Metadata */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs">
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                <span className="text-slate-500 block font-medium">Editorial Status</span>
+                <span className="text-slate-600 block font-medium">Editorial Status</span>
                 <span className="font-bold text-emerald-800 mt-0.5 block">Published</span>
               </div>
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                <span className="text-slate-500 block font-medium">Published Date</span>
+                <span className="text-slate-600 block font-medium">Published Date</span>
                 <span className="font-bold text-slate-900 mt-0.5 block">
                   {staticChunk?.publicationDate || legacyArticle?.publishedDate || legacyArticle?.date || 'Not Specified'}
                 </span>
               </div>
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                <span className="text-slate-500 block font-medium">Last Updated</span>
+                <span className="text-slate-600 block font-medium">Last Updated</span>
                 <span className="font-bold text-slate-900 mt-0.5 block">
                   {staticChunk?.updatedDate || legacyArticle?.updatedAt || staticChunk?.publicationDate || 'Not Specified'}
                 </span>
               </div>
               <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                <span className="text-slate-500 block font-medium">Verified References</span>
+                <span className="text-slate-600 block font-medium">Verified References</span>
                 <span className="font-bold text-[#0B3D91] mt-0.5 block">
                   {safeOfficialReferences.length > 0
                     ? `${safeOfficialReferences.length} Official HTTPS`
@@ -595,7 +605,7 @@ export function BlogArticleView({
                   <FileText className="w-5 h-5 text-[#0B3D91]" />
                   <span>Verified Editorial Content</span>
                 </h2>
-                <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">
+                <span className="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md">
                   Language: {(staticChunk?.language || 'en').toUpperCase()}
                 </span>
               </div>

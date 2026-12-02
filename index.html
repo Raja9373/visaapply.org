@@ -211,14 +211,6 @@
             adScript.onerror = function () {};
             document.head.appendChild(adScript);
           } catch (e) {}
-          try {
-            var tpScript = document.createElement("script");
-            tpScript.async = true;
-            tpScript.setAttribute("data-cmp-ab", "2");
-            tpScript.src = "https://emrldco.com/NTk2NjI2.js?t=596626";
-            tpScript.onerror = function () {};
-            document.head.appendChild(tpScript);
-          } catch (e) {}
         }
         ["scroll", "mousemove", "touchstart", "keydown", "click"].forEach(function (evt) {
           window.addEventListener(evt, loadThirdPartyScripts, { once: true, passive: true });

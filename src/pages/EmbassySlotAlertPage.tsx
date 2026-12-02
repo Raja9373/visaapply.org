@@ -17,6 +17,7 @@ import { PageBackBar, PageBottomBack } from '../components/PageBackBar';
 import { TopFreeToolsStrip } from '../components/TopFreeToolsStrip';
 import { BottomFreeToolsSection } from '../components/BottomFreeToolsSection';
 import { NAME_MAP_249, FLAG_MAP_249 } from '../data/countryLightRegistry';
+import { isStaticCatalogEnabled } from '../services/staticCatalogClient';
 
 interface EmbassySlotAlertPageProps {
   onNavigate?: (path: string) => void;
@@ -36,23 +37,18 @@ export const EmbassySlotAlertPage: React.FC<EmbassySlotAlertPageProps> = ({
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [slotStatuses, setSlotStatuses] = useState<any>({});
 
-  const [backendAvailable, setBackendAvailable] = useState<'checking' | 'available' | 'unavailable'>('checking');
+  const staticModeActive = isStaticCatalogEnabled();
+  const [backendAvailable, setBackendAvailable] = useState<'checking' | 'available' | 'unavailable'>(
+    staticModeActive ? 'unavailable' : 'checking'
+  );
 
-  // Check optional backend status honestly (never fake live statuses when persistent backend is unavailable)
+  // Check optional backend status honestly (never fire 404 calls in static/serverless mode or fake live statuses)
   useEffect(() => {
+    if (staticModeActive) {
+      setBackendAvailable('unavailable');
+      return;
+    }
     let active = true;
-    fetch('/api/geo')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (active && data && data.country) {
-          const code = String(data.country).toUpperCase();
-          if (NAME_MAP_249[code]) {
-            setFromCountry(code);
-          }
-        }
-      })
-      .catch(() => {});
-
     fetch('/api/slot-alert/status')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -71,7 +67,7 @@ export const EmbassySlotAlertPage: React.FC<EmbassySlotAlertPageProps> = ({
     return () => {
       active = false;
     };
-  }, []);
+  }, [staticModeActive]);
 
   // Auto-fill embassy cities based on From + To
   useEffect(() => {
@@ -99,6 +95,13 @@ export const EmbassySlotAlertPage: React.FC<EmbassySlotAlertPageProps> = ({
     e.preventDefault();
     if (!email || !email.includes('@')) {
       setErrorMsg('Please enter a valid email address.');
+      return;
+    }
+    if (staticModeActive || backendAvailable === 'unavailable') {
+      setSubscribed(false);
+      setErrorMsg(
+        'Automated email slot alerts are currently unavailable in static deployment because they require a persistent database and scheduled notification backend. Your email was not saved.'
+      );
       return;
     }
     setErrorMsg('');
@@ -161,15 +164,15 @@ export const EmbassySlotAlertPage: React.FC<EmbassySlotAlertPageProps> = ({
     },
     {
       q: "Is this appointment slot booking guaranteed?",
-      a: "No guarantee. We provide instant email alerts as soon as official portals release slots, enabling you to book directly. Your appointment depends on official availability."
+      a: "No guarantee. VisaApply.org is an independent informational portal and does not control embassy scheduling. Always book appointments directly through official consular or authorized VAC portals."
     },
     {
       q: "Do I need to share my portal password?",
-      a: "NEVER. VisaApply never asks for your portal credentials or account passwords. We monitor public status feeds automatically."
+      a: "NEVER. VisaApply.org never asks for your embassy portal credentials, payment details, or account passwords."
     },
     {
-      q: "Is this service 100% free?",
-      a: "YES! 100% free global email alerts. No credit card or payment required."
+      q: "Are automated email slot alerts currently active?",
+      a: "Automated email notifications require a dedicated persistent backend database and SMTP scheduler, which is isolated from the public static site. When unavailable, please monitor official USVisaScheduling, VFS Global, TLScontact, or embassy booking portals directly."
     }
   ];
 
@@ -205,15 +208,19 @@ export const EmbassySlotAlertPage: React.FC<EmbassySlotAlertPageProps> = ({
       {/* Header Banner */}
       <div className="bg-gradient-to-r from-[#0B2A5B] via-[#0B3D91] to-[#082247] text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-blue-900">
         <div className="max-w-5xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center gap-2 bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 px-3.5 py-1.5 rounded-full text-xs font-black">
-            <Globe className="w-3.5 h-3.5 text-amber-300" />
-            <span>Global Coverage • All 249 Countries • Automated 30-Min Email Alerts</span>
+          <div className="inline-flex items-center gap-2 bg-amber-500/25 text-amber-200 border border-amber-400/35 px-3.5 py-1.5 rounded-full text-xs font-black">
+            <Globe className="w-3.5 h-3.5 text-amber-300" aria-hidden="true" />
+            <span>
+              {backendAvailable === 'available'
+                ? 'Consular Slot Monitor Active • Official Portal Reference'
+                : 'Informational Reference • Persistent Backend Required for Live Alerts'}
+            </span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
-            Global Embassy Slot Alert — 249 Countries
+            Global Embassy Slot Alert — Reference Guide
           </h1>
           <p className="text-sm sm:text-base text-blue-100 max-w-3xl mx-auto leading-relaxed font-medium">
-            No matter where you are applying from — India, Pakistan, Nigeria, Dubai — our automated system checks your embassy's slot availability and emails you instantly. The system checks appointment slots every 30 minutes 24/7. The moment slots open, an email is sent automatically. You don't have to do anything manually.
+            Review consular appointment booking guidance across major embassies and visa application centers. Automated email slot monitoring requires an active persistent backend; in static mode, always check live slot availability directly on official government and authorized VAC booking portals.
           </p>
         </div>
       </div>
@@ -235,10 +242,10 @@ export const EmbassySlotAlertPage: React.FC<EmbassySlotAlertPageProps> = ({
 
         {/* Live Slot Status Dashboard */}
         <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-          <h3 className="text-sm font-extrabold text-slate-900 mb-4 flex items-center gap-2">
-            <Clock className="w-4 h-4 text-[#0B3D91]" />
+          <h2 className="text-sm font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+            <Clock className="w-4 h-4 text-[#0B3D91]" aria-hidden="true" />
             <span>Consular Slot Monitor Status</span>
-          </h3>
+          </h2>
           {backendAvailable === 'unavailable' || Object.keys(slotStatuses).length === 0 ? (
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
               {backendAvailable === 'checking'
@@ -299,7 +306,7 @@ export const EmbassySlotAlertPage: React.FC<EmbassySlotAlertPageProps> = ({
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {errorMsg && (
-                <div className="p-3 bg-red-50 text-red-700 text-xs font-bold rounded-xl border border-red-200">
+                <div role="alert" className="p-3 bg-red-50 text-red-700 text-xs font-bold rounded-xl border border-red-200">
                   {errorMsg}
                 </div>
               )}
@@ -307,10 +314,11 @@ export const EmbassySlotAlertPage: React.FC<EmbassySlotAlertPageProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {/* 1. From Country */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                  <label htmlFor="slot-from-country" className="block text-xs font-bold text-slate-700 uppercase mb-1">
                     From Country (Your Passport) *
                   </label>
                   <select
+                    id="slot-from-country"
                     value={fromCountry}
                     onChange={(e) => setFromCountry(e.target.value)}
                     className="w-full px-3.5 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0B3D91] cursor-pointer"
@@ -327,10 +335,11 @@ export const EmbassySlotAlertPage: React.FC<EmbassySlotAlertPageProps> = ({
 
                 {/* 2. To Destination Embassy */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                  <label htmlFor="slot-to-country" className="block text-xs font-bold text-slate-700 uppercase mb-1">
                     To Embassy / Country *
                   </label>
                   <select
+                    id="slot-to-country"
                     value={toCountry}
                     onChange={(e) => setToCountry(e.target.value)}
                     className="w-full px-3.5 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0B3D91] cursor-pointer"
@@ -345,10 +354,11 @@ export const EmbassySlotAlertPage: React.FC<EmbassySlotAlertPageProps> = ({
 
                 {/* 3. Email */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                  <label htmlFor="slot-email" className="block text-xs font-bold text-slate-700 uppercase mb-1">
                     Your Email Address *
                   </label>
                   <input
+                    id="slot-email"
                     type="email"
                     required
                     placeholder="e.g. user@gmail.com"
@@ -362,14 +372,22 @@ export const EmbassySlotAlertPage: React.FC<EmbassySlotAlertPageProps> = ({
               <div className="pt-2">
                 <button
                   type="submit"
-                  disabled={loading}
-                  className="w-full py-4 bg-[#0B3D91] hover:bg-[#082e6d] text-white font-black text-base rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+                  disabled={loading || backendAvailable === 'unavailable'}
+                  className="w-full py-4 bg-[#0B3D91] hover:bg-[#082e6d] text-white font-black text-base rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  <Bell className="w-5 h-5 text-amber-300" />
-                  <span>{loading ? 'Subscribing...' : 'Start Automated Global Email Alerts (100% Free)'}</span>
+                  <Bell className="w-5 h-5 text-amber-300" aria-hidden="true" />
+                  <span>
+                    {loading
+                      ? 'Subscribing...'
+                      : backendAvailable === 'unavailable'
+                        ? 'Automated Email Alerts Unavailable in Static Mode'
+                        : 'Start Global Email Alerts (Free)'}
+                  </span>
                 </button>
-                <p className="text-center text-xs text-slate-500 mt-2">
-                  ⚡ We notify you instantly the moment slots open. Unsubscribe anytime.
+                <p className="text-center text-xs text-slate-600 mt-2">
+                  {backendAvailable === 'unavailable'
+                    ? 'Persistent alert backend is offline in static mode — verify live slots directly on official embassy/VAC portals.'
+                    : 'We never ask for embassy passwords. Unsubscribe anytime.'}
                 </p>
               </div>
             </form>

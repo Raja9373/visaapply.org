@@ -19,7 +19,7 @@ export const TopFreeToolsStrip: React.FC<TopFreeToolsStripProps> = ({
       icon: '🧭',
       path: '/tools/intelligence-hub',
       badge: 'NEW',
-      badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40',
+      badgeColor: 'bg-emerald-950 text-emerald-100 border-emerald-400/60',
       subText: 'Unified Discovery Portal'
     },
     {
@@ -28,7 +28,7 @@ export const TopFreeToolsStrip: React.FC<TopFreeToolsStripProps> = ({
       icon: '🌐',
       path: '/tools/source-verifier',
       badge: 'NEW',
-      badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-400/40',
+      badgeColor: 'bg-blue-950 text-blue-100 border-blue-400/60',
       subText: 'Official Portal Audit'
     },
     {
@@ -37,7 +37,7 @@ export const TopFreeToolsStrip: React.FC<TopFreeToolsStripProps> = ({
       icon: '✅',
       path: '/tools/eligibility-checker',
       badge: 'NEW',
-      badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-400/40',
+      badgeColor: 'bg-purple-950 text-purple-100 border-purple-400/60',
       subText: 'Statutory Audit'
     },
     {
@@ -46,7 +46,7 @@ export const TopFreeToolsStrip: React.FC<TopFreeToolsStripProps> = ({
       icon: '👨‍👩‍👧‍👦',
       path: '/tools/family-planner',
       badge: 'NEW',
-      badgeColor: 'bg-amber-500/25 text-amber-300 border-amber-400/40',
+      badgeColor: 'bg-amber-950 text-amber-100 border-amber-400/60',
       subText: 'Dependants & Fee Caps'
     }
   ];
@@ -59,9 +59,9 @@ export const TopFreeToolsStrip: React.FC<TopFreeToolsStripProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
         <div className="flex items-center gap-1.5">
           <span className="text-amber-400 text-sm">✨</span>
-          <h3 className={`text-xs sm:text-sm font-extrabold tracking-wide uppercase ${isDark ? 'text-amber-300' : 'text-slate-800'}`}>
+          <h2 className={`text-xs sm:text-sm font-extrabold tracking-wide uppercase ${isDark ? 'text-amber-300' : 'text-slate-800'}`}>
             FREE Tools - Everything You Need For Your Visa
-          </h3>
+          </h2>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">

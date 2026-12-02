@@ -181,6 +181,7 @@
     { "source": "/assets/:path*", "destination": "/assets/:path*" },
     { "source": "/og/:path*", "destination": "/og/:path*" },
     { "source": "/api/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/api/cron/immigration-sync", "destination": "/api/cron?job=immigration-sync" },
     { "source": "/api/:path*", "destination": "/api/:path*" },
     { "source": "/((?!api/|assets/|catalog/|locales/|sitemaps-static/|og/|.*\\..*).*)", "destination": "/api/render?path=/$1" }
   ]

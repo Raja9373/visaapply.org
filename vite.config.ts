@@ -109,9 +109,19 @@ export default defineConfig(({ command }) => {
               if (id.includes('react') || id.includes('react-dom')) return 'react-vendor';
               if (id.includes('lucide-react')) return 'ui-icons';
               if (id.includes('jspdf') || id.includes('html2canvas')) return 'pdf-tools';
+              if (id.includes('marked') || id.includes('dompurify')) return 'markdown-vendor';
               if (id.includes('d3-geo') || id.includes('topojson') || id.includes('world-atlas') || id.includes('react-simple-maps')) {
                 return 'geo-map';
               }
+            }
+            if (id.includes('/src/data/embassyAddresses') || id.includes('/src/data/regionalMigration') || id.includes('/src/data/countryMetaData')) {
+              return 'country-ref-data';
+            }
+            if (id.includes('/src/data/translations') || id.includes('/src/i18n/config')) {
+              return 'i18n-data';
+            }
+            if (id.includes('/src/data/defaultArticles') || id.includes('/src/data/blogGenerator')) {
+              return 'editorial-data';
             }
             return undefined;
           },

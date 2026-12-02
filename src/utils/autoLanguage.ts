@@ -156,19 +156,24 @@ async function fetchLiveCountryFromIP(): Promise<{ countryCode: string; countryN
     }
   } catch {}
 
-  // Provider 4: Server-side /api/geo (reads cf-ipcountry / x-vercel-ip-country headers with 0 CORS or 429 issues)
-  try {
-    const r4 = await fetch('/api/geo', { cache: 'no-store' });
-    if (r4.ok) {
-      const d4 = await r4.json();
-      if (d4?.country?.code) {
-        return {
-          countryCode: String(d4.country.code).toUpperCase(),
-          countryName: d4.country.name || String(d4.country.code).toUpperCase(),
-        };
+  // Provider 4: Server-side /api/geo (Express dev server only; absent on static Vercel deployment)
+  const isLocalExpressHost =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  if (isLocalExpressHost) {
+    try {
+      const r4 = await fetch('/api/geo', { cache: 'no-store' });
+      if (r4.ok) {
+        const d4 = await r4.json();
+        if (d4?.country?.code) {
+          return {
+            countryCode: String(d4.country.code).toUpperCase(),
+            countryName: d4.country.name || String(d4.country.code).toUpperCase(),
+          };
+        }
       }
-    }
-  } catch {}
+    } catch {}
+  }
 
   return null;
 }
@@ -251,7 +256,9 @@ export async function detectUserCountryAndLanguage(): Promise<{
     } catch {}
   }
 
-  applyDocumentLangAttributes(finalLang);
+  // Never overwrite <html lang> with IP-detected language on bare English URLs;
+  // only explicit URL locale prefixes (e.g. /hi, /ar, /de) change the document language.
+  applyDocumentLangAttributes(urlForcedLang || 'en');
 
   return {
     countryCode: detectedCountryCode,

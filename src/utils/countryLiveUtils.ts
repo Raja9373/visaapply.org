@@ -60,6 +60,18 @@ export function getLiveLocalTime(timeZone: string): { time: string; diffFromIST:
   }
 }
 
+function mapWmoWeatherCode(code: number): { emoji: string; desc: string } {
+  if (code === 0) return { emoji: '☀️', desc: 'Clear sky' };
+  if (code >= 1 && code <= 3) return { emoji: '⛅', desc: 'Partly cloudy' };
+  if (code === 45 || code === 48) return { emoji: '🌫️', desc: 'Foggy' };
+  if (code >= 51 && code <= 67) return { emoji: '🌧️', desc: 'Rain' };
+  if (code >= 71 && code <= 77) return { emoji: '❄️', desc: 'Snow' };
+  if (code >= 80 && code <= 82) return { emoji: '🌦️', desc: 'Rain showers' };
+  if (code >= 85 && code <= 86) return { emoji: '🌨️', desc: 'Snow showers' };
+  if (code >= 95 && code <= 99) return { emoji: '⛈️', desc: 'Thunderstorm' };
+  return { emoji: '⛅', desc: 'Cloudy' };
+}
+
 export async function getLiveWeather(
   lat: number,
   lon: number
@@ -71,24 +83,20 @@ export async function getLiveWeather(
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 5000);
-    const res = await fetch(`https://wttr.in/${lat},${lon}?format=j1`, { signal: controller.signal });
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(String(lat))}&longitude=${encodeURIComponent(String(lon))}&current=temperature_2m,weather_code`;
+    const res = await fetch(url, { signal: controller.signal });
     clearTimeout(timeoutId);
     if (!res.ok) {
       throw new Error(`Weather API HTTP ${res.status}`);
     }
     const data = await res.json();
-    const temp = data?.current_condition?.[0]?.temp_C;
-    const desc = data?.current_condition?.[0]?.weatherDesc?.[0]?.value;
-    if (temp === undefined || !desc) {
+    const tempVal = Number(data?.current?.temperature_2m);
+    const weatherCode = Number(data?.current?.weather_code);
+    if (!Number.isFinite(tempVal)) {
       throw new Error('Incomplete weather payload');
     }
-    let emoji = "☀️";
-    const lowerDesc = String(desc).toLowerCase();
-    if (lowerDesc.includes("cloud") || lowerDesc.includes("overcast")) emoji = "☁️";
-    if (lowerDesc.includes("rain") || lowerDesc.includes("drizzle") || lowerDesc.includes("shower")) emoji = "🌧️";
-    if (lowerDesc.includes("snow") || lowerDesc.includes("ice") || lowerDesc.includes("blizzard")) emoji = "❄️";
-    if (lowerDesc.includes("clear") || lowerDesc.includes("sunny")) emoji = "☀️";
-    const result = { temp: `${temp}°C`, emoji, desc: String(desc), isLive: true };
+    const mapped = mapWmoWeatherCode(Number.isFinite(weatherCode) ? weatherCode : 2);
+    const result = { temp: `${Math.round(tempVal)}°C`, emoji: mapped.emoji, desc: mapped.desc, isLive: true };
     weatherCache.set(key, result);
     return result;
   } catch (e) {

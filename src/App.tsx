@@ -601,6 +601,9 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
 
   const isFlights = path === '/flights' || path === '/flights/' || path.startsWith('/flights?');
 
+  const UNINHABITED_TERRITORY_CODES_LOCAL = new Set(['aq', 'bv', 'gs', 'hm', 'io', 'tf', 'um']);
+  let isNoindexFollowImmigration = false;
+
   if (staticRouteEntry) {
     title = staticRouteEntry.title;
     description = staticRouteEntry.description;
@@ -613,6 +616,26 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     }
     if (staticRouteEntry.ogImage) ogImageUrl = staticRouteEntry.ogImage;
     if (staticRouteEntry.ogImageAlt) ogImageAlt = staticRouteEntry.ogImageAlt;
+  } else if (immigrationDetailMatch) {
+    const immCode = immigrationDetailMatch[1].toLowerCase();
+    const isKnownIso = Boolean(NAME_MAP_249[immCode] || NAME_MAP_249[immCode.toUpperCase()]);
+    if (isKnownIso) {
+      const cName = getCountryDisplayName(immCode);
+      ogImageUrl = resolveValidOgImageUrl(immCode);
+      ogImageAlt = `${cName} Immigration & Visa Pathways - VisaApply.org`;
+      if (UNINHABITED_TERRITORY_CODES_LOCAL.has(immCode)) {
+        title = `${cName} (${immCode.toUpperCase()}) – Uninhabited Territory Status | VisaApply.org`;
+        description = `${cName} (${immCode.toUpperCase()}) is an uninhabited territory. Standard civilian immigration, residency, and work visa programs do not apply.`;
+        isNoindexFollowImmigration = true;
+      } else if (!CANONICAL_ACTIVE_COUNTRY_SET.has(immCode)) {
+        title = `${cName} (${immCode.toUpperCase()}) Immigration – Verification Pending | VisaApply.org`;
+        description = `${cName} (${immCode.toUpperCase()}) immigration records are currently quarantined pending primary sovereign government HTTPS portal verification on VisaApply.org.`;
+        isNoindexFollowImmigration = true;
+      } else {
+        title = `${cName} Immigration & Visa Pathways (2026 Official Portal Guide) – VisaApply.org`;
+        description = `Explore official 2026 ${cName} visa categories, work permits, permanent residency pathways, citizenship rules, and government links on VisaApply.org.`;
+      }
+    }
   } else if (publishedEditorialEntry) {
     title = `${publishedEditorialEntry.title} (2026) | VisaApply.org`;
     description = publishedEditorialEntry.description;
@@ -845,14 +868,16 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
         ogType: isArticleView ? 'article' : 'website',
         ogImage: ogImageUrl,
         ogImageAlt,
-        noindex: isAdminRoute || isAudit || isUnregisteredUnknownRoute || isUnverifiedBilateralCorridor,
-        robotsDirective: isUnverifiedBilateralCorridor ? 'noindex, follow' : undefined
+        noindex: isAdminRoute || isAudit || isUnregisteredUnknownRoute || isUnverifiedBilateralCorridor || isNoindexFollowImmigration,
+        ...(isNoindexFollowImmigration
+          ? { robotsDirective: 'noindex, follow' as const }
+          : { robotsDirective: isUnverifiedBilateralCorridor ? 'noindex, follow' : undefined })
       },
       rawPath
     );
   }
 
-  if (isUnverifiedBilateralCorridor || !isHreflangEligibleRoute(rawPath)) {
+  if (isUnverifiedBilateralCorridor || isNoindexFollowImmigration || !isHreflangEligibleRoute(rawPath)) {
     document
       .querySelectorAll('link[data-seo-hreflang="true"], link[data-dynamic-hreflang="true"], link[rel="alternate"][hreflang]')
       .forEach((el) => el.remove());
@@ -975,6 +1000,11 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "Live Database Audit", "item": `${baseUrl}/audit` });
   } else if (isVerification) {
     breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "Consular Data Verification", "item": `${baseUrl}/verification` });
+  } else if (immigrationDetailMatch && (NAME_MAP_249[immigrationDetailMatch[1].toLowerCase()] || NAME_MAP_249[immigrationDetailMatch[1].toUpperCase()])) {
+    const immCode = immigrationDetailMatch[1].toLowerCase();
+    const cName = getCountryDisplayName(immCode);
+    breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "Global Immigration Hub", "item": `${baseUrl}/immigration` });
+    breadcrumbItems.push({ "@type": "ListItem", "position": 3, "name": `${cName} Immigration Hub`, "item": `${baseUrl}/immigration/${immCode}` });
   } else if (level3DetailMatch) {
     // -------------------------------------------------------------------------------------------------
     // Visa Detail Page: Dynamic 4-Level Hierarchy -> Home > From-To > Category > Visa Detail
@@ -1117,6 +1147,93 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
       "@type": "BreadcrumbList",
       "itemListElement": breadcrumbItems
     });
+
+    // Preserve SSR/hydrated FAQPage schema parity strictly for verified published editorial guides
+    // and verified bilateral corridors (never emitted on unverified/quarantined routes).
+    if (publishedEditorialEntry) {
+      const edFromCode = publishedEditorialEntry.originIso.toLowerCase();
+      const edToCode = publishedEditorialEntry.destinationIso.toLowerCase();
+      const edFromName = getCountryDisplayName(edFromCode);
+      const edToName = getCountryDisplayName(edToCode);
+      const edOverride = getCanonicalBilateralRouteOverride(edFromCode, edToCode);
+      const entryRegime =
+        edOverride?.eligibilitySummary ||
+        'Awaiting Bilateral Verification — Verify on Official Destination Government / Embassy Portal';
+      const processingWindow =
+        edOverride?.processingTimeSummary ||
+        'Subject to Official Embassy / Consular Schedule';
+      const standardFeeUsd =
+        edOverride?.feeSummary ||
+        'Verify on Official Destination Government / Embassy Portal';
+      schemas.push({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${canonicalHref}#faq`,
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": `Do ${edFromName} citizens need a visa for ${edToName} in 2026?`,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": `For ${edFromName} (${edFromCode.toUpperCase()}) passport holders traveling to ${edToName} (${edToCode.toUpperCase()}), the current entry regime is: ${entryRegime}. Standard processing takes ${processingWindow}.`
+            }
+          },
+          {
+            "@type": "Question",
+            "name": `How long does ${edToName} visa processing take from ${edFromName}?`,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": `Standard processing time is ${processingWindow} from biometric completion or online submission. Official fee guidance: ${standardFeeUsd}.`
+            }
+          },
+          {
+            "@type": "Question",
+            "name": `Can ${edFromName} citizens apply for work or permanent residency in ${edToName}?`,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": `Work permits, skilled migration, student visas, family sponsorship, and permanent residency pathways are subject to ${edToName} statutory eligibility criteria and official consular approval.`
+            }
+          }
+        ]
+      });
+    } else if (isVerifiedBilateralRoute && bilateralFromCode && bilateralToCode) {
+      const bOverride = getCanonicalBilateralRouteOverride(bilateralFromCode, bilateralToCode);
+      if (bOverride) {
+        const bFromName = getCountryDisplayName(bilateralFromCode);
+        const bToName = getCountryDisplayName(bilateralToCode);
+        schemas.push({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "@id": `${canonicalHref}#faq`,
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": `Do ${bFromName} citizens need a visa for ${bToName} in 2026?`,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": `For ${bFromName} (${bilateralFromCode.toUpperCase()}) passport holders traveling to ${bToName} (${bilateralToCode.toUpperCase()}), the current entry regime is: ${bOverride.eligibilitySummary}. Standard processing takes ${bOverride.processingTimeSummary}.`
+              }
+            },
+            {
+              "@type": "Question",
+              "name": `How long does ${bToName} visa processing take from ${bFromName}?`,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": `Standard processing time is ${bOverride.processingTimeSummary} from biometric completion or online submission. Official fee guidance: ${bOverride.feeSummary}.`
+              }
+            },
+            {
+              "@type": "Question",
+              "name": `Can ${bFromName} citizens apply for work or permanent residency in ${bToName}?`,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": `Work permits, skilled migration, student visas, family sponsorship, and permanent residency pathways are subject to ${bToName} statutory eligibility criteria and official consular approval.`
+              }
+            }
+          ]
+        });
+      }
+    }
   }
   ldScript.textContent = JSON.stringify(schemas);
 }
@@ -1896,7 +2013,7 @@ function VisaCategorySelectionView({ match, countries, navigate, uiLang, onChang
                     {cat.count} {isJa ? '種類' : 'Visa Types'}
                   </span>
                 </div>
-                <h3 className="font-bold text-lg text-slate-900 group-hover:text-[#0B3D91] transition-colors">{cat.name}</h3>
+                <h2 className="font-bold text-lg text-slate-900 group-hover:text-[#0B3D91] transition-colors">{cat.name}</h2>
                 <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">{cat.desc}</p>
               </div>
               <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#0B3D91]">
@@ -2803,10 +2920,10 @@ export default function App() {
 
   const [uiLang, setUiLang] = useState<SupportedLangCode>(() => {
     const fromUrl = getLangFromUrlPath(window.location.pathname).lang;
-    return fromUrl || getSavedLanguage() || 'en';
+    return fromUrl || 'en';
   });
 
-  // Part B: Auto-detect user IP country & language on mount AND on tab focus
+  // Part B: Auto-detect user IP country for origin context without mutating bare English URLs
   useEffect(() => {
     if (typeof window !== 'undefined') {
       (window as any).getVisaCount = getVisaCount;
@@ -2814,7 +2931,7 @@ export default function App() {
     }
     let active = true;
     const runGeoDetection = () => {
-      detectUserCountryAndLanguage().then(({ countryCode, lang }) => {
+      detectUserCountryAndLanguage().then(({ countryCode }) => {
         if (!active) return;
         let savedOrigin: string | null = null;
         let simulatedVpn: string | null = null;
@@ -2846,12 +2963,9 @@ export default function App() {
         });
 
         const urlLang = getLangFromUrlPath(window.location.pathname).lang;
-        if (urlLang) {
-          setUiLang(urlLang);
-        } else {
-          // User opened the site without a language prefix: automatically switch to their country's local language
-          setUiLang(lang);
-        }
+        // Preserve URL-determined language: explicit /xx routes use xx; bare English URLs stay 'en'
+        // so IP geolocation never mutates bare English pages into mixed-language UI or wrong <html lang>.
+        setUiLang(urlLang || 'en');
       });
     };
 
@@ -3441,14 +3555,14 @@ export default function App() {
           </a>
 
           {/* Nav Links */}
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-2.5 xl:gap-3.5 text-xs font-medium text-blue-100 whitespace-nowrap">
-            <button type="button" onClick={() => navigate('/')} className={`transition-colors cursor-pointer whitespace-nowrap ${isHome ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navHome}</button>
-            <button type="button" onClick={() => navigate('/routes')} className={`transition-colors cursor-pointer whitespace-nowrap ${isRoutes ? 'text-amber-300 font-bold' : 'text-amber-200 hover:text-white'}`}>{getUIString(uiLang).navRoutes}</button>
-            <button type="button" onClick={() => navigate('/flights')} className={`transition-colors cursor-pointer whitespace-nowrap ${isFlights ? 'text-emerald-300 font-bold' : 'text-emerald-200 hover:text-white'}`}>{getUIString(uiLang).navFlights}</button>
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-2 xl:gap-3 text-xs font-medium text-blue-100 whitespace-nowrap">
+            <button type="button" onClick={() => navigate('/')} className={`min-h-[32px] px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${isHome ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navHome}</button>
+            <button type="button" onClick={() => navigate('/routes')} className={`min-h-[32px] px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${isRoutes ? 'text-amber-300 font-bold' : 'text-amber-200 hover:text-white'}`}>{getUIString(uiLang).navRoutes}</button>
+            <button type="button" onClick={() => navigate('/flights')} className={`min-h-[32px] px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${isFlights ? 'text-emerald-300 font-bold' : 'text-emerald-200 hover:text-white'}`}>{getUIString(uiLang).navFlights}</button>
             <button
               type="button"
               onClick={() => navigate('/immigration')}
-              className={`flex items-center gap-1.5 transition-colors cursor-pointer px-2.5 py-1 rounded-full whitespace-nowrap ${
+              className={`min-h-[32px] flex items-center gap-1.5 transition-colors cursor-pointer px-2.5 py-1.5 rounded-full whitespace-nowrap ${
                 isImmigrationHub || immigrationDetailMatch
                   ? 'bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/40'
                   : 'bg-emerald-600/15 text-emerald-200 hover:text-white font-semibold hover:bg-emerald-600/30 border border-emerald-500/20'
@@ -3463,7 +3577,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigate('/golden-visa')}
-              className="golden-visa-premium-btn px-3 py-1.5 text-xs xl:text-xs whitespace-nowrap"
+              className="golden-visa-premium-btn min-h-[32px] px-3 py-1.5 text-xs xl:text-xs whitespace-nowrap"
               title="Sovereign Residency by Investment Directory"
             >
               <span aria-hidden="true">✨</span>
@@ -3482,7 +3596,7 @@ export default function App() {
                 aria-haspopup="true"
                 aria-controls={servicesDropdownOpen ? 'desktop-services-menu' : undefined}
                 onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
-                className={`flex items-center gap-1 transition-colors cursor-pointer py-1.5 whitespace-nowrap ${
+                className={`min-h-[32px] flex items-center gap-1 transition-colors cursor-pointer px-1.5 py-1.5 rounded-lg whitespace-nowrap ${
                   isDummyTicket || isCoverLetter || isSlotAlert || isPhotoResizer || isRejectionAppeal || isSopGenerator || isVisaTracking || isVisaMap || isMultiCountryPlanner || isBankStatementGuide || isTravelInsuranceCompare || isEsim249 || isForexCardCompare || isSponsorshipFinder || isWorkPermitGuide || isStudentVisaUniversity || isPassportSevaGuide || isOciPioGuide || isScholarshipFinder
                     ? 'text-amber-300 font-bold' 
                     : 'text-blue-100 hover:text-white'
@@ -3723,9 +3837,9 @@ export default function App() {
               )}
             </div>
 
-            <button onClick={() => navigate('/blogs')} className={`transition-colors cursor-pointer ${isBlogs ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navBlogs}</button>
-            <button onClick={() => navigate('/interview-prep/us')} className={`transition-colors cursor-pointer ${interviewMatch ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navInterview}</button>
-            <button onClick={() => navigate('/about')} className={`transition-colors cursor-pointer ${isAbout ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navAbout}</button>
+            <button type="button" onClick={() => navigate('/blogs')} className={`min-h-[32px] px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer ${isBlogs ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navBlogs}</button>
+            <button type="button" onClick={() => navigate('/interview-prep/us')} className={`min-h-[32px] px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer ${interviewMatch ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navInterview}</button>
+            <button type="button" onClick={() => navigate('/about')} className={`min-h-[32px] px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer ${isAbout ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navAbout}</button>
           </nav>
 
           {/* Primary Action / 15-Language Switcher + Geo Indicator */}
@@ -4170,7 +4284,7 @@ export default function App() {
             </div>
           </div>
           <div>
-            <h4 className="text-white font-semibold mb-3 text-sm tracking-wide">Quick Links & Tools</h4>
+            <h2 className="text-white font-semibold mb-3 text-sm tracking-wide">Quick Links &amp; Tools</h2>
             <ul className="space-y-2 text-sm">
               <li><button onClick={() => navigate('/immigration')} className="text-amber-300 hover:text-amber-200 font-bold transition-colors cursor-pointer">🌐 Global Immigration Hub (249 Countries)</button></li>
               <li><button onClick={() => navigate('/about')} className="hover:text-white transition-colors cursor-pointer">About Us & Editorial Policy</button></li>
@@ -4186,7 +4300,7 @@ export default function App() {
             </ul>
           </div>
           <div>
-            <h4 className="text-white font-semibold mb-3 text-sm tracking-wide">Free Services &amp; Tools</h4>
+            <h2 className="text-white font-semibold mb-3 text-sm tracking-wide">Free Services &amp; Tools</h2>
             <ul className="space-y-2 text-sm">
               <li>
                 <button onClick={() => navigate('/scholarship-finder')} className="text-amber-300 hover:text-white font-bold transition-colors cursor-pointer flex items-center gap-1.5">
@@ -4314,7 +4428,7 @@ export default function App() {
             </ul>
           </div>
           <div>
-            <h4 className="text-white font-semibold mb-3 text-sm tracking-wide">Official Contact & Info</h4>
+            <h2 className="text-white font-semibold mb-3 text-sm tracking-wide">Official Contact &amp; Info</h2>
             <ul className="space-y-2 text-sm">
               <li><a dir="ltr" href="mailto:contact@visaapply.org" className="text-blue-300 font-semibold underline underline-offset-2 hover:text-white">contact@visaapply.org</a></li>
               <li className="text-xs text-slate-300">Official Pathway &amp; Visa Reference Guides across 249 Destination Countries</li>
@@ -5132,8 +5246,12 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
             </button>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+          <div className="flex sm:hidden items-center justify-between text-[11px] font-semibold text-slate-600 mb-2 px-1" aria-hidden="true">
+            <span>Verified Destination Matrix</span>
+            <span className="text-[#0B3D91]">Swipe horizontally to view all columns →</span>
+          </div>
+          <div className="overflow-x-auto rounded-xl border border-slate-200/80" tabIndex={0} aria-label="14 Active Verified Destination Countries comparison table">
+            <table className="w-full min-w-[640px] text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr className="bg-slate-900 text-white font-bold">
                   <th scope="col" className="p-3 rounded-tl-xl">Active Verified Country</th>
@@ -5952,10 +6070,10 @@ function ArticleView({ match, articles = [], navigate }: any) {
         {/* Eligibility & Overview */}
         {(dbVisaItem?.eligibility || dbVisaItem?.eligibility_ja) && (
           <div className="bg-blue-50/50 border border-blue-200 rounded-xl p-5 text-xs sm:text-sm text-slate-800 space-y-1">
-            <h3 className="font-bold text-[#0B3D91] flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4" />
+            <h2 className="font-bold text-[#0B3D91] flex items-center gap-2 text-sm sm:text-base">
+              <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
               <span>{t.eligibility}</span>
-            </h3>
+            </h2>
             <p className="leading-relaxed">
               {(isJa && dbVisaItem?.eligibility_ja) ? dbVisaItem.eligibility_ja : dbVisaItem?.eligibility}
             </p>
@@ -6282,9 +6400,9 @@ function ArticleView({ match, articles = [], navigate }: any) {
             <div className="pt-3 border-t border-indigo-200 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h4 className="font-extrabold text-indigo-950 text-xs sm:text-sm">
+                  <h3 className="font-extrabold text-indigo-950 text-xs sm:text-sm">
                     🏢 UK Regional Jobs, Salary Rules & Licensed Sponsor Intelligence (10 Supporting Sections)
-                  </h4>
+                  </h3>
                   <p className="text-[11px] text-slate-600">
                     Supporting employer, salary (37.5-hour week basis), and nation-specific data (Scotland, Wales, Northern Ireland, England) — NOT a separate regional visa subclass.
                   </p>

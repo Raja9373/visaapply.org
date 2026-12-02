@@ -95,8 +95,9 @@ export const EligibilityCheckerPage: React.FC<EligibilityCheckerPageProps> = ({ 
           <h2 className="text-lg font-black text-slate-900">Applicant Credential Inputs</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div>
-              <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">Destination</label>
+              <label htmlFor="elig-destination" className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">Destination</label>
               <select
+                id="elig-destination"
                 value={destination}
                 onChange={e => setDestination(e.target.value)}
                 className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3D91]"
@@ -104,12 +105,13 @@ export const EligibilityCheckerPage: React.FC<EligibilityCheckerPageProps> = ({ 
                 <option value="US">🇺🇸 United States</option>
                 <option value="GB">🇬🇧 United Kingdom</option>
                 <option value="CA">🇨🇦 Canada</option>
-                <option value="EU">🇪🇪 Schengen Area</option>
+                <option value="EU">🇪🇺 Schengen Area</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">Visa Category</label>
+              <label htmlFor="elig-visa-category" className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">Visa Category</label>
               <select
+                id="elig-visa-category"
                 value={visaCategory}
                 onChange={e => setVisaCategory(e.target.value)}
                 className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3D91]"
@@ -120,54 +122,66 @@ export const EligibilityCheckerPage: React.FC<EligibilityCheckerPageProps> = ({ 
               </select>
             </div>
             <div>
-              <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">Applicant Age</label>
+              <label htmlFor="elig-applicant-age" className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">Applicant Age</label>
               <input
+                id="elig-applicant-age"
                 type="number"
+                min={0}
+                max={120}
+                aria-describedby="elig-age-hint"
                 value={age}
-                onChange={e => setAge(parseInt(e.target.value) || 0)}
+                onChange={e => setAge(Math.max(0, Math.min(120, parseInt(e.target.value, 10) || 0)))}
                 className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3D91]"
               />
+              <span id="elig-age-hint" className="sr-only">Enter applicant age in years (0 to 120)</span>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-6 pt-4 border-t border-slate-100">
             <div>
-              <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">Annual Income (USD)</label>
+              <label htmlFor="elig-annual-income" className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">Annual Income (USD)</label>
               <input
+                id="elig-annual-income"
                 type="number"
+                min={0}
+                aria-describedby="elig-income-hint"
                 value={incomeUSD}
-                onChange={e => setIncomeUSD(parseInt(e.target.value) || 0)}
-                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900"
+                onChange={e => setIncomeUSD(Math.max(0, parseInt(e.target.value, 10) || 0))}
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3D91]"
               />
+              <span id="elig-income-hint" className="sr-only">Enter gross annual income in US dollars (0 or higher)</span>
             </div>
             <div>
-              <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">Third-Party Sponsor</label>
+              <label htmlFor="elig-sponsor" className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">Third-Party Sponsor</label>
               <select
+                id="elig-sponsor"
                 value={hasSponsor ? 'yes' : 'no'}
                 onChange={e => setHasSponsor(e.target.value === 'yes')}
-                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900"
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3D91]"
               >
                 <option value="no">No Sponsor</option>
                 <option value="yes">Yes (Fully Sponsored)</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">Prior Visa Refusal</label>
+              <label htmlFor="elig-prior-refusal" className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">Prior Visa Refusal</label>
               <select
+                id="elig-prior-refusal"
                 value={hasPriorRefusal ? 'yes' : 'no'}
                 onChange={e => setHasPriorRefusal(e.target.value === 'yes')}
-                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900"
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3D91]"
               >
                 <option value="no">No Prior Refusals</option>
                 <option value="yes">Yes (Prior Refusal Recorded)</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">Employment Status</label>
+              <label htmlFor="elig-employment-status" className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">Employment Status</label>
               <select
+                id="elig-employment-status"
                 value={employmentStatus}
                 onChange={e => setEmploymentStatus(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900"
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0B3D91]"
               >
                 <option value="employed">Employed / Salaried</option>
                 <option value="student">Student</option>
@@ -178,13 +192,16 @@ export const EligibilityCheckerPage: React.FC<EligibilityCheckerPageProps> = ({ 
         </div>
 
         {/* Outcome Banner */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-4">
+        <div
+          aria-live="polite"
+          className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-4"
+        >
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-              <span className="text-xs font-black text-slate-400 uppercase tracking-wider block mb-1">Statutory Outcome</span>
+              <span className="text-xs font-black text-slate-600 uppercase tracking-wider block mb-1">Statutory Outcome</span>
               {renderOutcomeBadge(outcome)}
             </div>
-            <div className="text-xs text-slate-500 font-medium">
+            <div className="text-xs text-slate-600 font-medium">
               Section s05, s07, s09 &amp; s28 Evaluation Standards
             </div>
           </div>
@@ -197,7 +214,7 @@ export const EligibilityCheckerPage: React.FC<EligibilityCheckerPageProps> = ({ 
             <div className={`p-4 rounded-xl border flex items-center justify-between ${coreEligibilityPassed ? 'bg-emerald-50/50 border-emerald-200 text-emerald-950' : 'bg-rose-50/50 border-rose-200 text-rose-950'}`}>
               <div>
                 <h4 className="font-bold text-sm">Core Age &amp; Identity Eligibility (Section s05)</h4>
-                <p className="text-xs text-slate-600">Applicant meets minimum adult age and statutory identity verification standards.</p>
+                <p className="text-xs text-slate-700">Applicant meets minimum adult age and statutory identity verification standards.</p>
               </div>
               <span className="font-black text-xs uppercase">{coreEligibilityPassed ? '✅ Satisfied' : '❌ Not Satisfied'}</span>
             </div>
@@ -205,7 +222,7 @@ export const EligibilityCheckerPage: React.FC<EligibilityCheckerPageProps> = ({ 
             <div className={`p-4 rounded-xl border flex items-center justify-between ${financialPassed ? 'bg-emerald-50/50 border-emerald-200 text-emerald-950' : 'bg-rose-50/50 border-rose-200 text-rose-950'}`}>
               <div>
                 <h4 className="font-bold text-sm">Financial Sufficiency &amp; Maintenance (Section s09)</h4>
-                <p className="text-xs text-slate-600">Verified income threshold or approved third-party sponsor coverage.</p>
+                <p className="text-xs text-slate-700">Verified income threshold or approved third-party sponsor coverage.</p>
               </div>
               <span className="font-black text-xs uppercase">{financialPassed ? '✅ Satisfied' : '❌ Not Satisfied'}</span>
             </div>
@@ -213,7 +230,7 @@ export const EligibilityCheckerPage: React.FC<EligibilityCheckerPageProps> = ({ 
             <div className={`p-4 rounded-xl border flex items-center justify-between ${historyPassed ? 'bg-emerald-50/50 border-emerald-200 text-emerald-950' : 'bg-amber-50/50 border-amber-200 text-amber-950'}`}>
               <div>
                 <h4 className="font-bold text-sm">Immigration History &amp; Prior Refusals (Section s28)</h4>
-                <p className="text-xs text-slate-600">Absence of adverse immigration history or unaddressed prior visa refusals.</p>
+                <p className="text-xs text-slate-700">Absence of adverse immigration history or unaddressed prior visa refusals.</p>
               </div>
               <span className="font-black text-xs uppercase">{historyPassed ? '✅ Satisfied' : '⚠️ Conditional / Review'}</span>
             </div>
@@ -223,7 +240,7 @@ export const EligibilityCheckerPage: React.FC<EligibilityCheckerPageProps> = ({ 
         {/* Disclaimer */}
         <div className="bg-blue-50 border border-blue-200 rounded-2xl p-6 text-xs text-blue-900 space-y-2">
           <div className="flex items-center gap-2 font-black uppercase tracking-wider">
-            <ShieldCheck className="w-4 h-4 text-[#0B3D91]" /> Statutory Eligibility Notice
+            <ShieldCheck className="w-4 h-4 text-[#0B3D91]" aria-hidden="true" /> Statutory Eligibility Notice
           </div>
           <p className="leading-relaxed">
             The Advanced Eligibility Checker assesses objective statutory rules under consular guidelines. It does not estimate visa approval probabilities or guarantee visa issuance. Final adjudication rests exclusively with consular officers.
