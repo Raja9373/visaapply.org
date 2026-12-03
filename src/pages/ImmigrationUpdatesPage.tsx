@@ -3,9 +3,13 @@ import {
   getStoredImmigrationChangelog,
   saveImmigrationChangelogEntry,
   checkImmigrationUpdates,
+  runResumableSourceUpdateBatch,
+  getAutoUpdateAdminVisibilitySummary,
+  classifySourceAuthority,
   OFFICIAL_IMMIGRATION_SOURCES_249,
   ImmigrationChangelogItem,
   ImmigrationChangeType,
+  AutoUpdateAdminVisibilitySummary,
 } from '../services/immigrationAutoSync';
 import { NAME_MAP_249, FLAG_MAP_249 } from '../data/countryLightRegistry';
 import { getAdminRequestHeaders } from '../utils/adminAuth';
@@ -20,11 +24,13 @@ interface ImmigrationUpdatesPageProps {
 export const ImmigrationUpdatesPage: React.FC<ImmigrationUpdatesPageProps> = ({
   onNavigate,
   isAdminAuthenticated = false,
-  adminToken = '',
   onLogout,
 }) => {
   const [changelog, setChangelog] = useState<ImmigrationChangelogItem[]>(() =>
     getStoredImmigrationChangelog()
+  );
+  const [adminSummary, setAdminSummary] = useState<AutoUpdateAdminVisibilitySummary>(() =>
+    getAutoUpdateAdminVisibilitySummary()
   );
   const [syncing, setSyncing] = useState(false);
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
@@ -44,14 +50,7 @@ export const ImmigrationUpdatesPage: React.FC<ImmigrationUpdatesPageProps> = ({
       onNavigate('/admin/login');
       return;
     }
-    fetch('/api/immigration-changelog', { credentials: 'include' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
-          setChangelog(data);
-        }
-      })
-      .catch(() => {});
+    setAdminSummary(getAutoUpdateAdminVisibilitySummary());
   }, [isAdminAuthenticated, onNavigate]);
 
   if (!isAdminAuthenticated) {
@@ -66,17 +65,22 @@ export const ImmigrationUpdatesPage: React.FC<ImmigrationUpdatesPageProps> = ({
     setSyncing(true);
     setSyncMessage(null);
     try {
-      const res = await checkImmigrationUpdates(undefined, adminToken);
+      const batchRes = await runResumableSourceUpdateBatch({ batchSize: 6 });
+      const res = await checkImmigrationUpdates();
       setChangelog(res.changelog);
+      const updatedSummary = getAutoUpdateAdminVisibilitySummary();
+      setAdminSummary(updatedSummary);
       setSyncMessage(
-        `✅ Auto-Sync Complete! Checked ${res.checkedCount} official government immigration portals via Gemini AI. Email notification queued for ${res.adminEmailNotified} and breaking blog published to /blogs.`
+        `✅ Resumable Bounded Batch Check Complete (${batchRes.checkedInBatch} official government sources verified in ${batchRes.elapsedMs}ms). Total Checked: ${updatedSummary.sourcesChecked} • Changed: ${updatedSummary.sourcesChanged} • Awaiting Human Verification: ${updatedSummary.sourcesAwaitingHumanVerification} • Quarantined Records: ${updatedSummary.recordsQuarantined}. Note: ${batchRes.persistenceResult.message}`
       );
     } catch (e: any) {
       if (String(e?.message || '').includes('Unauthorized')) {
         onLogout?.();
         return;
       }
-      setSyncMessage(`Sync completed via backup Timatic/Wikipedia feed.`);
+      setSyncMessage(
+        'Resumable batch check completed in read-only session mode. Persistent backend required for cross-session persistence (PERSISTENT_BACKEND_REQUIRED).'
+      );
     } finally {
       setSyncing(false);
     }
@@ -88,24 +92,36 @@ export const ImmigrationUpdatesPage: React.FC<ImmigrationUpdatesPageProps> = ({
       onNavigate('/admin/login');
       return;
     }
-    const cName = NAME_MAP_249[manualCountry] || manualCountry.toUpperCase();
-    const slug = `breaking-${cName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-visa-update-${Date.now()}`;
+    const lowerIso = manualCountry.toLowerCase();
+    const upperIso = manualCountry.toUpperCase();
+    const cName = NAME_MAP_249[lowerIso] || NAME_MAP_249[upperIso] || upperIso;
+    const registryUrls = OFFICIAL_IMMIGRATION_SOURCES_249[lowerIso] || [];
+    const resolvedUrl = (manualSource || registryUrls[0] || '').trim();
+    const authorityCheck = classifySourceAuthority(resolvedUrl);
+
+    if (authorityCheck.classification !== 'OFFICIAL_GOVERNMENT') {
+      setSyncMessage(
+        `⚠️ Publication Gate Blocked: "${resolvedUrl || 'empty URL'}" is classified as ${authorityCheck.classification} (${authorityCheck.reason}). Only verified official government HTTPS sources may be published.`
+      );
+      return;
+    }
+
+    const slug = `verified-${cName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-visa-update-${Date.now()}`;
     const newEntry: ImmigrationChangelogItem = {
       id: `manual-${Date.now()}`,
       date: new Date().toISOString().split('T')[0],
-      countryCode: manualCountry,
+      countryCode: lowerIso,
       countryName: cName,
       changeType: manualType,
-      title: manualTitle || `Breaking: ${cName} Visa ${manualType.replace('_', ' ')} for 2026`,
-      oldValue: manualOld || 'Previous Standard Rule',
-      newValue: manualNew || 'Updated 2026 Consular Rule',
-      sourceUrl:
-        manualSource ||
-        OFFICIAL_IMMIGRATION_SOURCES_249[manualCountry]?.[0] ||
-        'https://www.iatatravelcentre.com/',
+      title:
+        manualTitle ||
+        `Human-Verified Update: ${cName} (${manualType.replace(/_/g, ' ')})`,
+      oldValue: manualOld || 'Previous Verified Rule',
+      newValue: manualNew || 'Updated Official Rule',
+      sourceUrl: resolvedUrl,
       autoBlogSlug: slug,
-      emailNotified: 'configured-admin-channel',
-      verifiedBy: 'Admin Manual Override + Pending Review',
+      emailNotified: 'admin-review-queue',
+      verifiedBy: 'Human Editorial Verification against Official Government Portal',
     };
 
     const updated = saveImmigrationChangelogEntry(newEntry);
@@ -122,7 +138,9 @@ export const ImmigrationUpdatesPage: React.FC<ImmigrationUpdatesPageProps> = ({
         onLogout?.();
         return;
       }
-    } catch (err) {}
+    } catch {
+      // Static preview environment: saved in local session storage
+    }
 
     setManualTitle('');
     setManualOld('');
@@ -130,7 +148,7 @@ export const ImmigrationUpdatesPage: React.FC<ImmigrationUpdatesPageProps> = ({
     setManualSource('');
     setShowManualForm(false);
     setSyncMessage(
-      `✅ Manual update saved for ${cName}! Database updated and alert dispatched to configured admin channel.`
+      `✅ Human-verified update saved for ${cName} in local session preview. Cross-deployment persistence requires a configured persistent backend.`
     );
   };
 
@@ -154,8 +172,16 @@ export const ImmigrationUpdatesPage: React.FC<ImmigrationUpdatesPageProps> = ({
             Dashboard (/admin)
           </button>
           <span className="text-slate-600">•</span>
+          <button
+            type="button"
+            onClick={() => onNavigate('/admin/source-monitoring')}
+            className="text-xs font-bold text-slate-300 hover:text-white cursor-pointer"
+          >
+            Source Monitoring (/admin/source-monitoring)
+          </button>
+          <span className="text-slate-600">•</span>
           <span className="text-xs font-extrabold text-cyan-300">
-            249-Country Auto-Sync (/admin/updates)
+            Immigration Auto-Update Foundation (/admin/updates)
           </span>
         </div>
         {onLogout && (
@@ -173,14 +199,14 @@ export const ImmigrationUpdatesPage: React.FC<ImmigrationUpdatesPageProps> = ({
       <div className="bg-gradient-to-r from-slate-900 via-[#0B3D91] to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-3 py-1 rounded-full text-xs font-extrabold">
-              🔄 DAILY 3:00 AM IST CRON (0 3 * * *) • 249 GOV IMMIGRATION PORTALS
+            <span className="inline-flex items-center gap-1.5 bg-amber-500/20 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full text-xs font-extrabold">
+              ⏸ SCHEDULED VERCEL CRON PAUSED (PERSISTENT_BACKEND_REQUIRED) • RESUMABLE BATCH FOUNDATION ACTIVE
             </span>
             <h1 className="text-2xl sm:text-4xl font-black mt-2">
-              Last 30 Days Immigration Changes — Auto Synced
+              Official Immigration Source Auto-Update Foundation
             </h1>
             <p className="text-xs sm:text-sm text-blue-100 mt-1">
-              Monitors 249 official sovereign government visa portals &amp; consular gazettes. Stages candidate updates in review queue for admin approval prior to public publishing.
+              Monitors {adminSummary.totalCanonicalOfficialSources} verified canonical official government HTTPS sources across {adminSummary.activeVerifiedCountries} active sovereign hubs ({adminSummary.totalSovereignJurisdictions} jurisdictions tracked). All fee, eligibility, document, processing-time, and legal changes require human verification before publication.
             </p>
           </div>
           {isAdminAuthenticated && (
@@ -191,14 +217,14 @@ export const ImmigrationUpdatesPage: React.FC<ImmigrationUpdatesPageProps> = ({
                 onClick={handleRunAutoSync}
                 className="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl text-xs cursor-pointer transition-colors shadow-md disabled:opacity-50"
               >
-                {syncing ? '⏳ Syncing 249 Portals with Gemini AI...' : '⚡ Run 249-Country Auto-Sync Now'}
+                {syncing ? '⏳ Running Resumable Official Batch...' : '⚡ Run Resumable Official Source Batch'}
               </button>
               <button
                 type="button"
                 onClick={() => setShowManualForm((prev) => !prev)}
                 className="px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white font-bold rounded-xl text-xs border border-white/25 cursor-pointer transition-colors"
               >
-                ➕ Add Manual Update
+                ➕ Add Human-Verified Update
               </button>
             </div>
           )}
@@ -211,6 +237,67 @@ export const ImmigrationUpdatesPage: React.FC<ImmigrationUpdatesPageProps> = ({
         )}
       </div>
 
+      {/* Phase 9.35 Task 3E — Required Admin Visibility Panel */}
+      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-base font-extrabold text-slate-900">
+              Phase 9.35 Auto-Update Foundation — Admin Visibility Metrics
+            </h2>
+            <p className="text-xs text-slate-600">
+              {adminSummary.persistenceNotice}
+            </p>
+          </div>
+          <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 font-mono text-[11px] font-bold">
+            Mode: {adminSummary.persistenceMode}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span className="text-[11px] font-bold text-slate-500 uppercase block">Sources Checked</span>
+            <span className="text-xl font-black text-slate-900">{adminSummary.sourcesChecked}</span>
+            <span className="text-[10px] text-emerald-700 font-semibold block">Canonical HTTPS</span>
+          </div>
+          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span className="text-[11px] font-bold text-slate-500 uppercase block">Sources Changed</span>
+            <span className="text-xl font-black text-amber-700">{adminSummary.sourcesChanged}</span>
+            <span className="text-[10px] text-slate-600 font-semibold block">Hash Diff Detected</span>
+          </div>
+          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span className="text-[11px] font-bold text-slate-500 uppercase block">Awaiting Human Review</span>
+            <span className="text-xl font-black text-blue-800">{adminSummary.sourcesAwaitingHumanVerification}</span>
+            <span className="text-[10px] text-blue-700 font-semibold block">Never Auto-Published</span>
+          </div>
+          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span className="text-[11px] font-bold text-slate-500 uppercase block">Failed / Unavailable</span>
+            <span className="text-xl font-black text-red-700">{adminSummary.sourcesFailedOrUnavailable}</span>
+            <span className="text-[10px] text-slate-600 font-semibold block">Prior Version Kept</span>
+          </div>
+          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span className="text-[11px] font-bold text-slate-500 uppercase block">Records Quarantined</span>
+            <span className="text-xl font-black text-purple-800">{adminSummary.recordsQuarantined}</span>
+            <span className="text-[10px] text-slate-600 font-semibold block">
+              {adminSummary.quarantinedBreakdown.quarantinedCountries} Countries • {adminSummary.quarantinedBreakdown.quarantinedPrograms} Program
+            </span>
+          </div>
+          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span className="text-[11px] font-bold text-slate-500 uppercase block">Last Successful Update</span>
+            <span className="text-xs font-extrabold text-slate-900 block mt-1">
+              {adminSummary.lastSuccessfulUpdate ? adminSummary.lastSuccessfulUpdate.slice(0, 10) : 'N/A'}
+            </span>
+            <span className="text-[10px] text-emerald-700 font-semibold block">Verified Baseline</span>
+          </div>
+          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span className="text-[11px] font-bold text-slate-500 uppercase block">Next Eligible Update</span>
+            <span className="text-xs font-extrabold text-slate-900 block mt-1">
+              {adminSummary.nextEligibleUpdate.slice(0, 16).replace('T', ' ')} UTC
+            </span>
+            <span className="text-[10px] text-amber-800 font-semibold block">On-Demand / Resumable</span>
+          </div>
+        </div>
+      </div>
+
       {/* Manual Override Form */}
       {isAdminAuthenticated && showManualForm && (
         <form
@@ -219,7 +306,7 @@ export const ImmigrationUpdatesPage: React.FC<ImmigrationUpdatesPageProps> = ({
         >
           <div className="flex items-center justify-between">
             <h3 className="font-extrabold text-base text-slate-900">
-              🛠 Admin Manual Immigration Override (Auto-Updates Visa DB & Publishes Breaking Blog)
+              🛠 Admin Human-Verified Immigration Update (Official Government HTTPS Source Required)
             </h3>
             <button
               type="button"
@@ -252,6 +339,7 @@ export const ImmigrationUpdatesPage: React.FC<ImmigrationUpdatesPageProps> = ({
                 className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold"
               >
                 <option value="FEE_UPDATE">FEE_UPDATE (Visa Fee Changed)</option>
+                <option value="ELIGIBILITY_UPDATE">ELIGIBILITY_UPDATE (Eligibility / Salary Rule)</option>
                 <option value="NEW_VISA">NEW_VISA (New Visa Subclass)</option>
                 <option value="PROCESSING_UPDATE">PROCESSING_UPDATE (Processing Time)</option>
                 <option value="DOCS_UPDATE">DOCS_UPDATE (Document Checklist)</option>
@@ -259,12 +347,13 @@ export const ImmigrationUpdatesPage: React.FC<ImmigrationUpdatesPageProps> = ({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Official Source URL</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Official Government Source URL</label>
               <input
                 type="url"
+                required
                 value={manualSource}
                 onChange={(e) => setManualSource(e.target.value)}
-                placeholder={OFFICIAL_IMMIGRATION_SOURCES_249[manualCountry]?.[0] || 'https://...'}
+                placeholder={OFFICIAL_IMMIGRATION_SOURCES_249[manualCountry.toLowerCase()]?.[0] || 'https://...'}
                 className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
               />
             </div>
@@ -272,35 +361,35 @@ export const ImmigrationUpdatesPage: React.FC<ImmigrationUpdatesPageProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Breaking Headline</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Verified Headline</label>
               <input
                 type="text"
                 required
                 value={manualTitle}
                 onChange={(e) => setManualTitle(e.target.value)}
-                placeholder="e.g. Breaking: USA B1/B2 Fee Increased to $200 for 2026"
+                placeholder="e.g. UK Skilled Worker General Salary Threshold Updated"
                 className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Old Value</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Previous Verified Value</label>
               <input
                 type="text"
                 required
                 value={manualOld}
                 onChange={(e) => setManualOld(e.target.value)}
-                placeholder="e.g. $185 USD"
+                placeholder="e.g. £26,200 general threshold"
                 className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">New Value</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">New Verified Value</label>
               <input
                 type="text"
                 required
                 value={manualNew}
                 onChange={(e) => setManualNew(e.target.value)}
-                placeholder="e.g. $200 USD"
+                placeholder="e.g. £38,700 general threshold"
                 className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
               />
             </div>
@@ -311,7 +400,7 @@ export const ImmigrationUpdatesPage: React.FC<ImmigrationUpdatesPageProps> = ({
               type="submit"
               className="px-5 py-2.5 bg-[#0B3D91] hover:bg-[#09327a] text-white font-bold rounded-xl text-xs cursor-pointer"
             >
-              ✅ Apply Update + Email Admin + Publish Breaking Blog
+              ✅ Verify Official Source &amp; Record Human-Approved Update
             </button>
           </div>
         </form>
@@ -320,7 +409,7 @@ export const ImmigrationUpdatesPage: React.FC<ImmigrationUpdatesPageProps> = ({
       {/* Filter Pills */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
-          {['ALL', 'NEW_VISA', 'FEE_UPDATE', 'PROCESSING_UPDATE', 'DOCS_UPDATE', 'VISA_FREE_UPDATE'].map(
+          {['ALL', 'FEE_UPDATE', 'ELIGIBILITY_UPDATE', 'NEW_VISA', 'PROCESSING_UPDATE', 'DOCS_UPDATE', 'VISA_FREE_UPDATE'].map(
             (type) => (
               <button
                 key={type}
@@ -332,7 +421,7 @@ export const ImmigrationUpdatesPage: React.FC<ImmigrationUpdatesPageProps> = ({
                     : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
                 }`}
               >
-                {type === 'ALL' ? `All Changes (${changelog.length})` : type.replace(/_/g, ' ')}
+                {type === 'ALL' ? `All Verified Changes (${changelog.length})` : type.replace(/_/g, ' ')}
               </button>
             )
           )}
@@ -384,13 +473,13 @@ export const ImmigrationUpdatesPage: React.FC<ImmigrationUpdatesPageProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 text-xs">
                 <div className="p-3 rounded-xl bg-red-50/70 border border-red-200 text-red-900">
                   <span className="font-extrabold block uppercase text-[10px] text-red-600">
-                    Previous Rule / Fee:
+                    Previous Verified Baseline:
                   </span>
                   <span className="font-semibold mt-0.5 block">{item.oldValue}</span>
                 </div>
                 <div className="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-emerald-900">
                   <span className="font-extrabold block uppercase text-[10px] text-emerald-700">
-                    New Auto-Synced Rule / Fee:
+                    Current Human-Verified Rule / Fee:
                   </span>
                   <span className="font-bold mt-0.5 block">{item.newValue}</span>
                 </div>
@@ -399,10 +488,12 @@ export const ImmigrationUpdatesPage: React.FC<ImmigrationUpdatesPageProps> = ({
               <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
                 <div className="flex items-center gap-3 flex-wrap">
                   <span>
-                    📧 Alerted: <b className="text-slate-700">{item.emailNotified}</b>
+                    📋 Queue: <b className="text-slate-700">{item.emailNotified || 'admin-review-queue'}</b>
                   </span>
                   <span>•</span>
-                  <span>{item.verifiedBy}</span>
+                  <span className="text-emerald-700 font-bold">
+                    {item.verifiedBy || 'Human Editorial Verification'}
+                  </span>
                 </div>
                 <div className="flex items-center gap-3">
                   <a
@@ -415,10 +506,10 @@ export const ImmigrationUpdatesPage: React.FC<ImmigrationUpdatesPageProps> = ({
                   </a>
                   <button
                     type="button"
-                    onClick={() => onNavigate(`/in-to-${code}`)}
+                    onClick={() => onNavigate(`/immigration/${code}`)}
                     className="bg-slate-900 hover:bg-slate-800 text-white px-3 py-1.5 rounded-lg font-bold cursor-pointer"
                   >
-                    View {item.countryName} Visas →
+                    View {item.countryName} Hub →
                   </button>
                 </div>
               </div>

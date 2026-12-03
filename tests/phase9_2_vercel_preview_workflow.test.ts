@@ -99,7 +99,8 @@ test('4. vercel.json preserves existing production configuration, adds static ca
   const raw = fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8');
   const parsed = JSON.parse(raw);
 
-  assert.ok(Array.isArray(parsed.crons) && parsed.crons.length >= 1, 'Existing cron preserved');
+  assert.ok(Array.isArray(parsed.crons) && parsed.crons.length === 0, 'Unusable immigration-sync cron schedule is paused while persistent backend is unavailable');
+  assert.ok(parsed.rewrites.some((r: any) => r.source === '/api/cron/immigration-sync' && r.destination === '/api/cron?job=immigration-sync'), 'Cron endpoint rewrite preserved');
   assert.ok(parsed.functions?.['api/render.ts']?.includeFiles === 'dist/index.html', 'api/render.ts function config preserved');
   assert.ok(parsed.redirects.some((r: any) => r.destination === 'https://www.visaapply.org/:path*'), 'Apex-to-www redirect preserved');
   assert.ok(parsed.headers.some((h: any) => h.source === '/catalog/(.*)'), 'Static catalog cache headers added');

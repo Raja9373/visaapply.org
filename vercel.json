@@ -1,10 +1,5 @@
 {
-  "crons": [
-    {
-      "path": "/api/cron/immigration-sync",
-      "schedule": "30 21 * * *"
-    }
-  ],
+  "crons": [],
   "functions": {
     "api/render.ts": {
       "includeFiles": "dist/index.html"

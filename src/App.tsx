@@ -3535,7 +3535,7 @@ export default function App() {
       </a>
       {/* Official VFS-Style Top Header */}
       <header className="sticky top-0 z-50 bg-[#0B3D91] text-white shadow-md">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-3 xl:px-6 2xl:px-8 h-20 flex items-center justify-between gap-1.5 sm:gap-3 lg:gap-1.5 xl:gap-3">
           {/* Brand Zone */}
           <a
             href="/"
@@ -3543,41 +3543,41 @@ export default function App() {
               e.preventDefault();
               navigate('/');
             }}
-            className="flex items-center gap-2.5 sm:gap-3 cursor-pointer min-w-0 shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="flex items-center gap-2 xl:gap-2.5 cursor-pointer min-w-0 shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-white/10 flex items-center justify-center border border-white/20 shrink-0">
-              <Globe className="w-5 h-5 sm:w-6 sm:h-6 text-blue-200" aria-hidden="true" />
+            <div className="w-8 h-8 sm:w-9 sm:h-9 xl:w-10 xl:h-10 rounded-lg bg-white/10 flex items-center justify-center border border-white/20 shrink-0">
+              <Globe className="w-4 h-4 sm:w-5 sm:h-5 xl:w-6 xl:h-6 text-blue-200" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <span className="text-lg sm:text-xl font-bold tracking-tight text-white block truncate">VisaApply.org</span>
-              <span className="text-[11px] sm:text-xs text-blue-200 tracking-wide font-medium block truncate">61,752 Routes • 249 Countries</span>
+              <span className="text-base sm:text-lg lg:text-base xl:text-xl font-bold tracking-tight text-white block truncate">VisaApply.org</span>
+              <span className="text-[11px] sm:text-xs text-blue-200 tracking-wide font-medium block truncate lg:hidden xl:block">61,752 Routes • 249 Countries</span>
             </div>
           </a>
 
           {/* Nav Links */}
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-2 xl:gap-3 text-xs font-medium text-blue-100 whitespace-nowrap">
-            <button type="button" onClick={() => navigate('/')} className={`min-h-[32px] px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${isHome ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navHome}</button>
-            <button type="button" onClick={() => navigate('/routes')} className={`min-h-[32px] px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${isRoutes ? 'text-amber-300 font-bold' : 'text-amber-200 hover:text-white'}`}>{getUIString(uiLang).navRoutes}</button>
-            <button type="button" onClick={() => navigate('/flights')} className={`min-h-[32px] px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${isFlights ? 'text-emerald-300 font-bold' : 'text-emerald-200 hover:text-white'}`}>{getUIString(uiLang).navFlights}</button>
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 2xl:gap-2.5 text-[11px] xl:text-xs font-medium text-blue-100 whitespace-nowrap min-w-0 shrink">
+            <button type="button" onClick={() => navigate('/')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${isHome ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navHome}</button>
+            <button type="button" onClick={() => navigate('/routes')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${isRoutes ? 'text-amber-300 font-bold' : 'text-amber-200 hover:text-white'}`}>{getUIString(uiLang).navRoutes}</button>
+            <button type="button" onClick={() => navigate('/flights')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${isFlights ? 'text-emerald-300 font-bold' : 'text-emerald-200 hover:text-white'}`}>{getUIString(uiLang).navFlights}</button>
             <button
               type="button"
               onClick={() => navigate('/immigration')}
-              className={`min-h-[32px] flex items-center gap-1.5 transition-colors cursor-pointer px-2.5 py-1.5 rounded-full whitespace-nowrap ${
+              className={`min-h-[32px] flex items-center gap-1 xl:gap-1.5 transition-colors cursor-pointer px-2 xl:px-2.5 py-1.5 rounded-full whitespace-nowrap ${
                 isImmigrationHub || immigrationDetailMatch
                   ? 'bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/40'
                   : 'bg-emerald-600/15 text-emerald-200 hover:text-white font-semibold hover:bg-emerald-600/30 border border-emerald-500/20'
               }`}
             >
-              <Globe className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+              <Globe className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-emerald-400 shrink-0" aria-hidden="true" />
               <span>Global Immigration</span>
-              <span className="bg-emerald-800 text-white text-[10px] font-black uppercase px-1.5 py-0.5 rounded tracking-wide shadow-sm">
+              <span className="hidden 2xl:inline-block bg-emerald-800 text-white text-[10px] font-black uppercase px-1.5 py-0.5 rounded tracking-wide shadow-sm">
                 NEW
               </span>
             </button>
             <button
               type="button"
               onClick={() => navigate('/golden-visa')}
-              className="golden-visa-premium-btn min-h-[32px] px-3 py-1.5 text-xs xl:text-xs whitespace-nowrap"
+              className="golden-visa-premium-btn min-h-[32px] px-2 xl:px-2.5 py-1.5 text-[11px] xl:text-xs whitespace-nowrap"
               title="Sovereign Residency by Investment Directory"
             >
               <span aria-hidden="true">✨</span>
@@ -3596,7 +3596,7 @@ export default function App() {
                 aria-haspopup="true"
                 aria-controls={servicesDropdownOpen ? 'desktop-services-menu' : undefined}
                 onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
-                className={`min-h-[32px] flex items-center gap-1 transition-colors cursor-pointer px-1.5 py-1.5 rounded-lg whitespace-nowrap ${
+                className={`min-h-[32px] flex items-center gap-0.5 xl:gap-1 transition-colors cursor-pointer px-1 xl:px-1.5 py-1.5 rounded-lg whitespace-nowrap ${
                   isDummyTicket || isCoverLetter || isSlotAlert || isPhotoResizer || isRejectionAppeal || isSopGenerator || isVisaTracking || isVisaMap || isMultiCountryPlanner || isBankStatementGuide || isTravelInsuranceCompare || isEsim249 || isForexCardCompare || isSponsorshipFinder || isWorkPermitGuide || isStudentVisaUniversity || isPassportSevaGuide || isOciPioGuide || isScholarshipFinder
                     ? 'text-amber-300 font-bold' 
                     : 'text-blue-100 hover:text-white'
@@ -3837,21 +3837,21 @@ export default function App() {
               )}
             </div>
 
-            <button type="button" onClick={() => navigate('/blogs')} className={`min-h-[32px] px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer ${isBlogs ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navBlogs}</button>
-            <button type="button" onClick={() => navigate('/interview-prep/us')} className={`min-h-[32px] px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer ${interviewMatch ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navInterview}</button>
-            <button type="button" onClick={() => navigate('/about')} className={`min-h-[32px] px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer ${isAbout ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navAbout}</button>
+            <button type="button" onClick={() => navigate('/blogs')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${isBlogs ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navBlogs}</button>
+            <button type="button" onClick={() => navigate('/interview-prep/us')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${interviewMatch ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navInterview}</button>
+            <button type="button" onClick={() => navigate('/about')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${isAbout ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navAbout}</button>
           </nav>
 
           {/* Primary Action / 15-Language Switcher + Geo Indicator */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
             {/* Part B: Auto Language Switcher Dropdown */}
-            <div className="flex items-center gap-1 bg-[#072963] hover:bg-[#093278] px-2 sm:px-2.5 py-1.5 rounded-xl border border-white/25 text-xs">
+            <div className="flex items-center gap-1 bg-[#072963] hover:bg-[#093278] px-1.5 sm:px-2 xl:px-2.5 py-1.5 rounded-xl border border-white/25 text-xs min-h-[32px]">
               <span aria-hidden="true">🌐</span>
               <select
                 aria-label={getUIString(uiLang).selectLanguageLabel}
                 value={uiLang}
                 onChange={(e) => handleLanguageChange(e.target.value as SupportedLangCode)}
-                className="bg-[#072963] text-white font-bold text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded cursor-pointer max-w-[92px] sm:max-w-[130px] truncate"
+                className="bg-[#072963] text-white font-bold text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded cursor-pointer max-w-[78px] sm:max-w-[115px] lg:max-w-[74px] xl:max-w-[105px] 2xl:max-w-[130px] truncate"
               >
                 {SUPPORTED_LANGUAGES_15.map((l) => (
                   <option key={l.code} value={l.code} className="bg-white text-slate-900 font-semibold">
@@ -3862,10 +3862,10 @@ export default function App() {
             </div>
 
             {(selectedOrigin || detectedCountry) && (
-              <div className="hidden sm:flex items-center gap-1.5 bg-[#072963] px-3 py-1.5 rounded-full text-xs text-white border border-white/20">
+              <div className="hidden sm:flex items-center gap-1 xl:gap-1.5 bg-[#072963] px-2 xl:px-2.5 py-1.5 rounded-full text-xs text-white border border-white/20 min-h-[32px]">
                 <span>{(selectedOrigin || detectedCountry)!.flag}</span>
                 <span className="font-bold">{(selectedOrigin || detectedCountry)!.code}</span>
-                <span className="truncate max-w-[110px]">{getLocalizedCountryName((selectedOrigin || detectedCountry)!.code, uiLang, (selectedOrigin || detectedCountry)!.name)}</span>
+                <span className="hidden 2xl:inline truncate max-w-[100px]">{getLocalizedCountryName((selectedOrigin || detectedCountry)!.code, uiLang, (selectedOrigin || detectedCountry)!.name)}</span>
               </div>
             )}
             {/* Animated Hamburger Button */}

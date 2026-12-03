@@ -31,6 +31,11 @@ import {
 } from 'lucide-react';
 import { getUIString } from '../utils/autoLanguage';
 import { SupportedLangCode } from '../i18n/config';
+import {
+  getAutoUpdateAdminVisibilitySummary,
+  runResumableSourceUpdateBatch,
+  type AutoUpdateAdminVisibilitySummary,
+} from '../services/immigrationAutoSync';
 
 interface OfficialSourceMonitoringPageProps {
   onNavigate: (path: string) => void;
@@ -46,6 +51,10 @@ export const OfficialSourceMonitoringPage: React.FC<OfficialSourceMonitoringPage
   const [isExecutingCheck, setIsExecutingCheck] = useState(false);
   const [selectedDiffTask, setSelectedDiffTask] = useState<any | null>(null);
   const [uiLang, setUiLang] = useState<SupportedLangCode>('en');
+  const [foundationSummary, setFoundationSummary] = useState<AutoUpdateAdminVisibilitySummary>(() =>
+    getAutoUpdateAdminVisibilitySummary()
+  );
+  const [batchStatusBanner, setBatchStatusBanner] = useState<string | null>(null);
 
   // Baseline Data & Reconciliation Metrics
   const baselineStats = {
@@ -248,11 +257,19 @@ export const OfficialSourceMonitoringPage: React.FC<OfficialSourceMonitoringPage
     }
   ]);
 
-  const handleTriggerMonitoring = () => {
+  const handleTriggerMonitoring = async () => {
     setIsExecutingCheck(true);
-    setTimeout(() => {
+    setBatchStatusBanner(null);
+    try {
+      const batchResult = await runResumableSourceUpdateBatch({ batchSize: 6 });
+      const updated = getAutoUpdateAdminVisibilitySummary();
+      setFoundationSummary(updated);
+      setBatchStatusBanner(
+        `Bounded batch verified ${batchResult.checkedInBatch} official government sources in ${batchResult.elapsedMs}ms. ${batchResult.persistenceResult.message}`
+      );
+    } finally {
       setIsExecutingCheck(false);
-    }, 1500);
+    }
   };
 
   const handleUpdateTaskLifecycle = (taskId: string, newStatus: string) => {
@@ -363,6 +380,73 @@ export const OfficialSourceMonitoringPage: React.FC<OfficialSourceMonitoringPage
           </div>
           <div className="bg-emerald-950/60 border border-emerald-500/30 px-3 py-1.5 rounded-xl text-xs font-mono text-emerald-300 font-bold shrink-0">
             0 SSRF Bypass Violations
+          </div>
+        </div>
+
+        {/* Phase 9.35 Task 3E — Immigration Auto-Update Foundation Admin Visibility */}
+        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-extrabold text-slate-900">
+                Immigration Auto-Update Foundation — Live Admin Visibility
+              </h2>
+              <p className="text-xs text-slate-600">
+                {foundationSummary.persistenceNotice}
+              </p>
+            </div>
+            <span className="px-3 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold">
+              Cron: {foundationSummary.cronScheduleStatus}
+            </span>
+          </div>
+
+          {batchStatusBanner && (
+            <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">
+              {batchStatusBanner}
+            </div>
+          )}
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span className="text-[11px] font-extrabold text-slate-500 uppercase block">Sources Checked</span>
+              <span className="text-xl font-black text-slate-900">{foundationSummary.sourcesChecked}</span>
+              <span className="text-[10px] text-emerald-700 font-bold block">Canonical Official HTTPS</span>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span className="text-[11px] font-extrabold text-slate-500 uppercase block">Sources Changed</span>
+              <span className="text-xl font-black text-amber-700">{foundationSummary.sourcesChanged}</span>
+              <span className="text-[10px] text-slate-600 font-bold block">Deterministic Hash Diff</span>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span className="text-[11px] font-extrabold text-slate-500 uppercase block">Awaiting Human Verification</span>
+              <span className="text-xl font-black text-[#0B3D91]">{foundationSummary.sourcesAwaitingHumanVerification}</span>
+              <span className="text-[10px] text-blue-800 font-bold block">Publication Gate Active</span>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span className="text-[11px] font-extrabold text-slate-500 uppercase block">Failed / Unavailable</span>
+              <span className="text-xl font-black text-red-700">{foundationSummary.sourcesFailedOrUnavailable}</span>
+              <span className="text-[10px] text-slate-600 font-bold block">Previous Version Preserved</span>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span className="text-[11px] font-extrabold text-slate-500 uppercase block">Records Quarantined</span>
+              <span className="text-xl font-black text-purple-800">{foundationSummary.recordsQuarantined}</span>
+              <span className="text-[10px] text-slate-600 font-bold block">
+                {foundationSummary.quarantinedBreakdown.quarantinedCountries} Countries • {foundationSummary.quarantinedBreakdown.quarantinedPrograms} Program
+              </span>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span className="text-[11px] font-extrabold text-slate-500 uppercase block">Last Successful Update</span>
+              <span className="text-xs font-extrabold text-slate-900 block mt-1">
+                {foundationSummary.lastSuccessfulUpdate ? foundationSummary.lastSuccessfulUpdate.slice(0, 10) : 'N/A'}
+              </span>
+              <span className="text-[10px] text-emerald-700 font-bold block">Verified Baseline</span>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span className="text-[11px] font-extrabold text-slate-500 uppercase block">Next Eligible Update</span>
+              <span className="text-xs font-extrabold text-slate-900 block mt-1">
+                {foundationSummary.nextEligibleUpdate.slice(0, 16).replace('T', ' ')} UTC
+              </span>
+              <span className="text-[10px] text-amber-800 font-bold block">Resumable On-Demand</span>
+            </div>
           </div>
         </div>
 
