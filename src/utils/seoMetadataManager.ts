@@ -1,6 +1,7 @@
 import { CANONICAL_15_LANG_CODES } from '../i18n/config.js';
 import { getCanonicalBaseOrigin, getLangFromUrlPath } from './autoLanguage.js';
 import {
+  CANONICAL_ACTIVE_COUNTRY_SET,
   CANONICAL_PUBLISHED_EDITORIAL_GUIDES,
   isCanonicalVerifiedBilateralRoute,
 } from '../data/canonicalSsrCatalog.js';
@@ -697,6 +698,10 @@ const KNOWN_DYNAMIC_ROUTE_PATTERNS: ReadonlyArray<{ name: string; regex: RegExp 
     regex: /^\/immigration\/([a-z]{2,3})$/i,
   },
   {
+    name: 'Global Immigration Country Category (/immigration/:code/:category)',
+    regex: /^\/immigration\/([a-z]{2,3})\/(work|student|study|tourist|visitor|business|investor|family|pr|permanent-residency|citizenship|digital_nomad|digital-nomad)$/i,
+  },
+  {
     name: 'Canonical Sovereign Pathway (/visa/:country/:slug)',
     regex: /^\/visa\/([a-z0-9-]+)\/([a-z0-9-]+)$/i,
   },
@@ -762,6 +767,12 @@ export function isHreflangEligibleRoute(rawPath: string): boolean {
       return true;
     }
     return isCanonicalVerifiedBilateralRoute(bilateralMatch[1], bilateralMatch[2]);
+  }
+
+  const immigrationRouteMatch = cleanStripped.match(/^\/immigration\/([a-z]{2,3})(?:\/([a-z0-9_-]+))?$/i);
+  if (immigrationRouteMatch) {
+    const immCode = immigrationRouteMatch[1].toLowerCase();
+    return CANONICAL_ACTIVE_COUNTRY_SET.has(immCode);
   }
 
   return true;

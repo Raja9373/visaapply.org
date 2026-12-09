@@ -2,7 +2,7 @@
   "schemaVersion": "2.0.0",
   "artifactRole": "GENERATED_STATIC_CATALOG_INDEXES",
   "authoritativeSourceDir": "data/",
-  "deterministicBuildHash": "22589745dfc80276c31cac47d1caf1cbdab217a1ffa17941a3c574a52924fadd",
+  "deterministicBuildHash": "0582cfea53bd033248c4b0d61da32a2603e0fd2936a71a1a332861c6af272f44",
   "supportedLanguages": [
     "en",
     "hi",
@@ -25,54 +25,54 @@
   ],
   "counts": {
     "countriesInDirectory": 249,
-    "activeVerifiedCountries": 14,
-    "publishedPrograms": 28,
-    "categoriesWithPrograms": 7,
-    "verifiedOfficialSources": 61,
-    "verifiedRouteOverrides": 3,
+    "activeVerifiedCountries": 30,
+    "publishedPrograms": 124,
+    "categoriesWithPrograms": 8,
+    "verifiedOfficialSources": 125,
+    "verifiedRouteOverrides": 22,
     "publishedVisaDetails": 1,
     "publishedEditorialArticles": 2,
     "changelogEntries": 8,
     "languageSearchIndexes": 15,
-    "lazyCountryChunks": 14,
+    "lazyCountryChunks": 30,
     "lazyVisaDetailChunks": 1,
     "lazyEditorialChunks": 2
   },
   "indexes": {
     "countries": {
       "logicalId": "index:countries",
-      "filePath": "index-countries.7a9ed9bf96.json",
-      "sha256": "7a9ed9bf963459afd93300a25564fc9845633ecbd7a20861f540120ea9e805a3",
-      "bytes": 47987,
-      "gzipBytes": 4915
+      "filePath": "index-countries.976eba5679.json",
+      "sha256": "976eba56796f56d4f8ab6524303accc25c5d7b899d7542a1279c91ea017342c8",
+      "bytes": 49251,
+      "gzipBytes": 5168
     },
     "programs": {
       "logicalId": "index:programs",
-      "filePath": "index-programs.52b20ae611.json",
-      "sha256": "52b20ae6116686fac45a058251c29f2b35da1758aeb9cdef9cdb4bb7d55109e1",
-      "bytes": 11519,
-      "gzipBytes": 2633
+      "filePath": "index-programs.e3b56255fd.json",
+      "sha256": "e3b56255fda99554454591f1e1c62c427fd60b624c41b7b77e636de4dc7c6b7b",
+      "bytes": 47685,
+      "gzipBytes": 8065
     },
     "categories": {
       "logicalId": "index:categories",
-      "filePath": "index-categories.36bdfc503c.json",
-      "sha256": "36bdfc503cf11c0acf16ad47fef705c573c5db76788f196e280213b6c1b0b7d9",
-      "bytes": 1150,
-      "gzipBytes": 523
+      "filePath": "index-categories.b6cafb6230.json",
+      "sha256": "b6cafb62306fe0547b5499c6a88e30d66686cf5bacd48bfee42f5eb0c54d76b4",
+      "bytes": 4583,
+      "gzipBytes": 1399
     },
     "routes": {
       "logicalId": "index:routes",
-      "filePath": "index-routes.e6fd26de57.json",
-      "sha256": "e6fd26de573cae6a83372c2f68261a5899cf582db99caa9f8ecc698ac76f4555",
-      "bytes": 1261,
-      "gzipBytes": 642
+      "filePath": "index-routes.e1a83be5ad.json",
+      "sha256": "e1a83be5ade67f334594887df8b4d7385ae40d4e51911adbc92209bc1e7e862e",
+      "bytes": 2094,
+      "gzipBytes": 897
     },
     "officialSources": {
       "logicalId": "index:official-sources",
-      "filePath": "index-official-sources.ff90dc5baa.json",
-      "sha256": "ff90dc5baab594bb12f7b622a0c12617f715cb9878c12fd166146ed9f1779a42",
-      "bytes": 17840,
-      "gzipBytes": 3195
+      "filePath": "index-official-sources.97b555285b.json",
+      "sha256": "97b555285b76f84ba44b2f1e575c6c6cbcb7cdff0280bd98f8f2bfadea8bf0a7",
+      "bytes": 34246,
+      "gzipBytes": 6168
     },
     "changelog": {
       "logicalId": "index:changelog",
@@ -90,116 +90,116 @@
     },
     "verificationSummary": {
       "logicalId": "index:verification-summary",
-      "filePath": "index-verification-summary.8573ac3a4a.json",
-      "sha256": "8573ac3a4aa8e14970d16ae73a6d4a827ca95b6b7629ba94c72edcfbe3e63877",
-      "bytes": 748,
+      "filePath": "index-verification-summary.951a725eca.json",
+      "sha256": "951a725eca4b01a6f8c7321aa3981f5721bf8d5ad190fe8b5e1f7ae9aae0cff8",
+      "bytes": 750,
       "gzipBytes": 465
     },
     "searchByLanguage": {
       "en": {
         "logicalId": "index:search:en",
-        "filePath": "search/search-en.885f126769.json",
-        "sha256": "885f126769936d204cfde9e1cfe056bea083a52aa77f8a3264245e30fc0cde45",
-        "bytes": 38771,
-        "gzipBytes": 5622
+        "filePath": "search/search-en.fc6c7717e0.json",
+        "sha256": "fc6c7717e084fc265018e7637caee3fcfcaa8bca4c72f78bad3d625c0b8141e4",
+        "bytes": 62105,
+        "gzipBytes": 9964
       },
       "hi": {
         "logicalId": "index:search:hi",
-        "filePath": "search/search-hi.f567c096e2.json",
-        "sha256": "f567c096e2458cc8f2a5ca57e9d2ce92991a8e4b614162a1f72f1df76b46e094",
-        "bytes": 39183,
-        "gzipBytes": 5897
+        "filePath": "search/search-hi.0d34a11083.json",
+        "sha256": "0d34a11083d22c89f8175cae17e55bdc907c50b843dbb7f1620fe8b1c3745522",
+        "bytes": 62421,
+        "gzipBytes": 10212
       },
       "de": {
         "logicalId": "index:search:de",
-        "filePath": "search/search-de.0782eab02d.json",
-        "sha256": "0782eab02d5468203ecef66fe38d8c7b45ef759dcd2088c6080443f24f9681b3",
-        "bytes": 38887,
-        "gzipBytes": 5734
+        "filePath": "search/search-de.0163832a91.json",
+        "sha256": "0163832a91c382734913689885e05f33cd5ff41bbc7ed8cf0bfc9a65d7757063",
+        "bytes": 62125,
+        "gzipBytes": 10075
       },
       "es": {
         "logicalId": "index:search:es",
-        "filePath": "search/search-es.975fb35adf.json",
-        "sha256": "975fb35adfb1a750ac322b6548cb2adb6519c7e76409cedb00c85b847ea6c0e7",
-        "bytes": 38899,
-        "gzipBytes": 5742
+        "filePath": "search/search-es.37c080f79b.json",
+        "sha256": "37c080f79b32a9b23ed8242275da95f3b5fb0fcf1fa7ccca848607b45ae7c662",
+        "bytes": 62137,
+        "gzipBytes": 10084
       },
       "pl": {
         "logicalId": "index:search:pl",
-        "filePath": "search/search-pl.a6e042363a.json",
-        "sha256": "a6e042363a00f519ea748a7ce709bc160d95981c73acd6fe9113bd6d30aab4fd",
-        "bytes": 38873,
-        "gzipBytes": 5762
+        "filePath": "search/search-pl.c44e1bdb9e.json",
+        "sha256": "c44e1bdb9e793c7622d1f9198178ae8879a350445ca6c95a0dd9a3f9e5508dde",
+        "bytes": 62111,
+        "gzipBytes": 10095
       },
       "fr": {
         "logicalId": "index:search:fr",
-        "filePath": "search/search-fr.819cccb151.json",
-        "sha256": "819cccb151b8b81932255350fc9301ee831c194dca3f719576accedb7e913db1",
-        "bytes": 38919,
-        "gzipBytes": 5739
+        "filePath": "search/search-fr.55d86e39d9.json",
+        "sha256": "55d86e39d90d1cb8a8f3039228a1b4037c1ead38b6d55ed561a885954c6d9241",
+        "bytes": 62157,
+        "gzipBytes": 10079
       },
       "ar": {
         "logicalId": "index:search:ar",
-        "filePath": "search/search-ar.90d76e51c2.json",
-        "sha256": "90d76e51c214cb99950480a74191de0bc44de83dfb9814640adb2a4a8d3889c6",
-        "bytes": 39100,
-        "gzipBytes": 5877
+        "filePath": "search/search-ar.703e624bde.json",
+        "sha256": "703e624bdea0359cda500808cd301103d7699d2656c8cce4ab26e9ab8758c2ff",
+        "bytes": 62338,
+        "gzipBytes": 10213
       },
       "ru": {
         "logicalId": "index:search:ru",
-        "filePath": "search/search-ru.7edd09fdfa.json",
-        "sha256": "7edd09fdfade9e619d0681bc175bc36d239c8996efcde7c82a08a2cfc7c432e4",
-        "bytes": 39143,
-        "gzipBytes": 5932
+        "filePath": "search/search-ru.6f55a8d7b4.json",
+        "sha256": "6f55a8d7b47c0c809e0a3fac3217bc5b8171a23f488f9a12fbd2f48efea1d654",
+        "bytes": 62381,
+        "gzipBytes": 10258
       },
       "zh": {
         "logicalId": "index:search:zh",
-        "filePath": "search/search-zh.7e4c451742.json",
-        "sha256": "7e4c4517428a9898270e7b645265409c00421a8a469bbc0c1355bb601ddd0850",
-        "bytes": 38836,
-        "gzipBytes": 5864
+        "filePath": "search/search-zh.657b92d538.json",
+        "sha256": "657b92d538af027a7a4ad3da029725fda58bed8746f848c5a054dd44e9980b8d",
+        "bytes": 62074,
+        "gzipBytes": 10192
       },
       "ja": {
         "logicalId": "index:search:ja",
-        "filePath": "search/search-ja.0237a4835d.json",
-        "sha256": "0237a4835daf76cf357d2c0a6eb6761e94b3dd9ab69ffc1c2406a0f084e50ec1",
-        "bytes": 38930,
-        "gzipBytes": 5930
+        "filePath": "search/search-ja.228957230c.json",
+        "sha256": "228957230c4ad2d6437e2a70d4e380785a899d97641bee81619ef78411117adb",
+        "bytes": 62168,
+        "gzipBytes": 10262
       },
       "pt": {
         "logicalId": "index:search:pt",
-        "filePath": "search/search-pt.8a4f6f49a9.json",
-        "sha256": "8a4f6f49a9064a4cad710a0c7d6dc131d1f528491c1222ba3ba1af23205f6ca2",
-        "bytes": 38889,
-        "gzipBytes": 5726
+        "filePath": "search/search-pt.5797bc82be.json",
+        "sha256": "5797bc82be46dec434cc6df03655125008ab14a705ec258d4c9ff0f85288d3f6",
+        "bytes": 62127,
+        "gzipBytes": 10067
       },
       "it": {
         "logicalId": "index:search:it",
-        "filePath": "search/search-it.5ddd604722.json",
-        "sha256": "5ddd604722967a4417e7f3eb445e6f8900ae98bda242e656918207c2eb08801e",
-        "bytes": 38878,
-        "gzipBytes": 5710
+        "filePath": "search/search-it.a27806f846.json",
+        "sha256": "a27806f846a983c6a42350c32768416c55a0d5ad96279e21ceb307a489aae960",
+        "bytes": 62116,
+        "gzipBytes": 10053
       },
       "nl": {
         "logicalId": "index:search:nl",
-        "filePath": "search/search-nl.0d010e8c96.json",
-        "sha256": "0d010e8c96daa6379c3f365d3bd5fbb9c4596e1be18554c23ec9b8d9ea70aa02",
-        "bytes": 38882,
-        "gzipBytes": 5720
+        "filePath": "search/search-nl.7f89f40e04.json",
+        "sha256": "7f89f40e0467126a5efa6b742a9863e7ef383dcb7832c1ad1db120267f60120f",
+        "bytes": 62120,
+        "gzipBytes": 10061
       },
       "tr": {
         "logicalId": "index:search:tr",
-        "filePath": "search/search-tr.7b121135bd.json",
-        "sha256": "7b121135bd42e9546d2fe4e31e76f90b960bb4f299542b2670703d7bd84fd1a3",
-        "bytes": 38886,
-        "gzipBytes": 5755
+        "filePath": "search/search-tr.59171278b7.json",
+        "sha256": "59171278b7bf0ea07401fb5e87306b9ed94b953890cd63f99ada75df6306a847",
+        "bytes": 62124,
+        "gzipBytes": 10095
       },
       "ko": {
         "logicalId": "index:search:ko",
-        "filePath": "search/search-ko.7201b69eba.json",
-        "sha256": "7201b69eba8db91ba4602a9b3363e59b286fb0e95cb25f6a030b5514f39f2d42",
-        "bytes": 38899,
-        "gzipBytes": 5878
+        "filePath": "search/search-ko.587f7b0098.json",
+        "sha256": "587f7b0098a95d7467f870b5075351765b8e024b0a943042bcbd8419cf8b2de5",
+        "bytes": 62137,
+        "gzipBytes": 10195
       }
     }
   },
@@ -212,12 +212,33 @@
         "bytes": 6760,
         "gzipBytes": 1978
       },
+      "at": {
+        "logicalId": "chunk:country:at",
+        "filePath": "chunks/countries/at.b8edbbb531.json",
+        "sha256": "b8edbbb531953a9b8c6800969a6efd3d4a5a7243e9a10741649c28f18aed414e",
+        "bytes": 9664,
+        "gzipBytes": 2637
+      },
       "au": {
         "logicalId": "chunk:country:au",
         "filePath": "chunks/countries/au.e5a6fd9012.json",
         "sha256": "e5a6fd9012695f5918daf6c0eb8652a564857429d5c511b3f8c4955d63adfcfe",
         "bytes": 5272,
         "gzipBytes": 1558
+      },
+      "be": {
+        "logicalId": "chunk:country:be",
+        "filePath": "chunks/countries/be.6e8692d5ef.json",
+        "sha256": "6e8692d5ef815449b6965b07a798aaaa04f1f92acd7fb98890c31b9b7d15017b",
+        "bytes": 9549,
+        "gzipBytes": 2639
+      },
+      "br": {
+        "logicalId": "chunk:country:br",
+        "filePath": "chunks/countries/br.aa271cdd83.json",
+        "sha256": "aa271cdd83e6c66bb0caccd81ae387aedd47229746a1b1f3603af315b75d80c0",
+        "bytes": 9619,
+        "gzipBytes": 2539
       },
       "ca": {
         "logicalId": "chunk:country:ca",
@@ -226,6 +247,13 @@
         "bytes": 8143,
         "gzipBytes": 2041
       },
+      "ch": {
+        "logicalId": "chunk:country:ch",
+        "filePath": "chunks/countries/ch.cd558bc7fc.json",
+        "sha256": "cd558bc7fceebf6b986465b7120a0e26ebcbb63e511364c2255f26b4749ab451",
+        "bytes": 9894,
+        "gzipBytes": 2619
+      },
       "de": {
         "logicalId": "chunk:country:de",
         "filePath": "chunks/countries/de.1b79d72127.json",
@@ -233,12 +261,19 @@
         "bytes": 7100,
         "gzipBytes": 1815
       },
+      "dk": {
+        "logicalId": "chunk:country:dk",
+        "filePath": "chunks/countries/dk.43329759af.json",
+        "sha256": "43329759af1703eab7b87320b8509323e4f61ed31674e05cb2197b193fb59e35",
+        "bytes": 9211,
+        "gzipBytes": 2499
+      },
       "es": {
         "logicalId": "chunk:country:es",
-        "filePath": "chunks/countries/es.f47365563c.json",
-        "sha256": "f47365563c0eb7295579e2c16aee1d796973fe2d71ed2283c8677b3355ff2738",
-        "bytes": 5404,
-        "gzipBytes": 1646
+        "filePath": "chunks/countries/es.6829f633e8.json",
+        "sha256": "6829f633e8baf901a71d50a5d0a2e615b73c6a6f518c24905687f96dc3bbd0e3",
+        "bytes": 6184,
+        "gzipBytes": 1889
       },
       "fr": {
         "logicalId": "chunk:country:fr",
@@ -253,6 +288,13 @@
         "sha256": "7e3580aa6e0f45145d73377c46f633966354df130259c3b2e9147a757b47a626",
         "bytes": 7794,
         "gzipBytes": 1804
+      },
+      "ie": {
+        "logicalId": "chunk:country:ie",
+        "filePath": "chunks/countries/ie.f29cd6c845.json",
+        "sha256": "f29cd6c84548e1ed317bc7bd78d1249d1efb27f90bcf176518cf5844a429b2b1",
+        "bytes": 9802,
+        "gzipBytes": 2625
       },
       "in": {
         "logicalId": "chunk:country:in",
@@ -275,12 +317,47 @@
         "bytes": 2313,
         "gzipBytes": 821
       },
+      "kr": {
+        "logicalId": "chunk:country:kr",
+        "filePath": "chunks/countries/kr.77fc5223d5.json",
+        "sha256": "77fc5223d50e569ae06b2f3ba2d2b481bdc84c59dd69c3ea372473691ad3837a",
+        "bytes": 10131,
+        "gzipBytes": 2587
+      },
+      "my": {
+        "logicalId": "chunk:country:my",
+        "filePath": "chunks/countries/my.a74b694d7f.json",
+        "sha256": "a74b694d7f652dc569b00a496690f4a8918be8e0a957ae66cb8eec7437509af9",
+        "bytes": 9274,
+        "gzipBytes": 2299
+      },
+      "nl": {
+        "logicalId": "chunk:country:nl",
+        "filePath": "chunks/countries/nl.605cc946d2.json",
+        "sha256": "605cc946d2b5a92b07a9f1b554572a6dcdc195be56eaa9eb87489bb99e2d1223",
+        "bytes": 9762,
+        "gzipBytes": 2519
+      },
+      "no": {
+        "logicalId": "chunk:country:no",
+        "filePath": "chunks/countries/no.c2c371b23c.json",
+        "sha256": "c2c371b23cb69e10a1fb97216702cb560edd18534b7581bc4cb50a322cdf5910",
+        "bytes": 9022,
+        "gzipBytes": 2393
+      },
       "nz": {
         "logicalId": "chunk:country:nz",
         "filePath": "chunks/countries/nz.3475c3bdcc.json",
         "sha256": "3475c3bdcc17aaf57b48eb509898bd7aa726cb5f337fcec6b0185ba9f30a592d",
         "bytes": 2158,
         "gzipBytes": 793
+      },
+      "pl": {
+        "logicalId": "chunk:country:pl",
+        "filePath": "chunks/countries/pl.fd88c09d5f.json",
+        "sha256": "fd88c09d5f4c0d7fa010622c11bddcda4757ba5cee7a604f2fb1fb4222623df5",
+        "bytes": 9679,
+        "gzipBytes": 2671
       },
       "pt": {
         "logicalId": "chunk:country:pt",
@@ -289,6 +366,27 @@
         "bytes": 6033,
         "gzipBytes": 1791
       },
+      "qa": {
+        "logicalId": "chunk:country:qa",
+        "filePath": "chunks/countries/qa.835b8e5bc1.json",
+        "sha256": "835b8e5bc18498e1b6af70dacefca3584d891395541d0ac00631b11d3faad194",
+        "bytes": 9368,
+        "gzipBytes": 2600
+      },
+      "sa": {
+        "logicalId": "chunk:country:sa",
+        "filePath": "chunks/countries/sa.e60114e19c.json",
+        "sha256": "e60114e19c5ebb4904c983a7ce9dae41eb370ae682d9e773b9076501817a8fda",
+        "bytes": 9595,
+        "gzipBytes": 2676
+      },
+      "se": {
+        "logicalId": "chunk:country:se",
+        "filePath": "chunks/countries/se.5571f2da1b.json",
+        "sha256": "5571f2da1b138b72774d945ff46c33304840e9c20e686599386accf9c1a85edb",
+        "bytes": 10135,
+        "gzipBytes": 2515
+      },
       "sg": {
         "logicalId": "chunk:country:sg",
         "filePath": "chunks/countries/sg.305c29fd16.json",
@@ -296,12 +394,26 @@
         "bytes": 2359,
         "gzipBytes": 816
       },
+      "th": {
+        "logicalId": "chunk:country:th",
+        "filePath": "chunks/countries/th.5aef21cc5e.json",
+        "sha256": "5aef21cc5ecea0dccdf666edd0926a9156deec32e9f3439324893fd3257e0e0b",
+        "bytes": 9275,
+        "gzipBytes": 2476
+      },
       "us": {
         "logicalId": "chunk:country:us",
         "filePath": "chunks/countries/us.677bae6b06.json",
         "sha256": "677bae6b06e28ddf4eb7456cb1acf4fc9b620148e5769dfa6e59b171ff003130",
         "bytes": 14362,
         "gzipBytes": 3034
+      },
+      "za": {
+        "logicalId": "chunk:country:za",
+        "filePath": "chunks/countries/za.e52cf4a29f.json",
+        "sha256": "e52cf4a29f5fcb818d6ec755b8014f3b82425a46880f072d0c4c42baa82c66be",
+        "bytes": 9835,
+        "gzipBytes": 2426
       }
     },
     "visaDetails": {
@@ -321,6 +433,55 @@
         "bytes": 715,
         "gzipBytes": 443
       },
+      "at": {
+        "logicalId": "chunk:route-override:at",
+        "filePath": "chunks/route-overrides/at.a0d2f4bc76.json",
+        "sha256": "a0d2f4bc760e7aac90bef3e862ecf9dd9ac1286359633b8d8056c68cf5b14ffd",
+        "bytes": 957,
+        "gzipBytes": 561
+      },
+      "be": {
+        "logicalId": "chunk:route-override:be",
+        "filePath": "chunks/route-overrides/be.4f696d7ce8.json",
+        "sha256": "4f696d7ce8b3be4e2a2bf89e895078a354d31d22fa2f5521de617a12d8ba3665",
+        "bytes": 979,
+        "gzipBytes": 569
+      },
+      "br": {
+        "logicalId": "chunk:route-override:br",
+        "filePath": "chunks/route-overrides/br.4bc0313f75.json",
+        "sha256": "4bc0313f75d2f2c9ab2d0dd43f3448f42370f53a990264d8538228f462542d0d",
+        "bytes": 957,
+        "gzipBytes": 570
+      },
+      "ch": {
+        "logicalId": "chunk:route-override:ch",
+        "filePath": "chunks/route-overrides/ch.b74f8d649f.json",
+        "sha256": "b74f8d649f993dc3edca5d6c243d7638569fd410c98dc28a05362e4cdfa814be",
+        "bytes": 971,
+        "gzipBytes": 567
+      },
+      "dk": {
+        "logicalId": "chunk:route-override:dk",
+        "filePath": "chunks/route-overrides/dk.6c95f0351e.json",
+        "sha256": "6c95f0351e830dcd440312c85d691b13097affd4054a37916b8ad5b8a357e977",
+        "bytes": 969,
+        "gzipBytes": 562
+      },
+      "es": {
+        "logicalId": "chunk:route-override:es",
+        "filePath": "chunks/route-overrides/es.baa9baa055.json",
+        "sha256": "baa9baa055afaf2e6ab5837fc05136af9e52f25a48cc431e633a6ea566eb3a30",
+        "bytes": 849,
+        "gzipBytes": 535
+      },
+      "ie": {
+        "logicalId": "chunk:route-override:ie",
+        "filePath": "chunks/route-overrides/ie.642c6d3d07.json",
+        "sha256": "642c6d3d079e3ff724f3028074a3575346234cdfc854b8fbf610787f9fe8c76d",
+        "bytes": 938,
+        "gzipBytes": 559
+      },
       "in": {
         "logicalId": "chunk:route-override:in",
         "filePath": "chunks/route-overrides/in.bdd8070e60.json",
@@ -328,12 +489,82 @@
         "bytes": 674,
         "gzipBytes": 425
       },
+      "kr": {
+        "logicalId": "chunk:route-override:kr",
+        "filePath": "chunks/route-overrides/kr.ef2ddfc42d.json",
+        "sha256": "ef2ddfc42d3aa88b5aafdbf7b42d8f844e84e6f7e692d63aa09b3b8a8ef67c12",
+        "bytes": 1804,
+        "gzipBytes": 641
+      },
+      "my": {
+        "logicalId": "chunk:route-override:my",
+        "filePath": "chunks/route-overrides/my.76c4fd35ce.json",
+        "sha256": "76c4fd35ce4cd68dda8f17122f5e5e0d57c6155d7f29cb46d10a1b3bc40c3092",
+        "bytes": 936,
+        "gzipBytes": 549
+      },
+      "nl": {
+        "logicalId": "chunk:route-override:nl",
+        "filePath": "chunks/route-overrides/nl.8acc2c8ee0.json",
+        "sha256": "8acc2c8ee02f099482b7c2eb9dab774ae41dda50485ca6a89b03340df4987ccc",
+        "bytes": 963,
+        "gzipBytes": 556
+      },
+      "no": {
+        "logicalId": "chunk:route-override:no",
+        "filePath": "chunks/route-overrides/no.36dc501ba5.json",
+        "sha256": "36dc501ba5ebf0136530a5db26b05d4fe31e1ffdb9180fdcb766de35160e1f40",
+        "bytes": 946,
+        "gzipBytes": 524
+      },
+      "pl": {
+        "logicalId": "chunk:route-override:pl",
+        "filePath": "chunks/route-overrides/pl.c32df79415.json",
+        "sha256": "c32df79415d7ece5bf646cfd068689eb38ab51d3be9e045a74fcd71a469aef8d",
+        "bytes": 981,
+        "gzipBytes": 565
+      },
+      "qa": {
+        "logicalId": "chunk:route-override:qa",
+        "filePath": "chunks/route-overrides/qa.034f782b9f.json",
+        "sha256": "034f782b9f442b8c44ecaf726d280388c020c73acdf099fe193da2edb828c4a6",
+        "bytes": 949,
+        "gzipBytes": 530
+      },
+      "sa": {
+        "logicalId": "chunk:route-override:sa",
+        "filePath": "chunks/route-overrides/sa.cb4c03dd89.json",
+        "sha256": "cb4c03dd8902e397d986779bf13c46fd191e129e320b32a76e89fe3fc8d66e23",
+        "bytes": 995,
+        "gzipBytes": 566
+      },
+      "se": {
+        "logicalId": "chunk:route-override:se",
+        "filePath": "chunks/route-overrides/se.72e0b4820f.json",
+        "sha256": "72e0b4820f2da5547c439d53ebe7cf13eddf50ab891cb74ab437089981997635",
+        "bytes": 1848,
+        "gzipBytes": 625
+      },
+      "th": {
+        "logicalId": "chunk:route-override:th",
+        "filePath": "chunks/route-overrides/th.ee3b4ea1ca.json",
+        "sha256": "ee3b4ea1ca9dbdf9186b3f0528deda9b128e717d493c0e86a1d60f7df52e869f",
+        "bytes": 941,
+        "gzipBytes": 551
+      },
       "us": {
         "logicalId": "chunk:route-override:us",
         "filePath": "chunks/route-overrides/us.d8cb74f23c.json",
         "sha256": "d8cb74f23c8857519deadcea0e6c896b4ce56aeaa07e24805ebf6743303c7257",
         "bytes": 802,
         "gzipBytes": 489
+      },
+      "za": {
+        "logicalId": "chunk:route-override:za",
+        "filePath": "chunks/route-overrides/za.7010ec60c6.json",
+        "sha256": "7010ec60c60c195e84f550a9c126c7a35fdca2f183ce2b3e39f10d7d11e24c65",
+        "bytes": 969,
+        "gzipBytes": 572
       }
     },
     "editorial": {
@@ -354,10 +585,10 @@
     }
   },
   "performanceSummary": {
-    "initialCoreIndexBytes": 99427,
-    "initialCoreIndexGzipBytes": 13693,
-    "totalArtifactsBytes": 758122,
-    "totalArtifactsGzipBytes": 127941,
+    "initialCoreIndexBytes": 163624,
+    "initialCoreIndexGzipBytes": 24596,
+    "totalArtifactsBytes": 1337439,
+    "totalArtifactsGzipBytes": 253312,
     "monolithic61752RoutesAvoided": true
   }
 }

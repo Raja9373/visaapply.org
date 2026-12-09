@@ -535,7 +535,7 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     path === '/oci- pio-guide/';
   const isScholarshipFinder = path === '/scholarship-finder' || path === '/scholarship-finder/' || path.startsWith('/scholarship-finder?');
   const isImmigrationHub = path === '/immigration' || path === '/immigration/';
-  const immigrationDetailMatch = path.match(/^\/immigration\/([a-z]{2,3})$/i);
+  const immigrationDetailMatch = path.match(/^\/immigration\/([a-z]{2,3})(?:\/(work|student|study|tourist|visitor|business|investor|family|pr|permanent-residency|citizenship|digital_nomad|digital-nomad))?$/i);
   const isRoutes = path === '/routes' || path === '/routes/';
   const isSitemap = path === '/sitemap';
   const isAbout = path === '/about' || path === '/backlink-widget';
@@ -618,19 +618,49 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     if (staticRouteEntry.ogImageAlt) ogImageAlt = staticRouteEntry.ogImageAlt;
   } else if (immigrationDetailMatch) {
     const immCode = immigrationDetailMatch[1].toLowerCase();
+    const rawImmCat = immigrationDetailMatch[2]?.toLowerCase() || '';
+    const IMM_CAT_LABEL_MAP: Record<string, string> = {
+      work: 'Work Visas & Employment Permits',
+      student: 'Student & Study Visas',
+      study: 'Student & Study Visas',
+      tourist: 'Tourist & Short-Stay Visitor Visas',
+      visitor: 'Tourist & Short-Stay Visitor Visas',
+      business: 'Business, Startup & Investor Visas',
+      investor: 'Business, Startup & Investor Visas',
+      family: 'Family Reunification & Dependent Visas',
+      pr: 'Permanent Residency & Long-Term Settlement',
+      'permanent-residency': 'Permanent Residency & Long-Term Settlement',
+      citizenship: 'Citizenship & Naturalization',
+      digital_nomad: 'Digital Nomad & Remote Work Visas',
+      'digital-nomad': 'Digital Nomad & Remote Work Visas',
+    };
+    const catLabel = rawImmCat ? IMM_CAT_LABEL_MAP[rawImmCat] || '' : '';
     const isKnownIso = Boolean(NAME_MAP_249[immCode] || NAME_MAP_249[immCode.toUpperCase()]);
     if (isKnownIso) {
       const cName = getCountryDisplayName(immCode);
       ogImageUrl = resolveValidOgImageUrl(immCode);
-      ogImageAlt = `${cName} Immigration & Visa Pathways - VisaApply.org`;
+      ogImageAlt = catLabel
+        ? `${cName} ${catLabel} - VisaApply.org`
+        : `${cName} Immigration & Visa Pathways - VisaApply.org`;
       if (UNINHABITED_TERRITORY_CODES_LOCAL.has(immCode)) {
-        title = `${cName} (${immCode.toUpperCase()}) – Uninhabited Territory Status | VisaApply.org`;
-        description = `${cName} (${immCode.toUpperCase()}) is an uninhabited territory. Standard civilian immigration, residency, and work visa programs do not apply.`;
+        title = catLabel
+          ? `${cName} (${immCode.toUpperCase()}) ${catLabel} – Uninhabited Territory Status | VisaApply.org`
+          : `${cName} (${immCode.toUpperCase()}) – Uninhabited Territory Status | VisaApply.org`;
+        description = catLabel
+          ? `${cName} (${immCode.toUpperCase()}) is an uninhabited territory. Standard civilian ${catLabel.toLowerCase()} do not apply.`
+          : `${cName} (${immCode.toUpperCase()}) is an uninhabited territory. Standard civilian immigration, residency, and work visa programs do not apply.`;
         isNoindexFollowImmigration = true;
       } else if (!CANONICAL_ACTIVE_COUNTRY_SET.has(immCode)) {
-        title = `${cName} (${immCode.toUpperCase()}) Immigration – Verification Pending | VisaApply.org`;
-        description = `${cName} (${immCode.toUpperCase()}) immigration records are currently quarantined pending primary sovereign government HTTPS portal verification on VisaApply.org.`;
+        title = catLabel
+          ? `${cName} (${immCode.toUpperCase()}) ${catLabel} – Verification Pending | VisaApply.org`
+          : `${cName} (${immCode.toUpperCase()}) Immigration – Verification Pending | VisaApply.org`;
+        description = catLabel
+          ? `${cName} (${immCode.toUpperCase()}) ${catLabel.toLowerCase()} are currently quarantined pending primary sovereign government HTTPS portal verification on VisaApply.org.`
+          : `${cName} (${immCode.toUpperCase()}) immigration records are currently quarantined pending primary sovereign government HTTPS portal verification on VisaApply.org.`;
         isNoindexFollowImmigration = true;
+      } else if (catLabel) {
+        title = `${cName} ${catLabel} (2026 Official Guide) – VisaApply.org`;
+        description = `Verified 2026 ${cName} ${catLabel.toLowerCase()} backed by official ${cName} government HTTPS portals on VisaApply.org.`;
       } else {
         title = `${cName} Immigration & Visa Pathways (2026 Official Portal Guide) – VisaApply.org`;
         description = `Explore official 2026 ${cName} visa categories, work permits, permanent residency pathways, citizenship rules, and government links on VisaApply.org.`;
@@ -3422,7 +3452,7 @@ export default function App() {
   const isScholarshipFinder = routePath === '/scholarship-finder' || routePath === '/scholarship-finder/' || routePath.startsWith('/scholarship-finder?');
   const isValidIso2Code = (code?: string | null) => Boolean(code && NAME_MAP_249[code.toLowerCase()]);
   const isImmigrationHub = routePath === '/immigration' || routePath === '/immigration/';
-  const rawImmigrationDetailMatch = routePath.match(/^\/immigration\/([a-z]{2,3})\/?$/i);
+  const rawImmigrationDetailMatch = routePath.match(/^\/immigration\/([a-z]{2,3})(?:\/(work|student|study|tourist|visitor|business|investor|family|pr|permanent-residency|citizenship|digital_nomad|digital-nomad))?\/?$/i);
   const immigrationDetailMatch =
     rawImmigrationDetailMatch && isValidIso2Code(rawImmigrationDetailMatch[1])
       ? rawImmigrationDetailMatch
@@ -4136,6 +4166,7 @@ export default function App() {
             navigate={navigate}
             uiLang={uiLang}
             locationSearch={routeSearch}
+            initialCategory={immigrationDetailMatch[2]}
           />
         ) : isAtlysVsVisaApply ? (
           <AtlysVsVisaApplyPage onNavigate={navigate} />

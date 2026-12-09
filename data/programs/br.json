@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "br-vitem-v-work-visa",
+    "destinationCountryIso": "BR",
+    "programName": "Brazil Temporary Work Visa (VITEM V)",
+    "localLanguageName": "Visto Temporário V (Trabalho)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Foreign workers with prior residence authorization approved by Brazil's Ministry of Justice and Public Security (MJSP) on behalf of a Brazilian sponsoring entity.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BR-MINISTRY-OF-JUSTICE-MJ",
+        "url": "https://www.gov.br/mj/pt-br/assuntos/seus-direitos/migracoes",
+        "title": "MJSP Brazil — Work Residence Authorization (VITEM V)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration Law No. 13.445/2017 Art. 14 & Normative Resolutions (CNIg)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "br-vitem-iv-student-visa",
+    "destinationCountryIso": "BR",
+    "programName": "Brazil Temporary Study Visa (VITEM IV)",
+    "localLanguageName": "Visto Temporário IV (Estudo)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Enrolment in a recognised Brazilian university, degree course, or academic exchange programme exceeding 90 days with proof of financial maintenance and Federal Police registration.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BR-MINISTRY-OF-FOREIGN-AFFAIRS-MRE",
+        "url": "https://www.gov.br/mre/en/subjects/consular-services",
+        "title": "MRE Brazil (Itamaraty) — Study Visa (VITEM IV)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration Law No. 13.445/2017 Art. 14(I)(d) & Decree No. 9.199/2017",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "br-vivis-visitor-visa",
+    "destinationCountryIso": "BR",
+    "programName": "Brazil Visitor Visa (VIVIS — Tourism, Business & Transit)",
+    "localLanguageName": "Visto de Visita (VIVIS)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-term tourism, family visits, conferences, or non-remunerated business stays in Brazil up to 90 days per entry for nationalities requiring a consular or electronic visitor visa.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BR-MINISTRY-OF-FOREIGN-AFFAIRS-MRE",
+        "url": "https://www.gov.br/mre/en/subjects/consular-services",
+        "title": "MRE Brazil (Itamaraty) — Visitor Visa (VIVIS)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration Law No. 13.445/2017 Art. 13 & Decree No. 9.199/2017",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "br-vitem-ix-investor-business",
+    "destinationCountryIso": "BR",
+    "programName": "Brazil Investor & Business Residence Visa (VITEM IX)",
+    "localLanguageName": "Visto Temporário IX (Investimento / Relevância Econômica)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Foreign investors committing statutory capital in a Brazilian legal entity or qualifying real estate with prior MJSP residence authorization under CNIg Normative Resolutions.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BR-MINISTRY-OF-JUSTICE-MJ",
+        "url": "https://www.gov.br/mj/pt-br/assuntos/seus-direitos/migracoes",
+        "title": "MJSP Brazil — Investor Residence Authorization (VITEM IX)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration Law No. 13.445/2017 Art. 14(I)(j) & CNIg Resolutions",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "br-vitem-xi-family-reunion",
+    "destinationCountryIso": "BR",
+    "programName": "Brazil Family Reunion Visa & Residence Permit (VITEM XI)",
+    "localLanguageName": "Visto Temporário XI (Reunião Familiar)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse, stable-union partner, child, parent, or dependent relative of a Brazilian citizen or foreign national holding a valid Brazilian residence authorization.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BR-MINISTRY-OF-FOREIGN-AFFAIRS-MRE",
+        "url": "https://www.gov.br/mre/en/subjects/consular-services",
+        "title": "MRE Brazil — Family Reunion Visa (VITEM XI)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration Law No. 13.445/2017 Art. 37 & Decree No. 9.199/2017",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "br-indefinite-residence-permit",
+    "destinationCountryIso": "BR",
+    "programName": "Brazil Indefinite Residence Authorization (Residência por Prazo Indeterminado)",
+    "localLanguageName": "Autorização de Residência por Prazo Indeterminado (CRNM)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Indefinite-term permanent residence granted through Brazil's Federal Police (Polícia Federal) upon meeting statutory residence duration, family reunion, investment, or Mercosur conversion requirements.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BR-FEDERAL-POLICE-PF",
+        "url": "https://www.gov.br/pf/pt-br/assuntos/imigracao",
+        "title": "Polícia Federal Brazil — Indefinite Residence (CRNM)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration Law No. 13.445/2017 Art. 30 & Decree No. 9.199/2017",
+    "applyFrom": "Onshore"
+  }
+]

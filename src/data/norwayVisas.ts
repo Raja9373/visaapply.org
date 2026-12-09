@@ -224,6 +224,9 @@ function convertRawToVisaItem(item: RawNorwayItem): VisaItem {
     warningBox: item.warningBox,
     rawFundsBox: item.fundsBox,
     rawBankBox: item.bankBox,
+    officialSource: item.category === 'tourist'
+      ? 'https://www.norway.no/en/'
+      : 'https://www.udi.no/en/',
     docs: docList,
     fundsBox: details.fundsBox,
     itrBox: details.itrBox,

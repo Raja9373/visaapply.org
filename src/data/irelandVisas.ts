@@ -43,7 +43,15 @@ function getIrelandMicroDetails(code: string, cat: string, name: string) {
     fundsEx = "✅ Sahi: 5 Years IRP Stamp 1/1H/4 history + Revenue tax summaries + clean Garda record. ❌ Galat: Unreckonable student stay or gap in residence.";
   }
 
+  const officialSource =
+    cat === 'work' || lowerCode.includes('critical-skills') || lowerCode.includes('wrk') || lowerCode.includes('dete') || lowerCode.includes('stamp-1')
+      ? 'https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/'
+      : cat === 'tourist'
+        ? 'https://www.dfa.ie/travel/visas/'
+        : 'https://www.irishimmigration.ie/';
+
   return {
+    officialSource,
     fundsBox: { minimum: fundsMin, bankMonths: fundsBankMonths, suddenDeposit: fundsSudden, example: fundsEx },
     itrBox: { years: itrYears, match: itrMatch, noItr: itrNoItr },
     bankBox: { months: bankMonths, regularCredit: bankReg, fd: bankFd, source: bankSource }

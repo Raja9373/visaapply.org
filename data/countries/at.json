@@ -6,8 +6,13 @@
   "localizedNames": {
     "en": "Austria"
   },
-  "officialCountryDomain": "at",
-  "immigrationAuthorityRefs": [],
+  "officialCountryDomain": "migration.gv.at",
+  "immigrationAuthorityRefs": [
+    "SRC-AT-CONSULAR-PORTAL",
+    "SRC-AT-INTERIOR-BMI",
+    "SRC-AT-LEGISLATION-GAZETTE",
+    "SRC-AT-MIGRATION-GV-AT"
+  ],
   "supportedLanguages": [
     "en",
     "de",
@@ -25,10 +30,17 @@
     "tr",
     "ko"
   ],
-  "availableImmigrationCategories": [],
-  "lastReviewedAt": "2026-11-10",
-  "recordStatus": "QUARANTINED",
+  "availableImmigrationCategories": [
+    "business",
+    "family",
+    "pr",
+    "student",
+    "tourist",
+    "work"
+  ],
+  "lastReviewedAt": "2026-12-09",
+  "recordStatus": "ACTIVE",
   "flag": "🇦🇹",
   "continent": "europe",
-  "notes": "Awaiting primary sovereign official-source verification; no unverified URLs fabricated."
+  "notes": null
 }

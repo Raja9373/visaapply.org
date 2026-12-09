@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "qa-work-visa-qid-residence",
+    "destinationCountryIso": "QA",
+    "programName": "Qatar Employment Work Visa & Qatar ID (QID) Residence Permit",
+    "localLanguageName": "تأشيرة العمل وإقامة قطر",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored work visa approved by the Ministry of Labour and MOI Qatar with biometric/medical onboarding leading to a Qatar ID (QID) Residence Permit.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-QA-MOI-PORTAL",
+        "url": "https://portal.moi.gov.qa/",
+        "title": "MOI Qatar — Work Visas & Residence Permits"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Qatar Law No. 21 of 2015 Regulating the Entry, Exit, and Residence of Expatriates",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "qa-student-residence-visa",
+    "destinationCountryIso": "QA",
+    "programName": "Qatar Student Residence Visa",
+    "localLanguageName": "تأشيرة إقامة طالب",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Full-time admission to an accredited Qatari university (such as Qatar University or Education City campuses) with institutional sponsorship and medical clearance.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-QA-HUKOOMI-PORTAL",
+        "url": "https://hukoomi.gov.qa/en/visas",
+        "title": "Hukoomi Qatar — Student Residence Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Qatar Law No. 21 of 2015 & MOI Student Sponsorship Rules",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "qa-hayya-tourist-evisa",
+    "destinationCountryIso": "QA",
+    "programName": "Qatar Hayya Tourist e-Visa (A1 / A2 / A3) & Visa-Free Entry",
+    "localLanguageName": "تأشيرة هيا السياحية",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Electronic tourist entry via the official Hayya platform (A1 Tourist, A2 GCC Resident, A3 ETA for US/UK/Schengen/CA/AU/NZ visa holders) or visa-free waiver on arrival.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-QA-HAYYA-PORTAL",
+        "url": "https://hayya.qa/",
+        "title": "Hayya Qatar — Official Entry & Tourist e-Visa Platform"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "MOI Qatar & Qatar Tourism Hayya Entry Framework",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "qa-business-investor-residence",
+    "destinationCountryIso": "QA",
+    "programName": "Qatar Business Entry Visa & Real Estate / Investor Residency",
+    "localLanguageName": "تأشيرة رجال الأعمال وإقامة المستثمر",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Company-sponsored short-term business visas (72-hour / 30-day) and long-term self-sponsored residency for real estate and commercial investors meeting statutory investment thresholds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-QA-MOI-PORTAL",
+        "url": "https://portal.moi.gov.qa/",
+        "title": "MOI Qatar — Business & Investor Visas"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Qatar Law No. 16 of 2018 (Non-Qatari Ownership of Real Estate) & Law No. 21 of 2015",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "qa-family-residence-permit",
+    "destinationCountryIso": "QA",
+    "programName": "Qatar Family Residence Permit & Family Visit Visa",
+    "localLanguageName": "إقامة عائلية / تأشيرة زيارة عائلية",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse and dependent children sponsored by a Qatar QID resident meeting MOI minimum WPS salary and attested marriage/birth certificate requirements.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-QA-MOI-PORTAL",
+        "url": "https://portal.moi.gov.qa/",
+        "title": "MOI Qatar — Family Residence & Visit Visas"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Qatar Law No. 21 of 2015 & MOI Metrash2 Family Sponsorship Guidelines",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "qa-permanent-residency-card",
+    "destinationCountryIso": "QA",
+    "programName": "Qatar Permanent Residency Card (Law No. 10 of 2018)",
+    "localLanguageName": "بطاقة الإقامة الدائمة",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-term residents (20 years if born abroad or 10 years if born in Qatar), special talent holders, or qualifying high-tier real estate investors approved under MOI Permanent Residency Committee rules.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-QA-HUKOOMI-PORTAL",
+        "url": "https://hukoomi.gov.qa/en/visas",
+        "title": "Hukoomi Qatar — Permanent Residency Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Qatar Law No. 10 of 2018 on Permanent Residency",
+    "applyFrom": "Onshore"
+  }
+]

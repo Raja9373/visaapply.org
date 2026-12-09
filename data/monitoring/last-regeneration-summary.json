@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "2.0.0",
+  "succeeded": true,
+  "dryRun": false,
+  "atomicSwapPerformed": true,
+  "previousOutputPreservedOnFailure": false,
+  "startedAt": "2026-12-09T10:15:32.163Z",
+  "completedAt": "2026-12-09T10:15:32.687Z",
+  "previousBuildHash": "87cc8945c48000e38a7766881aa6001fbe3b323990c3cf4cb9567dff859d700e",
+  "newBuildHash": "0582cfea53bd033248c4b0d61da32a2603e0fd2936a71a1a332861c6af272f44",
+  "catalogHashChanged": true,
+  "validationSummary": {
+    "filesScanned": 336,
+    "countriesChecked": 249,
+    "activeCountries": 30,
+    "quarantinedCountries": 212,
+    "uninhabitedTerritories": 7,
+    "officialSourcesChecked": 125,
+    "programsChecked": 124,
+    "visaDetailsChecked": 1,
+    "routeOverridesChecked": 22,
+    "claimsChecked": 1,
+    "evidenceChecked": 1,
+    "quarantineRecordsChecked": 213,
+    "changelogEntriesChecked": 8,
+    "editorialPublishedChecked": 2,
+    "editorialDraftsChecked": 3,
+    "errorCount": 0,
+    "warningCount": 2,
+    "passedChecks": 17,
+    "failedChecks": 0
+  },
+  "sitemapTotals": {
+    "substantiveUrlsEmitted": 187,
+    "totalHreflangLinks": 738,
+    "byBucket": {
+      "core": 9,
+      "countries": 30,
+      "programs": 124,
+      "routes": 22,
+      "editorial": 2
+    },
+    "excludedSummary": {
+      "quarantinedCountriesExcluded": 212,
+      "uninhabitedTerritoriesExcluded": 7,
+      "quarantinedOrExpiredProgramsExcluded": 1,
+      "draftArticlesExcluded": 3,
+      "thinPlaceholderRoutesExcluded": 61730
+    }
+  },
+  "legacySitemapsCountBefore": 3,
+  "legacySitemapsCountAfter": 3,
+  "stagedArtifactsVerified": 76,
+  "errors": []
+}

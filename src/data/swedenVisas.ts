@@ -226,6 +226,9 @@ function convertRawToVisaItem(item: RawSwedenItem): VisaItem {
     warningBox: item.warningBox,
     rawFundsBox: item.fundsBox,
     rawBankBox: item.bankBox,
+    officialSource: item.category === 'tourist'
+      ? 'https://www.swedenabroad.se/en/'
+      : 'https://www.migrationsverket.se/English.html',
     docs: docList,
     fundsBox: details.fundsBox,
     itrBox: details.itrBox,

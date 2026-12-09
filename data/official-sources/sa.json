@@ -1,0 +1,54 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SA-KSAVISA-PORTAL",
+    "countryIso": "SA",
+    "issuingAuthority": "Ministry of Foreign Affairs of Saudi Arabia — Unified National Visa Platform (KSA Visa)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of the Kingdom of Saudi Arabia (KSA Visa)",
+    "officialHttpsUrl": "https://ksavisa.sa/",
+    "sourceCategory": "GOVERNMENT_VISA_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official unified Saudi Arabian e-Visa and consular visa platform covering Tourist, Business, Educational, Work, and Family Visit visas."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SA-MHRSD-LABOR",
+    "countryIso": "SA",
+    "issuingAuthority": "Ministry of Human Resources and Social Development (MHRSD) Saudi Arabia",
+    "officialOrganizationName": "Ministry of Human Resources and Social Development of Saudi Arabia",
+    "officialHttpsUrl": "https://www.hrsd.gov.sa/en",
+    "sourceCategory": "OFFICIAL_GAZETTE_LEGISLATION",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Saudi labour ministry governing employment contracts (Qiwa), professional verification, and work permit regulations."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SA-MOFA-VISA-PORTAL",
+    "countryIso": "SA",
+    "issuingAuthority": "Ministry of Foreign Affairs of Saudi Arabia (MOFA) — Visa Services Platform",
+    "officialOrganizationName": "Ministry of Foreign Affairs of the Kingdom of Saudi Arabia",
+    "officialHttpsUrl": "https://visa.mofa.gov.sa/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary sovereign Saudi MOFA visa authorization and verification portal for employment, business, family, and diplomatic visas."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SA-MY-GOV-SA",
+    "countryIso": "SA",
+    "issuingAuthority": "Unified National Platform of Saudi Arabia (GOV.SA)",
+    "officialOrganizationName": "Digital Government Authority — Kingdom of Saudi Arabia (GOV.SA)",
+    "officialHttpsUrl": "https://www.my.gov.sa/wps/portal/snp/main",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Saudi national e-government directory covering Iqama residency, Premium Residency (PR), and family dependent services."
+  }
+]

@@ -66,7 +66,7 @@ export const BRAZIL_72_VISAS: CountryVisas = {
       highlight: true,
       isActive: true,
       record_type: "TOURIST_VISA",
-      officialSource: "https://brazil.vfsevisa.com/",
+      officialSource: "https://www.gov.br/mre/en/subjects/consular-services",
       ...getBrazilMicroDetails("BR", "tourist", "eVisa Tourist Brazil"),
       docs: [
         "Valid Foreign Passport (minimum 6 months validity, 2 blank pages) ⭐",

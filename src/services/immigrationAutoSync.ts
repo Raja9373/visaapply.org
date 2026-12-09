@@ -426,9 +426,9 @@ export interface AutoUpdateAdminVisibilitySummary {
   persistenceNotice: string;
 }
 
-// Canonical counts matching public/catalog/catalog-manifest.json and Phase 9.31-9.35 data-trust baseline
-const CANONICAL_ACTIVE_COUNTRIES_COUNT = 14;
-const CANONICAL_QUARANTINED_COUNTRIES_COUNT = 228;
+// Canonical counts matching public/catalog/manifest.json and Phase 9.40 Batch-2 graduation
+const CANONICAL_ACTIVE_COUNTRIES_COUNT = 30;
+const CANONICAL_QUARANTINED_COUNTRIES_COUNT = 212;
 const CANONICAL_UNINHABITED_TERRITORIES_COUNT = 7;
 const CANONICAL_QUARANTINED_PROGRAMS_COUNT = 1;
 
@@ -444,7 +444,7 @@ export interface CanonicalOfficialSourceSeed {
 }
 
 /**
- * Canonical 61 verified official government HTTPS sources across the 14 active verified countries.
+ * Canonical 85 verified official government HTTPS sources across the 20 active verified countries.
  * Derived from the shared single source of truth in src/data/officialSourceRegistry.ts.
  */
 const CANONICAL_ACTIVE_OFFICIAL_SOURCES_61: CanonicalOfficialSourceSeed[] =
@@ -497,6 +497,10 @@ const OFFICIAL_GOVERNMENT_DOMAIN_ALLOWLIST: string[] = [
   'exteriores.gob.es',
   'boe.es',
   'ind.nl',
+  'government.nl',
+  'netherlandsworldwide.nl',
+  'wetten.overheid.nl',
+  'uwv.nl',
   'france-visas.gouv.fr',
   'interieur.gouv.fr',
   'legifrance.gouv.fr',
@@ -504,6 +508,28 @@ const OFFICIAL_GOVERNMENT_DOMAIN_ALLOWLIST: string[] = [
   'welcometofrance.com',
   'enterprise.gov.ie',
   'irishimmigration.ie',
+  'dfa.ie',
+  'irishstatutebook.ie',
+  'sem.admin.ch',
+  'eda.admin.ch',
+  'ch.ch',
+  'fedlex.admin.ch',
+  'thaievisa.go.th',
+  'immigration.go.th',
+  'mfa.go.th',
+  'boi.go.th',
+  'ltr.boi.go.th',
+  'smart-visa.boi.go.th',
+  'doe.go.th',
+  'imi.gov.my',
+  'malaysiavisa.imi.gov.my',
+  'esd.imi.gov.my',
+  'kln.gov.my',
+  'mm2h.gov.my',
+  'pvip.imi.gov.my',
+  'educationmalaysia.gov.my',
+  'gov.br',
+  'planalto.gov.br',
   'immigration.govt.nz',
   'legislation.govt.nz',
   'mom.gov.sg',
@@ -520,6 +546,54 @@ const OFFICIAL_GOVERNMENT_DOMAIN_ALLOWLIST: string[] = [
   'interno.gov.it',
   'gazzettaufficiale.it',
   'vistoperitalia.esteri.it',
+  // Phase 9.40 Batch-2 sovereign domains (KR, SE, NO, DK, BE, AT, PL, SA, QA, ZA)
+  'immigration.go.kr',
+  'visa.go.kr',
+  'hikorea.go.kr',
+  'elaw.klri.re.kr',
+  'mofa.go.kr',
+  'migrationsverket.se',
+  'government.se',
+  'swedenabroad.se',
+  'riksdagen.se',
+  'udi.no',
+  'norway.no',
+  'regjeringen.no',
+  'lovdata.no',
+  'nyidanmark.dk',
+  'um.dk',
+  'applyvisa.um.dk',
+  'retsinformation.dk',
+  'dofi.ibz.be',
+  'ibz.be',
+  'diplomatie.belgium.be',
+  'visaonweb.diplomatie.be',
+  'ejustice.just.fgov.be',
+  'migration.gv.at',
+  'bmeia.gv.at',
+  'bmi.gv.at',
+  'ris.bka.gv.at',
+  'gov.pl',
+  'mos.cudzoziemcy.gov.pl',
+  'cudzoziemcy.gov.pl',
+  'isap.sejm.gov.pl',
+  'sejm.gov.pl',
+  'visa.mofa.gov.sa',
+  'mofa.gov.sa',
+  'ksavisa.sa',
+  'my.gov.sa',
+  'hrsd.gov.sa',
+  'portal.moi.gov.qa',
+  'moi.gov.qa',
+  'hayya.qa',
+  'mofa.gov.qa',
+  'hukoomi.gov.qa',
+  'dha.gov.za',
+  'dirco.gov.za',
+  'gov.za',
+  'justice.gov.za',
+  'labour.gov.za',
+  'saqa.org.za',
 ];
 
 export function classifySourceAuthority(url: string | null | undefined): {

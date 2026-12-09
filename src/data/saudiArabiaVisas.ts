@@ -43,7 +43,17 @@ function getSaudiArabiaMicroDetails(code: string, cat: string, name: string) {
     fundsEx = "✅ Sahi: Premium Residency Center approval + SAR 30M MISA investment / SAR 4M title deed. ❌ Galat: Unverified informal capital.";
   }
 
+  const officialSource =
+    cat === 'tourist' || cat === 'student'
+      ? 'https://ksavisa.sa/'
+      : cat === 'work'
+        ? 'https://www.hrsd.gov.sa/en'
+        : cat === 'pr'
+          ? 'https://www.my.gov.sa/wps/portal/snp/main'
+          : 'https://visa.mofa.gov.sa/';
+
   return {
+    officialSource,
     fundsBox: { minimum: fundsMin, bankMonths: fundsBankMonths, suddenDeposit: fundsSudden, example: fundsEx },
     itrBox: { years: itrYears, match: itrMatch, noItr: itrNoItr },
     bankBox: { months: bankMonths, regularCredit: bankReg, fd: bankFd, source: bankSource }

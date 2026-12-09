@@ -1,0 +1,41 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "routeId": "in-to-za",
+    "originCountryIso": "IN",
+    "destinationCountryIso": "ZA",
+    "applicableVisaCategories": [
+      "business",
+      "family",
+      "pr",
+      "student",
+      "tourist",
+      "work"
+    ],
+    "ruleMatrixRef": "matrix:v2:compact-bilateral",
+    "verifiedOverrides": {
+      "visaFree": false,
+      "eVisaEligible": true,
+      "voaEligible": false,
+      "maxStayDays": 90,
+      "overrideProgramIds": [
+        "za-critical-skills-general-work-visa",
+        "za-study-visa-sec13",
+        "za-visitor-tourist-visa-sec11",
+        "za-business-investor-visa-sec15",
+        "za-relative-spousal-visa",
+        "za-permanent-residence-permit"
+      ],
+      "scopeNote": "Curated India-to-South Africa DHA e-Visa/Visitor, Critical Skills & General Work, Study, Business, Relative/Spousal, and Permanent Residence corridor."
+    },
+    "routePublicationEligible": true,
+    "verificationMetadata": {
+      "verificationStatus": "AVAILABLE_VERIFIED",
+      "lastVerifiedDate": "2026-12-09",
+      "officialSourceIds": [
+        "SRC-ZA-DHA-IMMIGRATION",
+        "SRC-ZA-CONSULAR-PORTAL"
+      ]
+    }
+  }
+]

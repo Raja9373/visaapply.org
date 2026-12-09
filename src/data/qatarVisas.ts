@@ -911,6 +911,11 @@ function convertRawToVisaItem(item: RawQatarItem): VisaItem {
     highlight: item.id.endsWith('-001'),
     isActive: true,
     isLegacy: false,
+    officialSource: item.category === 'tourist'
+      ? 'https://hayya.qa/'
+      : item.category === 'pr' || item.category === 'student'
+        ? 'https://hukoomi.gov.qa/en/visas'
+        : 'https://portal.moi.gov.qa/',
     docs: docList,
     documents: docList,
     fundsBox: details.fundsBox,

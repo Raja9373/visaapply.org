@@ -1342,6 +1342,11 @@ function convertRawToVisaItem(item: RawAustriaItem): VisaItem {
     warningBox: item.warningBox,
     rawFundsBox: item.fundsBox,
     rawBankBox: item.bankBox,
+    officialSource: item.category === 'tourist'
+      ? 'https://www.bmeia.gv.at/en/travel-stay/entry-and-residence-in-austria/'
+      : item.category === 'pr'
+        ? 'https://www.bmi.gv.at/312_EN/start.aspx'
+        : 'https://www.migration.gv.at/en/',
     docs: docList,
     documents: docList,
     fundsBox: details.fundsBox,

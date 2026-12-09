@@ -1,0 +1,54 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KR-HIKOREA-PORTAL",
+    "countryIso": "KR",
+    "issuingAuthority": "Ministry of Justice of the Republic of Korea — HiKorea",
+    "officialOrganizationName": "HiKorea e-Government for Foreigners (Ministry of Justice ROK)",
+    "officialHttpsUrl": "https://www.hikorea.go.kr/",
+    "sourceCategory": "GOVERNMENT_VISA_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official South Korean e-government portal for residence permits, Alien Registration Card (ARC), status changes, and permanent residency."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KR-IMMIGRATION-SERVICE",
+    "countryIso": "KR",
+    "issuingAuthority": "Korea Immigration Service (KIS) — Ministry of Justice",
+    "officialOrganizationName": "Korea Immigration Service (Ministry of Justice ROK)",
+    "officialHttpsUrl": "https://www.immigration.go.kr/immigration_eng/index.do",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary sovereign immigration authority of South Korea governing E-series work visas, D-2 study visas, F-2/F-5 residence, and F-6 marriage visas."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KR-LEGISLATION-GAZETTE",
+    "countryIso": "KR",
+    "issuingAuthority": "Korea Legislation Research Institute (KLRI)",
+    "officialOrganizationName": "Korea Legislation Research Institute (Ministry of Government Legislation)",
+    "officialHttpsUrl": "https://elaw.klri.re.kr/eng_service/main.do",
+    "sourceCategory": "OFFICIAL_GAZETTE_LEGISLATION",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official statutory English translations of the Immigration Act of the Republic of Korea and Enforcement Decree."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KR-VISA-PORTAL",
+    "countryIso": "KR",
+    "issuingAuthority": "Ministry of Justice & Ministry of Foreign Affairs ROK — Korea Visa Portal",
+    "officialOrganizationName": "Korea Visa Portal (MOJ / MOFA ROK)",
+    "officialHttpsUrl": "https://www.visa.go.kr/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official sovereign visa navigator, e-Visa application portal, and Certificate of Confirmation of Visa Issuance (CCVI) system."
+  }
+]

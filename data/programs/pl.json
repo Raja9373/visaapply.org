@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pl-work-permit-eu-blue-card",
+    "destinationCountryIso": "PL",
+    "programName": "Poland National Work Visa (Type D), Temporary Work Residence & EU Blue Card",
+    "localLanguageName": "Zezwolenie na pobyt czasowy i pracę / Niebieska Karta UE",
+    "immigrationCategory": "work",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Voivodeship Work Permit (Type A) or high-qualification EU Blue Card contract with a registered Polish employer meeting statutory minimum wage and social insurance rules.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PL-MOS-PORTAL",
+        "url": "https://www.mos.cudzoziemcy.gov.pl/en",
+        "title": "MOS Poland — Temporary Residence & Work / EU Blue Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Act of 12 December 2013 on Foreigners (Ustawa o cudzoziemcach) Art. 114 & Art. 127",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pl-student-visa-residence-permit",
+    "destinationCountryIso": "PL",
+    "programName": "Poland Student Visa (Type D) & Temporary Residence Permit for Studies",
+    "localLanguageName": "Wiza studencka (Typ D) / Pobyt czasowy w celu kształcenia się na studiach",
+    "immigrationCategory": "student",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Admission letter from an accredited Polish university (full-time degree or preparatory course) with tuition receipt, health insurance, and financial maintenance proof.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PL-MOS-PORTAL",
+        "url": "https://www.mos.cudzoziemcy.gov.pl/en",
+        "title": "MOS Poland — Temporary Residence for Higher Education"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Act of 12 December 2013 on Foreigners Art. 144 & EU Directive (EU) 2016/801",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pl-schengen-short-stay-visitor",
+    "destinationCountryIso": "PL",
+    "programName": "Poland Schengen Short-Stay Visitor Visa (Type C)",
+    "localLanguageName": "Wiza Schengen (Typ C)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay tourism, sightseeing, and private visits to Poland and the Schengen Area up to 90 days within any 180-day period via Polish consular missions.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PL-CONSULAR-PORTAL",
+        "url": "https://www.gov.pl/web/diplomacy/visas",
+        "title": "MFA Poland (gov.pl) — Schengen & National Visas"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "EU Visa Code (Regulation (EC) No 810/2009) & Act on Foreigners",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pl-business-entrepreneur-residence",
+    "destinationCountryIso": "PL",
+    "programName": "Poland Temporary Residence Permit for Conducting Business Activity",
+    "localLanguageName": "Zezwolenie na pobyt czasowy w celu prowadzenia działalności gospodarczej",
+    "immigrationCategory": "business",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Company founders and management board members operating a KRS-registered Polish entity meeting statutory income, Polish job creation, or innovative business criteria.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PL-MOS-PORTAL",
+        "url": "https://www.mos.cudzoziemcy.gov.pl/en",
+        "title": "MOS Poland — Residence for Conducting Business Activity"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Act of 12 December 2013 on Foreigners Art. 142",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pl-family-reunification-permit",
+    "destinationCountryIso": "PL",
+    "programName": "Poland Temporary Residence Permit for Family Members",
+    "localLanguageName": "Zezwolenie na pobyt czasowy dla członka rodziny",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse or minor child joining a Polish citizen or qualifying temporary/permanent resident sponsor with verified housing, health insurance, and stable income.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PL-MOS-PORTAL",
+        "url": "https://www.mos.cudzoziemcy.gov.pl/en",
+        "title": "MOS Poland — Family Reunification Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Act of 12 December 2013 on Foreigners Art. 158 & Art. 159",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pl-permanent-eu-long-term-resident",
+    "destinationCountryIso": "PL",
+    "programName": "Poland Permanent Residence & EU Long-Term Resident Permit",
+    "localLanguageName": "Zezwolenie na pobyt stały / Rezydent długoterminowy UE",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "5 years of uninterrupted legal stay in Poland (EU Long-Term Resident) with 3 years stable income and B1 Polish language certificate, or Polish Origin / Karta Polaka / spouse permanent residence routes.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PL-UDSC-OFFICE-FOR-FOREIGNERS",
+        "url": "https://www.gov.pl/web/udsc-en",
+        "title": "UDSC Poland — Permanent & EU Long-Term Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Act of 12 December 2013 on Foreigners Art. 195 & Art. 211",
+    "applyFrom": "Onshore"
+  }
+]

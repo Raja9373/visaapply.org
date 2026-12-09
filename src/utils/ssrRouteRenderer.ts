@@ -874,6 +874,199 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
     };
   }
 
+  // 4.0b Check Global Immigration Country Category (/immigration/:code/:category)
+  const immCategoryMatch = cleanPath.match(/^\/immigration\/([a-z]{2})\/([a-z0-9_-]+)$/);
+  if (immCategoryMatch && ISO2_COUNTRY_NAMES[immCategoryMatch[1]]) {
+    const code = immCategoryMatch[1];
+    const rawCat = immCategoryMatch[2].toLowerCase();
+    const IMM_CATEGORY_META: Record<string, { canonicalKey: string; label: string }> = {
+      work: { canonicalKey: 'work', label: 'Work Visas & Employment Permits' },
+      student: { canonicalKey: 'student', label: 'Student & Study Visas' },
+      study: { canonicalKey: 'student', label: 'Student & Study Visas' },
+      tourist: { canonicalKey: 'tourist', label: 'Tourist & Short-Stay Visitor Visas' },
+      visitor: { canonicalKey: 'tourist', label: 'Tourist & Short-Stay Visitor Visas' },
+      business: { canonicalKey: 'business', label: 'Business, Startup & Investor Visas' },
+      investor: { canonicalKey: 'business', label: 'Business, Startup & Investor Visas' },
+      family: { canonicalKey: 'family', label: 'Family Reunification & Dependent Visas' },
+      pr: { canonicalKey: 'pr', label: 'Permanent Residency & Long-Term Settlement' },
+      'permanent-residency': { canonicalKey: 'pr', label: 'Permanent Residency & Long-Term Settlement' },
+      citizenship: { canonicalKey: 'citizenship', label: 'Citizenship & Naturalization' },
+      digital_nomad: { canonicalKey: 'digital_nomad', label: 'Digital Nomad & Remote Work Visas' },
+      'digital-nomad': { canonicalKey: 'digital_nomad', label: 'Digital Nomad & Remote Work Visas' },
+    };
+    const catMeta = IMM_CATEGORY_META[rawCat];
+    if (catMeta) {
+      const countryName = ISO2_COUNTRY_NAMES[code];
+      const ogImage = resolveValidOgImageUrl(code);
+      const canonicalCatPath = `/immigration/${code}/${catMeta.canonicalKey}`;
+      const canonicalCatUrl = `https://www.visaapply.org${canonicalCatPath}`;
+
+      if (UNINHABITED_TERRITORY_CODES.has(code)) {
+        const title = `${countryName} (${code.toUpperCase()}) ${catMeta.label} – Uninhabited Territory Status | VisaApply.org`;
+        const description = `${countryName} (${code.toUpperCase()}) is an uninhabited territory. Standard civilian ${catMeta.label.toLowerCase()} do not apply.`;
+        const jsonLdGraph = {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'WebPage',
+              '@id': `${canonicalCatUrl}#webpage`,
+              url: canonicalCatUrl,
+              name: title,
+              description,
+              inLanguage: langCtx.htmlLang,
+              isPartOf: { '@id': 'https://www.visaapply.org/#website' },
+            },
+          ],
+        };
+        return {
+          statusCode: 200,
+          canonicalUrl: canonicalCatUrl,
+          cleanPath: canonicalCatPath,
+          title,
+          description,
+          ogImage,
+          ogType: 'website',
+          robots: 'noindex, follow',
+          htmlLang: langCtx.htmlLang,
+          htmlDir: langCtx.htmlDir,
+          ogLocale: langCtx.ogLocale,
+          requestedLang: langCtx.requestedLang,
+          isEnglishFallback: langCtx.isEnglishFallback,
+          jsonLdGraph,
+          ssrBodyHtml: prependLanguageContextBanner(
+            buildUninhabitedCountryHubSsrHtml({ code, countryName }),
+            langCtx,
+            canonicalCatPath
+          ),
+        };
+      }
+
+      if (!CANONICAL_ACTIVE_COUNTRY_SET.has(code)) {
+        const title = `${countryName} (${code.toUpperCase()}) ${catMeta.label} – Verification Pending | VisaApply.org`;
+        const description = `${countryName} (${code.toUpperCase()}) ${catMeta.label.toLowerCase()} are currently quarantined pending primary sovereign government HTTPS portal verification on VisaApply.org.`;
+        const jsonLdGraph = {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'WebPage',
+              '@id': `${canonicalCatUrl}#webpage`,
+              url: canonicalCatUrl,
+              name: title,
+              description,
+              inLanguage: langCtx.htmlLang,
+              isPartOf: { '@id': 'https://www.visaapply.org/#website' },
+            },
+          ],
+        };
+        return {
+          statusCode: 200,
+          canonicalUrl: canonicalCatUrl,
+          cleanPath: canonicalCatPath,
+          title,
+          description,
+          ogImage,
+          ogType: 'website',
+          robots: 'noindex, follow',
+          htmlLang: langCtx.htmlLang,
+          htmlDir: langCtx.htmlDir,
+          ogLocale: langCtx.ogLocale,
+          requestedLang: langCtx.requestedLang,
+          isEnglishFallback: langCtx.isEnglishFallback,
+          jsonLdGraph,
+          ssrBodyHtml: prependLanguageContextBanner(
+            buildQuarantinedCountryHubSsrHtml({ code, countryName }),
+            langCtx,
+            canonicalCatPath
+          ),
+        };
+      }
+
+      const activePortal = CANONICAL_ACTIVE_COUNTRY_PORTALS[code];
+      const title = `${countryName} ${catMeta.label} (2026 Official Guide) – VisaApply.org`;
+      const description = `Verified 2026 ${countryName} ${catMeta.label.toLowerCase()} backed by official ${activePortal ? activePortal.authorityName : `${countryName} government`} HTTPS portals on VisaApply.org.`;
+      const matchingPrograms = Object.values(CANONICAL_VERIFIED_SSR_PROGRAMS).filter(
+        (p) => p.code === code && p.category.toLowerCase() === catMeta.canonicalKey && p.sourceType === 'STATIC_CATALOG'
+      );
+
+      const jsonLdGraph = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebPage',
+            '@id': `${canonicalCatUrl}#webpage`,
+            url: canonicalCatUrl,
+            name: title,
+            description,
+            inLanguage: langCtx.htmlLang,
+            isPartOf: { '@id': 'https://www.visaapply.org/#website' },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            '@id': `${canonicalCatUrl}#breadcrumb`,
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.visaapply.org/' },
+              { '@type': 'ListItem', position: 2, name: 'Global Immigration Hub', item: 'https://www.visaapply.org/immigration' },
+              { '@type': 'ListItem', position: 3, name: `${countryName} Immigration Hub`, item: `https://www.visaapply.org/immigration/${code}` },
+              { '@type': 'ListItem', position: 4, name: catMeta.label, item: canonicalCatUrl },
+            ],
+          },
+          {
+            '@type': 'GovernmentService',
+            name: `${countryName} ${catMeta.label}`,
+            serviceType: catMeta.label,
+            areaServed: { '@type': 'Country', name: countryName },
+            serviceOperator: {
+              '@type': 'GovernmentOrganization',
+              name: activePortal?.authorityName || `${countryName} Immigration Authority`,
+              url: activePortal?.primaryPortalUrl || canonicalCatUrl,
+            },
+            url: canonicalCatUrl,
+          },
+        ],
+      };
+
+      const programListHtml = matchingPrograms
+        .map(
+          (p) =>
+            `<li><a href="${escapeHtml(p.url)}">${escapeHtml(p.name)} (${escapeHtml(p.id)})</a> — <a href="${escapeHtml(p.officialUrl)}" rel="noopener noreferrer">Official Government Source</a></li>`
+        )
+        .join('\n');
+
+      const categoryBodyHtml = `<main class="ssr-active-country-category" data-active-country="true" data-immigration-category="${escapeHtml(catMeta.canonicalKey)}" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
+  <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;">
+    <a href="/">Home</a> &rsaquo; <a href="/immigration">Global Immigration Hub</a> &rsaquo; <a href="/immigration/${escapeHtml(code)}">${escapeHtml(countryName)} Immigration Hub</a> &rsaquo; <span>${escapeHtml(catMeta.label)}</span>
+  </nav>
+  <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#047857;margin:0 0 8px 0;">
+    Verified Sovereign Category Guide • ${escapeHtml(code.toUpperCase())} (${escapeHtml(catMeta.canonicalKey.toUpperCase())})
+  </p>
+  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(countryName)} ${escapeHtml(catMeta.label)} (2026 Official Guide)</h1>
+  <p style="font-size:16px;color:#334155;margin:0 0 14px 0;">${escapeHtml(description)}</p>
+  ${activePortal ? `<p style="font-size:14px;color:#1e40af;margin:0 0 16px 0;">Primary Official Government Portal: <a href="${escapeHtml(activePortal.primaryPortalUrl)}" rel="noopener noreferrer">${escapeHtml(activePortal.primaryPortalUrl)}</a> • Consular Portal: <a href="${escapeHtml(activePortal.consularPortalUrl)}" rel="noopener noreferrer">${escapeHtml(activePortal.consularPortalUrl)}</a></p>` : ''}
+  ${programListHtml ? `<h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified ${escapeHtml(countryName)} ${escapeHtml(catMeta.label)}</h2>\n  <ul style="padding-left:20px;margin:0 0 24px 0;">${programListHtml}</ul>` : ''}
+  <p style="font-size:12px;color:#475569;margin:0 0 16px 0;">Independent Information Portal: VisaApply.org is not affiliated with any government, embassy, or VFS Global.</p>
+  <p><a href="/immigration/${escapeHtml(code)}">All ${escapeHtml(countryName)} Immigration Categories</a> • <a href="/immigration">Global Immigration Hub</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
+</main>`;
+
+      return {
+        statusCode: 200,
+        canonicalUrl: canonicalCatUrl,
+        cleanPath: canonicalCatPath,
+        title,
+        description,
+        ogImage,
+        ogType: 'website',
+        robots: indexableRobots,
+        htmlLang: langCtx.htmlLang,
+        htmlDir: langCtx.htmlDir,
+        ogLocale: langCtx.ogLocale,
+        requestedLang: langCtx.requestedLang,
+        isEnglishFallback: langCtx.isEnglishFallback,
+        jsonLdGraph,
+        ssrBodyHtml: prependLanguageContextBanner(categoryBodyHtml, langCtx, canonicalCatPath),
+      };
+    }
+  }
+
   // 4a. Check Consular Interview Prep (/interview-prep/:code)
   const interviewMatch = cleanPath.match(/^\/interview-prep\/([a-z]{2})$/);
   if (interviewMatch && ISO2_COUNTRY_NAMES[interviewMatch[1]]) {
@@ -1621,7 +1814,7 @@ function buildQuarantinedCountryHubSsrHtml(params: { code: string; countryName: 
     </p>
   </div>
   <p style="font-size:12px;color:#475569;margin:0 0 20px 0;">Independent Information Portal: VisaApply.org is not affiliated with any government, embassy, or VFS Global.</p>
-  <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Explore Verified Active Country Immigration Hubs (14 Countries)</h2>
+  <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Explore Verified Active Country Immigration Hubs (${CANONICAL_ACTIVE_COUNTRY_SET.size} Countries)</h2>
   <ul style="padding-left:20px;margin:0 0 24px 0;">${activeHubs}</ul>
   <p><a href="/immigration">Return to Global Immigration Hub</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
 </main>`;

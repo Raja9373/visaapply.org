@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sa-employment-work-visa-iqama",
+    "destinationCountryIso": "SA",
+    "programName": "Saudi Arabia Employment Work Visa & Iqama Residency",
+    "localLanguageName": "تأشيرة العمل والإقامة",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored work visa authorized by MHRSD (Qiwa authenticated contract) and MOFA with mandatory medical and professional verification leading to Iqama residency.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SA-MHRSD-LABOR",
+        "url": "https://www.hrsd.gov.sa/en",
+        "title": "MHRSD Saudi Arabia — Employment & Work Permits"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Saudi Labor Law & Residence Regulations (Nizam al-Iqama)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sa-educational-student-visa",
+    "destinationCountryIso": "SA",
+    "programName": "Saudi Arabia Educational Visa (Short-Term & Long-Term Study)",
+    "localLanguageName": "التأشيرة التعليمية",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Admission acceptance from an accredited Saudi university or academic institution processed via the Study in Saudi Arabia / KSA Visa unified platform.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SA-KSAVISA-PORTAL",
+        "url": "https://ksavisa.sa/",
+        "title": "KSA Visa — Educational & Student Visas"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Saudi Council of Ministers Educational Visa Framework & MOFA Regulations",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sa-tourist-evisa-unified",
+    "destinationCountryIso": "SA",
+    "programName": "Saudi Arabia Tourist e-Visa & Consular Visit Visa",
+    "localLanguageName": "التأشيرة السياحية الإلكترونية",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "1-year multiple-entry e-Visa (up to 90 days stay) for eligible nationals, GCC residents, or valid US/UK/Schengen visa holders via the unified KSA Visa portal.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SA-KSAVISA-PORTAL",
+        "url": "https://ksavisa.sa/",
+        "title": "KSA Visa — Unified Saudi Tourist e-Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Saudi Tourism Visa Regulations & MOFA Unified Visa Policy",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sa-business-visit-investor-visa",
+    "destinationCountryIso": "SA",
+    "programName": "Saudi Arabia Business Visit & Visiting Investor e-Visa",
+    "localLanguageName": "تأشيرة زيارة الأعمال / مستثمر زائر",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Commercial meetings, corporate exploration, and investment visits backed by a MOFA / Chamber of Commerce invitation or Ministry of Investment (MISA) investor authorization.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SA-MOFA-VISA-PORTAL",
+        "url": "https://visa.mofa.gov.sa/",
+        "title": "MOFA Saudi Arabia — Business Visit & Investor Visas"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Saudi MOFA Visa Platform Regulations & MISA Foreign Investment Framework",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sa-family-visit-dependent-residence",
+    "destinationCountryIso": "SA",
+    "programName": "Saudi Arabia Family Visit & Dependent Residence Visa",
+    "localLanguageName": "تأشيرة الزيارة العائلية / الإقامة للتابعين",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "First-degree relatives (spouse, children, parents) sponsored by a Saudi citizen or eligible Iqama resident via MOFA family authorization and Absher.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SA-MOFA-VISA-PORTAL",
+        "url": "https://visa.mofa.gov.sa/",
+        "title": "MOFA Saudi Arabia — Family Visit & Dependent Visas"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Saudi Residence Regulations & MOFA Family Sponsorship Directives",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sa-premium-residency-pr",
+    "destinationCountryIso": "SA",
+    "programName": "Saudi Arabia Premium Residency (Special Talent, Investor, Entrepreneur & Real Estate)",
+    "localLanguageName": "الإقامة المميزة",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-term or permanent self-sponsored residency in Saudi Arabia without a Kafala sponsor across Unlimited, Limited Duration, Special Talent, Investor, Entrepreneur, and Real Estate Owner tracks.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SA-MY-GOV-SA",
+        "url": "https://www.my.gov.sa/wps/portal/snp/main",
+        "title": "GOV.SA — Saudi Premium Residency Framework"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Saudi Premium Residency Law (Royal Decree No. M/106 of 2019 & 2024 Expansion)",
+    "applyFrom": "Both"
+  }
+]

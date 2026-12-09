@@ -43,7 +43,15 @@ function getSouthKoreaMicroDetails(code: string, cat: string, name: string) {
     fundsEx = "✅ Sahi: 80+ points score / 5Y residence + NTS tax certificate + KIIP Level 5 certificate. ❌ Galat: Missing tax proof or insufficient residency days.";
   }
 
+  const officialSource =
+    cat === 'tourist' || cat === 'business'
+      ? 'https://www.visa.go.kr/'
+      : cat === 'family' || cat === 'pr'
+        ? 'https://www.hikorea.go.kr/'
+        : 'https://www.immigration.go.kr/immigration_eng/index.do';
+
   return {
+    officialSource,
     fundsBox: { minimum: fundsMin, bankMonths: fundsBankMonths, suddenDeposit: fundsSudden, example: fundsEx },
     itrBox: { years: itrYears, match: itrMatch, noItr: itrNoItr },
     bankBox: { months: bankMonths, regularCredit: bankReg, fd: bankFd, source: bankSource }

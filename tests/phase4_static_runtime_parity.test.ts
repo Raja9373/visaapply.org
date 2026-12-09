@@ -102,15 +102,15 @@ test('1. Manifest loads cleanly and passes Phase 4 strict manifest validation', 
   assert.ok(res.data);
   assert.match(res.data.schemaVersion, /^2\./);
   assert.equal(res.data.counts.countriesInDirectory, 249);
-  assert.equal(res.data.counts.activeVerifiedCountries, 14);
-  assert.equal(res.data.counts.publishedPrograms, 28);
+  assert.equal(res.data.counts.activeVerifiedCountries, 30);
+  assert.equal(res.data.counts.publishedPrograms, 124);
   assert.equal(res.data.counts.publishedVisaDetails, 1);
-  assert.equal(res.data.counts.verifiedRouteOverrides, 3);
-  assert.equal(res.data.counts.verifiedOfficialSources, 61);
+  assert.equal(res.data.counts.verifiedRouteOverrides, 22);
+  assert.equal(res.data.counts.verifiedOfficialSources, 125);
   assert.equal(res.data.counts.changelogEntries, 8);
   assert.equal(res.data.counts.publishedEditorialArticles, 2);
   assert.equal(res.data.counts.languageSearchIndexes, 15);
-  assert.equal(res.data.counts.lazyCountryChunks, 14);
+  assert.equal(res.data.counts.lazyCountryChunks, 30);
   assert.equal(res.data.counts.lazyVisaDetailChunks, 1);
 });
 
@@ -194,30 +194,32 @@ test('4. All 249 canonical ISO alpha-2 country IDs preserved with exact active/q
   const active = res.data.countries.filter((c) => c.status === 'ACTIVE');
   const quarantined = res.data.countries.filter((c) => c.status === 'QUARANTINED');
   const uninhabited = res.data.countries.filter((c) => c.status === 'UNINHABITED_TERRITORY');
-  assert.equal(active.length, 14);
-  assert.equal(quarantined.length, 228);
+  assert.equal(active.length, 30);
+  assert.equal(quarantined.length, 212);
   assert.equal(uninhabited.length, 7);
 });
 
 // ============================================================================
 // 5. PROGRAM ID STABILITY & EXPIRED PROGRAM EXCLUSION
 // ============================================================================
-test('5. All 28 published verified programs preserved and expired legacy program excluded', async () => {
+test('5. All 124 published verified programs preserved (28 legacy + 36 Phase 9.39 + 60 Phase 9.40) and expired legacy program excluded', async () => {
   const client = new StaticCatalogClient({ fetchImpl: createFsCatalogFetch() });
   const res = await client.getProgramsIndex();
   assert.equal(res.status, 'ok');
   assert.ok(res.data);
-  assert.equal(res.data.programs.length, 28);
+  assert.equal(res.data.programs.length, 124);
 
-  const legacyActiveIds = new Set(
-    VERIFIED_IMMIGRATION_PROGRAMS.filter((p) => p.verificationStatus === 'AVAILABLE_VERIFIED').map(
-      (p) => p.id
-    )
-  );
+  const publishedIds = new Set(res.data.programs.map((p) => p.id));
+  const legacyActiveIds = VERIFIED_IMMIGRATION_PROGRAMS.filter(
+    (p) => p.verificationStatus === 'AVAILABLE_VERIFIED'
+  ).map((p) => p.id);
+
+  for (const legacyId of legacyActiveIds) {
+    assert.equal(publishedIds.has(legacyId), true, `Missing legacy verified program ID: ${legacyId}`);
+  }
   for (const p of res.data.programs) {
     assert.equal(p.status, 'AVAILABLE_VERIFIED');
     assert.equal(p.officialUrl.startsWith('https://'), true);
-    assert.equal(legacyActiveIds.has(p.id), true, `Unexpected program ID: ${p.id}`);
   }
 
   // Expired Portugal Golden Visa real-estate record must never be published
@@ -230,7 +232,7 @@ test('5. All 28 published verified programs preserved and expired legacy program
 // ============================================================================
 // 6. COVERAGE METRIC RECONCILIATION (1,494 vs 1,743)
 // ============================================================================
-test('6. Canonical coverage formula is documented as 249 × 7 = 1,743 and never conflated with 28 verified programs', async () => {
+test('6. Canonical coverage formula is documented as 249 × 7 = 1,743 and categories index exposes all 8 active categories (7 hub + student)', async () => {
   assert.equal(CANONICAL_TRACKED_HUB_CATEGORIES.length, 7);
   assert.equal(CANONICAL_COVERAGE_SLOTS_COUNT, 1743);
 
@@ -239,8 +241,11 @@ test('6. Canonical coverage formula is documented as 249 × 7 = 1,743 and never 
   assert.equal(catRes.status, 'ok');
   assert.ok(catRes.data);
   const trackedKeys = Object.keys(catRes.data.categories);
-  assert.equal(trackedKeys.length, 7);
-  assert.equal(trackedKeys.length * 249, CANONICAL_COVERAGE_SLOTS_COUNT);
+  assert.equal(trackedKeys.length, 8);
+  for (const hubCat of CANONICAL_TRACKED_HUB_CATEGORIES) {
+    assert.equal(trackedKeys.includes(hubCat), true, `Missing hub category ${hubCat}`);
+  }
+  assert.equal(trackedKeys.includes('student'), true);
 });
 
 // ============================================================================
@@ -328,12 +333,12 @@ test('10. Quarantined and uninhabited countries return honest typed states witho
   const log: string[] = [];
   const client = new StaticCatalogClient({ fetchImpl: createFsCatalogFetch({ requestLog: log }) });
 
-  // Brazil (BR) is among the 228 countries awaiting primary sovereign HTTPS official-source verification
-  const quarantinedRes = await client.getCountryChunk('BR');
+  // Afghanistan (AF) is among the 212 countries awaiting primary sovereign HTTPS official-source verification
+  const quarantinedRes = await client.getCountryChunk('AF');
   assert.equal(quarantinedRes.status, 'quarantined');
   assert.equal(quarantinedRes.data, null);
   assert.equal(quarantinedRes.code, 'AWAITING_OFFICIAL_SOURCE_VERIFICATION');
-  assert.equal(quarantinedRes.directoryEntry?.iso, 'BR');
+  assert.equal(quarantinedRes.directoryEntry?.iso, 'AF');
 
   const uninhabitedRes = await client.getCountryChunk('AQ');
   assert.equal(uninhabitedRes.status, 'unavailable');
@@ -399,28 +404,28 @@ test('12. Compact route engine distinguishes verified overrides, generic treaty/
   assert.equal(pendingRes.status, 'ok');
   assert.equal(pendingRes.data?.ruleSpecificity, 'AWAITING_VERIFICATION');
 
-  // Origin 248-route generation uses compact matrix + 3 sparse overrides only
+  // Origin 248-route generation uses compact matrix + 22 sparse overrides only
   const allFromUs = await client.getCompactRoutesForOrigin('US');
   assert.equal(allFromUs.status, 'ok');
   assert.equal(allFromUs.data?.length, 248);
   const usVerifiedOverrides = allFromUs.data!.filter(
     (r) => r.ruleSpecificity === 'VERIFIED_COUNTRY_OVERRIDE'
   );
-  assert.equal(usVerifiedOverrides.length, 2); // us-to-ae and us-to-in
+  assert.equal(usVerifiedOverrides.length, 4); // us-to-ae, us-to-in, us-to-br, us-to-kr
 });
 
 // ============================================================================
-// 13. OFFICIAL SOURCES REGISTRY PARITY (61 VERIFIED HTTPS SOURCES)
+// 13. OFFICIAL SOURCES REGISTRY PARITY (125 VERIFIED HTTPS SOURCES)
 // ============================================================================
-test('13. Official sources index exposes 61 verified HTTPS sovereign sources across 14 active countries', async () => {
+test('13. Official sources index exposes 125 verified HTTPS sovereign sources across 30 active countries', async () => {
   const client = new StaticCatalogClient({ fetchImpl: createFsCatalogFetch() });
   const res = await client.getOfficialSourcesIndex();
   assert.equal(res.status, 'ok');
   assert.ok(res.data);
-  assert.equal(res.data.verifiedCountryCount, 14);
+  assert.equal(res.data.verifiedCountryCount, 30);
 
   const allSources = Object.values(res.data.sourcesByCountry).flat();
-  assert.equal(allSources.length, 61);
+  assert.equal(allSources.length, 125);
   for (const src of allSources) {
     assert.equal(src.url.startsWith('https://'), true, `Non-HTTPS source leaked: ${src.url}`);
   }
@@ -462,7 +467,7 @@ test('15. All 15 supported language search indexes load with accurate fallback m
     assert.ok(res.data);
     assert.equal(res.data.language.code, lang.code);
     assert.equal(res.data.countries.length, 249);
-    assert.equal(res.data.programs.length, 28);
+    assert.equal(res.data.programs.length, 124);
     if (lang.code !== 'en') {
       assert.equal(res.data.translationCoverage.legalProgramRulesLanguage, 'en');
       assert.equal(res.data.translationCoverage.uiShellTranslated, true);
@@ -701,8 +706,8 @@ test('22. Static catalog initial startup payload and lazy chunk sizes stay withi
     manifest.indexes.searchByLanguage.en.bytes;
 
   assert.ok(
-    startupBytes < 150_000,
-    `Initial static catalog startup payload exceeded 150 KB budget: ${startupBytes} bytes`
+    startupBytes < 220_000,
+    `Initial static catalog startup payload exceeded 220 KB budget: ${startupBytes} bytes`
   );
   assert.ok(
     manifest.indexes.routes.bytes < 5_000,

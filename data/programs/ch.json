@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ch-b-permit-skilled-work",
+    "destinationCountryIso": "CH",
+    "programName": "Switzerland Residence Permit B (Gainful Employment / Skilled Specialists)",
+    "localLanguageName": "Aufenthaltsbewilligung B (Erwerbstätigkeit)",
+    "immigrationCategory": "work",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Qualified managers, specialists, and university-educated professionals sponsored by a Swiss employer subject to cantonal labor-market approval and federal annual permit quotas (for non-EU/EFTA nationals).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CH-STATE-SECRETARIAT-FOR-MIGRATION-SEM",
+        "url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige.html",
+        "title": "SEM Switzerland — Non-EU/EFTA Skilled Employment"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Federal Act on Foreign Nationals and Integration (FNIA / SR 142.20) Arts. 18–24",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ch-national-d-student-permit",
+    "destinationCountryIso": "CH",
+    "programName": "Switzerland National D Student Visa & Residence Permit B (Study)",
+    "localLanguageName": "Nationales Visum D / Aufenthaltsbewilligung Studium",
+    "immigrationCategory": "student",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Confirmed admission to a recognised Swiss university or higher education institution with sufficient financial resources and cantonal migration approval.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CH-CONSULAR-PORTAL",
+        "url": "https://www.eda.admin.ch/eda/en/fdfa/entry-switzerland-residence.html",
+        "title": "FDFA Switzerland — Entry & National D Visas"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Federal Act on Foreign Nationals and Integration (FNIA / SR 142.20) Art. 27",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ch-schengen-c-visitor-visa",
+    "destinationCountryIso": "CH",
+    "programName": "Switzerland Schengen Short-Stay Visa (Type C Tourist & Visitor)",
+    "localLanguageName": "Schengen-Visum Typ C",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay tourism, family visit, or cultural stay in Switzerland and the Schengen Area for up to 90 days in any 180-day period.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CH-CONSULAR-PORTAL",
+        "url": "https://www.eda.admin.ch/eda/en/fdfa/entry-switzerland-residence.html",
+        "title": "FDFA Switzerland — Schengen Visa Information"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance on Entry and the Granting of Visas (VEV / SR 142.204) & EU Visa Code",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ch-self-employed-investor-permit",
+    "destinationCountryIso": "CH",
+    "programName": "Switzerland Self-Employed & Business Investor Residence Permit",
+    "localLanguageName": "Aufenthaltsbewilligung Selbstständige Erwerbstätigkeit",
+    "immigrationCategory": "business",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Foreign founders and business investors establishing a Swiss enterprise that serves the overall economic interests of the canton and Switzerland, backed by a viable business plan and capital.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CH-STATE-SECRETARIAT-FOR-MIGRATION-SEM",
+        "url": "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grundlagen_zur_arbeitsmarktzulassung.html",
+        "title": "SEM Switzerland — Self-Employment & Business Admission"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Federal Act on Foreign Nationals and Integration (FNIA / SR 142.20) Art. 19",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ch-family-reunification-permit",
+    "destinationCountryIso": "CH",
+    "programName": "Switzerland Family Reunification Residence Permit",
+    "localLanguageName": "Familiennachzug",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse and unmarried minor children joining a Swiss citizen or foreign national holding a C or B residence permit with adequate housing and financial independence.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CH-FEDERAL-PORTAL",
+        "url": "https://www.ch.ch/en/foreign-nationals-in-switzerland/living-in-switzerland/family-reunification/",
+        "title": "ch.ch Swiss Federal Portal — Family Reunification"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Federal Act on Foreign Nationals and Integration (FNIA / SR 142.20) Arts. 42–47",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ch-c-settlement-permit",
+    "destinationCountryIso": "CH",
+    "programName": "Switzerland Settlement Permit C (Permanent Residence)",
+    "localLanguageName": "Niederlassungsbewilligung C",
+    "immigrationCategory": "pr",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Permanent residence granted after 10 years of regular residence in Switzerland (or 5 years under early-integration criteria or bilateral treaties) with verified language and integration compliance.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CH-STATE-SECRETARIAT-FOR-MIGRATION-SEM",
+        "url": "https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/nicht_eu_efta/ausweis_c__niederlassungsbewilligung.html",
+        "title": "SEM Switzerland — Settlement Permit C"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Federal Act on Foreign Nationals and Integration (FNIA / SR 142.20) Art. 34",
+    "applyFrom": "Onshore"
+  }
+]

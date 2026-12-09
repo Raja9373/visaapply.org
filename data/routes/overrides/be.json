@@ -1,0 +1,41 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "routeId": "in-to-be",
+    "originCountryIso": "IN",
+    "destinationCountryIso": "BE",
+    "applicableVisaCategories": [
+      "business",
+      "family",
+      "pr",
+      "student",
+      "tourist",
+      "work"
+    ],
+    "ruleMatrixRef": "matrix:v2:compact-bilateral",
+    "verifiedOverrides": {
+      "visaFree": false,
+      "eVisaEligible": false,
+      "voaEligible": false,
+      "maxStayDays": 90,
+      "overrideProgramIds": [
+        "be-single-permit-work-blue-card",
+        "be-student-long-stay-visa-d",
+        "be-schengen-short-stay-visitor",
+        "be-professional-card-entrepreneur",
+        "be-family-reunification-visa",
+        "be-eu-long-term-permanent-residence"
+      ],
+      "scopeNote": "Curated India-to-Belgium Schengen Type C and DOFI Single Permit, study, Professional Card, family, and EU Long-Term residence corridor."
+    },
+    "routePublicationEligible": true,
+    "verificationMetadata": {
+      "verificationStatus": "AVAILABLE_VERIFIED",
+      "lastVerifiedDate": "2026-12-09",
+      "officialSourceIds": [
+        "SRC-BE-IMMIGRATION-OFFICE-DOFI",
+        "SRC-BE-CONSULAR-PORTAL"
+      ]
+    }
+  }
+]

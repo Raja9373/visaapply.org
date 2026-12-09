@@ -6,8 +6,13 @@
   "localizedNames": {
     "en": "Netherlands"
   },
-  "officialCountryDomain": "nl",
-  "immigrationAuthorityRefs": [],
+  "officialCountryDomain": "ind.nl",
+  "immigrationAuthorityRefs": [
+    "SRC-NL-CONSULAR-PORTAL",
+    "SRC-NL-GOVERNMENT-PORTAL",
+    "SRC-NL-IMMIGRATION-AND-NATURALISATION-SERVICE-IND",
+    "SRC-NL-LEGISLATION-GAZETTE"
+  ],
   "supportedLanguages": [
     "en",
     "nl",
@@ -25,10 +30,17 @@
     "tr",
     "ko"
   ],
-  "availableImmigrationCategories": [],
-  "lastReviewedAt": "2026-11-10",
-  "recordStatus": "QUARANTINED",
+  "availableImmigrationCategories": [
+    "business",
+    "family",
+    "pr",
+    "student",
+    "tourist",
+    "work"
+  ],
+  "lastReviewedAt": "2026-12-09",
+  "recordStatus": "ACTIVE",
   "flag": "🇳🇱",
   "continent": "europe",
-  "notes": "Awaiting primary sovereign official-source verification; no unverified URLs fabricated."
+  "notes": null
 }

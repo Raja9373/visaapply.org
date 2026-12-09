@@ -1,0 +1,54 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TH-BOI-LTR-PORTAL",
+    "countryIso": "TH",
+    "issuingAuthority": "Thailand Board of Investment (BOI)",
+    "officialOrganizationName": "Office of the Board of Investment Thailand",
+    "officialHttpsUrl": "https://ltr.boi.go.th/",
+    "sourceCategory": "GOVERNMENT_VISA_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Thailand BOI portal for 10-year Long-Term Resident (LTR) and SMART investment/business visas."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TH-CONSULAR-PORTAL",
+    "countryIso": "TH",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Kingdom of Thailand (MFA)",
+    "officialOrganizationName": "Ministry of Foreign Affairs Thailand",
+    "officialHttpsUrl": "https://www.mfa.go.th/en/page/issuance-of-visa",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official consular visa regulations and category definitions published by MFA Thailand."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TH-IMMIGRATION-BUREAU",
+    "countryIso": "TH",
+    "issuingAuthority": "Immigration Bureau of Thailand — Royal Thai Police",
+    "officialOrganizationName": "Immigration Bureau of Thailand",
+    "officialHttpsUrl": "https://www.immigration.go.th/",
+    "sourceCategory": "GOVERNMENT_VISA_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Immigration Bureau portal governing onshore extensions, 90-day reporting, and Permanent Residence quotas."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TH-THAI-EVISA-PORTAL",
+    "countryIso": "TH",
+    "issuingAuthority": "Ministry of Foreign Affairs — Official Thai e-Visa Portal",
+    "officialOrganizationName": "Ministry of Foreign Affairs Thailand (Thai e-Visa)",
+    "officialHttpsUrl": "https://www.thaievisa.go.th/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary sovereign online application portal for Tourist, Non-Immigrant B, ED, O, and Destination Thailand visas."
+  }
+]

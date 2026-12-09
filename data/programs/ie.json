@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ie-critical-skills-employment",
+    "destinationCountryIso": "IE",
+    "programName": "Ireland Critical Skills Employment Permit & Long-Stay Work Visa",
+    "localLanguageName": "Critical Skills Employment Permit (DETE)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Job offer of 2+ years from a CRO-registered Irish employer meeting DETE Critical Skills Occupation List and statutory annual remuneration thresholds, leading to Stamp 4 after 21 months.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IE-DETE-EMPLOYMENT-PERMITS",
+        "url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/",
+        "title": "DETE Ireland — Critical Skills Employment Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Employment Permits Acts 2003–2024 & Immigration Act 2004",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ie-d-study-visa",
+    "destinationCountryIso": "IE",
+    "programName": "Ireland Long-Stay Study Visa (D Study / Stamp 2)",
+    "localLanguageName": "Long Stay 'D' Study Visa (ISD)",
+    "immigrationCategory": "student",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Full-time admission to an ILEP-listed Irish higher education or recognised programme with tuition proof, private medical insurance, and statutory financial maintenance evidence.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IE-IMMIGRATION-SERVICE-DELIVERY-ISD",
+        "url": "https://www.irishimmigration.ie/coming-to-study-in-ireland/",
+        "title": "Irish Immigration Service Delivery — Study in Ireland"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2004 & Interim List of Eligible Programmes (ILEP) Guidelines",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ie-c-short-stay-tourist",
+    "destinationCountryIso": "IE",
+    "programName": "Ireland Short-Stay Visitor Visa (Type C Tourist)",
+    "localLanguageName": "Short Stay 'C' Visit (Tourist) Visa",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay tourism or visiting family and friends in Ireland for up to 90 days via AVATS online application for visa-required nationals.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IE-CONSULAR-PORTAL",
+        "url": "https://www.dfa.ie/travel/visas/",
+        "title": "Department of Foreign Affairs Ireland — Visas"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2004 (Visas) Order",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ie-startup-entrepreneur-step",
+    "destinationCountryIso": "IE",
+    "programName": "Ireland Start-up Entrepreneur Programme (STEP)",
+    "localLanguageName": "Start-up Entrepreneur Programme (STEP)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Non-EEA founders with an innovative, high-potential startup business plan evaluated by the ISD Evaluation Committee and minimum statutory startup funding.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IE-IMMIGRATION-SERVICE-DELIVERY-ISD",
+        "url": "https://www.irishimmigration.ie/coming-to-work-in-ireland/what-are-my-options-for-working-in-ireland/coming-to-work-for-more-than-90-days/start-up-entrepreneur-programme-step/",
+        "title": "Irish Immigration Service Delivery — STEP"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Department of Justice Ireland Start-up Entrepreneur Programme Policy",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ie-join-family-visa",
+    "destinationCountryIso": "IE",
+    "programName": "Ireland Join Family Long-Stay Visa (D Join Family)",
+    "localLanguageName": "Long Stay 'D' Join Family Visa",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse, civil partner, de facto partner, or dependent child joining an Irish citizen or eligible employment permit/Stamp 4 resident sponsor meeting ISD financial thresholds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IE-IMMIGRATION-SERVICE-DELIVERY-ISD",
+        "url": "https://www.irishimmigration.ie/coming-to-join-family-in-ireland/",
+        "title": "Irish Immigration Service Delivery — Join Family"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Policy Document on Non-EEA Family Reunification & Immigration Act 2004",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ie-long-term-residency-stamp4",
+    "destinationCountryIso": "IE",
+    "programName": "Ireland Long-Term Residency (Stamp 4 / Without Condition as to Time)",
+    "localLanguageName": "Long Term Residency Permission (Stamp 4 / Stamp 5)",
+    "immigrationCategory": "pr",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Non-EEA nationals who have completed 60 months (5 years) of legal reckonable residence in Ireland on eligible employment permits may apply for 5-year Stamp 4 Long-Term Residency without needing further employment permits.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IE-IMMIGRATION-SERVICE-DELIVERY-ISD",
+        "url": "https://www.irishimmigration.ie/my-situation-has-changed-since-i-arrived-in-ireland/long-term-residency/",
+        "title": "Irish Immigration Service Delivery — Long-Term Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2004 & Department of Justice Long-Term Residency Scheme",
+    "applyFrom": "Onshore"
+  }
+]

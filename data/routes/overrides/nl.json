@@ -1,0 +1,41 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "routeId": "in-to-nl",
+    "originCountryIso": "IN",
+    "destinationCountryIso": "NL",
+    "applicableVisaCategories": [
+      "business",
+      "family",
+      "pr",
+      "student",
+      "tourist",
+      "work"
+    ],
+    "ruleMatrixRef": "matrix:v2:compact-bilateral",
+    "verifiedOverrides": {
+      "visaFree": false,
+      "eVisaEligible": false,
+      "voaEligible": false,
+      "maxStayDays": 90,
+      "overrideProgramIds": [
+        "nl-highly-skilled-migrant",
+        "nl-student-residence-permit",
+        "nl-schengen-short-stay-visitor",
+        "nl-startup-business-permit",
+        "nl-family-partner-residence",
+        "nl-permanent-residence-permit"
+      ],
+      "scopeNote": "Curated India-to-Netherlands Schengen & IND residence corridor backed by official IND and NetherlandsWorldwide guidance."
+    },
+    "routePublicationEligible": true,
+    "verificationMetadata": {
+      "verificationStatus": "AVAILABLE_VERIFIED",
+      "lastVerifiedDate": "2026-12-09",
+      "officialSourceIds": [
+        "SRC-NL-CONSULAR-PORTAL",
+        "SRC-NL-IMMIGRATION-AND-NATURALISATION-SERVICE-IND"
+      ]
+    }
+  }
+]

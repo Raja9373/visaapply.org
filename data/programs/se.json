@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "se-work-permit-arbejdstillstand",
+    "destinationCountryIso": "SE",
+    "programName": "Sweden Work Permit & EU Blue Card (Arbetstillstånd)",
+    "localLanguageName": "Arbetstillstånd / EU-blåkort",
+    "immigrationCategory": "work",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Binding employment offer from a Swedish employer meeting Swedish collective agreement terms, mandatory insurance coverage, and the statutory salary maintenance threshold.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SE-MIGRATIONSVERKET",
+        "url": "https://www.migrationsverket.se/English.html",
+        "title": "Migrationsverket — Work Permits & EU Blue Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Swedish Aliens Act (Utlänningslagen 2005:716) Chapter 6",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "se-higher-education-study-permit",
+    "destinationCountryIso": "SE",
+    "programName": "Sweden Residence Permit for Higher Education Studies",
+    "localLanguageName": "Uppehållstillstånd för studier",
+    "immigrationCategory": "student",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Full-time admission to an accredited Swedish university or university college with proof of tuition payment and statutory monthly maintenance funds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SE-MIGRATIONSVERKET",
+        "url": "https://www.migrationsverket.se/English.html",
+        "title": "Migrationsverket — Residence Permit for Studies"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Swedish Aliens Act (2005:716) & EU Directive (EU) 2016/801",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "se-schengen-visitor-visa",
+    "destinationCountryIso": "SE",
+    "programName": "Sweden Schengen Short-Stay Visitor Visa (Type C)",
+    "localLanguageName": "Schengenvisering (Typ C)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-term tourism, sightseeing, and family visits to Sweden and the Schengen Area up to 90 days in any 180-day period.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SE-CONSULAR-PORTAL",
+        "url": "https://www.swedenabroad.se/en/",
+        "title": "Sweden Abroad — Schengen Entry Visas"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "EU Visa Code (Regulation (EC) No 810/2009) & Swedish Aliens Act",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "se-self-employed-business-permit",
+    "destinationCountryIso": "SE",
+    "programName": "Sweden Self-Employed Entrepreneur Residence Permit",
+    "localLanguageName": "Uppehållstillstånd för egen företagare",
+    "immigrationCategory": "business",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Founders owning at least 50% of a viable Swedish business with documented industry experience, realistic business plan, and 2-year personal maintenance funds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SE-MIGRATIONSVERKET",
+        "url": "https://www.migrationsverket.se/English.html",
+        "title": "Migrationsverket — Residence Permit for Self-Employed"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Swedish Aliens Act (2005:716) Chapter 5",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "se-family-reunification-permit",
+    "destinationCountryIso": "SE",
+    "programName": "Sweden Family Reunification & Partner Residence Permit",
+    "localLanguageName": "Uppehållstillstånd för familjeåterförening",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse, cohabiting partner (sambo), or minor child joining a Swedish citizen or resident sponsor who meets housing and maintenance income requirements.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SE-MIGRATIONSVERKET",
+        "url": "https://www.migrationsverket.se/English.html",
+        "title": "Migrationsverket — Moving to Someone in Sweden"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Swedish Aliens Act (2005:716) Chapter 5 § 3",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "se-permanent-residence-put",
+    "destinationCountryIso": "SE",
+    "programName": "Sweden Permanent Residence Permit (PUT)",
+    "localLanguageName": "Permanent uppehållstillstånd (PUT)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Eligible temporary residence permit holders (typically 4 years on work permit within 7 years, or 3+ years on family/doctoral permits) proving self-sufficiency and orderly conduct.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SE-MIGRATIONSVERKET",
+        "url": "https://www.migrationsverket.se/English.html",
+        "title": "Migrationsverket — Permanent Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Swedish Aliens Act (2005:716) Chapter 5 § 7",
+    "applyFrom": "Onshore"
+  }
+]

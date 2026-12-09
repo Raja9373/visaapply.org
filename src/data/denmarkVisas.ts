@@ -1289,6 +1289,9 @@ function convertRawToVisaItem(item: RawDenmarkItem): VisaItem {
     warningBox: item.warningBox,
     rawFundsBox: item.fundsBox,
     rawBankBox: item.bankBox,
+    officialSource: item.category === 'tourist'
+      ? 'https://applyvisa.um.dk/'
+      : 'https://www.nyidanmark.dk/en-GB',
     docs: docList,
     documents: docList,
     fundsBox: details.fundsBox,

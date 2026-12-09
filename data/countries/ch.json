@@ -6,8 +6,13 @@
   "localizedNames": {
     "en": "Switzerland"
   },
-  "officialCountryDomain": "ch",
-  "immigrationAuthorityRefs": [],
+  "officialCountryDomain": "sem.admin.ch",
+  "immigrationAuthorityRefs": [
+    "SRC-CH-CONSULAR-PORTAL",
+    "SRC-CH-FEDERAL-PORTAL",
+    "SRC-CH-LEGISLATION-GAZETTE",
+    "SRC-CH-STATE-SECRETARIAT-FOR-MIGRATION-SEM"
+  ],
   "supportedLanguages": [
     "en",
     "de",
@@ -25,10 +30,17 @@
     "tr",
     "ko"
   ],
-  "availableImmigrationCategories": [],
-  "lastReviewedAt": "2026-11-10",
-  "recordStatus": "QUARANTINED",
+  "availableImmigrationCategories": [
+    "business",
+    "family",
+    "pr",
+    "student",
+    "tourist",
+    "work"
+  ],
+  "lastReviewedAt": "2026-12-09",
+  "recordStatus": "ACTIVE",
   "flag": "🇨🇭",
   "continent": "europe",
-  "notes": "Awaiting primary sovereign official-source verification; no unverified URLs fabricated."
+  "notes": null
 }

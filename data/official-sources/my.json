@@ -1,0 +1,54 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MY-CONSULAR-PORTAL",
+    "countryIso": "MY",
+    "issuingAuthority": "Ministry of Foreign Affairs Malaysia (Wisma Putra)",
+    "officialOrganizationName": "Ministry of Foreign Affairs Malaysia",
+    "officialHttpsUrl": "https://www.kln.gov.my/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Ministry of Foreign Affairs consular services and diplomatic mission portal of Malaysia."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MY-ESD-EXPATRIATE-SERVICES",
+    "countryIso": "MY",
+    "issuingAuthority": "Expatriate Services Division (ESD) — Immigration Department of Malaysia",
+    "officialOrganizationName": "Immigration Department of Malaysia (ESD)",
+    "officialHttpsUrl": "https://esd.imi.gov.my/",
+    "sourceCategory": "GOVERNMENT_VISA_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official expatriate employment pass, dependant pass, and Residence Pass-Talent (RP-T) portal."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MY-EVISA-PORTAL",
+    "countryIso": "MY",
+    "issuingAuthority": "Immigration Department of Malaysia — Official eVISA Portal",
+    "officialOrganizationName": "Immigration Department of Malaysia (eVISA)",
+    "officialHttpsUrl": "https://malaysiavisa.imi.gov.my/",
+    "sourceCategory": "GOVERNMENT_VISA_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Malaysia eVISA portal for tourist, social visit, student, and expatriate single-entry visas."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MY-IMMIGRATION-DEPARTMENT-JIM",
+    "countryIso": "MY",
+    "issuingAuthority": "Immigration Department of Malaysia (Jabatan Imigresen Malaysia)",
+    "officialOrganizationName": "Immigration Department of Malaysia (JIM)",
+    "officialHttpsUrl": "https://www.imi.gov.my/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary sovereign immigration authority of Malaysia for visas, passes, PVIP, MM2H, and permanent entry permits."
+  }
+]

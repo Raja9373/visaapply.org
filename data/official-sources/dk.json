@@ -1,0 +1,54 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-DK-APPLYVISA-PORTAL",
+    "countryIso": "DK",
+    "issuingAuthority": "Ministry of Foreign Affairs of Denmark — ApplyVisa",
+    "officialOrganizationName": "Ministry of Foreign Affairs of Denmark",
+    "officialHttpsUrl": "https://applyvisa.um.dk/",
+    "sourceCategory": "GOVERNMENT_VISA_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official online Schengen short-stay visa and embassy fee payment portal operated by the Danish Ministry of Foreign Affairs."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-DK-CONSULAR-PORTAL",
+    "countryIso": "DK",
+    "issuingAuthority": "Ministry of Foreign Affairs of Denmark (Udenrigsministeriet)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of Denmark",
+    "officialHttpsUrl": "https://um.dk/en/travel-and-residence",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Danish consular guidance on travel, visas, and diplomatic mission representation."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-DK-LEGISLATION-GAZETTE",
+    "countryIso": "DK",
+    "issuingAuthority": "Retsinformation — Official Danish Legal Information System",
+    "officialOrganizationName": "Danish Ministry of Justice / Civil Affairs Agency (Retsinformation)",
+    "officialHttpsUrl": "https://www.retsinformation.dk/",
+    "sourceCategory": "OFFICIAL_GAZETTE_LEGISLATION",
+    "sourceLanguage": "da",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Danish statutory gazette containing the Consolidated Aliens Act (Udlændingeloven)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-DK-NEW-TO-DENMARK-SIRI",
+    "countryIso": "DK",
+    "issuingAuthority": "Danish Immigration Service & Agency for International Recruitment and Integration (SIRI)",
+    "officialOrganizationName": "Danish Immigration Service & SIRI (nyidanmark.dk)",
+    "officialHttpsUrl": "https://www.nyidanmark.dk/en-GB",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary sovereign Danish immigration portal governing Pay Limit & Positive List work permits, Start-up Denmark, study permits, family reunification, and permanent residence."
+  }
+]

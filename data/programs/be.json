@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "be-single-permit-work-blue-card",
+    "destinationCountryIso": "BE",
+    "programName": "Belgium Single Permit & EU Blue Card (Work & Residence)",
+    "localLanguageName": "Permis Unique / Gecombineerde Vergunning",
+    "immigrationCategory": "work",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Combined regional work authorization (Flanders, Wallonia, or Brussels) and federal residence approval (DOFI) for highly skilled workers and EU Blue Card holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BE-IMMIGRATION-OFFICE-DOFI",
+        "url": "https://dofi.ibz.be/en",
+        "title": "DOFI Belgium — Single Permit & EU Blue Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Belgian Aliens Act of 15 December 1980 & Cooperation Agreement of 2 February 2018",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "be-student-long-stay-visa-d",
+    "destinationCountryIso": "BE",
+    "programName": "Belgium Higher Education Student Visa (Type D)",
+    "localLanguageName": "Visa Étudiant (Type D) / Studentenvisum",
+    "immigrationCategory": "student",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Admission to a recognised Belgian higher education institution with proof of sufficient financial means (blocked account, scholarship, or Annex 32 sponsorship) and medical clearance.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BE-IMMIGRATION-OFFICE-DOFI",
+        "url": "https://dofi.ibz.be/en",
+        "title": "DOFI Belgium — Higher Education Studies"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Belgian Aliens Act of 15 December 1980 Art. 58 & EU Directive (EU) 2016/801",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "be-schengen-short-stay-visitor",
+    "destinationCountryIso": "BE",
+    "programName": "Belgium Schengen Short-Stay Visitor Visa (Type C)",
+    "localLanguageName": "Visa Court Séjour (Type C)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay tourism, family visit, or leisure stay in Belgium and the Schengen Area up to 90 days within any 180-day period submitted via Visa On Web.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BE-CONSULAR-PORTAL",
+        "url": "https://diplomatie.belgium.be/en/travel-belgium/visa-belgium",
+        "title": "FPS Foreign Affairs Belgium — Short-Stay Schengen Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "EU Visa Code (Regulation (EC) No 810/2009) & Belgian Aliens Act",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "be-professional-card-entrepreneur",
+    "destinationCountryIso": "BE",
+    "programName": "Belgium Professional Card (Self-Employed & Startup Entrepreneur)",
+    "localLanguageName": "Carte Professionnelle / Beroepskaart",
+    "immigrationCategory": "business",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Regional Professional Card authorization and Type D residence visa for foreign founders demonstrating economic, innovative, or cultural value to Flanders, Brussels, or Wallonia.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BE-IMMIGRATION-OFFICE-DOFI",
+        "url": "https://dofi.ibz.be/en",
+        "title": "DOFI Belgium — Self-Employed Professional Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Belgian Aliens Act of 15 December 1980 & Regional Professional Card Decrees",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "be-family-reunification-visa",
+    "destinationCountryIso": "BE",
+    "programName": "Belgium Family Reunification Residence Visa (Type D)",
+    "localLanguageName": "Regroupement Familial / Gezinshereniging",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse, registered partner, or dependent minor child joining a Belgian citizen or legal resident sponsor with stable income, housing, and health insurance.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BE-IMMIGRATION-OFFICE-DOFI",
+        "url": "https://dofi.ibz.be/en",
+        "title": "DOFI Belgium — Family Reunification"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Belgian Aliens Act of 15 December 1980 Art. 10 & Art. 40ter",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "be-eu-long-term-permanent-residence",
+    "destinationCountryIso": "BE",
+    "programName": "Belgium Unlimited & EU Long-Term Residence Permit (Card B / K / L)",
+    "localLanguageName": "Séjour Illimité / Résident de Longue Durée UE (Carte K / L)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "5 years of uninterrupted legal residence in Belgium with stable, regular, and sufficient financial resources plus health insurance coverage.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BE-IMMIGRATION-OFFICE-DOFI",
+        "url": "https://dofi.ibz.be/en",
+        "title": "DOFI Belgium — Long-Term Resident EU & Unlimited Stay"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Belgian Aliens Act Art. 15bis & EU Directive 2003/109/EC",
+    "applyFrom": "Onshore"
+  }
+]

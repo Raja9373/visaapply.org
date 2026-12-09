@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "dk-pay-limit-positive-list-work",
+    "destinationCountryIso": "DK",
+    "programName": "Denmark Pay Limit, Fast-Track & Positive List Work Permit",
+    "localLanguageName": "Arbejdstilladelse (Beløbsordningen / Positivlisten)",
+    "immigrationCategory": "work",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Employment contract in Denmark meeting the SIRI Pay Limit or Supplementary Pay Limit salary threshold, certified Fast-Track employer sponsorship, or Positive List shortage occupation criteria.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-DK-NEW-TO-DENMARK-SIRI",
+        "url": "https://www.nyidanmark.dk/en-GB",
+        "title": "New to Denmark (SIRI) — Work Permits"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Danish Aliens Act (Udlændingeloven) § 9a",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "dk-higher-education-study-permit",
+    "destinationCountryIso": "DK",
+    "programName": "Denmark Higher Education Student Residence Permit",
+    "localLanguageName": "Opholdstilladelse til videregående uddannelse",
+    "immigrationCategory": "student",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Admission to a publicly accredited full-time higher education degree programme in Denmark with proof of tuition payment and monthly self-support funds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-DK-NEW-TO-DENMARK-SIRI",
+        "url": "https://www.nyidanmark.dk/en-GB",
+        "title": "New to Denmark (SIRI) — Higher Education Study Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Danish Aliens Act § 9i",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "dk-schengen-short-stay-visitor",
+    "destinationCountryIso": "DK",
+    "programName": "Denmark Schengen Short-Stay Visitor Visa (Type C)",
+    "localLanguageName": "Schengenvisum (Typ C)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay tourism, family visit, or leisure travel to Denmark and the Schengen Area for up to 90 days in any 180-day period via ApplyVisa.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-DK-APPLYVISA-PORTAL",
+        "url": "https://applyvisa.um.dk/",
+        "title": "ApplyVisa Denmark (UM) — Short-Stay Schengen Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "EU Visa Code (Regulation (EC) No 810/2009) & Danish Aliens Act",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "dk-startup-denmark-permit",
+    "destinationCountryIso": "DK",
+    "programName": "Start-up Denmark Entrepreneur Residence Permit",
+    "localLanguageName": "Start-up Denmark (Selvstændig erhvervsdrivende)",
+    "immigrationCategory": "business",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "High-growth innovative founders whose business plan is approved by the Danish Business Authority expert panel with documented 1-year living funds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-DK-NEW-TO-DENMARK-SIRI",
+        "url": "https://www.nyidanmark.dk/en-GB",
+        "title": "New to Denmark (SIRI) — Start-up Denmark Scheme"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Danish Aliens Act § 9a (Start-up Denmark Executive Order)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "dk-family-reunification-permit",
+    "destinationCountryIso": "DK",
+    "programName": "Denmark Family Reunification Residence Permit (Spouse & Children)",
+    "localLanguageName": "Familiesammenføring",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse, cohabiting partner, or minor child joining a Danish citizen, permanent resident, or qualifying work/study permit holder under Danish Immigration Service rules.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-DK-NEW-TO-DENMARK-SIRI",
+        "url": "https://www.nyidanmark.dk/en-GB",
+        "title": "New to Denmark — Family Reunification"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Danish Aliens Act § 9 & § 9m",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "dk-permanent-residence-permit",
+    "destinationCountryIso": "DK",
+    "programName": "Denmark Permanent Residence Permit",
+    "localLanguageName": "Permanent opholdstilladelse",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "8 years of continuous legal residence in Denmark (or 4 years when meeting all 4 supplementary criteria), Prøve i Dansk 2/3 language test, and full-time employment history.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-DK-NEW-TO-DENMARK-SIRI",
+        "url": "https://www.nyidanmark.dk/en-GB",
+        "title": "New to Denmark — Permanent Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Danish Aliens Act § 11",
+    "applyFrom": "Onshore"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BE-CONSULAR-PORTAL",
+    "countryIso": "BE",
+    "issuingAuthority": "Federal Public Service Foreign Affairs, Foreign Trade and Development Cooperation Belgium",
+    "officialOrganizationName": "FPS Foreign Affairs Belgium",
+    "officialHttpsUrl": "https://diplomatie.belgium.be/en/travel-belgium/visa-belgium",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Belgian Ministry of Foreign Affairs portal for Schengen Type C and national long-stay Type D visa requirements."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BE-IMMIGRATION-OFFICE-DOFI",
+    "countryIso": "BE",
+    "issuingAuthority": "Belgian Immigration Office (DOFI / Office des Étrangers / Dienst Vreemdelingenzaken)",
+    "officialOrganizationName": "FPS Home Affairs — Immigration Office Belgium (DOFI)",
+    "officialHttpsUrl": "https://dofi.ibz.be/en",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary sovereign immigration authority of Belgium governing Single Permit work residence, EU Blue Card, study, Professional Card business, family reunification, and unlimited residence."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BE-LEGISLATION-GAZETTE",
+    "countryIso": "BE",
+    "issuingAuthority": "Federal Public Service Justice Belgium — Moniteur Belge / eJustice",
+    "officialOrganizationName": "FPS Justice Belgium (eJustice)",
+    "officialHttpsUrl": "https://www.ejustice.just.fgov.be/",
+    "sourceCategory": "OFFICIAL_GAZETTE_LEGISLATION",
+    "sourceLanguage": "fr",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official statutory text of the Belgian Aliens Act of 15 December 1980 on access to the territory, stay, settlement, and removal of foreign nationals."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BE-VISAONWEB-PORTAL",
+    "countryIso": "BE",
+    "issuingAuthority": "FPS Foreign Affairs Belgium — Visa On Web",
+    "officialOrganizationName": "FPS Foreign Affairs Belgium",
+    "officialHttpsUrl": "https://visaonweb.diplomatie.be/",
+    "sourceCategory": "GOVERNMENT_VISA_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Belgian online visa application submission portal operated by FPS Foreign Affairs."
+  }
+]

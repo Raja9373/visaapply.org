@@ -1,0 +1,54 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PL-CONSULAR-PORTAL",
+    "countryIso": "PL",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Republic of Poland",
+    "officialOrganizationName": "Ministry of Foreign Affairs of the Republic of Poland (gov.pl)",
+    "officialHttpsUrl": "https://www.gov.pl/web/diplomacy/visas",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Polish Foreign Ministry portal covering Schengen Type C and national Type D consular visas and e-Konsulat appointments."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PL-LEGISLATION-GAZETTE",
+    "countryIso": "PL",
+    "issuingAuthority": "Chancellery of the Sejm — Internet System of Legal Acts (ISAP)",
+    "officialOrganizationName": "Sejm of the Republic of Poland (ISAP)",
+    "officialHttpsUrl": "https://isap.sejm.gov.pl/",
+    "sourceCategory": "OFFICIAL_GAZETTE_LEGISLATION",
+    "sourceLanguage": "pl",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Polish statutory archive for the Act of 12 December 2013 on Foreigners (Ustawa o cudzoziemcach)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PL-MOS-PORTAL",
+    "countryIso": "PL",
+    "issuingAuthority": "Office for Foreigners Poland — Moduł Obsługi Spraw (MOS)",
+    "officialOrganizationName": "Office for Foreigners Poland (MOS Portal)",
+    "officialHttpsUrl": "https://www.mos.cudzoziemcy.gov.pl/en",
+    "sourceCategory": "GOVERNMENT_VISA_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Polish government portal for preparing and checking temporary residence, EU Blue Card, student, business, family, and permanent residence applications."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PL-UDSC-OFFICE-FOR-FOREIGNERS",
+    "countryIso": "PL",
+    "issuingAuthority": "Office for Foreigners Poland (Urząd do Spraw Cudzoziemców — UDSC)",
+    "officialOrganizationName": "Office for Foreigners of the Republic of Poland (UDSC)",
+    "officialHttpsUrl": "https://www.gov.pl/web/udsc-en",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary sovereign Polish immigration authority governing residence permits, EU Long-Term Resident status, and legalization of stay."
+  }
+]

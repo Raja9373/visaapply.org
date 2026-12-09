@@ -1276,6 +1276,11 @@ function convertRawToVisaItem(item: RawPolandItem): VisaItem {
     warningBox: item.warningBox,
     rawFundsBox: item.fundsBox,
     rawBankBox: item.bankBox,
+    officialSource: item.category === 'tourist'
+      ? 'https://www.gov.pl/web/diplomacy/visas'
+      : item.category === 'pr'
+        ? 'https://www.gov.pl/web/udsc-en'
+        : 'https://www.mos.cudzoziemcy.gov.pl/en',
     docs: docList,
     documents: docList,
     fundsBox: details.fundsBox,

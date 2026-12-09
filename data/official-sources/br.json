@@ -1,0 +1,54 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BR-FEDERAL-POLICE-PF",
+    "countryIso": "BR",
+    "issuingAuthority": "Federal Police of Brazil (Polícia Federal)",
+    "officialOrganizationName": "Polícia Federal do Brasil",
+    "officialHttpsUrl": "https://www.gov.br/pf/pt-br/assuntos/imigracao",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "pt",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary sovereign immigration registration and residence permit authority (CRNM / RNM) of Brazil."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BR-LEGISLATION-GAZETTE",
+    "countryIso": "BR",
+    "issuingAuthority": "Presidency of the Federative Republic of Brazil — Planalto Legislation",
+    "officialOrganizationName": "Government of Brazil (Planalto)",
+    "officialHttpsUrl": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13445.htm",
+    "sourceCategory": "OFFICIAL_GAZETTE_LEGISLATION",
+    "sourceLanguage": "pt",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official text of Brazilian Migration Law No. 13.445/2017 (Lei de Migração)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BR-MINISTRY-OF-FOREIGN-AFFAIRS-MRE",
+    "countryIso": "BR",
+    "issuingAuthority": "Ministry of Foreign Affairs of Brazil (Itamaraty)",
+    "officialOrganizationName": "Ministério das Relações Exteriores (MRE)",
+    "officialHttpsUrl": "https://www.gov.br/mre/en/subjects/consular-services",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official consular visa portal governing VIVIS visitor visas and VITEM temporary visas."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BR-MINISTRY-OF-JUSTICE-MJ",
+    "countryIso": "BR",
+    "issuingAuthority": "Ministry of Justice and Public Security (MJSP) — MigranteWeb",
+    "officialOrganizationName": "Ministério da Justiça e Segurança Pública (MJSP)",
+    "officialHttpsUrl": "https://www.gov.br/mj/pt-br/assuntos/seus-direitos/migracoes",
+    "sourceCategory": "GOVERNMENT_VISA_PORTAL",
+    "sourceLanguage": "pt",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Brazilian authority for prior work/investor residence authorizations and naturalization."
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-IE-CONSULAR-PORTAL",
+    "countryIso": "IE",
+    "issuingAuthority": "Department of Foreign Affairs Ireland (DFA)",
+    "officialOrganizationName": "Department of Foreign Affairs Ireland",
+    "officialHttpsUrl": "https://www.dfa.ie/travel/visas/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official consular visa portal of the Department of Foreign Affairs of Ireland."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-IE-DETE-EMPLOYMENT-PERMITS",
+    "countryIso": "IE",
+    "issuingAuthority": "Department of Enterprise, Trade and Employment (DETE)",
+    "officialOrganizationName": "Department of Enterprise, Trade and Employment Ireland",
+    "officialHttpsUrl": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/",
+    "sourceCategory": "GOVERNMENT_VISA_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Irish Employment Permits authority for Critical Skills and General Employment Permits."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-IE-IMMIGRATION-SERVICE-DELIVERY-ISD",
+    "countryIso": "IE",
+    "issuingAuthority": "Irish Immigration Service Delivery (ISD) — Department of Justice",
+    "officialOrganizationName": "Department of Justice Ireland (ISD)",
+    "officialHttpsUrl": "https://www.irishimmigration.ie/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary sovereign immigration portal of Ireland covering visas, IRP stamps, family reunification, STEP, and long-term residency."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-IE-LEGISLATION-GAZETTE",
+    "countryIso": "IE",
+    "issuingAuthority": "Irish Statute Book — Office of the Attorney General",
+    "officialOrganizationName": "Government of Ireland (Irish Statute Book)",
+    "officialHttpsUrl": "https://www.irishstatutebook.ie/eli/2004/act/1/enacted/en/html",
+    "sourceCategory": "OFFICIAL_GAZETTE_LEGISLATION",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official statutory text of the Irish Immigration Act 2004."
+  }
+]

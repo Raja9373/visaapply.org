@@ -1,0 +1,54 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NL-CONSULAR-PORTAL",
+    "countryIso": "NL",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Netherlands — NetherlandsWorldwide",
+    "officialOrganizationName": "Ministry of Foreign Affairs of the Netherlands",
+    "officialHttpsUrl": "https://www.netherlandsworldwide.nl/visa-the-netherlands",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official consular visa portal for the Netherlands (Schengen short-stay & MVV consular procedures)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NL-GOVERNMENT-PORTAL",
+    "countryIso": "NL",
+    "issuingAuthority": "Government of the Netherlands (Rijksoverheid)",
+    "officialOrganizationName": "Government of the Netherlands",
+    "officialHttpsUrl": "https://www.government.nl/topics/immigration-to-the-netherlands",
+    "sourceCategory": "GOVERNMENT_VISA_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Dutch central government portal for immigration rules and residence policy."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NL-IMMIGRATION-AND-NATURALISATION-SERVICE-IND",
+    "countryIso": "NL",
+    "issuingAuthority": "Immigration and Naturalisation Service (IND)",
+    "officialOrganizationName": "Immigration and Naturalisation Service (IND) Netherlands",
+    "officialHttpsUrl": "https://ind.nl/en",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary sovereign immigration authority of the Netherlands for work, study, business, family, and permanent residence."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NL-LEGISLATION-GAZETTE",
+    "countryIso": "NL",
+    "issuingAuthority": "Overheid.nl — Official Dutch Legislation",
+    "officialOrganizationName": "Government of the Netherlands (Overheid.nl)",
+    "officialHttpsUrl": "https://wetten.overheid.nl/BWBR0011823/",
+    "sourceCategory": "OFFICIAL_GAZETTE_LEGISLATION",
+    "sourceLanguage": "nl",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Statutory text of the Dutch Aliens Act 2000 (Vreemdelingenwet 2000)."
+  }
+]

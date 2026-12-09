@@ -1344,6 +1344,9 @@ function convertRawToVisaItem(item: RawBelgiumItem): VisaItem {
     warningBox: item.warningBox,
     rawFundsBox: item.fundsBox,
     rawBankBox: item.bankBox,
+    officialSource: item.category === 'tourist'
+      ? 'https://diplomatie.belgium.be/en/travel-belgium/visa-belgium'
+      : 'https://dofi.ibz.be/en',
     docs: docList,
     documents: docList,
     fundsBox: details.fundsBox,

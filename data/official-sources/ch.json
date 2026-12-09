@@ -1,0 +1,54 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CH-CONSULAR-PORTAL",
+    "countryIso": "CH",
+    "issuingAuthority": "Federal Department of Foreign Affairs (FDFA) Switzerland",
+    "officialOrganizationName": "Federal Department of Foreign Affairs Switzerland",
+    "officialHttpsUrl": "https://www.eda.admin.ch/eda/en/fdfa/entry-switzerland-residence.html",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Swiss consular portal for Schengen C visitor and national D visa applications."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CH-FEDERAL-PORTAL",
+    "countryIso": "CH",
+    "issuingAuthority": "Swiss Federal Chancellery (ch.ch)",
+    "officialOrganizationName": "Swiss Confederation (ch.ch)",
+    "officialHttpsUrl": "https://www.ch.ch/en/foreign-nationals-in-switzerland/",
+    "sourceCategory": "GOVERNMENT_VISA_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official federal citizen and foreign-national information portal for residence permits and family reunification."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CH-LEGISLATION-GAZETTE",
+    "countryIso": "CH",
+    "issuingAuthority": "Fedlex — Swiss Federal Legislation Portal",
+    "officialOrganizationName": "Swiss Confederation (Fedlex)",
+    "officialHttpsUrl": "https://www.fedlex.admin.ch/eli/cc/2007/758/en",
+    "sourceCategory": "OFFICIAL_GAZETTE_LEGISLATION",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official statutory text of the Federal Act on Foreign Nationals and Integration (FNIA, SR 142.20)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CH-STATE-SECRETARIAT-FOR-MIGRATION-SEM",
+    "countryIso": "CH",
+    "issuingAuthority": "State Secretariat for Migration (SEM)",
+    "officialOrganizationName": "State Secretariat for Migration (SEM) Switzerland",
+    "officialHttpsUrl": "https://www.sem.admin.ch/sem/en/home.html",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary sovereign immigration authority of Switzerland for B/L/C permits, skilled work quotas, and naturalization."
+  }
+]

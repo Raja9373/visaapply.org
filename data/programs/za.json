@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "za-critical-skills-general-work-visa",
+    "destinationCountryIso": "ZA",
+    "programName": "South Africa Critical Skills & General Work Visa (Section 19)",
+    "localLanguageName": "Critical Skills / General Work Visa (Sec 19)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Qualified professionals on the DHA Critical Skills List (Sec 19(4)) with SAQA evaluation and professional body registration, or General Work Visa holders with Department of Employment and Labour clearance.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ZA-DHA-IMMIGRATION",
+        "url": "https://www.dha.gov.za/index.php/immigration-services/types-of-visas",
+        "title": "DHA South Africa — Critical Skills & General Work Visas"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "South African Immigration Act No. 13 of 2002 Section 19",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "za-study-visa-sec13",
+    "destinationCountryIso": "ZA",
+    "programName": "South Africa Study Visa (Section 13)",
+    "localLanguageName": "Study Visa (Section 13)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Official acceptance letter from a registered South African learning institution, South African medical aid coverage, police clearance, and proof of financial means.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ZA-DHA-IMMIGRATION",
+        "url": "https://www.dha.gov.za/index.php/immigration-services/types-of-visas",
+        "title": "DHA South Africa — Study Visa (Section 13)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "South African Immigration Act No. 13 of 2002 Section 13",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "za-visitor-tourist-visa-sec11",
+    "destinationCountryIso": "ZA",
+    "programName": "South Africa Visitor & Tourist Visa (Section 11)",
+    "localLanguageName": "Visitor Visa (Section 11)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay tourism, holiday, and family visits to South Africa for up to 90 days with valid passport, return itinerary, and proof of sufficient funds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ZA-DHA-IMMIGRATION",
+        "url": "https://www.dha.gov.za/index.php/immigration-services/types-of-visas",
+        "title": "DHA South Africa — Visitor Visa (Section 11)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "South African Immigration Act No. 13 of 2002 Section 11",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "za-business-investor-visa-sec15",
+    "destinationCountryIso": "ZA",
+    "programName": "South Africa Business Visa (Section 15)",
+    "localLanguageName": "Business Visa (Section 15)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Entrepreneurs and investors contributing the statutory capital investment (typically ZAR 5 million) certified by a SAICA chartered accountant with dtic endorsement and South African citizen workforce commitment.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ZA-DHA-IMMIGRATION",
+        "url": "https://www.dha.gov.za/index.php/immigration-services/types-of-visas",
+        "title": "DHA South Africa — Business Visa (Section 15)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "South African Immigration Act No. 13 of 2002 Section 15",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "za-relative-spousal-visa",
+    "destinationCountryIso": "ZA",
+    "programName": "South Africa Relative & Spousal / Life Partner Visa (Sections 18 & 11(6))",
+    "localLanguageName": "Relative & Spousal Visa (Sec 18 / 11(6))",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse, life partner (with 2+ years cohabitation), or immediate relative of a South African citizen or permanent resident meeting statutory financial assurance rules.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ZA-DHA-IMMIGRATION",
+        "url": "https://www.dha.gov.za/index.php/immigration-services/types-of-visas",
+        "title": "DHA South Africa — Relative & Spousal Visas"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "South African Immigration Act No. 13 of 2002 Sections 18 & 11(6)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "za-permanent-residence-permit",
+    "destinationCountryIso": "ZA",
+    "programName": "South Africa Permanent Residence Permit (Sections 26 & 27)",
+    "localLanguageName": "Permanent Residence Permit (Sec 26 / 27)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Direct Residence (5 years on work visa or 5 years marriage/life partnership with SA citizen/PR) or Residency-on-Other-Grounds (Critical Skills + 5 years experience, Business investment, Retired, Financially Independent).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ZA-GOV-PORTAL",
+        "url": "https://www.gov.za/services/services-residents/moving-south-africa",
+        "title": "South African Government (gov.za) — Permanent Residence Permits"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "South African Immigration Act No. 13 of 2002 Sections 26 & 27",
+    "applyFrom": "Both"
+  }
+]

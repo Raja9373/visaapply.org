@@ -1,0 +1,41 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "routeId": "in-to-ie",
+    "originCountryIso": "IN",
+    "destinationCountryIso": "IE",
+    "applicableVisaCategories": [
+      "business",
+      "family",
+      "pr",
+      "student",
+      "tourist",
+      "work"
+    ],
+    "ruleMatrixRef": "matrix:v2:compact-bilateral",
+    "verifiedOverrides": {
+      "visaFree": false,
+      "eVisaEligible": false,
+      "voaEligible": false,
+      "maxStayDays": 90,
+      "overrideProgramIds": [
+        "ie-critical-skills-employment",
+        "ie-d-study-visa",
+        "ie-c-short-stay-tourist",
+        "ie-startup-entrepreneur-step",
+        "ie-join-family-visa",
+        "ie-long-term-residency-stamp4"
+      ],
+      "scopeNote": "Curated India-to-Ireland employment permit, study, and visitor corridor backed by official ISD, DETE, and DFA Ireland portals."
+    },
+    "routePublicationEligible": true,
+    "verificationMetadata": {
+      "verificationStatus": "AVAILABLE_VERIFIED",
+      "lastVerifiedDate": "2026-12-09",
+      "officialSourceIds": [
+        "SRC-IE-CONSULAR-PORTAL",
+        "SRC-IE-IMMIGRATION-SERVICE-DELIVERY-ISD"
+      ]
+    }
+  }
+]

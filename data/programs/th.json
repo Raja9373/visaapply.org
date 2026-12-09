@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "th-non-immigrant-b-work",
+    "destinationCountryIso": "TH",
+    "programName": "Thailand Non-Immigrant 'B' Work Visa & Work Permit",
+    "localLanguageName": "Non-Immigrant Visa Category 'B' (Employment)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Foreign professionals sponsored by a registered Thai company with Department of Employment WP3 approval letter and valid Thai Work Permit.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TH-THAI-EVISA-PORTAL",
+        "url": "https://www.thaievisa.go.th/",
+        "title": "Official Thai e-Visa Portal — Non-Immigrant B"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act B.E. 2522 (1979) & Emergency Decree on Managing the Work of Aliens B.E. 2560",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "th-non-immigrant-ed-student",
+    "destinationCountryIso": "TH",
+    "programName": "Thailand Non-Immigrant 'ED' Education & Student Visa",
+    "localLanguageName": "Non-Immigrant Visa Category 'ED'",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Full-time enrolment at an accredited Thai university, school, or Ministry of Education-approved institution.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TH-THAI-EVISA-PORTAL",
+        "url": "https://www.thaievisa.go.th/",
+        "title": "Official Thai e-Visa Portal — Non-Immigrant ED"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act B.E. 2522 (1979) & MFA Consular Regulations",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "th-tourist-evisa-tr",
+    "destinationCountryIso": "TH",
+    "programName": "Thailand Tourist e-Visa (Category TR — Single & Multiple Entry)",
+    "localLanguageName": "Tourist Visa (TR) — Official Thai e-Visa",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Online Tourist Visa via the official MFA Thai e-Visa portal permitting up to 60 days stay per entry for leisure and sightseeing (extendable at Thai Immigration).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TH-THAI-EVISA-PORTAL",
+        "url": "https://www.thaievisa.go.th/",
+        "title": "Official Thai e-Visa Portal — Tourist Visa (TR)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act B.E. 2522 (1979) & Ministry of Foreign Affairs Thailand",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "th-ltr-wealthy-business-visa",
+    "destinationCountryIso": "TH",
+    "programName": "Thailand Long-Term Resident (LTR) 10-Year Investor & Executive Visa",
+    "localLanguageName": "Long-Term Resident Visa (BOI LTR)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "10-year renewable BOI-endorsed visa for Wealthy Global Citizens, Wealthy Pensioners, Work-from-Thailand Professionals, and Highly-Skilled Professionals meeting statutory income/asset thresholds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TH-BOI-LTR-PORTAL",
+        "url": "https://ltr.boi.go.th/",
+        "title": "Thailand Board of Investment — LTR Visa Portal"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Cabinet Resolution & BOI Announcement on Long-Term Resident Visa",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "th-non-immigrant-o-family",
+    "destinationCountryIso": "TH",
+    "programName": "Thailand Non-Immigrant 'O' Family & Marriage Visa",
+    "localLanguageName": "Non-Immigrant Visa Category 'O' (Family)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse, parent, or dependent child of a Thai citizen or legally employed foreign resident holding a valid Non-Immigrant visa and meeting financial maintenance requirements.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TH-CONSULAR-PORTAL",
+        "url": "https://www.mfa.go.th/en/page/issuance-of-visa",
+        "title": "MFA Thailand — Non-Immigrant O Family Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act B.E. 2522 (1979) & Immigration Bureau Order",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "th-permanent-residence-quota",
+    "destinationCountryIso": "TH",
+    "programName": "Thailand Permanent Residence Permit (Annual Nationality Quota)",
+    "localLanguageName": "ใบสำคัญถิ่นที่อยู่ (Permanent Residence Permit)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "3+ consecutive years on annual Non-Immigrant visa extensions under employment, investment, humanitarian/family, or expert categories, subject to annual nationality quota and Thai language interview.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TH-IMMIGRATION-BUREAU",
+        "url": "https://www.immigration.go.th/",
+        "title": "Immigration Bureau of Thailand — Permanent Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act B.E. 2522 (1979) Chapter 5 (Sections 40–52)",
+    "applyFrom": "Onshore"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-AT-CONSULAR-PORTAL",
+    "countryIso": "AT",
+    "issuingAuthority": "Federal Ministry for European and International Affairs of Austria (BMEIA)",
+    "officialOrganizationName": "Federal Ministry for European and International Affairs Austria (BMEIA)",
+    "officialHttpsUrl": "https://www.bmeia.gv.at/en/travel-stay/entry-and-residence-in-austria/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Austrian Foreign Ministry consular guidance for Schengen Type C visas, national Type D visas, and diplomatic mission filing."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-AT-INTERIOR-BMI",
+    "countryIso": "AT",
+    "issuingAuthority": "Federal Ministry of the Interior of Austria (BMI)",
+    "officialOrganizationName": "Federal Ministry of the Interior Austria (BMI)",
+    "officialHttpsUrl": "https://www.bmi.gv.at/312_EN/start.aspx",
+    "sourceCategory": "GOVERNMENT_VISA_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Austrian Ministry of the Interior portal for settlement permits, family reunification, and Long-Term Resident EU status."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-AT-LEGISLATION-GAZETTE",
+    "countryIso": "AT",
+    "issuingAuthority": "Federal Chancellery of Austria — Legal Information System (RIS)",
+    "officialOrganizationName": "Federal Chancellery of the Republic of Austria (RIS)",
+    "officialHttpsUrl": "https://www.ris.bka.gv.at/",
+    "sourceCategory": "OFFICIAL_GAZETTE_LEGISLATION",
+    "sourceLanguage": "de",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Austrian federal legal gazette publishing the Settlement and Residence Act (NAG) and Foreigners Employment Act (AuslBG)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-AT-MIGRATION-GV-AT",
+    "countryIso": "AT",
+    "issuingAuthority": "Austrian Federal Government — Official Migration Portal (migration.gv.at)",
+    "officialOrganizationName": "Federal Ministry of Labour and Economy & BMI Austria (migration.gv.at)",
+    "officialHttpsUrl": "https://www.migration.gv.at/en/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary sovereign Austrian migration portal for the Red-White-Red Card, EU Blue Card, Startup Founders, Students, Family, and Long-Term Residence."
+  }
+]

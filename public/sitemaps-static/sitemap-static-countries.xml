@@ -9,12 +9,36 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/ae" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/immigration/at</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/at" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/at" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/immigration/au</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/au" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/au" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/be</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/be" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/be" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/br</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/br" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/br" />
   </url>
   <url>
     <loc>https://www.visaapply.org/immigration/ca</loc>
@@ -25,12 +49,28 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/ca" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/immigration/ch</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/ch" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/ch" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/immigration/de</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/de" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/de" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/dk</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/dk" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/dk" />
   </url>
   <url>
     <loc>https://www.visaapply.org/immigration/es</loc>
@@ -57,6 +97,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/gb" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/immigration/ie</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/ie" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/ie" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/immigration/in</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -81,12 +129,52 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/jp" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/immigration/kr</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/kr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/kr" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/my</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/my" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/my" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/nl</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/nl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/nl" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/no</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/no" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/no" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/immigration/nz</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/nz" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/nz" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/pl</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/pl" />
   </url>
   <url>
     <loc>https://www.visaapply.org/immigration/pt</loc>
@@ -97,6 +185,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/pt" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/immigration/qa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/qa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/qa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/sa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/sa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/sa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/se</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/se" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/se" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/immigration/sg</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -105,11 +217,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/sg" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/immigration/th</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/th" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/immigration/us</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/us" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/us" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/za</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/za" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/za" />
   </url>
 </urlset>

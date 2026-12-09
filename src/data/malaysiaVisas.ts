@@ -76,7 +76,7 @@ const RAW_MY_VISAS: VisaItem[] = [
     processing: "2 to 3 Business Days (windowmalaysia.my)",
     purpose: "Tourism, vacation, family visits, sightseeing in Malaysia",
     eligibility: "Foreign nationals requiring single entry eVisa to Malaysia",
-    officialSource: "https://www.windowmalaysia.my",
+    officialSource: "https://malaysiavisa.imi.gov.my/",
     popular: true,
     highlight: true,
     categoryCode: "tourist",
@@ -104,7 +104,7 @@ const RAW_MY_VISAS: VisaItem[] = [
     processing: "2 to 3 Business Days",
     purpose: "Frequent leisure or tourist visits to Malaysia",
     eligibility: "Frequent travelers needing multiple entry tourist visa",
-    officialSource: "https://www.windowmalaysia.my",
+    officialSource: "https://malaysiavisa.imi.gov.my/",
     categoryCode: "tourist",
     record_type: "TOURIST_VISA",
     docs: [
@@ -213,7 +213,7 @@ const RAW_MY_VISAS: VisaItem[] = [
     processing: "2 to 3 Business Days",
     purpose: "Visiting family members or friends residing legally in Malaysia",
     eligibility: "Visitors with host invitation in Malaysia",
-    officialSource: "https://www.windowmalaysia.my",
+    officialSource: "https://malaysiavisa.imi.gov.my/",
     categoryCode: "tourist",
     record_type: "TOURIST_VISA",
     docs: [
@@ -279,7 +279,7 @@ const RAW_MY_VISAS: VisaItem[] = [
     processing: "2 to 3 Business Days",
     purpose: "Attending international conferences, seminars, or conventions in Malaysia",
     eligibility: "Conference delegates and speakers",
-    officialSource: "https://www.windowmalaysia.my",
+    officialSource: "https://malaysiavisa.imi.gov.my/",
     categoryCode: "tourist",
     record_type: "CONFERENCE_VISA",
     docs: [
@@ -323,7 +323,7 @@ const RAW_MY_VISAS: VisaItem[] = [
     processing: "2 to 3 Business Days",
     purpose: "Participating in sporting tournaments, competitions, or athletic events",
     eligibility: "Athletes, sports delegates, and team personnel",
-    officialSource: "https://www.windowmalaysia.my",
+    officialSource: "https://malaysiavisa.imi.gov.my/",
     categoryCode: "tourist",
     record_type: "SPECIAL_VISA",
     docs: [
@@ -365,7 +365,7 @@ const RAW_MY_VISAS: VisaItem[] = [
     processing: "2 to 3 Business Days",
     purpose: "Attending religious gatherings, pilgrimages, or spiritual events",
     eligibility: "Delegates attending registered religious events in Malaysia",
-    officialSource: "https://www.windowmalaysia.my",
+    officialSource: "https://malaysiavisa.imi.gov.my/",
     categoryCode: "tourist",
     record_type: "SPECIAL_VISA",
     docs: [
@@ -388,7 +388,7 @@ const RAW_MY_VISAS: VisaItem[] = [
     processing: "2 to 3 Business Days (windowmalaysia.my)",
     purpose: "Business meetings, corporate negotiations, site visits, trade discussions",
     eligibility: "Business professionals traveling for commercial engagements",
-    officialSource: "https://www.windowmalaysia.my",
+    officialSource: "https://malaysiavisa.imi.gov.my/",
     popular: true,
     highlight: true,
     categoryCode: "business",
@@ -414,7 +414,7 @@ const RAW_MY_VISAS: VisaItem[] = [
     processing: "2 to 3 Business Days",
     purpose: "Frequent business trips, ongoing commercial partnerships",
     eligibility: "Executives and corporate representatives traveling repeatedly to Malaysia",
-    officialSource: "https://www.windowmalaysia.my",
+    officialSource: "https://malaysiavisa.imi.gov.my/",
     categoryCode: "business",
     record_type: "BUSINESS_VISA",
     docs: [
@@ -522,7 +522,7 @@ const RAW_MY_VISAS: VisaItem[] = [
     processing: "2 to 3 Business Days",
     purpose: "Attending trade conferences, industry summits, or corporate expos",
     eligibility: "Corporate delegates attending registered commercial conferences",
-    officialSource: "https://www.windowmalaysia.my",
+    officialSource: "https://malaysiavisa.imi.gov.my/",
     categoryCode: "business",
     record_type: "CONFERENCE_VISA",
     docs: [
@@ -543,7 +543,7 @@ const RAW_MY_VISAS: VisaItem[] = [
     processing: "2 to 3 Business Days",
     purpose: "Exhibiting or visiting trade fairs, expos, and commercial exhibitions",
     eligibility: "Exhibitors and commercial trade fair buyers",
-    officialSource: "https://www.windowmalaysia.my",
+    officialSource: "https://malaysiavisa.imi.gov.my/",
     categoryCode: "business",
     record_type: "BUSINESS_VISA",
     docs: [
@@ -1351,7 +1351,7 @@ const RAW_MY_VISAS: VisaItem[] = [
     processing: "2 to 3 Business Days (windowmalaysia.my)",
     purpose: "Short-term family visits to relatives living in Malaysia",
     eligibility: "Family members visiting residents in Malaysia",
-    officialSource: "https://www.windowmalaysia.my",
+    officialSource: "https://malaysiavisa.imi.gov.my/",
     categoryCode: "family",
     record_type: "FAMILY_VISA",
     docs: [
@@ -1846,7 +1846,7 @@ const RAW_MY_VISAS: VisaItem[] = [
     processing: "-",
     purpose: "Official eVisa processing portal (windowmalaysia.my)",
     eligibility: "Official Classification",
-    officialSource: "https://www.windowmalaysia.my",
+    officialSource: "https://malaysiavisa.imi.gov.my/",
     categoryCode: "supporting",
     record_type: "SUPPORTING_CLASSIFICATION",
     docs: ["eVisa Authority Reference (windowmalaysia.my) ⭐"]
@@ -2071,7 +2071,7 @@ const RAW_MY_VISAS: VisaItem[] = [
     processing: "Archived / Legacy System",
     purpose: "Legacy eVisa tourist 30-day category (system upgraded to 90 days)",
     eligibility: "Archived classification",
-    officialSource: "https://www.windowmalaysia.my",
+    officialSource: "https://malaysiavisa.imi.gov.my/",
     categoryCode: "supporting",
     record_type: "LEGACY_VISA",
     docs: ["Archived classification record ⭐"]

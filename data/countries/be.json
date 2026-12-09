@@ -6,8 +6,13 @@
   "localizedNames": {
     "en": "Belgium"
   },
-  "officialCountryDomain": "be",
-  "immigrationAuthorityRefs": [],
+  "officialCountryDomain": "dofi.ibz.be",
+  "immigrationAuthorityRefs": [
+    "SRC-BE-CONSULAR-PORTAL",
+    "SRC-BE-IMMIGRATION-OFFICE-DOFI",
+    "SRC-BE-LEGISLATION-GAZETTE",
+    "SRC-BE-VISAONWEB-PORTAL"
+  ],
   "supportedLanguages": [
     "en",
     "fr",
@@ -25,10 +30,17 @@
     "tr",
     "ko"
   ],
-  "availableImmigrationCategories": [],
-  "lastReviewedAt": "2026-11-10",
-  "recordStatus": "QUARANTINED",
+  "availableImmigrationCategories": [
+    "business",
+    "family",
+    "pr",
+    "student",
+    "tourist",
+    "work"
+  ],
+  "lastReviewedAt": "2026-12-09",
+  "recordStatus": "ACTIVE",
   "flag": "🇧🇪",
   "continent": "europe",
-  "notes": "Awaiting primary sovereign official-source verification; no unverified URLs fabricated."
+  "notes": null
 }

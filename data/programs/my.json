@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "my-employment-pass-ep",
+    "destinationCountryIso": "MY",
+    "programName": "Malaysia Employment Pass (Category I, II & III — ESD)",
+    "localLanguageName": "Pas Penggajian (Employment Pass)",
+    "immigrationCategory": "work",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Skilled expatriate professionals sponsored by an ESD-registered Malaysian employer meeting statutory minimum monthly salary tiers and academic/experience criteria.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MY-ESD-EXPATRIATE-SERVICES",
+        "url": "https://esd.imi.gov.my/",
+        "title": "ESD Immigration Department of Malaysia — Employment Pass"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 1959/63 (Act 155) & Immigration Regulations 1963",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "my-student-pass-emgs",
+    "destinationCountryIso": "MY",
+    "programName": "Malaysia Student Pass & Visa Approval Letter (VAL)",
+    "localLanguageName": "Pas Pelajar (Student Pass)",
+    "immigrationCategory": "student",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Confirmed offer from an approved Malaysian higher education institution processed through Education Malaysia Global Services (EMGS) and Immigration Department of Malaysia.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MY-IMMIGRATION-DEPARTMENT-JIM",
+        "url": "https://www.imi.gov.my/",
+        "title": "Immigration Department of Malaysia — Student Pass"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 1959/63 (Act 155) & Immigration Regulations 1963",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "my-tourist-evisa",
+    "destinationCountryIso": "MY",
+    "programName": "Malaysia Official Tourist eVISA & Social Visit Pass",
+    "localLanguageName": "eVISA Pelancong (Malaysia eVISA)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Official online eVISA issued by the Immigration Department of Malaysia for eligible foreign nationals visiting Malaysia for tourism or short social visits.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MY-EVISA-PORTAL",
+        "url": "https://malaysiavisa.imi.gov.my/",
+        "title": "Immigration Department of Malaysia — Official eVISA Portal"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 1959/63 (Act 155)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "my-premium-visa-pvip-business",
+    "destinationCountryIso": "MY",
+    "programName": "Malaysia Premium Visa Programme (PVIP) & Business Investor Pass",
+    "localLanguageName": "Program Visa Premium Malaysia (PVIP)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-term 20-year residency-by-investment and business pass for global investors and entrepreneurs meeting statutory offshore income and fixed deposit thresholds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MY-IMMIGRATION-DEPARTMENT-JIM",
+        "url": "https://www.imi.gov.my/",
+        "title": "Immigration Department of Malaysia — PVIP & Investor Pass"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 1959/63 (Act 155) & Ministry of Home Affairs Malaysia Guidelines",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "my-dependant-family-pass",
+    "destinationCountryIso": "MY",
+    "programName": "Malaysia Dependant Pass & Long-Term Social Visit Pass (Family)",
+    "localLanguageName": "Pas Tanggungan (Dependant Pass)",
+    "immigrationCategory": "family",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Legal spouse and dependent children of Employment Pass (Category I or II) holders or Malaysian citizens applying through ESD / Immigration Department of Malaysia.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MY-ESD-EXPATRIATE-SERVICES",
+        "url": "https://esd.imi.gov.my/",
+        "title": "ESD Immigration Department of Malaysia — Dependant Pass"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 1959/63 (Act 155) & Immigration Regulations 1963",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "my-residence-pass-talent-pr",
+    "destinationCountryIso": "MY",
+    "programName": "Malaysia Entry Permit (Permanent Residence) & Residence Pass-Talent (RP-T)",
+    "localLanguageName": "Permit Masuk (Penduduk Tetap) / Pas Residen-Talent",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-term 10-year renewable Residence Pass-Talent (for high-achieving expatriates with 3+ years work in Malaysia) and Permanent Residence Entry Permit via statutory points or spouse/expert tracks.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MY-IMMIGRATION-DEPARTMENT-JIM",
+        "url": "https://www.imi.gov.my/",
+        "title": "Immigration Department of Malaysia — Entry Permit (PR)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 1959/63 (Act 155) Section 10 (Entry Permit)",
+    "applyFrom": "Onshore"
+  }
+]

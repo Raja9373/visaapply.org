@@ -1,0 +1,80 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "routeId": "in-to-kr",
+    "originCountryIso": "IN",
+    "destinationCountryIso": "KR",
+    "applicableVisaCategories": [
+      "business",
+      "family",
+      "pr",
+      "student",
+      "tourist",
+      "work"
+    ],
+    "ruleMatrixRef": "matrix:v2:compact-bilateral",
+    "verifiedOverrides": {
+      "visaFree": false,
+      "eVisaEligible": false,
+      "voaEligible": false,
+      "maxStayDays": 90,
+      "overrideProgramIds": [
+        "kr-e7-professional-work-visa",
+        "kr-d2-student-visa",
+        "kr-c3-short-term-visitor",
+        "kr-d8-corporate-investor-visa",
+        "kr-f6-marriage-family-visa",
+        "kr-f5-permanent-residence"
+      ],
+      "scopeNote": "Curated India-to-South Korea C-3, D-2, E-7, D-8, F-6, and F-5 visa corridor backed by Korea Visa Portal and Korea Immigration Service."
+    },
+    "routePublicationEligible": true,
+    "verificationMetadata": {
+      "verificationStatus": "AVAILABLE_VERIFIED",
+      "lastVerifiedDate": "2026-12-09",
+      "officialSourceIds": [
+        "SRC-KR-VISA-PORTAL",
+        "SRC-KR-IMMIGRATION-SERVICE"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "routeId": "us-to-kr",
+    "originCountryIso": "US",
+    "destinationCountryIso": "KR",
+    "applicableVisaCategories": [
+      "business",
+      "family",
+      "pr",
+      "student",
+      "tourist",
+      "work"
+    ],
+    "ruleMatrixRef": "matrix:v2:compact-bilateral",
+    "verifiedOverrides": {
+      "visaFree": true,
+      "eVisaEligible": false,
+      "voaEligible": false,
+      "maxStayDays": 90,
+      "overrideProgramIds": [
+        "kr-e7-professional-work-visa",
+        "kr-d2-student-visa",
+        "kr-c3-short-term-visitor",
+        "kr-d8-corporate-investor-visa",
+        "kr-f6-marriage-family-visa",
+        "kr-f5-permanent-residence"
+      ],
+      "scopeNote": "Curated United States-to-South Korea 90-day visa-free short stay and long-term E-7/D-2/F-5 residence corridor backed by MOJ/MOFA Korea."
+    },
+    "routePublicationEligible": true,
+    "verificationMetadata": {
+      "verificationStatus": "AVAILABLE_VERIFIED",
+      "lastVerifiedDate": "2026-12-09",
+      "officialSourceIds": [
+        "SRC-KR-VISA-PORTAL",
+        "SRC-KR-IMMIGRATION-SERVICE"
+      ]
+    }
+  }
+]

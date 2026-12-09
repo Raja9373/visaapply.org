@@ -49,6 +49,30 @@ interface CountryImmigrationDetailPageProps {
   uiLang?: SupportedLangCode;
   locationSearch?: string;
   initialProgramId?: string;
+  initialCategory?: string;
+}
+
+type CountryTabCategoryKey = ImmigrationCategoryKey | 'student';
+
+function normalizeInitialImmigrationCategory(raw?: string): CountryTabCategoryKey | null {
+  if (!raw) return null;
+  const k = raw.trim().toLowerCase();
+  const aliasMap: Record<string, CountryTabCategoryKey> = {
+    work: 'work',
+    student: 'student',
+    study: 'student',
+    tourist: 'tourist',
+    visitor: 'tourist',
+    business: 'business',
+    investor: 'business',
+    family: 'family',
+    pr: 'pr',
+    'permanent-residency': 'pr',
+    citizenship: 'citizenship',
+    digital_nomad: 'digital_nomad',
+    'digital-nomad': 'digital_nomad',
+  };
+  return aliasMap[k] || null;
 }
 
 export function CountryImmigrationDetailPage({
@@ -57,13 +81,14 @@ export function CountryImmigrationDetailPage({
   uiLang = 'en',
   locationSearch,
   initialProgramId,
+  initialCategory,
 }: CountryImmigrationDetailPageProps) {
   const rawNorm = (countryCode || 'US').trim().toUpperCase();
   const normCode = rawNorm === 'UK' ? 'GB' : rawNorm;
   const normalizedTargetProgramId = (initialProgramId || '').trim().toLowerCase();
 
-  const [activeCategory, setActiveCategory] = useState<ImmigrationCategoryKey>(() =>
-    parseCategoryFromSearchOrWindow(locationSearch)
+  const [activeCategory, setActiveCategory] = useState<CountryTabCategoryKey>(() =>
+    normalizeInitialImmigrationCategory(initialCategory) || parseCategoryFromSearchOrWindow(locationSearch)
   );
   const [applicantNationality, setApplicantNationality] = useState<string>('ALL');
 
@@ -113,10 +138,12 @@ export function CountryImmigrationDetailPage({
             (p) => p.programId.toLowerCase() === normalizedTargetProgramId
           );
           if (targetProg) {
-            const catMap: Record<string, ImmigrationCategoryKey> = {
+            const catMap: Record<string, CountryTabCategoryKey> = {
               pr: 'pr',
               citizenship: 'citizenship',
               work: 'work',
+              student: 'student',
+              study: 'student',
               family: 'family',
               business: 'business',
               investor: 'business',
@@ -167,9 +194,12 @@ export function CountryImmigrationDetailPage({
 
   useEffect(() => {
     if (!normalizedTargetProgramId) {
-      setActiveCategory(parseCategoryFromSearchOrWindow(locationSearch));
+      setActiveCategory(
+        normalizeInitialImmigrationCategory(initialCategory) ||
+          parseCategoryFromSearchOrWindow(locationSearch)
+      );
     }
-  }, [normCode, locationSearch, normalizedTargetProgramId]);
+  }, [normCode, locationSearch, normalizedTargetProgramId, initialCategory]);
 
   useEffect(() => {
     void loadCountryData(false);
@@ -178,16 +208,20 @@ export function CountryImmigrationDetailPage({
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const handlePopState = () => {
-      setActiveCategory(parseCategoryFromSearchOrWindow(window.location.search));
+      setActiveCategory(
+        normalizeInitialImmigrationCategory(initialCategory) ||
+          parseCategoryFromSearchOrWindow(window.location.search)
+      );
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+  }, [initialCategory]);
 
-  const categories: Array<{ id: ImmigrationCategoryKey; label: string; icon: string; desc: string }> = [
+  const categories: Array<{ id: CountryTabCategoryKey; label: string; icon: string; desc: string }> = [
     { id: 'pr', label: 'Permanent Residency', icon: '🏠', desc: 'Sovereign PR permits, points systems, and settlement pathways.' },
     { id: 'citizenship', label: 'Citizenship & Naturalization', icon: '🛂', desc: 'Naturalization rules, dual citizenship, and passport acquisition.' },
     { id: 'work', label: 'Work Immigration', icon: '💼', desc: 'Skilled worker visas, employer sponsorships, and job seeker permits.' },
+    { id: 'student', label: 'Student & Study', icon: '🎓', desc: 'University degree study permits, student residence, and research visas.' },
     { id: 'family', label: 'Family & Spouse', icon: '👨‍👩‍👧‍👦', desc: 'Spouse visas, dependent children, and parent sponsorships.' },
     { id: 'business', label: 'Business & Investor', icon: '📈', desc: 'Investor visas, entrepreneur startups, and Golden Visas.' },
     { id: 'digital_nomad', label: 'Digital Nomad & Retirement', icon: '🌴', desc: 'Remote work permits, freelancer visas, and retirement residency.' },
@@ -239,7 +273,7 @@ export function CountryImmigrationDetailPage({
     }
   );
   const legacyProgramsInCategory: ImmigrationProgram[] = (legacyProfile?.programs || []).filter(
-    (p) => p.category === activeCategory
+    (p) => (p.category as string) === activeCategory
   );
 
   const focusedProgram = normalizedTargetProgramId
@@ -487,13 +521,13 @@ export function CountryImmigrationDetailPage({
         {/* ACTIVE VERIFIED HUB (Static Catalog or Legacy Rollback) */}
         {!loading && !errorMsg && chunkState === 'ok' && (countryChunk || legacyProfile) && (
           <>
-            {/* 7 Tracked Category Tabs */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-10">
+            {/* 8 Tracked Category Tabs */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 mb-10">
               {categories.map((cat) => {
                 const isActive = activeCategory === cat.id;
                 const countInCat = legacyProfile
                   ? legacyProfile.programs.filter(
-                      (p) => p.category === cat.id && p.verificationStatus === 'AVAILABLE_VERIFIED'
+                      (p) => (p.category as string) === cat.id && p.verificationStatus === 'AVAILABLE_VERIFIED'
                     ).length
                   : (countryChunk?.programs || []).filter((p) => p.immigrationCategory === cat.id).length;
 
@@ -503,7 +537,11 @@ export function CountryImmigrationDetailPage({
                     type="button"
                     onClick={() => {
                       setActiveCategory(cat.id);
-                      navigate(buildCountryImmigrationUrl(normCode.toLowerCase(), cat.id));
+                      if (cat.id === 'student') {
+                        navigate(`/immigration/${normCode.toLowerCase()}/student`);
+                      } else {
+                        navigate(buildCountryImmigrationUrl(normCode.toLowerCase(), cat.id));
+                      }
                     }}
                     className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                       isActive

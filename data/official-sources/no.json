@@ -1,0 +1,54 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NO-CONSULAR-PORTAL",
+    "countryIso": "NO",
+    "issuingAuthority": "Norwegian Ministry of Foreign Affairs — Norway.no",
+    "officialOrganizationName": "Norwegian Ministry of Foreign Affairs",
+    "officialHttpsUrl": "https://www.norway.no/en/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Norwegian foreign missions portal detailing Schengen visitor visa and residence permit submission rules."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NO-LEGISLATION-GAZETTE",
+    "countryIso": "NO",
+    "issuingAuthority": "Lovdata — Official Legal Information System of Norway",
+    "officialOrganizationName": "Lovdata Foundation / Ministry of Justice and Public Security Norway",
+    "officialHttpsUrl": "https://lovdata.no/dokument/NLE/lov/2008-05-15-35",
+    "sourceCategory": "OFFICIAL_GAZETTE_LEGISLATION",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official statutory text of the Norwegian Immigration Act (Utlendingsloven — Act of 15 May 2008 No. 35)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NO-REGJERINGEN",
+    "countryIso": "NO",
+    "issuingAuthority": "Government of Norway (Regjeringen)",
+    "officialOrganizationName": "Government of Norway — Ministry of Justice and Public Security",
+    "officialHttpsUrl": "https://www.regjeringen.no/en/topics/immigration-and-integration/id918/",
+    "sourceCategory": "GOVERNMENT_VISA_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Norwegian central government immigration policy, labour quota, and integration directives."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NO-UDI-DIRECTORATE",
+    "countryIso": "NO",
+    "issuingAuthority": "Norwegian Directorate of Immigration (UDI)",
+    "officialOrganizationName": "Norwegian Directorate of Immigration (Utlendingsdirektoratet)",
+    "officialHttpsUrl": "https://www.udi.no/en/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary sovereign immigration authority of Norway for skilled worker permits, study permits, Schengen visitor visas, self-employed business permits, family immigration, and permanent residence."
+  }
+]

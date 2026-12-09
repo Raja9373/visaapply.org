@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "no-skilled-worker-permit",
+    "destinationCountryIso": "NO",
+    "programName": "Norway Skilled Worker Residence Permit (Faglært)",
+    "localLanguageName": "Oppholdstillatelse for faglærte",
+    "immigrationCategory": "work",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Full-time job offer from a Norwegian employer requiring higher education or vocational qualifications with pay and conditions meeting Norwegian tariff standards.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NO-UDI-DIRECTORATE",
+        "url": "https://www.udi.no/en/",
+        "title": "UDI Norway — Skilled Worker Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Norwegian Immigration Act (Utlendingsloven 2008-05-15-35) § 23",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "no-student-residence-permit",
+    "destinationCountryIso": "NO",
+    "programName": "Norway Student Residence Permit (Higher Education)",
+    "localLanguageName": "Oppholdstillatelse for studier",
+    "immigrationCategory": "student",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Full-time admission to an accredited Norwegian university or university college with proof of tuition coverage and statutory annual living funds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NO-UDI-DIRECTORATE",
+        "url": "https://www.udi.no/en/",
+        "title": "UDI Norway — Study Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Norwegian Immigration Act § 26 & Immigration Regulations § 6-19",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "no-schengen-visitor-visa",
+    "destinationCountryIso": "NO",
+    "programName": "Norway Schengen Short-Stay Visitor Visa (Type C)",
+    "localLanguageName": "Besøksvisum (Schengen Typ C)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-term tourism, holiday, and family visit to Norway and the Schengen Area up to 90 days within a 180-day period.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NO-CONSULAR-PORTAL",
+        "url": "https://www.norway.no/en/",
+        "title": "Norway.no — Schengen Visitor Visas"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Norwegian Immigration Act Chapter 2 & EU Visa Code",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "no-self-employed-business-permit",
+    "destinationCountryIso": "NO",
+    "programName": "Norway Self-Employed & Business Activity Residence Permit",
+    "localLanguageName": "Oppholdstillatelse for selvstendig næringsdrivende",
+    "immigrationCategory": "business",
+    "programType": "Residence Permit Subclass",
+    "eligibilitySummary": "Skilled professionals establishing a long-term sole proprietorship or contract business in Norway with verified profitability and financial viability.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NO-UDI-DIRECTORATE",
+        "url": "https://www.udi.no/en/",
+        "title": "UDI Norway — Self-Employed Persons"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Norwegian Immigration Act § 23 & Immigration Regulations § 6-18",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "no-family-immigration-permit",
+    "destinationCountryIso": "NO",
+    "programName": "Norway Family Immigration Residence Permit",
+    "localLanguageName": "Familieinnvandring",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse, cohabitant, fiancé(e), or minor child joining a Norwegian citizen or legal resident sponsor meeting UDI annual income requirements.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NO-UDI-DIRECTORATE",
+        "url": "https://www.udi.no/en/",
+        "title": "UDI Norway — Family Immigration"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Norwegian Immigration Act Chapter 6 (Family Immigration)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "no-permanent-residence-permit",
+    "destinationCountryIso": "NO",
+    "programName": "Norway Permanent Residence Permit",
+    "localLanguageName": "Permanent oppholdstillatelse",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "3 to 5 continuous years of qualifying residence in Norway with proven self-support income, clean criminal record, and Norwegian language & social studies tests.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NO-UDI-DIRECTORATE",
+        "url": "https://www.udi.no/en/",
+        "title": "UDI Norway — Permanent Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Norwegian Immigration Act Chapter 7 (§ 62)",
+    "applyFrom": "Onshore"
+  }
+]
