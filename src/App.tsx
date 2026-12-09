@@ -120,7 +120,7 @@ import { GlobalImmigrationPromoSection } from './components/GlobalImmigrationPro
 import { CountryPAAFaqSection } from './components/CountryPAAFaqSection';
 import { TopFreeToolsStrip } from './components/TopFreeToolsStrip';
 import { BottomFreeToolsSection } from './components/BottomFreeToolsSection';
-import { getVisaCount, calculateVisaCount, getBilateralProcessingTime, isVisaFree } from './data/anyToAnyLight';
+import { getVisaCount, calculateVisaCount, getBilateralProcessingTime, getCountryCardProcessingWindow, isVisaFree } from './data/anyToAnyLight';
 import { SUPPORTED_LANGUAGES_15, SupportedLangCode, COUNTRY_TO_LANG_15, UI_TRANSLATIONS_15 } from './i18n/config';
 import { detectUserCountryAndLanguage, getLangFromUrlPath, buildLocalizedUrl, getSavedLanguage, setSavedLanguage, getUIString, getLocalizedCountryName, getLanguageOption, injectLocaleHreflangTags, applyDocumentLangAttributes, getCanonicalBaseOrigin } from './utils/autoLanguage';
 import {
@@ -1354,7 +1354,7 @@ function CountryLiveHero({ fromCode, toCode, toName, toFlag, count, navigate }: 
                   countryName: toName,
                   countryCode: toCode,
                   fromCountryName: getCountryDisplayName(fromCode),
-                  processing: getBilateralProcessingTime(fromCode, toCode)
+                  processing: getCountryCardProcessingWindow(fromCode, toCode)
                 })
               }
               className="bg-[#0f172a] hover:bg-slate-800 text-white px-4 py-2.5 rounded-[10px] font-bold text-[13px] cursor-pointer transition-colors shrink-0 shadow-xs"
@@ -1398,7 +1398,7 @@ function CountryLiveHero({ fromCode, toCode, toName, toFlag, count, navigate }: 
             </div>
             <div className="bg-white px-3.5 py-2.5 rounded-xl border border-[#fde68a]">
               <span className="text-[11px] text-[#92400e] font-bold block">⏱ PROCESSING</span>
-              <span className="font-bold text-sm text-slate-900 mt-0.5 block truncate">{getBilateralProcessingTime(fromCode, toCode)}</span>
+              <span className="font-bold text-xs sm:text-sm text-slate-900 mt-0.5 block leading-snug">{getCountryCardProcessingWindow(fromCode, toCode)}</span>
             </div>
             <div className={`bg-white px-3.5 py-2.5 rounded-xl border ${isVerifiedCorridor ? 'border-[#bbf7d0]' : 'border-[#fde68a]'}`}>
               <span className={`text-[11px] font-bold block ${isVerifiedCorridor ? 'text-[#15803d]' : 'text-[#92400e]'}`}>🏛️ ROUTE STATUS</span>
@@ -5065,7 +5065,7 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
             const destCode = country.code.toLowerCase();
             const isSelf = originCode === destCode;
             const liveCount = getVisaCount(originCode, destCode);
-            const procTime = getBilateralProcessingTime(originCode, destCode);
+            const procTime = getCountryCardProcessingWindow(originCode, destCode);
             const flagEmoji = getCountryFlag(country.code);
             const flagUrl = getCountryFlagUrl(country.code);
             const fullName = getLocalizedCountryName(country.code, uiLang, getCountryFullName(country.code));
@@ -5159,7 +5159,7 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
                       <div className="text-[10px] text-[#92400e] font-bold leading-none tracking-tight uppercase">
                         {ui.processing}
                       </div>
-                      <div className="text-xs text-[#78350f] font-semibold mt-1 truncate">
+                      <div className="text-[11px] sm:text-xs text-[#78350f] font-semibold mt-1 leading-tight line-clamp-2">
                         {procTime}
                       </div>
                     </div>

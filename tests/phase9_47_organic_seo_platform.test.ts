@@ -123,8 +123,33 @@ test('Phase 9.47 (4): Static tools & pillar hubs emit WebApplication/CollectionP
   }
 });
 
+import { getCountryCardProcessingWindow } from '../src/data/anyToAnyLight.ts';
+import { NAME_MAP_249 } from '../src/data/countryLightRegistry.ts';
+
 test('Phase 9.47 (5): Analytics/GSC helper reports honest unconfigured state when env vars are unset', () => {
   const readiness = getAnalyticsAndGscReadiness();
   assert.equal(readiness.ga4Configured, false);
   assert.equal(readiness.gscVerificationConfigured, false);
 });
+
+test('Phase 9.47 (6): Country card PROCESSING badge uses verified typical windows or Check Official Portal with zero truncated Awaiting official bilateral strings', () => {
+  assert.equal(getCountryCardProcessingWindow('us', 'ae'), 'Issued on Arrival (VOA)');
+  assert.equal(getCountryCardProcessingWindow('us', 'in'), '24–72 Hours (Typical e-Visa)');
+  assert.equal(getCountryCardProcessingWindow('ae', 'us'), '5–12 Working Days (Typical)');
+  assert.equal(getCountryCardProcessingWindow('in', 'de'), '15 Calendar Days (Typical)');
+  assert.equal(getCountryCardProcessingWindow('in', 'gb'), '~3 Weeks (Typical Standard)');
+  assert.equal(getCountryCardProcessingWindow('in', 'us'), 'Check Official Portal');
+  assert.equal(getCountryCardProcessingWindow('in', 'ca'), 'Check Official Portal');
+  assert.equal(getCountryCardProcessingWindow('in', 'in'), 'Citizen Entry (No Visa)');
+
+  for (const destIso of Object.keys(NAME_MAP_249)) {
+    const label = getCountryCardProcessingWindow('in', destIso);
+    assert.ok(label.length > 0 && label.length <= 32, `Badge label "${label}" for in->${destIso} must be concise`);
+    assert.equal(
+      label.toLowerCase().includes('awaiting official bilateral'),
+      false,
+      `Country card badge for in->${destIso} must never emit truncating "Awaiting official bilateral..." string`
+    );
+  }
+});
+

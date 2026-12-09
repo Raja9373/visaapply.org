@@ -1,6 +1,9 @@
 import { NAME_MAP_249, FLAG_MAP_249, getLiveVisaCount } from './countryLightRegistry';
 import { getCountryMeta } from './countryMetaData';
-import { isCanonicalVerifiedBilateralRoute } from './canonicalSsrCatalog';
+import {
+  getCanonicalBilateralRouteOverride,
+  isCanonicalVerifiedBilateralRoute,
+} from './canonicalSsrCatalog';
 
 export type BilateralEligibilityStatus =
   | 'VERIFIED'
@@ -419,6 +422,59 @@ export function calculateVisaCount(fromRaw: string, toRaw: string): number {
   return getVisaCount(fromRaw, toRaw);
 }
 
+const VERIFIED_BILATERAL_CARD_PROCESSING_WINDOWS: Record<string, string> = {
+  'us-to-ae': 'Issued on Arrival (VOA)',
+  'us-to-in': '24–72 Hours (Typical e-Visa)',
+  'ae-to-us': '5–12 Working Days (Typical)',
+  'in-to-nl': '15 Calendar Days (Typical)',
+  'in-to-is': '15 Calendar Days (Typical)',
+  'gb-to-es': 'Visa-Free / 20 Business Days',
+  'in-to-vn': '~3 Working Days (Typical)',
+  'in-to-id': 'Instant – 5 Business Days',
+  'in-to-tr': 'Instant (Conditional e-Visa)',
+  'in-to-om': '1–4 Working Days (Typical)',
+  'in-to-mv': 'Issued on Arrival (VOA)',
+  'in-to-mu': 'Granted on Arrival',
+  'in-to-lk': '24–72 Hours (Typical ETA)',
+  'in-to-az': '3 Working Days (ASAN e-Visa)',
+  'in-to-kz': '14-Day Visa-Free on Arrival',
+  'in-to-ng': '48–72 Hours (Pre-VOA)',
+  'in-to-ke': '~3 Working Days (Typical eTA)',
+  'in-to-rw': 'Issued on Arrival (VOA)',
+  'in-to-et': '~3 Working Days (Typical)',
+  'in-to-mz': '~5 Working Days (Typical)',
+  'in-to-mw': '3–5 Working Days (Typical)',
+  'in-to-ga': 'Within 72 Hours (Typical)',
+  'gb-to-bb': 'Visa-Free / ~7 Working Days',
+  'us-to-bm': 'Visa-Free / ~5 Business Days',
+};
+
+const VERIFIED_DESTINATION_TYPICAL_WINDOWS: Record<string, string> = {
+  gb: '~3 Weeks (Typical Standard)',
+  au: '20–30 Days (Typical Visitor)',
+  ae: '3–7 Business Days (Typical)',
+  sg: '3–5 Working Days (Typical)',
+  jp: '5–10 Working Days (Typical)',
+  nz: '2–4 Weeks (Typical Visitor)',
+  vn: '~3 Working Days (Typical)',
+  id: 'Instant – 5 Business Days',
+  om: '1–4 Working Days (Typical)',
+  az: '3 Working Days (ASAN e-Visa)',
+  ke: '~3 Working Days (Typical eTA)',
+  et: '~3 Working Days (Typical)',
+  mz: '~5 Working Days (Typical)',
+  mw: '3–5 Working Days (Typical)',
+  ga: 'Within 72 Hours (Typical)',
+  lk: '24–72 Hours (Typical ETA)',
+  bh: '3–5 Working Days (Typical)',
+  kh: '~3 Business Days (Typical)',
+  la: '~3 Working Days (Typical)',
+  uz: '2–3 Working Days (Typical)',
+  ge: '~5 Working Days (Typical)',
+  eg: '5–7 Working Days (Typical)',
+  tz: '3–10 Working Days (Typical)',
+};
+
 export function getBilateralProcessingTime(fromRaw: string, toRaw: string): string {
   const from = normalizeCountryCode(fromRaw);
   const to = normalizeCountryCode(toRaw);
@@ -428,7 +484,51 @@ export function getBilateralProcessingTime(fromRaw: string, toRaw: string): stri
   if (from === 'ae' && to === 'us') return '5-12 Days (US Embassy Abu Dhabi / Dubai)';
   if (from === 'us' && to === 'in') return '24-72 Hours e-Visa Online';
   if (from === 'us' && to === 'ae') return 'Instant Visa on Arrival (Short-Stay)';
+  const override = getCanonicalBilateralRouteOverride(from, to);
+  if (override?.processingTimeSummary) {
+    return override.processingTimeSummary;
+  }
   return 'Awaiting official bilateral verification';
+}
+
+export function getCountryCardProcessingWindow(fromRaw: string, toRaw: string): string {
+  const from = normalizeCountryCode(fromRaw);
+  const to = normalizeCountryCode(toRaw);
+  if (!from || !to) return 'Check Official Portal';
+  if (from === to) return 'Citizen Entry (No Visa)';
+
+  const corridorKey = `${from}-to-${to}`;
+  if (VERIFIED_BILATERAL_CARD_PROCESSING_WINDOWS[corridorKey]) {
+    return VERIFIED_BILATERAL_CARD_PROCESSING_WINDOWS[corridorKey];
+  }
+
+  const override = getCanonicalBilateralRouteOverride(from, to);
+  if (override) {
+    if (override.entryType === 'visa_free') return 'Visa-Free on Arrival';
+    if (override.entryType === 'visa_on_arrival' || override.entryType === 'voa') {
+      return 'Issued on Arrival (VOA)';
+    }
+  }
+
+  const evaluation = evaluateVisaFreeEligibility(from, to);
+  if (
+    evaluation.eligibilityStatus === 'VERIFIED' ||
+    evaluation.eligibilityStatus === 'PARTIAL_TREATY_SCOPE'
+  ) {
+    if (evaluation.visaFree && evaluation.voaEligible) return 'Issued on Arrival (VOA)';
+    if (evaluation.visaFree) return 'Visa-Free on Arrival';
+    if (evaluation.voaEligible) return 'Issued on Arrival (VOA)';
+  }
+
+  if (FULL_SCHENGEN_EU_COUNTRIES.has(to)) {
+    return '15 Calendar Days (Typical)';
+  }
+
+  if (VERIFIED_DESTINATION_TYPICAL_WINDOWS[to]) {
+    return VERIFIED_DESTINATION_TYPICAL_WINDOWS[to];
+  }
+
+  return 'Check Official Portal';
 }
 
 export function getBestRouteSummary(fromRaw: string, toRaw: string): string {
