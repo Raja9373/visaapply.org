@@ -4,11 +4,11 @@
   "dryRun": false,
   "atomicSwapPerformed": true,
   "previousOutputPreservedOnFailure": false,
-  "startedAt": "2026-12-09T13:41:42.302Z",
-  "completedAt": "2026-12-09T13:41:44.169Z",
-  "previousBuildHash": "a7f6031b24e9ee16c4590204ff38db92c919d2645907173d6112fe17208f83d0",
+  "startedAt": "2026-12-09T15:00:38.772Z",
+  "completedAt": "2026-12-09T15:00:41.035Z",
+  "previousBuildHash": "8ab17961eeaf194fb64cfef1163a1f121c7b1a291c3584bbda546744063918b3",
   "newBuildHash": "8ab17961eeaf194fb64cfef1163a1f121c7b1a291c3584bbda546744063918b3",
-  "catalogHashChanged": true,
+  "catalogHashChanged": false,
   "validationSummary": {
     "filesScanned": 794,
     "countriesChecked": 249,
@@ -31,10 +31,10 @@
     "failedChecks": 0
   },
   "sitemapTotals": {
-    "substantiveUrlsEmitted": 1710,
-    "totalHreflangLinks": 4288,
+    "substantiveUrlsEmitted": 1744,
+    "totalHreflangLinks": 4356,
     "byBucket": {
-      "core": 9,
+      "core": 43,
       "countries": 242,
       "programs": 1396,
       "routes": 55,

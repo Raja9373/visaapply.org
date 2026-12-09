@@ -681,6 +681,97 @@ export function CountryImmigrationDetailPage({
           </>
         )}
 
+        <section
+          aria-label={`Related ${countryName} visa tools and official guides`}
+          className="mt-10 bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 className="text-lg font-extrabold text-slate-900">
+                Related {countryName} Planning Tools &amp; Playbooks
+              </h2>
+              <p className="text-xs text-slate-600">
+                Use these free utilities alongside official {countryName} government sources before submitting your filing.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/sitemap')}
+              className="text-xs font-bold text-[#0B3D91] hover:underline self-start sm:self-center cursor-pointer"
+            >
+              Browse Full Verified Directory &rarr;
+            </button>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+            <a
+              href="/tools/cost-calculator"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/tools/cost-calculator');
+              }}
+              className="p-3.5 bg-slate-50 hover:bg-blue-50/70 border border-slate-200 rounded-xl transition-colors block"
+            >
+              <div className="font-bold text-[#0B3D91]">Visa &amp; Relocation Cost Calculator</div>
+              <div className="text-slate-600 mt-0.5">Estimate application fees, biometrics &amp; travel costs</div>
+            </a>
+            <a
+              href="/tools/funds-calculator"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/tools/funds-calculator');
+              }}
+              className="p-3.5 bg-slate-50 hover:bg-blue-50/70 border border-slate-200 rounded-xl transition-colors block"
+            >
+              <div className="font-bold text-[#0B3D91]">Proof of Funds Calculator</div>
+              <div className="text-slate-600 mt-0.5">Check savings &amp; bank statement formatting rules</div>
+            </a>
+            <a
+              href="/tools/document-checklist"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/tools/document-checklist');
+              }}
+              className="p-3.5 bg-slate-50 hover:bg-blue-50/70 border border-slate-200 rounded-xl transition-colors block"
+            >
+              <div className="font-bold text-[#0B3D91]">Visa Document Checklist Builder</div>
+              <div className="text-slate-600 mt-0.5">Build a tailored checklist by visa category</div>
+            </a>
+            <a
+              href="/tools/visa-comparison"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/tools/visa-comparison');
+              }}
+              className="p-3.5 bg-slate-50 hover:bg-blue-50/70 border border-slate-200 rounded-xl transition-colors block"
+            >
+              <div className="font-bold text-[#0B3D91]">Compare {countryName} Visas Side by Side</div>
+              <div className="text-slate-600 mt-0.5">Evaluate work, student, and PR pathways together</div>
+            </a>
+            <a
+              href="/proof-of-funds-bank-statement-standards"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/proof-of-funds-bank-statement-standards');
+              }}
+              className="p-3.5 bg-slate-50 hover:bg-blue-50/70 border border-slate-200 rounded-xl transition-colors block"
+            >
+              <div className="font-bold text-[#0B3D91]">Bank Statement &amp; Proof of Funds Standards</div>
+              <div className="text-slate-600 mt-0.5">Verified editorial guide on consular financial audits</div>
+            </a>
+            <a
+              href="/221g-administrative-processing-refusal-appeal-playbook"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/221g-administrative-processing-refusal-appeal-playbook');
+              }}
+              className="p-3.5 bg-slate-50 hover:bg-blue-50/70 border border-slate-200 rounded-xl transition-colors block"
+            >
+              <div className="font-bold text-[#0B3D91]">221(g) &amp; Visa Refusal Appeal Playbook</div>
+              <div className="text-slate-600 mt-0.5">Understand consular refusals &amp; re-application steps</div>
+            </a>
+          </div>
+        </section>
+
         <div className="mt-12 pt-8 border-t border-slate-200">
           <CountryPAAFaqSection
             countryName={countryName}

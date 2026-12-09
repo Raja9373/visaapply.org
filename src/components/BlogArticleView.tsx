@@ -708,6 +708,69 @@ export function BlogArticleView({
             </section>
           )}
 
+          {/* Topic-Cluster Country Hubs & Planning Tools */}
+          <section className="space-y-3 pt-6 border-t border-slate-200" aria-label="Explore Related Country Hubs and Visa Calculators">
+            <h2 className="text-base font-extrabold text-slate-900">
+              Explore Related Country Hubs &amp; Free Planning Tools
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              {!isGlobalGuide && toCode !== 'GLOBAL' && (
+                <button
+                  type="button"
+                  onClick={() => navigate(`/immigration/${toCode.toLowerCase()}`)}
+                  className="p-3.5 rounded-xl border border-slate-200 hover:border-[#0B3D91] bg-blue-50/50 text-left transition-colors cursor-pointer"
+                >
+                  <div className="font-extrabold text-[#0B3D91]">
+                    {toCountry.name} Official Immigration Hub
+                  </div>
+                  <p className="text-slate-600 mt-0.5">
+                    Browse all 6 verified visa categories &amp; statutory programs
+                  </p>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => navigate('/immigration')}
+                className="p-3.5 rounded-xl border border-slate-200 hover:border-[#0B3D91] bg-slate-50 text-left transition-colors cursor-pointer"
+              >
+                <div className="font-extrabold text-[#0B3D91]">Global Immigration Hub (242 Countries)</div>
+                <p className="text-slate-600 mt-0.5">Browse every verified destination jurisdiction</p>
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/tools/document-checklist')}
+                className="p-3.5 rounded-xl border border-slate-200 hover:border-[#0B3D91] bg-slate-50 text-left transition-colors cursor-pointer"
+              >
+                <div className="font-extrabold text-[#0B3D91]">Free Document Checklist Builder</div>
+                <p className="text-slate-600 mt-0.5">Generate a tailored embassy filing checklist</p>
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/tools/cost-calculator')}
+                className="p-3.5 rounded-xl border border-slate-200 hover:border-[#0B3D91] bg-slate-50 text-left transition-colors cursor-pointer"
+              >
+                <div className="font-extrabold text-[#0B3D91]">Visa &amp; Relocation Cost Calculator</div>
+                <p className="text-slate-600 mt-0.5">Budget consular fees &amp; settlement expenses</p>
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/tools/stay-calculator')}
+                className="p-3.5 rounded-xl border border-slate-200 hover:border-[#0B3D91] bg-slate-50 text-left transition-colors cursor-pointer"
+              >
+                <div className="font-extrabold text-[#0B3D91]">Schengen 90/180 Stay Calculator</div>
+                <p className="text-slate-600 mt-0.5">Track rolling short-stay compliance windows</p>
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/tools/visa-comparison')}
+                className="p-3.5 rounded-xl border border-slate-200 hover:border-[#0B3D91] bg-slate-50 text-left transition-colors cursor-pointer"
+              >
+                <div className="font-extrabold text-[#0B3D91]">Verified Visa Comparison Tool</div>
+                <p className="text-slate-600 mt-0.5">Compare official visa pathways side by side</p>
+              </button>
+            </div>
+          </section>
+
           {/* Related Verified Published Guides */}
           {relatedPublished.length > 0 && (
             <section className="space-y-3 pt-6 border-t border-slate-200">

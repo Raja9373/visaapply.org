@@ -299,7 +299,7 @@ test('21 & 22. Valid-only static sitemaps exclude unverified/expired/draft/uninh
     const report = generateStaticSitemaps({ outDir: smOut });
     assert.equal(report.valid, true, `Static sitemap validation errors: ${JSON.stringify(report.validationErrors)}`);
     assert.equal(report.legacyComparison.legacySitemapFilesPreserved, true);
-    assert.equal(report.totals.substantiveUrlsEmitted, 1710);
+    assert.equal(report.totals.substantiveUrlsEmitted, 1744);
 
     const allXml = report.sitemapFiles
       .map((sf) => fs.readFileSync(path.join(smOut, sf.fileName), 'utf8'))

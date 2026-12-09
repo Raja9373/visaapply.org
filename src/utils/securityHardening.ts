@@ -400,7 +400,8 @@ export const CSP_EXTERNAL_SCRIPT_ALLOWLIST = [
   'https://ep1.adtrafficquality.google',
   'https://ep2.adtrafficquality.google',
   'https://emrldco.com',
-  'https://tp.media'
+  'https://tp.media',
+  'https://www.googletagmanager.com'
 ] as const;
 
 export const CSP_EXTERNAL_CONNECT_ALLOWLIST = [
@@ -522,6 +523,8 @@ export function buildContentSecurityPolicy(options?: { allowPreviewFraming?: boo
     'https://*.tp.media',
     'https://travelpayouts.com',
     'https://*.travelpayouts.com',
+    'https://www.google-analytics.com',
+    'https://region1.google-analytics.com',
     ...CSP_EXTERNAL_CONNECT_ALLOWLIST
   ].join(' ');
 
@@ -534,7 +537,7 @@ export function buildContentSecurityPolicy(options?: { allowPreviewFraming?: boo
     `script-src ${scriptSources}`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://emrldco.com https://*.emrldco.com https://tp.media https://*.tp.media",
     "font-src 'self' data: https://fonts.gstatic.com",
-    "img-src 'self' data: blob: https://flagcdn.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://emrldco.com https://*.emrldco.com https://tp.media https://*.tp.media",
+    "img-src 'self' data: blob: https://flagcdn.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://emrldco.com https://*.emrldco.com https://tp.media https://*.tp.media https://www.google-analytics.com",
     `connect-src ${connectSources}`,
     "frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep2.adtrafficquality.google https://www.google.com https://tp.media https://*.tp.media https://c121.travelpayouts.com https://*.travelpayouts.com",
     "object-src 'none'",

@@ -180,20 +180,54 @@ export function generateStaticSitemaps(options: GenerateStaticSitemapsOptions = 
     entries.push({ loc: canonical, lastmod: lastmod.slice(0, 10), changefreq, priority, alternates, bucket });
   };
 
-  // 1. Core substantive platform pages
+  // 1. Core substantive platform pages, verified pillar guides, and free consular planning tools (43 URLs)
   const corePages: Array<{ path: string; priority: string; freq: 'daily' | 'weekly' | 'monthly' }> = [
     { path: '/', priority: '1.0', freq: 'daily' },
     { path: '/immigration', priority: '0.95', freq: 'daily' },
     { path: '/routes', priority: '0.9', freq: 'weekly' },
     { path: '/blogs', priority: '0.85', freq: 'weekly' },
     { path: '/verification', priority: '0.8', freq: 'weekly' },
+    { path: '/sitemap', priority: '0.75', freq: 'weekly' },
+    { path: '/golden-visa', priority: '0.85', freq: 'weekly' },
+    { path: '/work-permit-guide', priority: '0.85', freq: 'weekly' },
+    { path: '/student-visa-university', priority: '0.85', freq: 'weekly' },
+    { path: '/sponsorship-finder', priority: '0.85', freq: 'weekly' },
+    { path: '/scholarship-finder', priority: '0.8', freq: 'weekly' },
+    { path: '/atlys-vs-visaapply', priority: '0.8', freq: 'monthly' },
+    { path: '/visa-rejection-appeal', priority: '0.8', freq: 'weekly' },
+    { path: '/bank-statement-guide', priority: '0.8', freq: 'monthly' },
+    { path: '/visa-map', priority: '0.85', freq: 'weekly' },
+    { path: '/multi-country-planner', priority: '0.85', freq: 'weekly' },
+    { path: '/embassy-slot-alert', priority: '0.8', freq: 'weekly' },
+    { path: '/visa-tracking', priority: '0.8', freq: 'weekly' },
+    { path: '/cover-letter-generator', priority: '0.8', freq: 'monthly' },
+    { path: '/sop-generator', priority: '0.8', freq: 'monthly' },
+    { path: '/photo-resizer', priority: '0.8', freq: 'monthly' },
+    { path: '/dummy-ticket', priority: '0.75', freq: 'monthly' },
+    { path: '/travel-insurance-compare', priority: '0.75', freq: 'monthly' },
+    { path: '/esim-249', priority: '0.7', freq: 'monthly' },
+    { path: '/forex-card-compare', priority: '0.7', freq: 'monthly' },
+    { path: '/passport-seva-guide', priority: '0.75', freq: 'monthly' },
+    { path: '/oci-pio-guide', priority: '0.75', freq: 'monthly' },
+    { path: '/flights', priority: '0.7', freq: 'weekly' },
+    { path: '/tools/visa-comparison', priority: '0.85', freq: 'weekly' },
+    { path: '/tools/cost-calculator', priority: '0.85', freq: 'weekly' },
+    { path: '/tools/funds-calculator', priority: '0.85', freq: 'weekly' },
+    { path: '/tools/timeline-planner', priority: '0.8', freq: 'weekly' },
+    { path: '/tools/document-checklist', priority: '0.85', freq: 'weekly' },
+    { path: '/tools/stay-calculator', priority: '0.85', freq: 'weekly' },
+    { path: '/tools/readiness-checker', priority: '0.8', freq: 'weekly' },
+    { path: '/tools/eligibility-checker', priority: '0.85', freq: 'weekly' },
+    { path: '/tools/family-planner', priority: '0.8', freq: 'weekly' },
+    { path: '/tools/source-verifier', priority: '0.85', freq: 'weekly' },
+    { path: '/tools/intelligence-hub', priority: '0.8', freq: 'weekly' },
     { path: '/about', priority: '0.6', freq: 'monthly' },
     { path: '/contact', priority: '0.5', freq: 'monthly' },
     { path: '/privacy', priority: '0.4', freq: 'monthly' },
-    { path: '/terms', priority: '0.4', freq: 'monthly' }
+    { path: '/terms', priority: '0.4', freq: 'monthly' },
   ];
   for (const cp of corePages) {
-    pushEntry(cp.path, '2026-11-23', cp.freq, cp.priority, 'core');
+    pushEntry(cp.path, '2026-12-09', cp.freq, cp.priority, 'core');
   }
 
   // 2. Verified ACTIVE country hubs ONLY (excludes uninhabited territories and quarantined/pending countries)
@@ -361,7 +395,7 @@ export function generateStaticSitemaps(options: GenerateStaticSitemapsOptions = 
     const loc = urlPrefix ? `${BASE_ORIGIN}/${urlPrefix}/${sf.fileName}` : `${BASE_ORIGIN}/${sf.fileName}`;
     indexLines.push('  <sitemap>');
     indexLines.push(`    <loc>${escapeXml(loc)}</loc>`);
-    indexLines.push('    <lastmod>2026-11-23</lastmod>');
+    indexLines.push('    <lastmod>2026-12-09</lastmod>');
     indexLines.push('  </sitemap>');
   }
   indexLines.push('</sitemapindex>', '');

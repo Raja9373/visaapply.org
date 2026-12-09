@@ -19,6 +19,7 @@ import { AdSenseBanner, isAdFreeTrustRoute } from './components/AdSenseBanner';
 import { findGeneratedBlogBySlug, getPreservedPublishedDate } from './data/blogGenerator';
 import { TRAVELPAYOUTS_CONFIG, FLIGHT_LINKS_249, AIRPORT_IATA_MAP, getFlightLinkForCountry, getFlightWidgetWithTP } from './data/travelpayoutsConfig';
 import { sanitizeHtml } from './utils/htmlSanitizer';
+import { initAnalyticsOnInteraction, syncGscVerificationMetaTag, trackPageView } from './utils/analytics';
 import {
   clearAdminAuthState,
   getAdminRequestHeaders,
@@ -3113,6 +3114,8 @@ export default function App() {
 
   useEffect(() => {
     auditAllStaticRoutesSeo();
+    syncGscVerificationMetaTag();
+    initAnalyticsOnInteraction();
   }, []);
 
   useEffect(() => {
@@ -3126,6 +3129,7 @@ export default function App() {
       : undefined;
     generateMetadata(currentPath, countries, blogMatch || null);
     validateCurrentDomMetadata(true);
+    trackPageView(currentPath, typeof document !== 'undefined' ? document.title : '');
   }, [currentPath, countries, articles, uiLang]);
 
   const navigate = (path: string) => {

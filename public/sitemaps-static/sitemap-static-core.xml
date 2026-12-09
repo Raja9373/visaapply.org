@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.visaapply.org/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/" />
@@ -24,7 +24,7 @@
   </url>
   <url>
     <loc>https://www.visaapply.org/immigration</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration" />
@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://www.visaapply.org/routes</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/routes" />
@@ -54,7 +54,7 @@
   </url>
   <url>
     <loc>https://www.visaapply.org/blogs</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/blogs" />
@@ -62,15 +62,287 @@
   </url>
   <url>
     <loc>https://www.visaapply.org/verification</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/verification" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/verification" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/sitemap</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/sitemap" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/sitemap" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/golden-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/golden-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/golden-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/work-permit-guide</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/work-permit-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/work-permit-guide" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/student-visa-university</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/student-visa-university" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/student-visa-university" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/sponsorship-finder</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/sponsorship-finder" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/sponsorship-finder" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/scholarship-finder</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/scholarship-finder" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/scholarship-finder" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/atlys-vs-visaapply</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/atlys-vs-visaapply" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/atlys-vs-visaapply" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa-rejection-appeal</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa-rejection-appeal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa-rejection-appeal" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/bank-statement-guide</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/bank-statement-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/bank-statement-guide" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa-map</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa-map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa-map" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/multi-country-planner</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/multi-country-planner" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/multi-country-planner" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/embassy-slot-alert</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/embassy-slot-alert" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/embassy-slot-alert" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa-tracking</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa-tracking" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa-tracking" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/cover-letter-generator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/cover-letter-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/cover-letter-generator" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/sop-generator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/sop-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/sop-generator" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/photo-resizer</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/photo-resizer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/photo-resizer" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/dummy-ticket</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/dummy-ticket" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/dummy-ticket" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/travel-insurance-compare</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/travel-insurance-compare" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/travel-insurance-compare" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/esim-249</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/esim-249" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/esim-249" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/forex-card-compare</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/forex-card-compare" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/forex-card-compare" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport-seva-guide</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport-seva-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport-seva-guide" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/oci-pio-guide</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/oci-pio-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/oci-pio-guide" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/flights</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/flights" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/flights" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/tools/visa-comparison</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/tools/visa-comparison" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/visa-comparison" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/tools/cost-calculator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/tools/cost-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/cost-calculator" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/tools/funds-calculator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/tools/funds-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/funds-calculator" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/tools/timeline-planner</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/tools/timeline-planner" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/timeline-planner" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/tools/document-checklist</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/tools/document-checklist" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/document-checklist" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/tools/stay-calculator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/tools/stay-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/stay-calculator" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/tools/readiness-checker</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/tools/readiness-checker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/readiness-checker" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/tools/eligibility-checker</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/tools/eligibility-checker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/eligibility-checker" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/tools/family-planner</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/tools/family-planner" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/family-planner" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/tools/source-verifier</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/tools/source-verifier" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/source-verifier" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/tools/intelligence-hub</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/tools/intelligence-hub" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/intelligence-hub" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/about</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/about" />
@@ -78,7 +350,7 @@
   </url>
   <url>
     <loc>https://www.visaapply.org/contact</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/contact" />
@@ -86,7 +358,7 @@
   </url>
   <url>
     <loc>https://www.visaapply.org/privacy</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/privacy" />
@@ -94,7 +366,7 @@
   </url>
   <url>
     <loc>https://www.visaapply.org/terms</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/terms" />

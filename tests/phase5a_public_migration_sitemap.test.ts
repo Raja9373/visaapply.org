@@ -397,7 +397,7 @@ test('Candidate static sitemap output passes full URL, route-resolution, canonic
     }
   }
 
-  assert.equal(allUrls.length, 1710, 'Candidate valid-only sitemap must emit exactly 1710 substantive URLs');
+  assert.equal(allUrls.length, 1744, 'Candidate valid-only sitemap must emit exactly 1744 substantive URLs');
 
   // Phase 9.8.5: Root public sitemaps have cut over to verified-only catalog sitemaps (3 root files)
   const rootPublicSitemaps = fs

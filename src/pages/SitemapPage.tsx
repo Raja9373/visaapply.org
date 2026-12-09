@@ -28,8 +28,15 @@ const CORE_PLATFORM_PAGES: ReadonlyArray<{ url: string; label: string; desc: str
   { url: '/routes', label: 'Bilateral Visa Routes Checker', desc: 'Compact rule lookup across 61,752 potential passport corridors' },
   { url: '/blogs', label: 'Verified Editorial Guides', desc: 'Published, officially sourced visa guides (drafts excluded)' },
   { url: '/verification', label: 'Verification & Evidence Registry', desc: 'Live verification ledger distinguishing verified, awaiting, and expired records' },
-  { url: '/tools/source-verifier', label: 'Official Source Verifier', desc: 'Direct HTTPS government immigration portals registry' },
-  { url: '/tools/visa-comparison', label: 'Verified Visa Comparison Tool', desc: 'Compare verified immigration pathways side by side' },
+  { url: '/sitemap', label: 'Verified HTML Sitemap Directory', desc: 'Navigable directory of all 1,744 indexable URLs' },
+  { url: '/golden-visa', label: 'Golden Visa & Residency by Investment', desc: 'Sovereign investment residency rules and statutory thresholds' },
+  { url: '/work-permit-guide', label: 'Global Work Permits Guide', desc: 'Work authorization and employer sponsorship frameworks' },
+  { url: '/student-visa-university', label: 'Student Visas & University Finder', desc: 'Study permits and international admissions pathways' },
+  { url: '/sponsorship-finder', label: 'Visa Sponsorship Directory', desc: 'Verified international employer sponsorship registries' },
+  { url: '/scholarship-finder', label: 'Global Scholarship Finder', desc: 'Government-funded international fellowships and scholarships' },
+  { url: '/atlys-vs-visaapply', label: 'Atlys vs VisaApply.org Comparison', desc: 'Transparent cost, privacy, and official-source breakdown' },
+  { url: '/visa-rejection-appeal', label: 'Visa Rejection Appeal Guide', desc: 'Checklist and formal appeal letter drafting guidance' },
+  { url: '/bank-statement-guide', label: 'Bank Statement Guide for Visa', desc: 'Consular proof-of-funds formatting standards' },
   { url: '/about', label: 'About & Editorial Standards', desc: 'Independent non-government research methodology' },
   { url: '/contact', label: 'Contact', desc: 'Editorial contact and correction reporting' },
   { url: '/privacy', label: 'Privacy Policy', desc: 'Privacy & data protection terms' },
@@ -37,6 +44,8 @@ const CORE_PLATFORM_PAGES: ReadonlyArray<{ url: string; label: string; desc: str
 ];
 
 const PUBLIC_CONSULAR_TOOLS: ReadonlyArray<{ url: string; label: string; sub: string }> = [
+  { url: '/tools/visa-comparison', label: 'Verified Visa Comparison Tool', sub: 'Compare verified immigration pathways side by side' },
+  { url: '/tools/source-verifier', label: 'Official Source Verifier', sub: 'Direct HTTPS government immigration portals registry' },
   { url: '/tools/cost-calculator', label: 'Visa Cost Calculator', sub: 'Estimate visa fees & trip expenses' },
   { url: '/tools/funds-calculator', label: 'Proof of Funds Calculator', sub: 'Plan financial documentation' },
   { url: '/tools/timeline-planner', label: 'Application Timeline Planner', sub: 'Work backwards from target travel dates' },
@@ -45,10 +54,21 @@ const PUBLIC_CONSULAR_TOOLS: ReadonlyArray<{ url: string; label: string; sub: st
   { url: '/tools/readiness-checker', label: 'Visa Readiness Checker', sub: 'Self-assessment before filing' },
   { url: '/tools/eligibility-checker', label: 'Eligibility Checker', sub: 'Structured visa eligibility screening' },
   { url: '/tools/family-planner', label: 'Family Immigration Planner', sub: 'Plan dependant and spouse documentation' },
+  { url: '/tools/intelligence-hub', label: 'Visa Intelligence Hub', sub: 'All calculators & planning tools directory' },
+  { url: '/visa-map', label: 'Interactive Global Visa Map', sub: 'Explore entry rules across 249 passports' },
+  { url: '/multi-country-planner', label: 'Multi-Country Trip Planner', sub: 'Check multi-stop visa and transit requirements' },
+  { url: '/embassy-slot-alert', label: 'Embassy Slot Alert', sub: 'Track appointment slot availability' },
   { url: '/visa-tracking', label: 'Official Visa Tracking Portals', sub: 'Direct links to CEAC, VFS Global, IRCC, UKVI & ImmiAccount' },
   { url: '/photo-resizer', label: 'Biometric Visa Photo Resizer', sub: 'Client-side 35x45mm & 2x2 inch photo cropper' },
   { url: '/cover-letter-generator', label: 'Cover Letter Generator', sub: 'Draft structured consular cover letters' },
   { url: '/sop-generator', label: 'Student SOP Generator', sub: 'Draft structured Statement of Purpose documents' },
+  { url: '/travel-insurance-compare', label: 'Travel Insurance Compare', sub: 'Check €30,000 Schengen medical policy criteria' },
+  { url: '/esim-249', label: 'eSIM for 249 Countries', sub: 'Compare international travel eSIM coverage' },
+  { url: '/forex-card-compare', label: 'Forex Card Compare', sub: 'Compare multi-currency travel cards' },
+  { url: '/dummy-ticket', label: 'Flight & Hotel Reservation Guide', sub: 'Refundable itinerary & embassy booking standards' },
+  { url: '/passport-seva-guide', label: 'Passport Seva Guide', sub: 'New passport, renewal & Tatkal procedures' },
+  { url: '/oci-pio-guide', label: 'OCI / PIO Card Guide', sub: 'Eligibility and checklist for overseas applicants' },
+  { url: '/flights', label: 'International Flight & Hotel Search', sub: 'Compare international flight and hotel availability' },
 ];
 
 export function SitemapPage({ navigate }: { navigate?: (path: string) => void }) {
@@ -154,7 +174,12 @@ export function SitemapPage({ navigate }: { navigate?: (path: string) => void })
   }, [activeCountries, verifiedPrograms, search]);
 
   const totalSubstantiveUrls =
-    9 + activeCountries.length + verifiedPrograms.length + verifiedRoutes.length + publishedArticles.length;
+    CORE_PLATFORM_PAGES.length +
+    PUBLIC_CONSULAR_TOOLS.length +
+    activeCountries.length +
+    verifiedPrograms.length +
+    verifiedRoutes.length +
+    publishedArticles.length;
 
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-8 font-sans">

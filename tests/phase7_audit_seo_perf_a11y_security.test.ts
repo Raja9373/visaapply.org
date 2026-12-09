@@ -134,7 +134,7 @@ test('Phase 7 Sitemaps: candidate static sitemaps are clean and legacy productio
     allLocs.push(...locs);
   }
 
-  assert.equal(allLocs.length, 1710, 'Expected 1710 canonical URLs across candidate sitemaps');
+  assert.equal(allLocs.length, 1744, 'Expected 1744 canonical URLs across candidate sitemaps');
   assert.equal(new Set(allLocs).size, allLocs.length, 'Candidate sitemaps must contain zero duplicate URLs');
   for (const loc of allLocs) {
     assert.ok(loc.startsWith('https://www.visaapply.org/'), `Non-canonical origin in sitemap: ${loc}`);

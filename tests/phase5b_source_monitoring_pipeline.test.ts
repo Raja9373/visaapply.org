@@ -756,7 +756,7 @@ test('14 & 15. Atomic regeneration succeeds cleanly, verifies SHA-256 & preserve
     assert.equal(res1.succeeded, true, `Errors: ${res1.errors.join('; ')}`);
     assert.equal(res1.atomicSwapPerformed, true);
     assert.ok(res1.stagedArtifactsVerified >= 35);
-    assert.equal(res1.sitemapTotals?.substantiveUrlsEmitted, 1710);
+    assert.equal(res1.sitemapTotals?.substantiveUrlsEmitted, 1744);
     assert.equal(res1.legacySitemapsCountBefore, 2);
     assert.equal(res1.legacySitemapsCountAfter, 2);
 

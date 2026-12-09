@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { BASE_COUNTRY_VISAS, FULL_VISA_DB, COUNTRY_INFO, COUNTRY_VISA_COUNTS, VisaItem, CountryVisas } from '../data/fullVisaDatabase';
 import { USA_201_SYNTHETIC_QUARANTINE } from '../data/usa201Visas';
 import { CANONICAL_US_VERIFIED_PROGRAM_COUNT, isSyntheticUsVisaRecord } from '../utils/usVisaQuarantine';
+import { getAnalyticsAndGscReadiness } from '../utils/analytics';
 
 import { ImmigrationVerificationDashboard } from '../components/ImmigrationVerificationDashboard';
 
@@ -140,6 +141,54 @@ export function AuditPage({ navigate }: { navigate?: (path: string) => void }) {
 
       {/* Phase 2 Global Immigration Data Verification Dashboard */}
       <ImmigrationVerificationDashboard />
+
+      {/* Organic Search, Sitemap & Search Console / GA4 Readiness Card (Internal Diagnostic Only) */}
+      {(() => {
+        const readiness = getAnalyticsAndGscReadiness();
+        return (
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h2 className="text-lg font-extrabold text-slate-900">
+                  Organic Search, Sitemap &amp; Search Console / GA4 Readiness
+                </h2>
+                <p className="text-xs text-slate-600">
+                  Internal diagnostics only. External GA4 &amp; Google Search Console metrics remain unlinked until environment keys are configured.
+                </p>
+              </div>
+              <span className="text-[11px] font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-full self-start sm:self-center">
+                noindex Diagnostic Page
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl space-y-1">
+                <div className="font-bold text-emerald-900">XML Sitemap &amp; Robots</div>
+                <div className="text-emerald-950 font-black">1,744 Verified URLs Ready</div>
+                <div className="text-[11px] text-emerald-800">5 child XML sitemaps + robots.txt disallow rules</div>
+              </div>
+              <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl space-y-1">
+                <div className="font-bold text-emerald-900">SSR JSON-LD &amp; Breadcrumbs</div>
+                <div className="text-emerald-950 font-black">Active Across All Templates</div>
+                <div className="text-[11px] text-emerald-800">WebSite SearchAction, CollectionPage, Article, WebApplication</div>
+              </div>
+              <div className={`p-3.5 rounded-xl border space-y-1 ${readiness.ga4Configured ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'}`}>
+                <div className="font-bold text-slate-900">Google Analytics 4 (GA4)</div>
+                <div className="font-black text-slate-900">
+                  {readiness.ga4Configured ? 'Configured' : 'Not Connected'}
+                </div>
+                <div className="text-[11px] text-slate-700">{readiness.ga4MeasurementIdStatus}</div>
+              </div>
+              <div className={`p-3.5 rounded-xl border space-y-1 ${readiness.gscVerificationConfigured ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'}`}>
+                <div className="font-bold text-slate-900">Search Console Verification</div>
+                <div className="font-black text-slate-900">
+                  {readiness.gscVerificationConfigured ? 'Meta Tag Active' : 'Pending Manual DNS / Meta'}
+                </div>
+                <div className="text-[11px] text-slate-700">Set VITE_GSC_VERIFICATION or verify DNS TXT</div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Hero Banner */}
       <div className="bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-6 sm:p-8 shadow-sm">

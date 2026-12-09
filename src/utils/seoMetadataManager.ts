@@ -495,7 +495,7 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
   '/sitemap': {
     title: 'Global Visa Guides & 61,752 Routes Directory [2026] | VisaApply.org',
     description:
-      'Explore complete visa requirements, official portal references, and document checklists across 249 tracked ISO countries, 14 active verified country hubs, and 6 visa categories.',
+      'Explore complete visa requirements, official portal references, and document checklists across 249 tracked ISO countries, 242 active verified country hubs, and 6 visa categories.',
     breadcrumbName: 'Visa Guides & Routes Directory',
   },
   '/audit': {
