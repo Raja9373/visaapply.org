@@ -104,13 +104,15 @@ test('Task 2: vercel.json pauses unusable immigration-sync cron schedule while p
   const vercelRaw = fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8');
   const vercelConfig = JSON.parse(vercelRaw);
 
-  // Scheduled cron is paused/empty so Vercel does not generate daily HTTP 501 failed cron invocation logs
+  // Phase 9.38: Daily immigration-sync cron schedule is enabled (runs at 03:00 UTC daily; fails closed with 501 if NEON_APP_DATABASE_URL is unset)
   assert.ok(Array.isArray(vercelConfig.crons), 'vercel.json crons array must exist');
   assert.equal(
     vercelConfig.crons.length,
-    0,
-    'Unusable immigration-sync cron schedule must be removed/paused while persistent backend is unavailable'
+    1,
+    'Daily immigration-sync cron schedule must be configured in vercel.json'
   );
+  assert.equal(vercelConfig.crons[0].path, '/api/cron/immigration-sync');
+  assert.equal(vercelConfig.crons[0].schedule, '0 3 * * *');
 
   // Rewrite for /api/cron/immigration-sync -> /api/cron?job=immigration-sync is preserved before SPA catch-all
   const cronRewriteIdx = vercelConfig.rewrites.findIndex(

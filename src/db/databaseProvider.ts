@@ -176,6 +176,16 @@ function wrapAsReadOnlyProxy(repo: PostgresImmigrationRepository): ReadOnlyImmig
     getEditorialArticles: (status) => repo.getEditorialArticles(status),
     getEditorialArticleBySlug: (slug) => repo.getEditorialArticleBySlug(slug),
     isAdminSessionRevoked: (jti) => repo.isAdminSessionRevoked(jti),
+    getOfficialSources: (opts) => repo.getOfficialSources(opts),
+    getOfficialSourceById: (sourceId) => repo.getOfficialSourceById(sourceId),
+    getSourceRetrievalHistory: (opts) => repo.getSourceRetrievalHistory(opts),
+    getPendingVerificationQueue: (opts) => repo.getPendingVerificationQueue(opts),
+    getPendingVerificationById: (queueId) => repo.getPendingVerificationById(queueId),
+    getVerificationDecisions: (opts) => repo.getVerificationDecisions(opts),
+    getPublishedVisaHistory: (opts) => repo.getPublishedVisaHistory(opts),
+    getRecordQuarantines: (opts) => repo.getRecordQuarantines(opts),
+    getSyncBatchCursor: (jobName) => repo.getSyncBatchCursor(jobName),
+    getAdminAuditLogs: (limit) => repo.getAdminAuditLogs(limit),
     close: () => repo.close()
   };
   return Object.freeze(readOnlySurface);
@@ -214,6 +224,16 @@ function wrapAsRuntimeReadWriteProxy(repo: PostgresImmigrationRepository): ReadW
     getEditorialArticles: (status) => repo.getEditorialArticles(status),
     getEditorialArticleBySlug: (slug) => repo.getEditorialArticleBySlug(slug),
     isAdminSessionRevoked: (jti) => repo.isAdminSessionRevoked(jti),
+    getOfficialSources: (opts) => repo.getOfficialSources(opts),
+    getOfficialSourceById: (sourceId) => repo.getOfficialSourceById(sourceId),
+    getSourceRetrievalHistory: (opts) => repo.getSourceRetrievalHistory(opts),
+    getPendingVerificationQueue: (opts) => repo.getPendingVerificationQueue(opts),
+    getPendingVerificationById: (queueId) => repo.getPendingVerificationById(queueId),
+    getVerificationDecisions: (opts) => repo.getVerificationDecisions(opts),
+    getPublishedVisaHistory: (opts) => repo.getPublishedVisaHistory(opts),
+    getRecordQuarantines: (opts) => repo.getRecordQuarantines(opts),
+    getSyncBatchCursor: (jobName) => repo.getSyncBatchCursor(jobName),
+    getAdminAuditLogs: (limit) => repo.getAdminAuditLogs(limit),
     saveBatchStateToDb: (state) => repo.saveBatchStateToDb(state),
     saveImmigrationProgram: (prog) => repo.saveImmigrationProgram(prog),
     saveChangelogEntryToDb: (entry) => repo.saveChangelogEntryToDb(entry),
@@ -242,6 +262,15 @@ function wrapAsRuntimeReadWriteProxy(repo: PostgresImmigrationRepository): ReadW
     deleteEditorialArticle: (slug) => repo.deleteEditorialArticle(slug),
     revokeAdminSessionJti: (jti, expiresAt) => repo.revokeAdminSessionJti(jti, expiresAt),
     pruneExpiredRevokedSessions: (nowIso) => repo.pruneExpiredRevokedSessions(nowIso),
+    upsertOfficialSource: (source) => repo.upsertOfficialSource(source),
+    updateOfficialSourceCheckState: (sourceId, update) => repo.updateOfficialSourceCheckState(sourceId, update),
+    insertSourceRetrievalHistory: (entry) => repo.insertSourceRetrievalHistory(entry),
+    enqueuePendingVerification: (entry) => repo.enqueuePendingVerification(entry),
+    applyVerificationDecision: (input) => repo.applyVerificationDecision(input),
+    createRecordQuarantine: (input) => repo.createRecordQuarantine(input),
+    resolveRecordQuarantine: (quarantineId, resolvedBy) => repo.resolveRecordQuarantine(quarantineId, resolvedBy),
+    upsertSyncBatchCursor: (cursor) => repo.upsertSyncBatchCursor(cursor),
+    insertAdminAuditLog: (entry) => repo.insertAdminAuditLog(entry),
     close: () => repo.close()
   };
   return Object.freeze(runtimeSurface);
@@ -577,4 +606,16 @@ export function getDatabaseRuntimeDiagnostics(env: NodeJS.ProcessEnv = process.e
       readwrite: cachedReadWriteRepo ? cachedReadWriteRepo.backend : null
     }
   };
+}
+
+/**
+ * Returns true when NEON_APP_DATABASE_URL is configured with a real (non-placeholder) Postgres URI.
+ */
+export function hasConfiguredAppPostgresUrl(env: NodeJS.ProcessEnv = process.env): boolean {
+  const raw = (env.NEON_APP_DATABASE_URL || '').trim();
+  return Boolean(
+    raw &&
+      (raw.startsWith('postgres://') || raw.startsWith('postgresql://')) &&
+      !isPlaceholderConnectionString(raw)
+  );
 }

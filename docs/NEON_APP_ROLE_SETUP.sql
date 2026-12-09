@@ -132,6 +132,26 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.slot_email_logs        TO v
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.editorial_articles     TO visaapply_app_rw;
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.admin_revoked_sessions TO visaapply_app_rw;
 
+-- [Tier 4] Auto-Update Foundation Tables (Migration 005 — execute AFTER Migration 005 runs):
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.official_source_registry   TO visaapply_app_rw;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.source_retrieval_history   TO visaapply_app_rw;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.pending_verification_queue TO visaapply_app_rw;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.verification_decisions     TO visaapply_app_rw;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.published_visa_history     TO visaapply_app_rw;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.record_quarantines         TO visaapply_app_rw;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.sync_batch_cursors         TO visaapply_app_rw;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.admin_audit_logs           TO visaapply_app_rw;
+
+-- Grant SERIAL sequence USAGE/SELECT strictly for Migration 005 auto-increment primary keys:
+GRANT USAGE, SELECT ON SEQUENCE
+  public.source_retrieval_history_id_seq,
+  public.pending_verification_queue_id_seq,
+  public.verification_decisions_id_seq,
+  public.published_visa_history_id_seq,
+  public.record_quarantines_id_seq,
+  public.admin_audit_logs_id_seq
+  TO visaapply_app_rw;
+
 -- Defense-in-depth revocation of destructive/DDL-adjacent privileges on all app tables:
 REVOKE TRUNCATE, REFERENCES, TRIGGER
   ON TABLE
@@ -151,7 +171,15 @@ REVOKE TRUNCATE, REFERENCES, TRIGGER
     public.slot_embassy_status,
     public.slot_email_logs,
     public.editorial_articles,
-    public.admin_revoked_sessions
+    public.admin_revoked_sessions,
+    public.official_source_registry,
+    public.source_retrieval_history,
+    public.pending_verification_queue,
+    public.verification_decisions,
+    public.published_visa_history,
+    public.record_quarantines,
+    public.sync_batch_cursors,
+    public.admin_audit_logs
   FROM visaapply_app_rw;
 
 -- NOTE ON DEFAULT PRIVILEGES:

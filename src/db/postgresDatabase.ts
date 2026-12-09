@@ -42,7 +42,11 @@ export type {
 };
 
 import type {
+  AdminAuditLogInput,
+  AdminAuditLogRow,
   AppliedMigrationInfo,
+  ApplyVerificationDecisionInput,
+  ApplyVerificationDecisionResult,
   AutomationCheckpointInput,
   CronExecutionLogInput,
   DatabaseBackendKind,
@@ -51,12 +55,25 @@ import type {
   EditorialArticleRecord,
   EditorialArticleStatus,
   MigrationCapableRepository,
+  OfficialSourceRegistryRow,
+  PendingVerificationQueueInput,
+  PendingVerificationQueueRow,
+  PublishedVisaHistoryRow,
+  RecordQuarantineInput,
+  RecordQuarantineRow,
   RepositoryAccessMode,
   SlotEmailLogRecord,
   SlotEmbassyStatusRecord,
-  SlotSubscriberRecord
+  SlotSubscriberRecord,
+  SourceRetrievalHistoryInput,
+  SourceRetrievalHistoryRow,
+  SyncBatchCursorInput,
+  SyncBatchCursorRow,
+  VerificationDecisionRow,
+  VerificationQueueStatus
 } from './repository';
 import type { OperationalEvent } from '../utils/operationalObservability';
+import { CANONICAL_61_OFFICIAL_SOURCES } from '../data/officialSourceRegistry';
 
 const { Pool: PgPool } = pg;
 
@@ -477,11 +494,117 @@ CREATE TABLE IF NOT EXISTS admin_revoked_sessions (
 CREATE INDEX IF NOT EXISTS idx_pg_admin_revoked_expires ON admin_revoked_sessions (expires_at);
 `;
 
+export const POSTGRES_PHASE_938_MIGRATION_005_DDL = `
+CREATE TABLE IF NOT EXISTS official_source_registry (
+  source_id TEXT PRIMARY KEY,
+  iso2 TEXT NOT NULL,
+  category TEXT NOT NULL,
+  authority_name TEXT NOT NULL,
+  portal_url TEXT NOT NULL,
+  expected_http_status INTEGER NOT NULL DEFAULT 200,
+  check_frequency_hours INTEGER NOT NULL DEFAULT 24,
+  last_checked_at TEXT,
+  last_status TEXT NOT NULL DEFAULT 'VERIFIED_OFFICIAL',
+  content_hash TEXT,
+  active BOOLEAN NOT NULL DEFAULT TRUE
+);
+CREATE INDEX IF NOT EXISTS idx_pg_official_source_iso2_active ON official_source_registry (iso2, active);
+CREATE INDEX IF NOT EXISTS idx_pg_official_source_status ON official_source_registry (last_status, active);
+
+CREATE TABLE IF NOT EXISTS source_retrieval_history (
+  id SERIAL PRIMARY KEY,
+  source_id TEXT NOT NULL REFERENCES official_source_registry(source_id) ON DELETE CASCADE,
+  fetched_at TEXT NOT NULL,
+  http_status INTEGER,
+  content_hash TEXT,
+  diff_detected BOOLEAN NOT NULL DEFAULT FALSE,
+  error_message TEXT,
+  response_time_ms INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_pg_retrieval_history_source_time ON source_retrieval_history (source_id, fetched_at DESC);
+
+CREATE TABLE IF NOT EXISTS pending_verification_queue (
+  id SERIAL PRIMARY KEY,
+  iso2 TEXT NOT NULL,
+  category TEXT NOT NULL,
+  source_id TEXT NOT NULL REFERENCES official_source_registry(source_id) ON DELETE CASCADE,
+  detected_change_summary TEXT NOT NULL,
+  raw_diff_json JSONB NOT NULL DEFAULT '{}'::jsonb,
+  proposed_payload_json JSONB NOT NULL DEFAULT '{}'::jsonb,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected', 'quarantined')),
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_pg_pending_queue_status_created ON pending_verification_queue (status, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_pg_pending_queue_source ON pending_verification_queue (source_id, status);
+
+CREATE TABLE IF NOT EXISTS verification_decisions (
+  id SERIAL PRIMARY KEY,
+  queue_id INTEGER NOT NULL REFERENCES pending_verification_queue(id) ON DELETE CASCADE,
+  admin_user TEXT NOT NULL,
+  decision TEXT NOT NULL CHECK (decision IN ('approve', 'reject', 'quarantine')),
+  reviewer_notes TEXT NOT NULL DEFAULT '',
+  decided_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_pg_verification_decisions_queue ON verification_decisions (queue_id, decided_at DESC);
+
+CREATE TABLE IF NOT EXISTS published_visa_history (
+  id SERIAL PRIMARY KEY,
+  iso2 TEXT NOT NULL,
+  category TEXT NOT NULL,
+  version_tag TEXT NOT NULL,
+  published_payload_json JSONB NOT NULL DEFAULT '{}'::jsonb,
+  approved_by TEXT NOT NULL,
+  published_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_pg_published_visa_history_iso2 ON published_visa_history (iso2, category, published_at DESC);
+
+CREATE TABLE IF NOT EXISTS record_quarantines (
+  id SERIAL PRIMARY KEY,
+  iso2 TEXT NOT NULL,
+  record_key TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  quarantined_by TEXT NOT NULL,
+  quarantined_at TEXT NOT NULL,
+  resolved_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_pg_record_quarantines_active ON record_quarantines (iso2, resolved_at);
+
+CREATE TABLE IF NOT EXISTS sync_batch_cursors (
+  job_name TEXT PRIMARY KEY,
+  last_processed_source_id TEXT,
+  batch_offset INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS admin_audit_logs (
+  id SERIAL PRIMARY KEY,
+  actor TEXT NOT NULL,
+  action TEXT NOT NULL,
+  target_type TEXT NOT NULL,
+  target_id TEXT NOT NULL,
+  metadata_json JSONB NOT NULL DEFAULT '{}'::jsonb,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_pg_admin_audit_logs_time ON admin_audit_logs (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_pg_admin_audit_logs_target ON admin_audit_logs (target_type, target_id);
+
+CREATE TABLE IF NOT EXISTS admin_revoked_sessions (
+  jti TEXT PRIMARY KEY,
+  token_jti TEXT UNIQUE,
+  revoked_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
+ALTER TABLE admin_revoked_sessions ADD COLUMN IF NOT EXISTS token_jti TEXT;
+UPDATE admin_revoked_sessions SET token_jti = jti WHERE token_jti IS NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS idx_pg_admin_revoked_token_jti ON admin_revoked_sessions (token_jti);
+`;
+
 export interface PgMigrationDefinition {
   version: string;
   name: string;
   ddl: string;
   rollbackNotes: string;
+  postApply?: (tx: PgExecutor) => Promise<void>;
 }
 
 export const POSTGRES_MIGRATION_004: PgMigrationDefinition = {
@@ -490,6 +613,39 @@ export const POSTGRES_MIGRATION_004: PgMigrationDefinition = {
   ddl: POSTGRES_PHASE_B_MIGRATION_004_DDL,
   rollbackNotes:
     'DROP INDEX IF EXISTS idx_pg_visa_details_program_unique; DROP TABLE IF EXISTS admin_revoked_sessions, editorial_articles, slot_email_logs, slot_embassy_status, slot_subscribers.'
+};
+
+export const POSTGRES_MIGRATION_005: PgMigrationDefinition = {
+  version: '005_phase938_autoupdate_foundation',
+  name: 'Phase 9.38 Auto-Update Foundation tables (8 source/review/quarantine/cursor/audit tables), admin_revoked_sessions token_jti alignment, and 61 verified source seeds',
+  ddl: POSTGRES_PHASE_938_MIGRATION_005_DDL,
+  rollbackNotes:
+    'DROP TABLE IF EXISTS admin_audit_logs, sync_batch_cursors, record_quarantines, published_visa_history, verification_decisions, pending_verification_queue, source_retrieval_history, official_source_registry; DROP INDEX IF EXISTS idx_pg_admin_revoked_token_jti.',
+  postApply: async (tx: PgExecutor) => {
+    for (const seed of CANONICAL_61_OFFICIAL_SOURCES) {
+      await tx.query(
+        `INSERT INTO official_source_registry (
+           source_id, iso2, category, authority_name, portal_url,
+           expected_http_status, check_frequency_hours, last_checked_at,
+           last_status, content_hash, active
+         ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+         ON CONFLICT (source_id) DO NOTHING`,
+        [
+          seed.sourceId,
+          seed.iso2,
+          seed.category,
+          seed.authorityName,
+          seed.portalUrl,
+          seed.expectedHttpStatus,
+          seed.checkFrequencyHours,
+          seed.lastCheckedAt,
+          seed.lastStatus,
+          seed.contentHash,
+          seed.active
+        ]
+      );
+    }
+  }
 };
 
 export const POSTGRES_MIGRATIONS: PgMigrationDefinition[] = [
@@ -511,7 +667,8 @@ export const POSTGRES_MIGRATIONS: PgMigrationDefinition[] = [
     ddl: POSTGRES_PHASE_4_4_MIGRATION_DDL,
     rollbackNotes: 'DROP TABLE IF EXISTS automation_job_locks, automation_checkpoints, automation_dead_letter, operational_events.'
   },
-  POSTGRES_MIGRATION_004
+  POSTGRES_MIGRATION_004,
+  POSTGRES_MIGRATION_005
 ];
 
 function computePgMigrationChecksum(version: string, ddl: string): string {
@@ -1137,6 +1294,9 @@ export class PostgresImmigrationRepository implements MigrationCapableRepository
       await this.pg.transaction(async (tx) => {
         for (const stmt of splitSqlStatements(mig.ddl)) {
           await tx.query(stmt);
+        }
+        if (mig.postApply) {
+          await mig.postApply(tx);
         }
         await tx.query(
           `INSERT INTO schema_migrations (version, name, checksum, applied_at, rollback_notes) VALUES ($1, $2, $3, $4, $5)`,
@@ -2638,28 +2798,625 @@ export class PostgresImmigrationRepository implements MigrationCapableRepository
 
   async revokeAdminSessionJti(jti: string, expiresAt: string): Promise<void> {
     this.assertWritable('revokeAdminSessionJti');
-    await this.pg.query(
-      `INSERT INTO admin_revoked_sessions (jti, revoked_at, expires_at)
-       VALUES ($1, $2, $3)
-       ON CONFLICT (jti) DO UPDATE SET
-         revoked_at = EXCLUDED.revoked_at,
-         expires_at = EXCLUDED.expires_at`,
-      [jti, new Date().toISOString(), expiresAt]
-    );
+    const nowIso = new Date().toISOString();
+    try {
+      await this.pg.query(
+        `INSERT INTO admin_revoked_sessions (jti, token_jti, revoked_at, expires_at)
+         VALUES ($1, $1, $2, $3)
+         ON CONFLICT (jti) DO UPDATE SET
+           token_jti = EXCLUDED.token_jti,
+           revoked_at = EXCLUDED.revoked_at,
+           expires_at = EXCLUDED.expires_at`,
+        [jti, nowIso, expiresAt]
+      );
+    } catch (err: any) {
+      // Backward compatibility if only Migration 004 was applied without token_jti column
+      if (String(err?.message || '').includes('token_jti')) {
+        await this.pg.query(
+          `INSERT INTO admin_revoked_sessions (jti, revoked_at, expires_at)
+           VALUES ($1, $2, $3)
+           ON CONFLICT (jti) DO UPDATE SET
+             revoked_at = EXCLUDED.revoked_at,
+             expires_at = EXCLUDED.expires_at`,
+          [jti, nowIso, expiresAt]
+        );
+        return;
+      }
+      throw err;
+    }
   }
 
   async isAdminSessionRevoked(jti: string): Promise<boolean> {
-    const { rows } = await this.pg.query<{ jti: string }>(
-      'SELECT jti FROM admin_revoked_sessions WHERE jti = $1 AND expires_at > $2',
-      [jti, new Date().toISOString()]
-    );
-    return rows.length > 0;
+    const nowIso = new Date().toISOString();
+    try {
+      const { rows } = await this.pg.query<{ jti: string }>(
+        'SELECT jti FROM admin_revoked_sessions WHERE (jti = $1 OR token_jti = $1) AND expires_at > $2',
+        [jti, nowIso]
+      );
+      return rows.length > 0;
+    } catch (err: any) {
+      if (String(err?.message || '').includes('token_jti')) {
+        const { rows } = await this.pg.query<{ jti: string }>(
+          'SELECT jti FROM admin_revoked_sessions WHERE jti = $1 AND expires_at > $2',
+          [jti, nowIso]
+        );
+        return rows.length > 0;
+      }
+      throw err;
+    }
   }
 
   async pruneExpiredRevokedSessions(nowIso: string = new Date().toISOString()): Promise<number> {
     this.assertWritable('pruneExpiredRevokedSessions');
     const res = await this.pg.query('DELETE FROM admin_revoked_sessions WHERE expires_at <= $1', [nowIso]);
     return res.rowCount;
+  }
+
+  // --- Phase 9.38 Migration 005: Auto-Update Foundation Methods ---
+
+  private parseJsonbObject(raw: unknown): Record<string, unknown> {
+    if (!raw) return {};
+    if (typeof raw === 'string') {
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+      } catch {
+        return {};
+      }
+    }
+    return typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
+  }
+
+  private mapOfficialSourceRow(r: any): OfficialSourceRegistryRow {
+    return {
+      sourceId: r.source_id,
+      iso2: r.iso2,
+      category: r.category,
+      authorityName: r.authority_name,
+      portalUrl: r.portal_url,
+      expectedHttpStatus: Number(r.expected_http_status ?? 200),
+      checkFrequencyHours: Number(r.check_frequency_hours ?? 24),
+      lastCheckedAt: r.last_checked_at ?? null,
+      lastStatus: r.last_status,
+      contentHash: r.content_hash ?? null,
+      active: Boolean(r.active)
+    };
+  }
+
+  async getOfficialSources(
+    options: { activeOnly?: boolean; iso2?: string; limit?: number; offset?: number } = {}
+  ): Promise<OfficialSourceRegistryRow[]> {
+    const conditions: string[] = [];
+    const params: any[] = [];
+
+    if (options.activeOnly) {
+      conditions.push('active = TRUE');
+    }
+    if (options.iso2) {
+      params.push(options.iso2.trim().toUpperCase());
+      conditions.push(`iso2 = $${params.length}`);
+    }
+
+    const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+    let sql = `SELECT * FROM official_source_registry ${whereClause} ORDER BY source_id ASC`;
+
+    if (typeof options.limit === 'number' && options.limit > 0) {
+      params.push(Math.min(500, Math.floor(options.limit)));
+      sql += ` LIMIT $${params.length}`;
+    }
+    if (typeof options.offset === 'number' && options.offset >= 0) {
+      params.push(Math.floor(options.offset));
+      sql += ` OFFSET $${params.length}`;
+    }
+
+    const { rows } = await this.pg.query(sql, params);
+    return rows.map((r: any) => this.mapOfficialSourceRow(r));
+  }
+
+  async getOfficialSourceById(sourceId: string): Promise<OfficialSourceRegistryRow | null> {
+    const { rows } = await this.pg.query('SELECT * FROM official_source_registry WHERE source_id = $1', [sourceId]);
+    return rows[0] ? this.mapOfficialSourceRow(rows[0]) : null;
+  }
+
+  async upsertOfficialSource(source: OfficialSourceRegistryRow): Promise<void> {
+    this.assertWritable('upsertOfficialSource');
+    await this.pg.query(
+      `INSERT INTO official_source_registry (
+         source_id, iso2, category, authority_name, portal_url,
+         expected_http_status, check_frequency_hours, last_checked_at,
+         last_status, content_hash, active
+       ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+       ON CONFLICT (source_id) DO UPDATE SET
+         iso2 = EXCLUDED.iso2,
+         category = EXCLUDED.category,
+         authority_name = EXCLUDED.authority_name,
+         portal_url = EXCLUDED.portal_url,
+         expected_http_status = EXCLUDED.expected_http_status,
+         check_frequency_hours = EXCLUDED.check_frequency_hours,
+         last_checked_at = EXCLUDED.last_checked_at,
+         last_status = EXCLUDED.last_status,
+         content_hash = EXCLUDED.content_hash,
+         active = EXCLUDED.active`,
+      [
+        source.sourceId,
+        source.iso2.trim().toUpperCase(),
+        source.category,
+        source.authorityName,
+        source.portalUrl,
+        source.expectedHttpStatus,
+        source.checkFrequencyHours,
+        source.lastCheckedAt ?? null,
+        source.lastStatus,
+        source.contentHash ?? null,
+        source.active
+      ]
+    );
+  }
+
+  async updateOfficialSourceCheckState(
+    sourceId: string,
+    update: { lastCheckedAt: string; lastStatus: string; contentHash?: string | null; active?: boolean }
+  ): Promise<void> {
+    this.assertWritable('updateOfficialSourceCheckState');
+    await this.pg.query(
+      `UPDATE official_source_registry
+       SET last_checked_at = $2,
+           last_status = $3,
+           content_hash = COALESCE($4, content_hash),
+           active = COALESCE($5, active)
+       WHERE source_id = $1`,
+      [
+        sourceId,
+        update.lastCheckedAt,
+        update.lastStatus,
+        update.contentHash === undefined ? null : update.contentHash,
+        update.active === undefined ? null : update.active
+      ]
+    );
+  }
+
+  async insertSourceRetrievalHistory(entry: SourceRetrievalHistoryInput): Promise<number> {
+    this.assertWritable('insertSourceRetrievalHistory');
+    const fetchedAt = entry.fetchedAt || new Date().toISOString();
+    const safeError = entry.errorMessage ? redactSensitiveData(String(entry.errorMessage)) : null;
+    const { rows } = await this.pg.query<{ id: number }>(
+      `INSERT INTO source_retrieval_history (
+         source_id, fetched_at, http_status, content_hash, diff_detected, error_message, response_time_ms
+       ) VALUES ($1, $2, $3, $4, $5, $6, $7)
+       RETURNING id`,
+      [
+        entry.sourceId,
+        fetchedAt,
+        entry.httpStatus ?? null,
+        entry.contentHash ?? null,
+        Boolean(entry.diffDetected),
+        safeError,
+        Math.max(0, Math.round(entry.responseTimeMs || 0))
+      ]
+    );
+    return Number(rows[0]?.id || 0);
+  }
+
+  async getSourceRetrievalHistory(
+    options: { sourceId?: string; limit?: number } = {}
+  ): Promise<SourceRetrievalHistoryRow[]> {
+    const safeLimit = Math.max(1, Math.min(500, Math.floor(options.limit ?? 50)));
+    const { rows } = options.sourceId
+      ? await this.pg.query(
+          'SELECT * FROM source_retrieval_history WHERE source_id = $1 ORDER BY fetched_at DESC, id DESC LIMIT $2',
+          [options.sourceId, safeLimit]
+        )
+      : await this.pg.query(
+          'SELECT * FROM source_retrieval_history ORDER BY fetched_at DESC, id DESC LIMIT $1',
+          [safeLimit]
+        );
+    return rows.map((r: any) => ({
+      id: Number(r.id),
+      sourceId: r.source_id,
+      fetchedAt: r.fetched_at,
+      httpStatus: r.http_status === null || r.http_status === undefined ? null : Number(r.http_status),
+      contentHash: r.content_hash ?? null,
+      diffDetected: Boolean(r.diff_detected),
+      errorMessage: r.error_message ?? null,
+      responseTimeMs: Number(r.response_time_ms ?? 0)
+    }));
+  }
+
+  async enqueuePendingVerification(entry: PendingVerificationQueueInput): Promise<number> {
+    this.assertWritable('enqueuePendingVerification');
+    const createdAt = entry.createdAt || new Date().toISOString();
+    const status = entry.status || 'pending';
+    const rawDiff = redactSensitiveData(entry.rawDiffJson || {}) as Record<string, unknown>;
+    const proposedPayload = redactSensitiveData(entry.proposedPayloadJson || {}) as Record<string, unknown>;
+    const { rows } = await this.pg.query<{ id: number }>(
+      `INSERT INTO pending_verification_queue (
+         iso2, category, source_id, detected_change_summary,
+         raw_diff_json, proposed_payload_json, status, created_at
+       ) VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb, $7, $8)
+       RETURNING id`,
+      [
+        entry.iso2.trim().toUpperCase(),
+        entry.category,
+        entry.sourceId,
+        redactSensitiveData(entry.detectedChangeSummary),
+        JSON.stringify(rawDiff),
+        JSON.stringify(proposedPayload),
+        status,
+        createdAt
+      ]
+    );
+    return Number(rows[0]?.id || 0);
+  }
+
+  private mapPendingQueueRow(r: any): PendingVerificationQueueRow {
+    return {
+      id: Number(r.id),
+      iso2: r.iso2,
+      category: r.category,
+      sourceId: r.source_id,
+      detectedChangeSummary: r.detected_change_summary,
+      rawDiffJson: this.parseJsonbObject(r.raw_diff_json),
+      proposedPayloadJson: this.parseJsonbObject(r.proposed_payload_json),
+      status: r.status as VerificationQueueStatus,
+      createdAt: r.created_at
+    };
+  }
+
+  async getPendingVerificationQueue(
+    options: { status?: VerificationQueueStatus; iso2?: string; limit?: number } = {}
+  ): Promise<PendingVerificationQueueRow[]> {
+    const conditions: string[] = [];
+    const params: any[] = [];
+    if (options.status) {
+      params.push(options.status);
+      conditions.push(`status = $${params.length}`);
+    }
+    if (options.iso2) {
+      params.push(options.iso2.trim().toUpperCase());
+      conditions.push(`iso2 = $${params.length}`);
+    }
+    const safeLimit = Math.max(1, Math.min(500, Math.floor(options.limit ?? 100)));
+    params.push(safeLimit);
+    const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+    const { rows } = await this.pg.query(
+      `SELECT * FROM pending_verification_queue ${whereClause} ORDER BY created_at DESC, id DESC LIMIT $${params.length}`,
+      params
+    );
+    return rows.map((r: any) => this.mapPendingQueueRow(r));
+  }
+
+  async getPendingVerificationById(queueId: number): Promise<PendingVerificationQueueRow | null> {
+    const { rows } = await this.pg.query('SELECT * FROM pending_verification_queue WHERE id = $1', [queueId]);
+    return rows[0] ? this.mapPendingQueueRow(rows[0]) : null;
+  }
+
+  async getVerificationDecisions(
+    options: { queueId?: number; limit?: number } = {}
+  ): Promise<VerificationDecisionRow[]> {
+    const safeLimit = Math.max(1, Math.min(500, Math.floor(options.limit ?? 100)));
+    const { rows } =
+      typeof options.queueId === 'number'
+        ? await this.pg.query(
+            'SELECT * FROM verification_decisions WHERE queue_id = $1 ORDER BY decided_at DESC, id DESC LIMIT $2',
+            [options.queueId, safeLimit]
+          )
+        : await this.pg.query(
+            'SELECT * FROM verification_decisions ORDER BY decided_at DESC, id DESC LIMIT $1',
+            [safeLimit]
+          );
+    return rows.map((r: any) => ({
+      id: Number(r.id),
+      queueId: Number(r.queue_id),
+      adminUser: r.admin_user,
+      decision: r.decision,
+      reviewerNotes: r.reviewer_notes || '',
+      decidedAt: r.decided_at
+    }));
+  }
+
+  async getPublishedVisaHistory(
+    options: { iso2?: string; category?: string; limit?: number } = {}
+  ): Promise<PublishedVisaHistoryRow[]> {
+    const conditions: string[] = [];
+    const params: any[] = [];
+    if (options.iso2) {
+      params.push(options.iso2.trim().toUpperCase());
+      conditions.push(`iso2 = $${params.length}`);
+    }
+    if (options.category) {
+      params.push(options.category);
+      conditions.push(`category = $${params.length}`);
+    }
+    const safeLimit = Math.max(1, Math.min(500, Math.floor(options.limit ?? 100)));
+    params.push(safeLimit);
+    const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+    const { rows } = await this.pg.query(
+      `SELECT * FROM published_visa_history ${whereClause} ORDER BY published_at DESC, id DESC LIMIT $${params.length}`,
+      params
+    );
+    return rows.map((r: any) => ({
+      id: Number(r.id),
+      iso2: r.iso2,
+      category: r.category,
+      versionTag: r.version_tag,
+      publishedPayloadJson: this.parseJsonbObject(r.published_payload_json),
+      approvedBy: r.approved_by,
+      publishedAt: r.published_at
+    }));
+  }
+
+  async getRecordQuarantines(
+    options: { activeOnly?: boolean; iso2?: string; limit?: number } = {}
+  ): Promise<RecordQuarantineRow[]> {
+    const conditions: string[] = [];
+    const params: any[] = [];
+    if (options.activeOnly) {
+      conditions.push('resolved_at IS NULL');
+    }
+    if (options.iso2) {
+      params.push(options.iso2.trim().toUpperCase());
+      conditions.push(`iso2 = $${params.length}`);
+    }
+    const safeLimit = Math.max(1, Math.min(500, Math.floor(options.limit ?? 100)));
+    params.push(safeLimit);
+    const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+    const { rows } = await this.pg.query(
+      `SELECT * FROM record_quarantines ${whereClause} ORDER BY quarantined_at DESC, id DESC LIMIT $${params.length}`,
+      params
+    );
+    return rows.map((r: any) => ({
+      id: Number(r.id),
+      iso2: r.iso2,
+      recordKey: r.record_key,
+      reason: r.reason,
+      quarantinedBy: r.quarantined_by,
+      quarantinedAt: r.quarantined_at,
+      resolvedAt: r.resolved_at ?? null
+    }));
+  }
+
+  async createRecordQuarantine(input: RecordQuarantineInput): Promise<number> {
+    this.assertWritable('createRecordQuarantine');
+    const quarantinedAt = input.quarantinedAt || new Date().toISOString();
+    const { rows } = await this.pg.query<{ id: number }>(
+      `INSERT INTO record_quarantines (iso2, record_key, reason, quarantined_by, quarantined_at, resolved_at)
+       VALUES ($1, $2, $3, $4, $5, $6)
+       RETURNING id`,
+      [
+        input.iso2.trim().toUpperCase(),
+        input.recordKey,
+        redactSensitiveData(input.reason),
+        input.quarantinedBy,
+        quarantinedAt,
+        input.resolvedAt ?? null
+      ]
+    );
+    return Number(rows[0]?.id || 0);
+  }
+
+  async resolveRecordQuarantine(quarantineId: number, resolvedBy: string): Promise<boolean> {
+    this.assertWritable('resolveRecordQuarantine');
+    const nowIso = new Date().toISOString();
+    return this.pg.transaction(async (tx) => {
+      const res = await tx.query(
+        'UPDATE record_quarantines SET resolved_at = $2 WHERE id = $1 AND resolved_at IS NULL',
+        [quarantineId, nowIso]
+      );
+      if (res.rowCount > 0) {
+        await tx.query(
+          `INSERT INTO admin_audit_logs (actor, action, target_type, target_id, metadata_json, created_at)
+           VALUES ($1, $2, $3, $4, $5::jsonb, $6)`,
+          [
+            resolvedBy,
+            'RESOLVE_RECORD_QUARANTINE',
+            'record_quarantines',
+            String(quarantineId),
+            JSON.stringify({ resolvedAt: nowIso }),
+            nowIso
+          ]
+        );
+        return true;
+      }
+      return false;
+    });
+  }
+
+  async getSyncBatchCursor(jobName: string): Promise<SyncBatchCursorRow | null> {
+    const { rows } = await this.pg.query('SELECT * FROM sync_batch_cursors WHERE job_name = $1', [jobName]);
+    const r = rows[0];
+    if (!r) return null;
+    return {
+      jobName: r.job_name,
+      lastProcessedSourceId: r.last_processed_source_id ?? null,
+      batchOffset: Number(r.batch_offset ?? 0),
+      updatedAt: r.updated_at
+    };
+  }
+
+  async upsertSyncBatchCursor(cursor: SyncBatchCursorInput): Promise<void> {
+    this.assertWritable('upsertSyncBatchCursor');
+    const updatedAt = cursor.updatedAt || new Date().toISOString();
+    await this.pg.query(
+      `INSERT INTO sync_batch_cursors (job_name, last_processed_source_id, batch_offset, updated_at)
+       VALUES ($1, $2, $3, $4)
+       ON CONFLICT (job_name) DO UPDATE SET
+         last_processed_source_id = EXCLUDED.last_processed_source_id,
+         batch_offset = EXCLUDED.batch_offset,
+         updated_at = EXCLUDED.updated_at`,
+      [cursor.jobName, cursor.lastProcessedSourceId ?? null, Math.max(0, Math.floor(cursor.batchOffset)), updatedAt]
+    );
+  }
+
+  async insertAdminAuditLog(entry: AdminAuditLogInput): Promise<number> {
+    this.assertWritable('insertAdminAuditLog');
+    const createdAt = entry.createdAt || new Date().toISOString();
+    const safeMeta = redactSensitiveData(entry.metadataJson || {}) as Record<string, unknown>;
+    const { rows } = await this.pg.query<{ id: number }>(
+      `INSERT INTO admin_audit_logs (actor, action, target_type, target_id, metadata_json, created_at)
+       VALUES ($1, $2, $3, $4, $5::jsonb, $6)
+       RETURNING id`,
+      [entry.actor, entry.action, entry.targetType, entry.targetId, JSON.stringify(safeMeta), createdAt]
+    );
+    return Number(rows[0]?.id || 0);
+  }
+
+  async getAdminAuditLogs(limit: number = 100): Promise<AdminAuditLogRow[]> {
+    const safeLimit = Math.max(1, Math.min(500, Math.floor(limit)));
+    const { rows } = await this.pg.query(
+      'SELECT * FROM admin_audit_logs ORDER BY created_at DESC, id DESC LIMIT $1',
+      [safeLimit]
+    );
+    return rows.map((r: any) => ({
+      id: Number(r.id),
+      actor: r.actor,
+      action: r.action,
+      targetType: r.target_type,
+      targetId: r.target_id,
+      metadataJson: this.parseJsonbObject(r.metadata_json),
+      createdAt: r.created_at
+    }));
+  }
+
+  async applyVerificationDecision(
+    input: ApplyVerificationDecisionInput
+  ): Promise<ApplyVerificationDecisionResult> {
+    this.assertWritable('applyVerificationDecision');
+    const nowIso = new Date().toISOString();
+    const targetStatus: VerificationQueueStatus =
+      input.decision === 'approve'
+        ? 'approved'
+        : input.decision === 'reject'
+          ? 'rejected'
+          : 'quarantined';
+    const notes = redactSensitiveData(input.reviewerNotes || '');
+
+    return this.pg.transaction(async (tx) => {
+      const queueRes = await tx.query('SELECT * FROM pending_verification_queue WHERE id = $1', [input.queueId]);
+      const queueRow = queueRes.rows[0];
+      if (!queueRow) {
+        throw new Error(`QUEUE_ITEM_NOT_FOUND: pending_verification_queue id=${input.queueId} does not exist.`);
+      }
+
+      await tx.query('UPDATE pending_verification_queue SET status = $2 WHERE id = $1', [
+        input.queueId,
+        targetStatus
+      ]);
+
+      const decisionRes = await tx.query<{ id: number }>(
+        `INSERT INTO verification_decisions (queue_id, admin_user, decision, reviewer_notes, decided_at)
+         VALUES ($1, $2, $3, $4, $5)
+         RETURNING id`,
+        [input.queueId, input.adminUser, input.decision, notes, nowIso]
+      );
+      const decisionId = Number(decisionRes.rows[0]?.id || 0);
+
+      let publishedHistoryId: number | undefined;
+      let quarantineId: number | undefined;
+
+      const rawDiff = this.parseJsonbObject(queueRow.raw_diff_json);
+      const proposedPayload = this.parseJsonbObject(queueRow.proposed_payload_json);
+
+      if (input.decision === 'approve') {
+        const versionTag =
+          input.versionTag || `v-${queueRow.iso2}-${nowIso.slice(0, 10)}-q${input.queueId}`;
+        const pubRes = await tx.query<{ id: number }>(
+          `INSERT INTO published_visa_history (
+             iso2, category, version_tag, published_payload_json, approved_by, published_at
+           ) VALUES ($1, $2, $3, $4::jsonb, $5, $6)
+           RETURNING id`,
+          [
+            queueRow.iso2,
+            queueRow.category,
+            versionTag,
+            JSON.stringify(proposedPayload),
+            input.adminUser,
+            nowIso
+          ]
+        );
+        publishedHistoryId = Number(pubRes.rows[0]?.id || 0);
+
+        const nextHash =
+          typeof rawDiff.newContentHash === 'string' && rawDiff.newContentHash
+            ? rawDiff.newContentHash
+            : typeof proposedPayload.contentHash === 'string' && proposedPayload.contentHash
+              ? proposedPayload.contentHash
+              : null;
+        await tx.query(
+          `UPDATE official_source_registry
+           SET last_status = 'VERIFIED_OFFICIAL',
+               last_checked_at = $2,
+               content_hash = COALESCE($3, content_hash)
+           WHERE source_id = $1`,
+          [queueRow.source_id, nowIso, nextHash]
+        );
+      } else if (input.decision === 'quarantine') {
+        const recordKey = input.recordKey || queueRow.source_id;
+        const reason = redactSensitiveData(
+          input.reason || notes || queueRow.detected_change_summary || 'Quarantined by admin reviewer'
+        );
+        const quarRes = await tx.query<{ id: number }>(
+          `INSERT INTO record_quarantines (iso2, record_key, reason, quarantined_by, quarantined_at, resolved_at)
+           VALUES ($1, $2, $3, $4, $5, NULL)
+           RETURNING id`,
+          [queueRow.iso2, recordKey, reason, input.adminUser, nowIso]
+        );
+        quarantineId = Number(quarRes.rows[0]?.id || 0);
+
+        await tx.query(
+          `UPDATE official_source_registry
+           SET last_status = 'QUARANTINED',
+               last_checked_at = $2
+           WHERE source_id = $1`,
+          [queueRow.source_id, nowIso]
+        );
+      } else {
+        // reject: preserve previous verified version and restore source status
+        await tx.query(
+          `UPDATE official_source_registry
+           SET last_status = 'VERIFIED_OFFICIAL',
+               last_checked_at = $2
+           WHERE source_id = $1`,
+          [queueRow.source_id, nowIso]
+        );
+      }
+
+      const auditMeta = redactSensitiveData({
+        ...(input.metadataJson || {}),
+        queueId: input.queueId,
+        sourceId: queueRow.source_id,
+        iso2: queueRow.iso2,
+        category: queueRow.category,
+        decision: input.decision,
+        decisionId,
+        publishedHistoryId: publishedHistoryId ?? null,
+        quarantineId: quarantineId ?? null,
+        reviewerNotes: notes
+      }) as Record<string, unknown>;
+
+      const auditRes = await tx.query<{ id: number }>(
+        `INSERT INTO admin_audit_logs (actor, action, target_type, target_id, metadata_json, created_at)
+         VALUES ($1, $2, $3, $4, $5::jsonb, $6)
+         RETURNING id`,
+        [
+          input.adminUser,
+          `VERIFICATION_${input.decision.toUpperCase()}`,
+          'pending_verification_queue',
+          String(input.queueId),
+          JSON.stringify(auditMeta),
+          nowIso
+        ]
+      );
+      const auditLogId = Number(auditRes.rows[0]?.id || 0);
+
+      return {
+        decisionId,
+        queueId: input.queueId,
+        queueStatus: targetStatus,
+        publishedHistoryId,
+        quarantineId,
+        auditLogId
+      };
+    });
   }
 }
 

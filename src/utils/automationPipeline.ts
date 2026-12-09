@@ -7,6 +7,7 @@ import {
   recordOperationalEvent,
   redactSensitiveData
 } from './operationalObservability.js';
+import type { ReadWriteImmigrationRepository } from '../db/repository.js';
 
 export type AutomationFailureClass =
   | 'MISSING_CREDENTIALS'
@@ -399,6 +400,107 @@ export class FileCheckpointStore implements CheckpointStore {
     });
     fs.writeFileSync(dlqFile, JSON.stringify(list.slice(-500), null, 2), 'utf-8');
     return id;
+  }
+}
+
+export class PostgresJobLockStore implements JobLockStore {
+  private readonly repo: ReadWriteImmigrationRepository;
+
+  constructor(repo: ReadWriteImmigrationRepository) {
+    this.repo = repo;
+  }
+
+  async acquireLock(
+    lockKey: string,
+    ownerId: string,
+    ttlMs: number = 5 * 60 * 1000,
+    metadata: Record<string, unknown> = {}
+  ): Promise<{ acquired: boolean; existingOwner?: string; expiresAt?: string }> {
+    return this.repo.acquireJobLock(
+      lockKey,
+      ownerId,
+      Math.max(500, ttlMs),
+      redactSensitiveData(metadata) as Record<string, unknown>
+    );
+  }
+
+  async releaseLock(lockKey: string, ownerId: string): Promise<boolean> {
+    return this.repo.releaseJobLock(lockKey, ownerId);
+  }
+}
+
+export class PostgresCheckpointStore implements CheckpointStore {
+  private readonly repo: ReadWriteImmigrationRepository;
+
+  constructor(repo: ReadWriteImmigrationRepository) {
+    this.repo = repo;
+  }
+
+  async getCheckpoint(checkpointId: string): Promise<CheckpointState | null> {
+    const raw = await this.repo.getAutomationCheckpoint(checkpointId);
+    if (!raw) return null;
+    return {
+      checkpointId: String(raw.checkpointId || checkpointId),
+      jobName: String(raw.jobName || ''),
+      runId: String(raw.runId || ''),
+      status: (raw.status || 'IN_PROGRESS') as CheckpointState['status'],
+      cursorIndex: Number(raw.cursorIndex ?? 0),
+      totalItems: Number(raw.totalItems ?? 0),
+      completedKeys: Array.isArray(raw.completedKeys) ? raw.completedKeys : [],
+      failedKeys: Array.isArray(raw.failedKeys) ? raw.failedKeys : [],
+      idempotencyKeys: Array.isArray(raw.idempotencyKeys) ? raw.idempotencyKeys : [],
+      state: raw.state && typeof raw.state === 'object' ? raw.state : {},
+      updatedAt: String(raw.updatedAt || new Date().toISOString())
+    };
+  }
+
+  async saveCheckpoint(cp: Omit<CheckpointState, 'updatedAt'>): Promise<void> {
+    const safeState = cp.state ? (redactSensitiveData(cp.state) as Record<string, unknown>) : {};
+    await this.repo.saveAutomationCheckpoint({
+      checkpointId: cp.checkpointId,
+      jobName: cp.jobName,
+      runId: cp.runId,
+      status: cp.status,
+      cursorIndex: cp.cursorIndex,
+      totalItems: cp.totalItems,
+      completedKeys: cp.completedKeys,
+      failedKeys: cp.failedKeys,
+      idempotencyKeys: cp.idempotencyKeys,
+      state: safeState
+    });
+
+    // Also synchronize Migration 005 sync_batch_cursors if available
+    try {
+      const lastProcessed =
+        cp.completedKeys.length > 0 ? cp.completedKeys[cp.completedKeys.length - 1] : null;
+      await this.repo.upsertSyncBatchCursor({
+        jobName: cp.jobName,
+        lastProcessedSourceId: lastProcessed,
+        batchOffset: cp.cursorIndex
+      });
+    } catch {
+      // Ignore if running against a pre-Migration-005 schema
+    }
+  }
+
+  async recordDeadLetter(item: {
+    jobName: string;
+    runId: string;
+    targetKey: string;
+    failureClass: string;
+    errorMessage: string;
+    payload?: Record<string, unknown>;
+    retryCount?: number;
+  }): Promise<string> {
+    return this.repo.recordDeadLetterItem({
+      jobName: item.jobName,
+      runId: item.runId,
+      targetKey: item.targetKey,
+      failureClass: item.failureClass,
+      errorMessage: redactSensitiveData(item.errorMessage),
+      payload: redactSensitiveData(item.payload || {}) as Record<string, unknown>,
+      retryCount: item.retryCount ?? 0
+    });
   }
 }
 

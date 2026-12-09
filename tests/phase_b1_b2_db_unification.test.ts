@@ -257,7 +257,7 @@ test('Task B.1 Repository Fixes (isolated in-memory PGlite — NOT live Neon): 3
     assert.ok(migRes.newlyApplied.includes(POSTGRES_MIGRATION_004.version));
 
     const applied = await repo.getAppliedMigrations();
-    assert.equal(applied.length, 4);
+    assert.equal(applied.length, POSTGRES_MIGRATIONS.length);
 
     // 2. Defect 1 Fix: saveImmigrationProgram updates ALL 35 mutable columns (not just 3)
     const v1 = makeFullProgram('prog-full-update-1', 'v1');
@@ -379,7 +379,7 @@ test('Task B.1 Repository Fixes (isolated in-memory PGlite — NOT live Neon): 3
 
     const integrity = await repo.auditIntegrity();
     assert.equal(integrity.ok, true);
-    assert.equal(integrity.appliedMigrationsCount, 4);
+    assert.equal(integrity.appliedMigrationsCount, POSTGRES_MIGRATIONS.length);
     assert.equal(integrity.duplicates.visaDetailsProgramId.length, 0);
 
     // 6. Migration 004 unified tables CRUD (slot alerts, editorial articles, revoked admin sessions)

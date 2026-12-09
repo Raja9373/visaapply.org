@@ -16,6 +16,7 @@
 
 import { ALL_249_ISO_FORCED } from '../data/all249Countries';
 import {
+  CANONICAL_61_OFFICIAL_SOURCES,
   OFFICIAL_SOURCE_REGISTRY_249,
   type OfficialSourceEntry,
 } from '../data/officialSourceRegistry';
@@ -313,8 +314,13 @@ export interface AutoUpdateFoundationState {
   sourcesFailedOrUnavailableCount: number;
   lastSuccessfulUpdate: string | null;
   nextEligibleUpdate: string;
-  cronScheduleStatus: 'PAUSED_PERSISTENT_BACKEND_REQUIRED';
-  persistenceMode: 'BROWSER_SESSION_PREVIEW_ONLY' | 'PERSISTENT_BACKEND_REQUIRED';
+  cronScheduleStatus:
+    | 'PAUSED_PERSISTENT_BACKEND_REQUIRED'
+    | 'SCHEDULED_DAILY_NEON_POSTGRESQL';
+  persistenceMode:
+    | 'BROWSER_SESSION_PREVIEW_ONLY'
+    | 'PERSISTENT_BACKEND_REQUIRED'
+    | 'NEON_POSTGRESQL';
   sourceRecords: Record<string, AutoUpdateSourceRecord>;
   humanReviewQueue: QueuedHumanVerificationItem[];
   recordQuarantines: RecordLevelQuarantineEntry[];
@@ -410,8 +416,13 @@ export interface AutoUpdateAdminVisibilitySummary {
   totalSovereignJurisdictions: number;
   activeVerifiedCountries: number;
   uninhabitedTerritories: number;
-  cronScheduleStatus: 'PAUSED_PERSISTENT_BACKEND_REQUIRED';
-  persistenceMode: 'BROWSER_SESSION_PREVIEW_ONLY' | 'PERSISTENT_BACKEND_REQUIRED';
+  cronScheduleStatus:
+    | 'PAUSED_PERSISTENT_BACKEND_REQUIRED'
+    | 'SCHEDULED_DAILY_NEON_POSTGRESQL';
+  persistenceMode:
+    | 'BROWSER_SESSION_PREVIEW_ONLY'
+    | 'PERSISTENT_BACKEND_REQUIRED'
+    | 'NEON_POSTGRESQL';
   persistenceNotice: string;
 }
 
@@ -434,84 +445,19 @@ export interface CanonicalOfficialSourceSeed {
 
 /**
  * Canonical 61 verified official government HTTPS sources across the 14 active verified countries.
+ * Derived from the shared single source of truth in src/data/officialSourceRegistry.ts.
  */
-const CANONICAL_ACTIVE_OFFICIAL_SOURCES_61: CanonicalOfficialSourceSeed[] = [
-  // United Arab Emirates (5)
-  { sourceId: 'SRC-AE-CONSULAR-PORTAL', sourceName: 'Federal Authority for Identity, Citizenship, Customs and Port Security (ICP) & GDRFA Dubai — Consular Portal', officialUrl: 'https://icp.gov.ae/', jurisdictionIso: 'AE', jurisdictionName: 'United Arab Emirates', applicableCategories: ['work-visa', 'investor-golden-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-AE-CONSULAR-PORTAL' },
-  { sourceId: 'SRC-AE-FEDERAL-AUTHORITY-FOR-IDENTITY-CITIZENSHIP-CUS', sourceName: 'Federal Authority for Identity, Citizenship, Customs and Port Security (ICP) & GDRFA Dubai', officialUrl: 'https://u.ae/en/information-and-services/visa-and-emirates-id', jurisdictionIso: 'AE', jurisdictionName: 'United Arab Emirates', applicableCategories: ['work-visa', 'skilled-migration'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-AE-FEDERAL-AUTHORITY' },
-  { sourceId: 'SRC-AE-ICP-GDRFA-DUBAI', sourceName: 'ICP & GDRFA Dubai Family Residence', officialUrl: 'https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/sponsoring-family-members-residence-visa', jurisdictionIso: 'AE', jurisdictionName: 'United Arab Emirates', applicableCategories: ['family-reunification'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-AE-ICP-GDRFA-DUBAI' },
-  { sourceId: 'SRC-AE-ICP-GDRFA-DUBAI-DUBAI-LAND-DEPARTMENT', sourceName: 'ICP & GDRFA Dubai (Dubai Land Department) Golden Visa', officialUrl: 'https://u.ae/en/information-and-services/visa-and-emirates-id/golden-visa', jurisdictionIso: 'AE', jurisdictionName: 'United Arab Emirates', applicableCategories: ['investor-golden-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-AE-GOLDEN-VISA' },
-  { sourceId: 'SRC-AE-LEGISLATION-GAZETTE', sourceName: 'Federal Authority ICP & GDRFA Dubai — Official Legislation', officialUrl: 'https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/federal-laws', jurisdictionIso: 'AE', jurisdictionName: 'United Arab Emirates', applicableCategories: ['pr-citizenship', 'work-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-AE-LEGISLATION-GAZETTE' },
-  // Australia (3)
-  { sourceId: 'SRC-AU-AUSTRALIAN-DEPARTMENT-OF-HOME-AFFAIRS', sourceName: 'Australian Department of Home Affairs', officialUrl: 'https://immi.homeaffairs.gov.au/', jurisdictionIso: 'AU', jurisdictionName: 'Australia', applicableCategories: ['skilled-migration', 'work-visa', 'student-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-AU-HOME-AFFAIRS' },
-  { sourceId: 'SRC-AU-CONSULAR-PORTAL', sourceName: 'Australian Department of Home Affairs — Consular Portal', officialUrl: 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing', jurisdictionIso: 'AU', jurisdictionName: 'Australia', applicableCategories: ['skilled-migration', 'pr-citizenship'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-AU-CONSULAR-PORTAL' },
-  { sourceId: 'SRC-AU-LEGISLATION-GAZETTE', sourceName: 'Australian Department of Home Affairs — Official Legislation', officialUrl: 'https://www.legislation.gov.au/Series/F1996B03551', jurisdictionIso: 'AU', jurisdictionName: 'Australia', applicableCategories: ['pr-citizenship', 'skilled-migration'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-AU-LEGISLATION-GAZETTE' },
-  // Canada (5)
-  { sourceId: 'SRC-CA-CONSULAR-PORTAL', sourceName: 'Immigration, Refugees and Citizenship Canada (IRCC) — Consular Portal', officialUrl: 'https://www.ircc.canada.ca/', jurisdictionIso: 'CA', jurisdictionName: 'Canada', applicableCategories: ['skilled-migration', 'work-visa', 'student-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-CA-CONSULAR-PORTAL' },
-  { sourceId: 'SRC-CA-IMMIGRATION-REFUGEES-AND-CITIZENSHIP-CA', sourceName: 'Immigration, Refugees and Citizenship Canada (IRCC) — Citizenship', officialUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/become-canadian-citizen.html', jurisdictionIso: 'CA', jurisdictionName: 'Canada', applicableCategories: ['pr-citizenship'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-CA-CITIZENSHIP' },
-  { sourceId: 'SRC-CA-IMMIGRATION-REFUGEES-AND-CITIZENSHIP-CANADA-IR', sourceName: 'Immigration, Refugees and Citizenship Canada (IRCC)', officialUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship.html', jurisdictionIso: 'CA', jurisdictionName: 'Canada', applicableCategories: ['skilled-migration', 'pr-citizenship'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-CA-IRCC-MAIN' },
-  { sourceId: 'SRC-CA-IRCC-PROVINCIAL-IMMIGRATION-AUTHORITIE', sourceName: 'IRCC & Provincial Immigration Authorities (PNP)', officialUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/provincial-nominees.html', jurisdictionIso: 'CA', jurisdictionName: 'Canada', applicableCategories: ['skilled-migration', 'pr-citizenship'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-CA-IRCC-PNP' },
-  { sourceId: 'SRC-CA-LEGISLATION-GAZETTE', sourceName: 'IRCC — Official Legislation (IRPA)', officialUrl: 'https://laws-lois.justice.gc.ca/eng/acts/I-2.5/', jurisdictionIso: 'CA', jurisdictionName: 'Canada', applicableCategories: ['pr-citizenship', 'skilled-migration'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-CA-LEGISLATION-GAZETTE' },
-  // Germany (6)
-  { sourceId: 'SRC-DE-BAMF-GERMAN-FEDERAL-FOREIGN-OFFICE', sourceName: 'BAMF & German Federal Foreign Office — Family Reunification', officialUrl: 'https://www.make-it-in-germany.com/en/living-in-germany/family-reunification', jurisdictionIso: 'DE', jurisdictionName: 'Germany', applicableCategories: ['family-reunification'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-DE-BAMF-FAMILY' },
-  { sourceId: 'SRC-DE-CONSULAR-PORTAL', sourceName: 'Federal Foreign Office & BAMF — Consular Portal', officialUrl: 'https://www.auswaertiges-amt.de/en/visa-service', jurisdictionIso: 'DE', jurisdictionName: 'Germany', applicableCategories: ['work-visa', 'student-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-DE-CONSULAR-PORTAL' },
-  { sourceId: 'SRC-DE-FEDERAL-EMPLOYMENT-AGENCY-BA-BAMF', sourceName: 'Federal Employment Agency (BA) & BAMF — EU Blue Card', officialUrl: 'https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card', jurisdictionIso: 'DE', jurisdictionName: 'Germany', applicableCategories: ['work-visa', 'skilled-migration'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-DE-EU-BLUE-CARD' },
-  { sourceId: 'SRC-DE-FEDERAL-OFFICE-FOR-MIGRATION-AND-REFUGEES-BAMF', sourceName: 'Federal Office for Migration and Refugees (BAMF) & Make it in Germany', officialUrl: 'https://www.make-it-in-germany.com/en/', jurisdictionIso: 'DE', jurisdictionName: 'Germany', applicableCategories: ['skilled-migration', 'work-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-DE-MIIG-MAIN' },
-  { sourceId: 'SRC-DE-GERMAN-FEDERAL-FOREIGN-OFFICE-BAMF', sourceName: 'German Federal Foreign Office & BAMF — Opportunity Card', officialUrl: 'https://www.make-it-in-germany.com/en/visa-residence/types/opportunity-card', jurisdictionIso: 'DE', jurisdictionName: 'Germany', applicableCategories: ['skilled-migration'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-DE-OPPORTUNITY-CARD' },
-  { sourceId: 'SRC-DE-LEGISLATION-GAZETTE', sourceName: 'BAMF — Official Legislation (AufenthG)', officialUrl: 'https://www.gesetze-im-internet.de/aufenthg_2004/', jurisdictionIso: 'DE', jurisdictionName: 'Germany', applicableCategories: ['pr-citizenship', 'work-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-DE-LEGISLATION-GAZETTE' },
-  // Spain (4)
-  { sourceId: 'SRC-ES-CONSULAR-PORTAL', sourceName: 'Ministry of Inclusion, Social Security and Migration — Consular Portal', officialUrl: 'https://www.exteriores.gob.es/en/ServiciosAlCiudadano/Paginas/Visados.aspx', jurisdictionIso: 'ES', jurisdictionName: 'Spain', applicableCategories: ['work-visa', 'student-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-ES-CONSULAR-PORTAL' },
-  { sourceId: 'SRC-ES-LEGISLATION-GAZETTE', sourceName: 'Extranjería Spain — Official Legislation (BOE)', officialUrl: 'https://www.boe.es/buscar/act.php?id=BOE-A-2000-544', jurisdictionIso: 'ES', jurisdictionName: 'Spain', applicableCategories: ['pr-citizenship', 'work-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-ES-LEGISLATION-GAZETTE' },
-  { sourceId: 'SRC-ES-MINISTRY-OF-INCLUSION-SOCIAL-SECURITY-A', sourceName: 'Ministry of Inclusion (UGE-CE) & MAEC Spain — International Telework Visa', officialUrl: 'https://www.exteriores.gob.es/en/ServiciosAlCiudadano/Paginas/Visados/Visado-de-teletrabajo-de-caracter-internacional.aspx', jurisdictionIso: 'ES', jurisdictionName: 'Spain', applicableCategories: ['digital-nomad'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-ES-TELEWORK' },
-  { sourceId: 'SRC-ES-MINISTRY-OF-INCLUSION-SOCIAL-SECURITY-AND-MIGRA', sourceName: 'Ministry of Inclusion, Social Security and Migration (Extranjería Spain)', officialUrl: 'https://www.inclusion.gob.es/web/migraciones', jurisdictionIso: 'ES', jurisdictionName: 'Spain', applicableCategories: ['work-visa', 'skilled-migration'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-ES-INCLUSION-MAIN' },
-  // France (4)
-  { sourceId: 'SRC-FR-CONSULAR-PORTAL', sourceName: 'Ministry of the Interior & Overseas France (ANEF) — Consular Portal', officialUrl: 'https://administration-etrangers-en-france.interieur.gouv.fr/', jurisdictionIso: 'FR', jurisdictionName: 'France', applicableCategories: ['work-visa', 'pr-citizenship'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-FR-CONSULAR-PORTAL' },
-  { sourceId: 'SRC-FR-LEGISLATION-GAZETTE', sourceName: 'France-Visas — Official Legislation (CESEDA)', officialUrl: 'https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006070158/', jurisdictionIso: 'FR', jurisdictionName: 'France', applicableCategories: ['pr-citizenship', 'work-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-FR-LEGISLATION-GAZETTE' },
-  { sourceId: 'SRC-FR-MINISTRY-OF-THE-INTERIOR-OVERSEAS-FRANCE-ANEF', sourceName: 'Ministry of the Interior & Overseas France (ANEF / France-Visas)', officialUrl: 'https://france-visas.gouv.fr/en/web/france-visas/', jurisdictionIso: 'FR', jurisdictionName: 'France', applicableCategories: ['work-visa', 'student-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-FR-FRANCE-VISAS' },
-  { sourceId: 'SRC-FR-MINISTRY-OF-THE-INTERIOR-PREFECTURES-O', sourceName: 'Service-Public.fr & Prefectures of France (ANEF)', officialUrl: 'https://www.service-public.fr/particuliers/vosdroits/F16922', jurisdictionIso: 'FR', jurisdictionName: 'France', applicableCategories: ['skilled-migration', 'work-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-FR-SERVICE-PUBLIC' },
-  // United Kingdom (6)
-  { sourceId: 'SRC-GB-CONSULAR-PORTAL', sourceName: 'UK Home Office (Visas and Immigration) — Consular Portal', officialUrl: 'https://www.gov.uk/check-uk-visa', jurisdictionIso: 'GB', jurisdictionName: 'United Kingdom', applicableCategories: ['work-visa', 'student-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-GB-CONSULAR-PORTAL' },
-  { sourceId: 'SRC-GB-LEGISLATION-GAZETTE', sourceName: 'UK Home Office — Official Immigration Rules', officialUrl: 'https://www.gov.uk/guidance/immigration-rules', jurisdictionIso: 'GB', jurisdictionName: 'United Kingdom', applicableCategories: ['pr-citizenship', 'work-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-GB-LEGISLATION-GAZETTE' },
-  { sourceId: 'SRC-GB-UK-HOME-OFFICE', sourceName: 'UK Home Office — Family Visa', officialUrl: 'https://www.gov.uk/uk-family-visa', jurisdictionIso: 'GB', jurisdictionName: 'United Kingdom', applicableCategories: ['family-reunification'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-GB-FAMILY-VISA' },
-  { sourceId: 'SRC-GB-UK-HOME-OFFICE-UK-VISAS-AND-IMMIGRATION', sourceName: 'UK Home Office — Skilled Worker Visa', officialUrl: 'https://www.gov.uk/skilled-worker-visa', jurisdictionIso: 'GB', jurisdictionName: 'United Kingdom', applicableCategories: ['work-visa', 'skilled-migration'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-GB-SKILLED-WORKER' },
-  { sourceId: 'SRC-GB-UK-HOME-OFFICE-UKVI', sourceName: 'UK Home Office (UKVI) — Youth Mobility Scheme', officialUrl: 'https://www.gov.uk/youth-mobility', jurisdictionIso: 'GB', jurisdictionName: 'United Kingdom', applicableCategories: ['work-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-GB-YOUTH-MOBILITY' },
-  { sourceId: 'SRC-GB-UK-HOME-OFFICE-VISAS-AND-IMMIGRATION', sourceName: 'UK Home Office (Visas and Immigration)', officialUrl: 'https://www.gov.uk/browse/visas-immigration', jurisdictionIso: 'GB', jurisdictionName: 'United Kingdom', applicableCategories: ['skilled-migration', 'pr-citizenship'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-GB-BROWSE-VISAS' },
-  // India (3)
-  { sourceId: 'SRC-IN-CONSULAR-PORTAL', sourceName: 'Ministry of Home Affairs (MHA) & Bureau of Immigration India — Consular Portal', officialUrl: 'https://www.mha.gov.in/en/divisionofmha/foreigner-division', jurisdictionIso: 'IN', jurisdictionName: 'India', applicableCategories: ['work-visa', 'pr-citizenship'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-IN-CONSULAR-PORTAL' },
-  { sourceId: 'SRC-IN-LEGISLATION-GAZETTE', sourceName: 'MHA India — Official e-Gazette Legislation', officialUrl: 'https://www.egazette.gov.in/', jurisdictionIso: 'IN', jurisdictionName: 'India', applicableCategories: ['pr-citizenship'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-IN-LEGISLATION-GAZETTE' },
-  { sourceId: 'SRC-IN-MINISTRY-OF-HOME-AFFAIRS-MHA-BUREAU-OF-IMMIG', sourceName: 'Ministry of Home Affairs (MHA) & Bureau of Immigration India', officialUrl: 'https://indianvisaonline.gov.in/', jurisdictionIso: 'IN', jurisdictionName: 'India', applicableCategories: ['work-visa', 'business-startup'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-IN-VISA-ONLINE' },
-  // Italy (3)
-  { sourceId: 'SRC-IT-CONSULAR-PORTAL', sourceName: 'Ministry of Foreign Affairs & Ministry of Interior Italy — Consular Portal', officialUrl: 'https://www.interno.gov.it/it/temi/immigrazione-e-asilo', jurisdictionIso: 'IT', jurisdictionName: 'Italy', applicableCategories: ['work-visa', 'pr-citizenship'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-IT-CONSULAR-PORTAL' },
-  { sourceId: 'SRC-IT-LEGISLATION-GAZETTE', sourceName: 'Italy — Official Legislation (Testo Unico Immigrazione)', officialUrl: 'https://www.gazzettaufficiale.it/dettaglio/codici/testoUnicoImmigrazione', jurisdictionIso: 'IT', jurisdictionName: 'Italy', applicableCategories: ['pr-citizenship', 'work-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-IT-LEGISLATION-GAZETTE' },
-  { sourceId: 'SRC-IT-MINISTRY-OF-FOREIGN-AFFAIRS-VISTO-PER-ITALIA', sourceName: 'Ministry of Foreign Affairs (Visto per Italia)', officialUrl: 'https://vistoperitalia.esteri.it/home/en', jurisdictionIso: 'IT', jurisdictionName: 'Italy', applicableCategories: ['work-visa', 'student-visa', 'investor-golden-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-IT-VISTO-PER-ITALIA' },
-  // Japan (3)
-  { sourceId: 'SRC-JP-CONSULAR-PORTAL', sourceName: 'Immigration Services Agency of Japan (ISA) & MOFA Japan — Consular Portal', officialUrl: 'https://www.mofa.go.jp/j_info/visit/visa/index.html', jurisdictionIso: 'JP', jurisdictionName: 'Japan', applicableCategories: ['work-visa', 'digital-nomad'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-JP-CONSULAR-PORTAL' },
-  { sourceId: 'SRC-JP-IMMIGRATION-SERVICES-AGENCY-OF-JAPAN-ISA-MOF', sourceName: 'Immigration Services Agency of Japan (ISA)', officialUrl: 'https://www.moj.go.jp/isa/index.html', jurisdictionIso: 'JP', jurisdictionName: 'Japan', applicableCategories: ['skilled-migration', 'work-visa', 'pr-citizenship'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-JP-ISA-MAIN' },
-  { sourceId: 'SRC-JP-LEGISLATION-GAZETTE', sourceName: 'ISA & MOJ Japan — Official Legislation', officialUrl: 'https://www.japaneselawtranslation.go.jp/en/laws/view/3642', jurisdictionIso: 'JP', jurisdictionName: 'Japan', applicableCategories: ['pr-citizenship', 'work-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-JP-LEGISLATION-GAZETTE' },
-  // New Zealand (3)
-  { sourceId: 'SRC-NZ-CONSULAR-PORTAL', sourceName: 'Immigration New Zealand (INZ) — Consular Portal', officialUrl: 'https://www.immigration.govt.nz/new-zealand-visas', jurisdictionIso: 'NZ', jurisdictionName: 'New Zealand', applicableCategories: ['work-visa', 'skilled-migration', 'student-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-NZ-CONSULAR-PORTAL' },
-  { sourceId: 'SRC-NZ-IMMIGRATION-NEW-ZEALAND-INZ', sourceName: 'Immigration New Zealand (INZ)', officialUrl: 'https://www.immigration.govt.nz/', jurisdictionIso: 'NZ', jurisdictionName: 'New Zealand', applicableCategories: ['skilled-migration', 'pr-citizenship'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-NZ-INZ-MAIN' },
-  { sourceId: 'SRC-NZ-LEGISLATION-GAZETTE', sourceName: 'Immigration New Zealand — Official Legislation (Immigration Act 2009)', officialUrl: 'https://www.legislation.govt.nz/act/public/2009/0051/latest/DLM1440303.html', jurisdictionIso: 'NZ', jurisdictionName: 'New Zealand', applicableCategories: ['pr-citizenship'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-NZ-LEGISLATION-GAZETTE' },
-  // Portugal (5)
-  { sourceId: 'SRC-PT-AGENCY-FOR-INTEGRATION-MIGRATION-AND-ASYLUM-AI', sourceName: 'Agency for Integration, Migration and Asylum (AIMA)', officialUrl: 'https://aima.gov.pt/en', jurisdictionIso: 'PT', jurisdictionName: 'Portugal', applicableCategories: ['digital-nomad', 'work-visa', 'pr-citizenship'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-PT-AIMA-MAIN' },
-  { sourceId: 'SRC-PT-AIMA-PORTUGAL-ASSEMBLEIA-DA-REPUBLICA', sourceName: 'AIMA Portugal — Residence Permit for Investment (ARI / Golden Visa)', officialUrl: 'https://aima.gov.pt/en/autorizacoes-de-residencia/investimento', jurisdictionIso: 'PT', jurisdictionName: 'Portugal', applicableCategories: ['investor-golden-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-PT-AIMA-ARI' },
-  { sourceId: 'SRC-PT-CONSULAR-PORTAL', sourceName: 'Ministry of Foreign Affairs Portugal — Consular Portal', officialUrl: 'https://vistos.mne.gov.pt/en/', jurisdictionIso: 'PT', jurisdictionName: 'Portugal', applicableCategories: ['digital-nomad', 'work-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-PT-CONSULAR-PORTAL' },
-  { sourceId: 'SRC-PT-LEGISLATION-GAZETTE', sourceName: 'Portugal — Official Legislation (Diário da República)', officialUrl: 'https://diariodarepublica.pt/', jurisdictionIso: 'PT', jurisdictionName: 'Portugal', applicableCategories: ['pr-citizenship'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-PT-LEGISLATION-GAZETTE' },
-  { sourceId: 'SRC-PT-MINISTRY-OF-FOREIGN-AFFAIRS-MNE-AIMA', sourceName: 'MNE & AIMA Portugal — D7 Passive Income / Retirement Residence', officialUrl: 'https://vistos.mne.gov.pt/en/national-visas/residence-permits/retirement-or-religious-purposes', jurisdictionIso: 'PT', jurisdictionName: 'Portugal', applicableCategories: ['pr-citizenship'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-PT-MNE-D7' },
-  // Singapore (3)
-  { sourceId: 'SRC-SG-CONSULAR-PORTAL', sourceName: 'Ministry of Manpower (MOM) Singapore — Passes and Permits', officialUrl: 'https://www.mom.gov.sg/passes-and-permits', jurisdictionIso: 'SG', jurisdictionName: 'Singapore', applicableCategories: ['work-visa', 'skilled-migration'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-SG-CONSULAR-PORTAL' },
-  { sourceId: 'SRC-SG-IMMIGRATION-CHECKPOINTS-AUTHORITY-ICA-MINI', sourceName: 'Immigration & Checkpoints Authority (ICA) Singapore', officialUrl: 'https://www.ica.gov.sg/', jurisdictionIso: 'SG', jurisdictionName: 'Singapore', applicableCategories: ['pr-citizenship', 'student-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-SG-ICA-MAIN' },
-  { sourceId: 'SRC-SG-LEGISLATION-GAZETTE', sourceName: 'Singapore Statutes Online — Immigration Act 1959', officialUrl: 'https://sso.agc.gov.sg/Act/IA1959', jurisdictionIso: 'SG', jurisdictionName: 'Singapore', applicableCategories: ['pr-citizenship'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-SG-LEGISLATION-GAZETTE' },
-  // United States (8)
-  { sourceId: 'SRC-US-CONSULAR-PORTAL', sourceName: 'U.S. Department of State — Consular Visa Portal', officialUrl: 'https://travel.state.gov/content/travel/en/us-visas.html', jurisdictionIso: 'US', jurisdictionName: 'United States', applicableCategories: ['work-visa', 'student-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-US-CONSULAR-PORTAL' },
-  { sourceId: 'SRC-US-LEGISLATION-GAZETTE', sourceName: 'Electronic Code of Federal Regulations — Title 8 Aliens and Nationality', officialUrl: 'https://www.ecfr.gov/current/title-8', jurisdictionIso: 'US', jurisdictionName: 'United States', applicableCategories: ['pr-citizenship', 'work-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-US-LEGISLATION-GAZETTE' },
-  { sourceId: 'SRC-US-U-S-CITIZENSHIP-AND-IMMIGRATION-SERVICE', sourceName: 'USCIS — EB-1 First Preference Permanent Workers', officialUrl: 'https://www.uscis.gov/working-in-the-united-states/permanent-workers/employment-based-immigration-first-preference-eb-1', jurisdictionIso: 'US', jurisdictionName: 'United States', applicableCategories: ['skilled-migration', 'pr-citizenship'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-US-EB1' },
-  { sourceId: 'SRC-US-U-S-CITIZENSHIP-AND-IMMIGRATION-SERVICES-USCIS', sourceName: 'U.S. Citizenship and Immigration Services (USCIS)', officialUrl: 'https://www.uscis.gov/', jurisdictionIso: 'US', jurisdictionName: 'United States', applicableCategories: ['work-visa', 'skilled-migration', 'pr-citizenship'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-US-USCIS-MAIN' },
-  { sourceId: 'SRC-US-U-S-DEPARTMENT-OF-STATE', sourceName: 'U.S. Department of State — Visitor Visa', officialUrl: 'https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html', jurisdictionIso: 'US', jurisdictionName: 'United States', applicableCategories: ['work-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-US-VISITOR' },
-  { sourceId: 'SRC-US-USCIS-INVESTOR-PROGRAM-OFFICE-IPO', sourceName: 'USCIS Investor Program Office (IPO) — EB-5 Immigrant Investor Program', officialUrl: 'https://www.uscis.gov/working-in-the-united-states/permanent-workers/eb-5-immigrant-investor-program', jurisdictionIso: 'US', jurisdictionName: 'United States', applicableCategories: ['investor-golden-visa'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-US-EB5' },
-  { sourceId: 'SRC-US-USCIS-U-S-DEPARTMENT-OF-LABOR-DOL', sourceName: 'USCIS & DOL — H-1B Specialty Occupations', officialUrl: 'https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations', jurisdictionIso: 'US', jurisdictionName: 'United States', applicableCategories: ['work-visa', 'skilled-migration'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-US-H1B' },
-  { sourceId: 'SRC-US-USCIS-U-S-DEPARTMENT-OF-STATE-NVC', sourceName: 'USCIS & National Visa Center (NVC) — Family Immigration', officialUrl: 'https://travel.state.gov/content/travel/en/us-visas/immigrate/family-immigration/immigrant-visa-for-a-spouse-or-fiance-of-a-us-citizen.html', jurisdictionIso: 'US', jurisdictionName: 'United States', applicableCategories: ['family-reunification'], lastSuccessfulVerificationTime: '2026-11-10T00:00:00.000Z', baselineContentFingerprint: 'sha256:SRC-US-FAMILY' },
-];
+const CANONICAL_ACTIVE_OFFICIAL_SOURCES_61: CanonicalOfficialSourceSeed[] =
+  CANONICAL_61_OFFICIAL_SOURCES.map((row) => ({
+    sourceId: row.sourceId,
+    sourceName: row.authorityName,
+    officialUrl: row.portalUrl,
+    jurisdictionIso: row.iso2,
+    jurisdictionName: row.jurisdictionName,
+    applicableCategories: [...row.applicableCategories],
+    lastSuccessfulVerificationTime: row.lastCheckedAt,
+    baselineContentFingerprint: row.contentHash,
+  }));
 
 const SECONDARY_OR_DISCOVERY_DOMAIN_PATTERNS: RegExp[] = [
   /wikipedia\.org/i,
@@ -1451,5 +1397,225 @@ export async function checkImmigrationUpdates(
     changelog: items,
     adminEmailNotified: 'admin-review-queue',
     batchState: batchExecution.newState,
+  };
+}
+
+// ============================================================================
+// PHASE 9.38 — LIVE POSTGRESQL SOURCE MONITORING API CLIENT (WITH FALLBACK)
+// ============================================================================
+
+export interface LiveSourceMonitoringPayload {
+  connected: boolean;
+  persistenceMode: 'NEON_POSTGRESQL' | 'BROWSER_SESSION_PREVIEW_ONLY';
+  summary: AutoUpdateAdminVisibilitySummary;
+  sources: Array<{
+    sourceId: string;
+    iso2: string;
+    category: string;
+    authorityName: string;
+    portalUrl: string;
+    lastCheckedAt: string | null;
+    lastStatus: string;
+    contentHash: string | null;
+    active: boolean;
+  }>;
+  pendingQueue: Array<{
+    id: number;
+    iso2: string;
+    category: string;
+    sourceId: string;
+    detectedChangeSummary: string;
+    status: string;
+    createdAt: string;
+  }>;
+  retrievalHistory: Array<{
+    id: number;
+    sourceId: string;
+    fetchedAt: string;
+    httpStatus: number | null;
+    diffDetected: boolean;
+    errorMessage: string | null;
+    responseTimeMs: number | null;
+  }>;
+  quarantines: Array<{
+    id: number;
+    iso2: string;
+    recordKey: string;
+    reason: string;
+    quarantinedBy: string;
+    quarantinedAt: string;
+    resolvedAt: string | null;
+  }>;
+  auditLogs: Array<{
+    id: number;
+    actor: string;
+    action: string;
+    targetType: string;
+    targetId: string;
+    createdAt: string;
+  }>;
+  cursor: {
+    jobName: string;
+    lastProcessedSourceId: string | null;
+    batchOffset: number;
+    updatedAt: string;
+  } | null;
+}
+
+/**
+ * Fetches live PostgreSQL source-monitoring state from /api/admin/source-monitoring.
+ * Falls back cleanly to BrowserSessionPreviewPersistenceAdapter (localStorage) when
+ * NEON_APP_DATABASE_URL is not configured (HTTP 501) or the endpoint is offline.
+ */
+export async function fetchLiveSourceMonitoringState(options?: {
+  endpointUrl?: string;
+  fetchImpl?: typeof fetch;
+  headers?: Record<string, string>;
+}): Promise<LiveSourceMonitoringPayload> {
+  const endpoint = options?.endpointUrl || '/api/admin/source-monitoring';
+  const fetchFn = options?.fetchImpl || (typeof fetch !== 'undefined' ? fetch : undefined);
+
+  if (fetchFn) {
+    try {
+      const response = await fetchFn(endpoint, {
+        method: 'GET',
+        credentials: 'include',
+        headers: {
+          Accept: 'application/json',
+          ...(options?.headers || {}),
+        },
+      });
+      if (response.ok) {
+        const data = (await response.json()) as any;
+        if (data?.success && data.persistenceMode === 'NEON_POSTGRESQL') {
+          const sources = Array.isArray(data.sources) ? data.sources : [];
+          const pendingQueue = Array.isArray(data.pendingQueue) ? data.pendingQueue : [];
+          const quarantines = Array.isArray(data.quarantines) ? data.quarantines : [];
+          const activeQuarantines = quarantines.filter((q: any) => !q.resolvedAt);
+          const sourcesChecked = sources.filter((s: any) => Boolean(s.lastCheckedAt)).length;
+          const sourcesChanged = sources.filter(
+            (s: any) => s.lastStatus === 'CHANGED_AWAITING_HUMAN_REVIEW'
+          ).length;
+          const sourcesFailed = sources.filter(
+            (s: any) => s.lastStatus === 'UNAVAILABLE_OR_FAILED'
+          ).length;
+          const awaitingHuman = pendingQueue.filter((q: any) => q.status === 'pending').length;
+
+          return {
+            connected: true,
+            persistenceMode: 'NEON_POSTGRESQL',
+            summary: {
+              sourcesChecked,
+              sourcesChanged,
+              sourcesAwaitingHumanVerification: awaitingHuman,
+              sourcesFailedOrUnavailable: sourcesFailed,
+              recordsQuarantined:
+                CANONICAL_QUARANTINED_COUNTRIES_COUNT +
+                CANONICAL_QUARANTINED_PROGRAMS_COUNT +
+                activeQuarantines.length,
+              quarantinedBreakdown: {
+                quarantinedCountries: CANONICAL_QUARANTINED_COUNTRIES_COUNT,
+                quarantinedPrograms: CANONICAL_QUARANTINED_PROGRAMS_COUNT,
+                runtimeQuarantinedRecords: activeQuarantines.length,
+              },
+              lastSuccessfulUpdate: data.cursor?.updatedAt || null,
+              nextEligibleUpdate: calculateNextScheduledCronExecution(),
+              totalCanonicalOfficialSources: sources.length,
+              totalSovereignJurisdictions: ALL_249_ISO_FORCED.length,
+              activeVerifiedCountries: CANONICAL_ACTIVE_COUNTRIES_COUNT,
+              uninhabitedTerritories: CANONICAL_UNINHABITED_TERRITORIES_COUNT,
+              cronScheduleStatus: 'SCHEDULED_DAILY_NEON_POSTGRESQL',
+              persistenceMode: 'NEON_POSTGRESQL',
+              persistenceNotice:
+                'Connected to live PostgreSQL persistence (Migration 005). Daily Vercel cron stages detected diffs into pending_verification_queue for mandatory human approval.',
+            },
+            sources,
+            pendingQueue,
+            retrievalHistory: Array.isArray(data.retrievalHistory) ? data.retrievalHistory : [],
+            quarantines,
+            auditLogs: Array.isArray(data.auditLogs) ? data.auditLogs : [],
+            cursor: data.cursor || null,
+          };
+        }
+      }
+    } catch {
+      // Fall through cleanly to local preview fallback
+    }
+  }
+
+  const previewState = defaultPersistenceAdapter.loadFoundationState();
+  const previewSummary = getAutoUpdateAdminVisibilitySummary(defaultPersistenceAdapter);
+  return {
+    connected: false,
+    persistenceMode: 'BROWSER_SESSION_PREVIEW_ONLY',
+    summary: previewSummary,
+    sources: Object.values(previewState.sourceRecords).map((s) => ({
+      sourceId: s.sourceId,
+      iso2: s.jurisdictionIso,
+      category: s.applicableCategories[0] || 'work-visa',
+      authorityName: s.sourceName,
+      portalUrl: s.officialUrl || '',
+      lastCheckedAt: s.lastCheckedTime,
+      lastStatus: s.verificationStatus,
+      contentHash: s.contentHash,
+      active: true,
+    })),
+    pendingQueue: [],
+    retrievalHistory: [],
+    quarantines: [],
+    auditLogs: [],
+    cursor: null,
+  };
+}
+
+export async function submitSourceVerificationDecision(params: {
+  action: 'approve' | 'reject' | 'quarantine' | 'resolve-quarantine';
+  queueId?: number;
+  quarantineId?: number;
+  reviewerNotes?: string;
+  versionTag?: string;
+  reason?: string;
+  csrfToken: string;
+  endpointBase?: string;
+  fetchImpl?: typeof fetch;
+}): Promise<{
+  success: boolean;
+  statusCode: number;
+  data?: any;
+  error?: string;
+}> {
+  const base = (params.endpointBase || '/api/admin/source-monitoring').replace(/\/$/, '');
+  const fetchFn = params.fetchImpl || (typeof fetch !== 'undefined' ? fetch : undefined);
+  if (!fetchFn) {
+    return {
+      success: false,
+      statusCode: 501,
+      error: 'Fetch API unavailable in this runtime.',
+    };
+  }
+
+  const response = await fetchFn(`${base}/${params.action}`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRF-Token': params.csrfToken,
+    },
+    body: JSON.stringify({
+      action: params.action,
+      queueId: params.queueId,
+      quarantineId: params.quarantineId,
+      reviewerNotes: params.reviewerNotes,
+      versionTag: params.versionTag,
+      reason: params.reason,
+    }),
+  });
+
+  const payload = await response.json().catch(() => ({}));
+  return {
+    success: Boolean(response.ok && payload?.success),
+    statusCode: response.status,
+    data: payload,
+    error: response.ok ? undefined : payload?.error || `HTTP ${response.status}`,
   };
 }

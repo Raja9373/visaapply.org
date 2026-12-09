@@ -418,18 +418,17 @@ const AISTUDIO_FRAME_ANCESTORS =
 function sanitizePreviewFrameAncestors(): string {
   const raw = (process.env.CSP_HEADER_VALUE || '').trim();
   const match = raw.match(/frame-ancestors\s+([^;]+)/i);
+  const allowedOriginPattern = /^https:\/\/(?:\*\.)?(?:[a-z0-9-]+\.)*google\.com(?::\d{1,5})?$/i;
   if (match && match[1]) {
     const tokens = match[1]
       .trim()
       .split(/\s+/)
-      .filter((t) =>
-        t === "'self'" ||
-        t.startsWith('https://*.google.com') ||
-        t.startsWith('https://localhost.corp.google.com')
-      );
+      .filter((t) => t === "'self'" || allowedOriginPattern.test(t));
     if (tokens.length > 0) {
-      if (!tokens.includes("'self'")) tokens.unshift("'self'");
-      return tokens.join(' ');
+      const deduped = Array.from(
+        new Set(["'self'", 'https://*.google.com', ...tokens.filter((t) => t !== "'self'")])
+      );
+      return deduped.join(' ');
     }
   }
   return AISTUDIO_FRAME_ANCESTORS;

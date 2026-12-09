@@ -1,5 +1,10 @@
 {
-  "crons": [],
+  "crons": [
+    {
+      "path": "/api/cron/immigration-sync",
+      "schedule": "0 3 * * *"
+    }
+  ],
   "functions": {
     "api/render.ts": {
       "includeFiles": "dist/index.html"
@@ -177,6 +182,8 @@
     { "source": "/og/:path*", "destination": "/og/:path*" },
     { "source": "/api/sitemap.xml", "destination": "/api/sitemap" },
     { "source": "/api/cron/immigration-sync", "destination": "/api/cron?job=immigration-sync" },
+    { "source": "/api/admin/source-monitoring", "destination": "/api/admin?route=source-monitoring" },
+    { "source": "/api/admin/source-monitoring/:action", "destination": "/api/admin?route=source-monitoring&action=:action" },
     { "source": "/api/:path*", "destination": "/api/:path*" },
     { "source": "/((?!api/|assets/|catalog/|locales/|sitemaps-static/|og/|.*\\..*).*)", "destination": "/api/render?path=/$1" }
   ]

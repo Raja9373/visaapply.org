@@ -114,8 +114,156 @@ export interface EditorialArticleRecord {
 
 export interface AdminRevokedSessionRecord {
   jti: string;
+  tokenJti?: string;
   revokedAt: string;
   expiresAt: string;
+}
+
+// --- Phase 9.38 Migration 005: Auto-Update Foundation Contracts ---
+
+export interface OfficialSourceRegistryRow {
+  sourceId: string;
+  iso2: string;
+  category: string;
+  authorityName: string;
+  portalUrl: string;
+  expectedHttpStatus: number;
+  checkFrequencyHours: number;
+  lastCheckedAt: string | null;
+  lastStatus: string;
+  contentHash: string | null;
+  active: boolean;
+}
+
+export interface SourceRetrievalHistoryInput {
+  sourceId: string;
+  fetchedAt?: string;
+  httpStatus: number | null;
+  contentHash: string | null;
+  diffDetected: boolean;
+  errorMessage?: string | null;
+  responseTimeMs: number;
+}
+
+export interface SourceRetrievalHistoryRow extends SourceRetrievalHistoryInput {
+  id: number;
+  fetchedAt: string;
+  errorMessage: string | null;
+}
+
+export type VerificationQueueStatus = 'pending' | 'approved' | 'rejected' | 'quarantined';
+export type VerificationDecisionAction = 'approve' | 'reject' | 'quarantine';
+
+export interface PendingVerificationQueueInput {
+  iso2: string;
+  category: string;
+  sourceId: string;
+  detectedChangeSummary: string;
+  rawDiffJson?: Record<string, unknown>;
+  proposedPayloadJson?: Record<string, unknown>;
+  status?: VerificationQueueStatus;
+  createdAt?: string;
+}
+
+export interface PendingVerificationQueueRow {
+  id: number;
+  iso2: string;
+  category: string;
+  sourceId: string;
+  detectedChangeSummary: string;
+  rawDiffJson: Record<string, unknown>;
+  proposedPayloadJson: Record<string, unknown>;
+  status: VerificationQueueStatus;
+  createdAt: string;
+}
+
+export interface VerificationDecisionInput {
+  queueId: number;
+  adminUser: string;
+  decision: VerificationDecisionAction;
+  reviewerNotes?: string;
+  decidedAt?: string;
+}
+
+export interface VerificationDecisionRow extends VerificationDecisionInput {
+  id: number;
+  reviewerNotes: string;
+  decidedAt: string;
+}
+
+export interface PublishedVisaHistoryInput {
+  iso2: string;
+  category: string;
+  versionTag: string;
+  publishedPayloadJson: Record<string, unknown>;
+  approvedBy: string;
+  publishedAt?: string;
+}
+
+export interface PublishedVisaHistoryRow extends PublishedVisaHistoryInput {
+  id: number;
+  publishedAt: string;
+}
+
+export interface RecordQuarantineInput {
+  iso2: string;
+  recordKey: string;
+  reason: string;
+  quarantinedBy: string;
+  quarantinedAt?: string;
+  resolvedAt?: string | null;
+}
+
+export interface RecordQuarantineRow extends RecordQuarantineInput {
+  id: number;
+  quarantinedAt: string;
+  resolvedAt: string | null;
+}
+
+export interface SyncBatchCursorInput {
+  jobName: string;
+  lastProcessedSourceId: string | null;
+  batchOffset: number;
+  updatedAt?: string;
+}
+
+export interface SyncBatchCursorRow extends SyncBatchCursorInput {
+  updatedAt: string;
+}
+
+export interface AdminAuditLogInput {
+  actor: string;
+  action: string;
+  targetType: string;
+  targetId: string;
+  metadataJson?: Record<string, unknown>;
+  createdAt?: string;
+}
+
+export interface AdminAuditLogRow extends AdminAuditLogInput {
+  id: number;
+  metadataJson: Record<string, unknown>;
+  createdAt: string;
+}
+
+export interface ApplyVerificationDecisionInput {
+  queueId: number;
+  adminUser: string;
+  decision: VerificationDecisionAction;
+  reviewerNotes?: string;
+  versionTag?: string;
+  recordKey?: string;
+  reason?: string;
+  metadataJson?: Record<string, unknown>;
+}
+
+export interface ApplyVerificationDecisionResult {
+  decisionId: number;
+  queueId: number;
+  queueStatus: VerificationQueueStatus;
+  publishedHistoryId?: number;
+  quarantineId?: number;
+  auditLogId: number;
 }
 
 /**
@@ -160,6 +308,18 @@ export interface ReadOnlyImmigrationRepository {
   getEditorialArticles(status?: EditorialArticleStatus): Promise<EditorialArticleRecord[]>;
   getEditorialArticleBySlug(slug: string): Promise<EditorialArticleRecord | null>;
   isAdminSessionRevoked(jti: string): Promise<boolean>;
+
+  // Migration 005 read contracts (Auto-Update Foundation & Admin Source Monitoring)
+  getOfficialSources(options?: { activeOnly?: boolean; iso2?: string; limit?: number; offset?: number }): Promise<OfficialSourceRegistryRow[]>;
+  getOfficialSourceById(sourceId: string): Promise<OfficialSourceRegistryRow | null>;
+  getSourceRetrievalHistory(options?: { sourceId?: string; limit?: number }): Promise<SourceRetrievalHistoryRow[]>;
+  getPendingVerificationQueue(options?: { status?: VerificationQueueStatus; iso2?: string; limit?: number }): Promise<PendingVerificationQueueRow[]>;
+  getPendingVerificationById(queueId: number): Promise<PendingVerificationQueueRow | null>;
+  getVerificationDecisions(options?: { queueId?: number; limit?: number }): Promise<VerificationDecisionRow[]>;
+  getPublishedVisaHistory(options?: { iso2?: string; category?: string; limit?: number }): Promise<PublishedVisaHistoryRow[]>;
+  getRecordQuarantines(options?: { activeOnly?: boolean; iso2?: string; limit?: number }): Promise<RecordQuarantineRow[]>;
+  getSyncBatchCursor(jobName: string): Promise<SyncBatchCursorRow | null>;
+  getAdminAuditLogs(limit?: number): Promise<AdminAuditLogRow[]>;
 
   close(): Promise<void>;
 }
@@ -220,6 +380,20 @@ export interface ReadWriteImmigrationRepository extends ReadOnlyImmigrationRepos
   deleteEditorialArticle(slug: string): Promise<boolean>;
   revokeAdminSessionJti(jti: string, expiresAt: string): Promise<void>;
   pruneExpiredRevokedSessions(nowIso?: string): Promise<number>;
+
+  // Migration 005 write contracts (Auto-Update Foundation & Admin Source Monitoring)
+  upsertOfficialSource(source: OfficialSourceRegistryRow): Promise<void>;
+  updateOfficialSourceCheckState(
+    sourceId: string,
+    update: { lastCheckedAt: string; lastStatus: string; contentHash?: string | null; active?: boolean }
+  ): Promise<void>;
+  insertSourceRetrievalHistory(entry: SourceRetrievalHistoryInput): Promise<number>;
+  enqueuePendingVerification(entry: PendingVerificationQueueInput): Promise<number>;
+  applyVerificationDecision(input: ApplyVerificationDecisionInput): Promise<ApplyVerificationDecisionResult>;
+  createRecordQuarantine(input: RecordQuarantineInput): Promise<number>;
+  resolveRecordQuarantine(quarantineId: number, resolvedBy: string): Promise<boolean>;
+  upsertSyncBatchCursor(cursor: SyncBatchCursorInput): Promise<void>;
+  insertAdminAuditLog(entry: AdminAuditLogInput): Promise<number>;
 }
 
 /**
@@ -450,6 +624,38 @@ export function createAsyncSqliteRepositoryAdapter(
       return false;
     },
 
+    // Migration 005 tables are PostgreSQL-unified; local SQLite returns empty/null safely.
+    async getOfficialSources() {
+      return [];
+    },
+    async getOfficialSourceById() {
+      return null;
+    },
+    async getSourceRetrievalHistory() {
+      return [];
+    },
+    async getPendingVerificationQueue() {
+      return [];
+    },
+    async getPendingVerificationById() {
+      return null;
+    },
+    async getVerificationDecisions() {
+      return [];
+    },
+    async getPublishedVisaHistory() {
+      return [];
+    },
+    async getRecordQuarantines() {
+      return [];
+    },
+    async getSyncBatchCursor() {
+      return null;
+    },
+    async getAdminAuditLogs() {
+      return [];
+    },
+
     async close() {
       if (options.onClose) {
         options.onClose();
@@ -667,6 +873,33 @@ export function createAsyncSqliteRepositoryAdapter(
     },
     async pruneExpiredRevokedSessions() {
       return 0;
+    },
+    async upsertOfficialSource() {
+      throw new Error('SQLITE_UNSUPPORTED_STORE: official_source_registry requires PostgreSQL Migration 005.');
+    },
+    async updateOfficialSourceCheckState() {
+      throw new Error('SQLITE_UNSUPPORTED_STORE: official_source_registry requires PostgreSQL Migration 005.');
+    },
+    async insertSourceRetrievalHistory() {
+      throw new Error('SQLITE_UNSUPPORTED_STORE: source_retrieval_history requires PostgreSQL Migration 005.');
+    },
+    async enqueuePendingVerification() {
+      throw new Error('SQLITE_UNSUPPORTED_STORE: pending_verification_queue requires PostgreSQL Migration 005.');
+    },
+    async applyVerificationDecision() {
+      throw new Error('SQLITE_UNSUPPORTED_STORE: verification_decisions requires PostgreSQL Migration 005.');
+    },
+    async createRecordQuarantine() {
+      throw new Error('SQLITE_UNSUPPORTED_STORE: record_quarantines requires PostgreSQL Migration 005.');
+    },
+    async resolveRecordQuarantine() {
+      throw new Error('SQLITE_UNSUPPORTED_STORE: record_quarantines requires PostgreSQL Migration 005.');
+    },
+    async upsertSyncBatchCursor() {
+      throw new Error('SQLITE_UNSUPPORTED_STORE: sync_batch_cursors requires PostgreSQL Migration 005.');
+    },
+    async insertAdminAuditLog() {
+      throw new Error('SQLITE_UNSUPPORTED_STORE: admin_audit_logs requires PostgreSQL Migration 005.');
     }
   };
 
