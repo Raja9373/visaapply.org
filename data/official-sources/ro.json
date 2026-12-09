@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-RO-EVIZA-MAE",
+    "countryIso": "RO",
+    "issuingAuthority": "Ministry of Foreign Affairs of Romania (MAE)",
+    "officialOrganizationName": "Official Romania eVisa Portal (MAE)",
+    "officialHttpsUrl": "https://eviza.mae.ro/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Romanian MFA eVisa portal for Schengen Type C and National Type D visa applications."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-RO-IGI-IMMIGRATION",
+    "countryIso": "RO",
+    "issuingAuthority": "General Inspectorate for Immigration — Ministry of Internal Affairs Romania",
+    "officialOrganizationName": "General Inspectorate for Immigration Romania (IGI)",
+    "officialHttpsUrl": "https://igi.mai.gov.ro/en/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory immigration authority of Romania governing work authorizations, residence permits, and long-term right of stay."
+  }
+]

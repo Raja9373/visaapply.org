@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BT-DOI-IMMIGRATION",
+    "countryIso": "BT",
+    "issuingAuthority": "Department of Immigration — Ministry of Home Affairs Bhutan",
+    "officialOrganizationName": "Department of Immigration Bhutan",
+    "officialHttpsUrl": "https://www.doi.gov.bt/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory authority governing Bhutan Tourist Visas, Sustainable Development Fee (SDF), Work Permits, Student Permits, and Immigration Cards."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BT-MFA-CONSULAR",
+    "countryIso": "BT",
+    "issuingAuthority": "Ministry of Foreign Affairs and External Trade of Bhutan",
+    "officialOrganizationName": "Ministry of Foreign Affairs Bhutan",
+    "officialHttpsUrl": "https://www.mfa.gov.bt/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Bhutanese foreign affairs portal covering diplomatic, official, and bilateral regional travel rules."
+  }
+]

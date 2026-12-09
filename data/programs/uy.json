@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "uy-work-residency-digital-nomad-permit",
+    "destinationCountryIso": "UY",
+    "programName": "Uruguay Temporary Work Residency & Digital Nomad Provisional Permit",
+    "localLanguageName": "Residencia Legal / Hoja de Identidad Provisoria Nómada Digital",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Legal Residency via DNM for foreign workers employed in Uruguay, plus streamlined 6-month (renewable to 12 months) Digital Nomad Provisional Identity Sheet applied online via gub.uy.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-UY-DNM-MIGRACION",
+        "url": "https://dnm.minterior.gub.uy/",
+        "title": "National Directorate of Migration Uruguay (DNM) — Uruguay Temporary Work Residency & Digital Nomad Provisional Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Uruguay Migration Law No. 18.250 & Decree 104/023 (Digital Nomad Permit)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "uy-student-temporary-residency",
+    "destinationCountryIso": "UY",
+    "programName": "Uruguay Temporary Student Residency",
+    "localLanguageName": "Residencia Temporaria por Estudios",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Renewable Temporary Legal Residency for international students enrolled in MEC-recognized Uruguayan universities or accredited educational programs.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-UY-DNM-MIGRACION",
+        "url": "https://dnm.minterior.gub.uy/",
+        "title": "National Directorate of Migration Uruguay (DNM) — Uruguay Temporary Student Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Uruguay Migration Law No. 18.250 (Art. 34 — Estudiantes)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "uy-tourist-visa-90-day-entry",
+    "destinationCountryIso": "UY",
+    "programName": "Uruguay 90-Day Tourist Entry & Consular Tourist Visa",
+    "localLanguageName": "Ingreso Turista / Visa de Turismo",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "90-day visa-free entry (extendable once for 90 days at DNM) for exempt nationalities, or consular tourist visa issued by Uruguayan embassies.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-UY-GUB-PORTAL",
+        "url": "https://www.gub.uy/",
+        "title": "Official Government Portal of Uruguay (gub.uy) — Uruguay 90-Day Tourist Entry & Consular Tourist Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Uruguay Migration Law No. 18.250 & MFA Consular Regulations",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "uy-tax-investor-business-residency",
+    "destinationCountryIso": "UY",
+    "programName": "Uruguay Business & Tax-Incentive Investor Legal Residency",
+    "localLanguageName": "Residencia Legal Inversionista / Residencia Fiscal",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Legal Residency available to foreign entrepreneurs and investors demonstrating lawful livelihood/income, with optional Tax Residency pathways via qualifying real estate or enterprise investments.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-UY-GUB-PORTAL",
+        "url": "https://www.gub.uy/",
+        "title": "Official Government Portal of Uruguay (gub.uy) — Uruguay Business & Tax-Incentive Investor Legal Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration Law No. 18.250 & Decree 163/020 (Tax Residency Thresholds)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "uy-family-reunification-residency",
+    "destinationCountryIso": "UY",
+    "programName": "Uruguay Family Reunification Permanent Residency",
+    "localLanguageName": "Residencia Definitiva por Vínculo Familiar",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Streamlined Permanent Legal Residency for spouses, concubines, parents, and children of Uruguayan citizens or Mercosur/permanent residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-UY-DNM-MIGRACION",
+        "url": "https://dnm.minterior.gub.uy/",
+        "title": "National Directorate of Migration Uruguay (DNM) — Uruguay Family Reunification Permanent Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Uruguay Migration Law No. 18.250 & Law No. 19.254",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "uy-residencia-legal-definitiva",
+    "destinationCountryIso": "UY",
+    "programName": "Uruguay Permanent Legal Residency (Residencia Legal Definitiva)",
+    "localLanguageName": "Residencia Legal Definitiva (Cédula de Identidad)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Direct Permanent Legal Residency open to any foreign national intending to settle in Uruguay with clean criminal record and verified lawful monthly income, leading to legal citizenship eligibility in 3–5 years.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-UY-DNM-MIGRACION",
+        "url": "https://dnm.minterior.gub.uy/",
+        "title": "National Directorate of Migration Uruguay (DNM) — Uruguay Permanent Legal Residency (Residencia Legal Definitiva)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Uruguay Migration Law No. 18.250 (Art. 33) & Constitution Art. 75",
+    "applyFrom": "Onshore"
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PA-SNM-MIGRACION",
+    "countryIso": "PA",
+    "issuingAuthority": "National Migration Service of Panama (SNM)",
+    "officialOrganizationName": "Servicio Nacional de Migración Panamá",
+    "officialHttpsUrl": "https://www.migracion.gob.pa/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory authority governing Friendly Nations, Qualified Investor, Pensionado, Short-Stay Remote Worker, Student, and Permanent Residence."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PA-MIRE-CONSULAR",
+    "countryIso": "PA",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Republic of Panama (MIRE)",
+    "officialOrganizationName": "Ministerio de Relaciones Exteriores de Panamá",
+    "officialHttpsUrl": "https://mire.gob.pa/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official foreign affairs authority overseeing consular visa issuance and bilateral travel agreements."
+  }
+]

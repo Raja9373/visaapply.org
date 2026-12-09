@@ -1,0 +1,80 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "routeId": "us-to-gr",
+    "originCountryIso": "US",
+    "destinationCountryIso": "GR",
+    "applicableVisaCategories": [
+      "business",
+      "family",
+      "pr",
+      "student",
+      "tourist",
+      "work"
+    ],
+    "ruleMatrixRef": "matrix:v2:compact-bilateral",
+    "verifiedOverrides": {
+      "visaFree": true,
+      "eVisaEligible": false,
+      "voaEligible": false,
+      "maxStayDays": 90,
+      "overrideProgramIds": [
+        "gr-schengen-c-short-stay-visa",
+        "gr-eu-blue-card-work-permit",
+        "gr-golden-visa-investor-permit",
+        "gr-national-d-student-visa",
+        "gr-family-reunification-permit",
+        "gr-long-term-resident-permit"
+      ],
+      "scopeNote": "Curated United States-to-Greece 90/180-day Schengen visa-free travel and National Type D / Golden Visa / EU Blue Card corridor backed by migration.gov.gr and mfa.gr."
+    },
+    "routePublicationEligible": true,
+    "verificationMetadata": {
+      "verificationStatus": "AVAILABLE_VERIFIED",
+      "lastVerifiedDate": "2026-12-09",
+      "officialSourceIds": [
+        "SRC-GR-MIGRATION-GOV",
+        "SRC-GR-MFA-CONSULAR"
+      ]
+    }
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "routeId": "gb-to-gr",
+    "originCountryIso": "GB",
+    "destinationCountryIso": "GR",
+    "applicableVisaCategories": [
+      "business",
+      "family",
+      "pr",
+      "student",
+      "tourist",
+      "work"
+    ],
+    "ruleMatrixRef": "matrix:v2:compact-bilateral",
+    "verifiedOverrides": {
+      "visaFree": true,
+      "eVisaEligible": false,
+      "voaEligible": false,
+      "maxStayDays": 90,
+      "overrideProgramIds": [
+        "gr-schengen-c-short-stay-visa",
+        "gr-eu-blue-card-work-permit",
+        "gr-golden-visa-investor-permit",
+        "gr-national-d-student-visa",
+        "gr-family-reunification-permit",
+        "gr-long-term-resident-permit"
+      ],
+      "scopeNote": "Curated United Kingdom-to-Greece post-Brexit 90/180-day Schengen visa-free travel and National Type D / Golden Visa residence corridor backed by migration.gov.gr and mfa.gr."
+    },
+    "routePublicationEligible": true,
+    "verificationMetadata": {
+      "verificationStatus": "AVAILABLE_VERIFIED",
+      "lastVerifiedDate": "2026-12-09",
+      "officialSourceIds": [
+        "SRC-GR-MIGRATION-GOV",
+        "SRC-GR-MFA-CONSULAR"
+      ]
+    }
+  }
+]

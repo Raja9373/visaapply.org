@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hu-hungarian-card-eu-blue-card",
+    "destinationCountryIso": "HU",
+    "programName": "Hungary Hungarian Card, EU Blue Card & Employment Residence Permit",
+    "localLanguageName": "Magyar Kártya / EU Kék Kártya / Munkavállalási tartózkodási engedély",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employment agreement with a Hungarian employer meeting Act XC of 2023 qualification, salary, and labor-market authorization criteria.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HU-OIF-ALIENS-POLICING",
+        "url": "https://oif.gov.hu/",
+        "title": "OIF Hungary — Employment, Hungarian Card & EU Blue Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Act XC of 2023 on the General Rules for the Admission and Right of Residence of Third-Country Nationals",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hu-study-residence-permit",
+    "destinationCountryIso": "HU",
+    "programName": "Hungary Residence Permit for the Purpose of Studies",
+    "localLanguageName": "Tanulmányi célú tartózkodási engedély",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Full-time admission to an accredited Hungarian higher education institution with proof of housing, health insurance, and subsistence funds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HU-OIF-ALIENS-POLICING",
+        "url": "https://oif.gov.hu/",
+        "title": "OIF Hungary — Residence Permit for Studies"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Act XC of 2023 (Study Residence)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hu-schengen-c-short-stay-visa",
+    "destinationCountryIso": "HU",
+    "programName": "Hungary Schengen Type C Short-Stay Tourist Visa",
+    "localLanguageName": "Schengeni rövid távú vízum (C típus)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-term tourism and visitor stays up to 90 days in any 180-day Schengen window with €30,000 travel medical insurance and confirmed accommodation.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HU-KONZULISZOLGALAT",
+        "url": "https://konzuliszolgalat.kormany.hu/en",
+        "title": "Consular Services Hungary — Schengen Short-Stay Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "EU Visa Code (Regulation (EC) No 810/2009)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hu-guest-investor-business-permit",
+    "destinationCountryIso": "HU",
+    "programName": "Hungary Guest Investor & Guest Self-Employment Residence Permit",
+    "localLanguageName": "Vendégbefektetői / Vendég-önfoglalkoztatási tartózkodási engedély",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Qualifying €250,000 real estate fund investment or €1M public trust donation under the Guest Investor Visa, or verified business formation under Guest Self-Employment.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HU-OIF-ALIENS-POLICING",
+        "url": "https://oif.gov.hu/",
+        "title": "OIF Hungary — Guest Investor & Self-Employment Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Act XC of 2023 (Guest Investor & Self-Employment Provisions)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hu-family-cohabitation-permit",
+    "destinationCountryIso": "HU",
+    "programName": "Hungary Residence Permit for Family Cohabitation",
+    "localLanguageName": "Családi együttélés biztosítása célú tartózkodási engedély",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Eligible spouse or minor child of a Hungarian citizen or qualifying long-term residence permit holder demonstrating verified income, housing, and health insurance.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HU-OIF-ALIENS-POLICING",
+        "url": "https://oif.gov.hu/",
+        "title": "OIF Hungary — Family Cohabitation Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Act XC of 2023 (Family Cohabitation)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hu-national-residence-card-pr",
+    "destinationCountryIso": "HU",
+    "programName": "Hungary National Residence Card & EU Residence Card (PR)",
+    "localLanguageName": "Nemzeti letelepedési / tartózkodási kártya",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Continuous legal residence in Hungary (typically 3 years for National Card / 5 years for EU Card) with secured livelihood, accommodation, and cultural exam compliance.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HU-OIF-ALIENS-POLICING",
+        "url": "https://oif.gov.hu/",
+        "title": "OIF Hungary — National & EU Permanent Residence Cards"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Act XC of 2023 (Permanent Residence Cards)",
+    "applyFrom": "Onshore"
+  }
+]

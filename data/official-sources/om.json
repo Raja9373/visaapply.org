@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-OM-FM-CONSULAR",
+    "countryIso": "OM",
+    "issuingAuthority": "Foreign Ministry of the Sultanate of Oman",
+    "officialOrganizationName": "Foreign Ministry of Oman (fm.gov.om)",
+    "officialHttpsUrl": "https://www.fm.gov.om/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Omani Foreign Ministry portal covering diplomatic missions, visa policies, and consular attestations."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-OM-ROP-EVISA",
+    "countryIso": "OM",
+    "issuingAuthority": "Royal Oman Police (ROP) — Directorate General of Passports and Civil Status",
+    "officialOrganizationName": "Royal Oman Police Official eVisa Portal (evisa.rop.gov.om)",
+    "officialHttpsUrl": "https://evisa.rop.gov.om/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory Oman eVisa and residency portal for unsponsored tourist eVisas (26A/26B), employment, investor, and family visas."
+  }
+]

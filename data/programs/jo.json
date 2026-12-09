@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "jo-work-permit-residency",
+    "destinationCountryIso": "JO",
+    "programName": "Jordan Ministry of Labour Work Permit & Annual Residency",
+    "localLanguageName": "تصريح عمل وإقامة سنوية",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored annual Work Permit from the Ministry of Labour combined with an MOI Annual Residence Permit for authorized foreign workers.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-JO-MOI-IMMIGRATION",
+        "url": "https://moi.gov.jo/EN/",
+        "title": "Ministry of Interior of the Hashemite Kingdom of Jordan (MOI) — Jordan Ministry of Labour Work Permit & Annual Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Jordan Residence and Foreigners Affairs Law No. 24 of 1973 & Labor Law",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "jo-student-residency-permit",
+    "destinationCountryIso": "JO",
+    "programName": "Jordan Student Entry Visa & Annual Study Residency",
+    "localLanguageName": "إقامة طالب (Student Residency)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable Residence Permit granted to foreign students enrolled in accredited Jordanian universities and colleges.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-JO-MOI-IMMIGRATION",
+        "url": "https://moi.gov.jo/EN/",
+        "title": "Ministry of Interior of the Hashemite Kingdom of Jordan (MOI) — Jordan Student Entry Visa & Annual Study Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Residence and Foreigners Affairs Law No. 24 of 1973 (Art. 22)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "jo-tourist-evisa-jordan-pass",
+    "destinationCountryIso": "JO",
+    "programName": "Jordan Tourist Visa / MOI e-Visa & Visa on Arrival",
+    "localLanguageName": "تأشيرة سياحية إلكترونية",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "30-day single- or multiple-entry Tourist Visa available via MOI e-Services or on arrival for non-restricted nationalities (fee waived with eligible Jordan Pass stays of 3+ nights).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-JO-MOI-IMMIGRATION",
+        "url": "https://moi.gov.jo/EN/",
+        "title": "Ministry of Interior of the Hashemite Kingdom of Jordan (MOI) — Jordan Tourist Visa / MOI e-Visa & Visa on Arrival"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Residence and Foreigners Affairs Law No. 24 of 1973 & MOI e-Visa System",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "jo-investor-5-year-residency",
+    "destinationCountryIso": "JO",
+    "programName": "Jordan 5-Year Investor Residence Permit",
+    "localLanguageName": "إقامة مستثمر لمدة خمس سنوات",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "5-year renewable Investor Residence Permit granted by MOI and Ministry of Investment to foreign investors meeting statutory capital or JOD 200,000+ real estate thresholds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-JO-MOI-IMMIGRATION",
+        "url": "https://moi.gov.jo/EN/",
+        "title": "Ministry of Interior of the Hashemite Kingdom of Jordan (MOI) — Jordan 5-Year Investor Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Jordan Investment Environment Law & MOI Investor Residency Regulations",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "jo-family-dependent-residency",
+    "destinationCountryIso": "JO",
+    "programName": "Jordan Family & Spouse Annual Residence Permit",
+    "localLanguageName": "إقامة عائلية (Family Residency)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable residency issued by MOI for spouses and dependent children of Jordanian citizens or valid Work/Investor Residence Permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-JO-MOI-IMMIGRATION",
+        "url": "https://moi.gov.jo/EN/",
+        "title": "Ministry of Interior of the Hashemite Kingdom of Jordan (MOI) — Jordan Family & Spouse Annual Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Residence and Foreigners Affairs Law No. 24 of 1973",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "jo-five-year-long-term-residency",
+    "destinationCountryIso": "JO",
+    "programName": "Jordan 5-Year Long-Term Residence Permit",
+    "localLanguageName": "إقامة طويلة الأمد (5 سنوات)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "5-year renewable Residence Permit issued by the Ministry of Interior to qualifying long-term residents (10+ years lawful stay), investors, and pensioners.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-JO-MOI-IMMIGRATION",
+        "url": "https://moi.gov.jo/EN/",
+        "title": "Ministry of Interior of the Hashemite Kingdom of Jordan (MOI) — Jordan 5-Year Long-Term Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Residence and Foreigners Affairs Law No. 24 of 1973 (Art. 22/23)",
+    "applyFrom": "Onshore"
+  }
+]

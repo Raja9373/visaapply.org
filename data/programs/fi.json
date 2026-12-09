@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "fi-specialist-work-residence-permit",
+    "destinationCountryIso": "FI",
+    "programName": "Finland Specialist & Employed Person Residence Permit",
+    "localLanguageName": "Erityisasiantuntijan / Työntekijän oleskelulupa",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Binding employment contract with a Finnish employer meeting statutory collective agreement or Specialist / EU Blue Card salary thresholds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-FI-MIGRI-PORTAL",
+        "url": "https://migri.fi/en/home",
+        "title": "Finnish Immigration Service (Migri) — Work in Finland"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Finnish Aliens Act (Ulkomaalaislaki 301/2004)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "fi-student-residence-permit",
+    "destinationCountryIso": "FI",
+    "programName": "Finland Residence Permit for Higher Education Studies",
+    "localLanguageName": "Oleskelulupa opiskelua varten",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Official admission letter from a recognized Finnish higher education institution with proof of living funds and health insurance.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-FI-ENTERFINLAND-PORTAL",
+        "url": "https://enterfinland.fi/eServices",
+        "title": "Enter Finland — Residence Permit for Studies"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Finnish Aliens Act (301/2004) & Act 719/2018",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "fi-schengen-c-short-stay-visa",
+    "destinationCountryIso": "FI",
+    "programName": "Finland Schengen Type C Short-Stay Visitor Visa",
+    "localLanguageName": "Schengen-viisumi (Lyhytaikainen oleskelu)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-term tourism, family visits, or conferences up to 90 days in any 180-day Schengen window with €30,000 travel medical insurance and verified funds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-FI-MIGRI-PORTAL",
+        "url": "https://migri.fi/en/home",
+        "title": "Migri / MFA Finland — Short-Stay Schengen Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "EU Visa Code (Regulation (EC) No 810/2009)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "fi-startup-entrepreneur-permit",
+    "destinationCountryIso": "FI",
+    "programName": "Finland Startup Entrepreneur & Business Residence Permit",
+    "localLanguageName": "Startup-yrittäjän oleskelulupa",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Positive Eligibility Statement from Business Finland confirming an innovative, scalable startup plan plus sufficient personal living funds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-FI-ENTERFINLAND-PORTAL",
+        "url": "https://enterfinland.fi/eServices",
+        "title": "Enter Finland — Startup Entrepreneur Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Finnish Aliens Act (301/2004, Startup Entrepreneur Provisions)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "fi-family-ties-residence-permit",
+    "destinationCountryIso": "FI",
+    "programName": "Finland Residence Permit on the Basis of Family Ties",
+    "localLanguageName": "Oleskelulupa perhesiteen perusteella",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse, registered partner, cohabiting partner (2+ years), or minor child of a Finnish citizen or resident meeting statutory income requirements.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-FI-MIGRI-PORTAL",
+        "url": "https://migri.fi/en/home",
+        "title": "Finnish Immigration Service (Migri) — Family Ties"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Finnish Aliens Act (301/2004, Chapter 4 Family Ties)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "fi-permanent-residence-permit",
+    "destinationCountryIso": "FI",
+    "programName": "Finland Permanent Residence Permit (P Permit)",
+    "localLanguageName": "Pysyvä oleskelulupa (P-lupa)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Four years of continuous legal residence in Finland on a continuous (A) residence permit with ongoing grounds and clean compliance record.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-FI-MIGRI-PORTAL",
+        "url": "https://migri.fi/en/home",
+        "title": "Finnish Immigration Service (Migri) — Permanent Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Finnish Aliens Act (301/2004, Section 56)",
+    "applyFrom": "Onshore"
+  }
+]

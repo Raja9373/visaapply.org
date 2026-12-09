@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tr-work-permit-turkuaz-card",
+    "destinationCountryIso": "TR",
+    "programName": "Türkiye Work Permit & Turquoise Card",
+    "localLanguageName": "Çalışma İzni / Turkuaz Kart",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Work Permit approved by the Ministry of Labor and Social Security (serves as residence permit) or Turquoise Card for highly qualified professionals/investors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TR-GOC-MIGRATION",
+        "url": "https://en.goc.gov.tr/",
+        "title": "Göç İdaresi & ÇSGB Türkiye — Work Permit & Turquoise Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "International Labor Force Law No. 6735 & Law No. 6458",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tr-student-residence-permit",
+    "destinationCountryIso": "TR",
+    "programName": "Türkiye Student Visa & Student Residence Permit",
+    "localLanguageName": "Öğrenci İkamet İzni",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Enrollment in an accredited Turkish university (associate, bachelor, master, or PhD programme) registered with YÖK, with valid health insurance and address registration.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TR-GOC-MIGRATION",
+        "url": "https://en.goc.gov.tr/",
+        "title": "Göç İdaresi Türkiye — Student Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Foreigners and International Protection No. 6458 Art. 38–41",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tr-evisa-short-term-tourist",
+    "destinationCountryIso": "TR",
+    "programName": "Türkiye Official e-Visa & Short-Term Tourist Residence Permit",
+    "localLanguageName": "Elektronik Vize (e-Vize) / Kısa Dönem İkamet İzni",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Eligible passport holders applying online via evisa.gov.tr (up to 30–90 days within 180 days) or applying for a Short-Term Residence Permit via e-Ikamet.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TR-EVISA-PORTAL",
+        "url": "https://www.evisa.gov.tr/en/",
+        "title": "Official Republic of Türkiye e-Visa Portal (evisa.gov.tr)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 6458 Art. 11–18 & Art. 31",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tr-commercial-investor-residence",
+    "destinationCountryIso": "TR",
+    "programName": "Türkiye Commercial/Business Visa & Investor Residence Permit",
+    "localLanguageName": "Ticari Vize / Yatırımcı İkamet İzni (Madde 31/1-j)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Business/trade entry via consular/e-Visa or Art. 31(1)(j) Investor Residence Permit for foreign investors meeting Presidential Decree capital/property thresholds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TR-GOC-MIGRATION",
+        "url": "https://en.goc.gov.tr/",
+        "title": "Göç İdaresi Türkiye — Investor & Commercial Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 6458 Art. 31(1)(j) & Turkish Citizenship Law Regulations",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tr-family-residence-permit",
+    "destinationCountryIso": "TR",
+    "programName": "Türkiye Family Residence Permit",
+    "localLanguageName": "Aile İkamet İzni",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Foreign spouse and dependent minor children of a Turkish citizen or legal residence permit holder demonstrating minimum wage income, housing, and comprehensive health insurance.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TR-GOC-MIGRATION",
+        "url": "https://en.goc.gov.tr/",
+        "title": "Göç İdaresi Türkiye — Family Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 6458 Art. 34–37",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tr-long-term-residence-permit",
+    "destinationCountryIso": "TR",
+    "programName": "Türkiye Indefinite Long-Term Residence Permit",
+    "localLanguageName": "Uzun Dönem İkamet İzni",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Eight continuous years of legal residence in Türkiye without receiving social assistance in the prior 3 years, with sufficient regular income and valid health insurance.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TR-GOC-MIGRATION",
+        "url": "https://en.goc.gov.tr/",
+        "title": "Göç İdaresi Türkiye — Long-Term Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 6458 Art. 42–45",
+    "applyFrom": "Onshore"
+  }
+]

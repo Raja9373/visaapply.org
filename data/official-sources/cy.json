@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CY-MFA-CONSULAR",
+    "countryIso": "CY",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Republic of Cyprus",
+    "officialOrganizationName": "Ministry of Foreign Affairs Cyprus (MFA)",
+    "officialHttpsUrl": "https://mfa.gov.cy/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Cyprus Foreign Ministry portal governing short-stay tourist/business visas and diplomatic mission requirements."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CY-MIP-MIGRATION",
+    "countryIso": "CY",
+    "issuingAuthority": "Migration Department — Deputy Ministry of Migration and International Protection Cyprus",
+    "officialOrganizationName": "Migration Department of the Republic of Cyprus (MIP)",
+    "officialHttpsUrl": "https://www.mip.gov.cy/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary Cyprus migration authority administering BCS skilled work permits, student permits, Reg 6(2) investor PR, family, and long-term residence."
+  }
+]

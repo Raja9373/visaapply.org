@@ -6,13 +6,16 @@
   "localizedNames": {
     "en": "Colombia"
   },
-  "officialCountryDomain": "co",
-  "immigrationAuthorityRefs": [],
+  "officialCountryDomain": "migracioncolombia.gov.co",
+  "immigrationAuthorityRefs": [
+    "SRC-CO-CANCILLERIA-VISAS",
+    "SRC-CO-MIGRACION-COLOMBIA"
+  ],
   "supportedLanguages": [
     "en",
-    "es",
     "hi",
     "de",
+    "es",
     "pl",
     "fr",
     "ar",
@@ -25,10 +28,17 @@
     "tr",
     "ko"
   ],
-  "availableImmigrationCategories": [],
-  "lastReviewedAt": "2026-11-10",
-  "recordStatus": "QUARANTINED",
+  "availableImmigrationCategories": [
+    "business",
+    "family",
+    "pr",
+    "student",
+    "tourist",
+    "work"
+  ],
+  "lastReviewedAt": "2026-12-09",
+  "recordStatus": "ACTIVE",
   "flag": "🇨🇴",
-  "continent": "south_america",
-  "notes": "Awaiting primary sovereign official-source verification; no unverified URLs fabricated."
+  "continent": "south-america",
+  "notes": null
 }

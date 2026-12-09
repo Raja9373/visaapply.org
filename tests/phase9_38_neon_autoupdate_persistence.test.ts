@@ -97,12 +97,12 @@ test('Phase 9.38 — 1: Migration 005 applies idempotently and seeds all 125 ver
     assert.equal(second.alreadyApplied.length, POSTGRES_MIGRATIONS.length);
 
     const sources = await repo.getOfficialSources({ activeOnly: true });
-    assert.equal(sources.length, 125, 'Expected exact 125 canonical verified official sources');
+    assert.equal(sources.length, 225, 'Expected exact 225 canonical verified official sources');
     assert.ok(sources.every((s) => s.portalUrl.startsWith('https://')));
     assert.ok(sources.every((s) => s.active === true));
 
     const uniqueIsos = new Set(sources.map((s) => s.iso2));
-    assert.equal(uniqueIsos.size, 30, 'Expected 30 active sovereign hubs seeded');
+    assert.equal(uniqueIsos.size, 80, 'Expected 80 active sovereign hubs seeded');
 
     const integrity = await repo.auditIntegrity();
     assert.equal(integrity.ok, true);
@@ -520,7 +520,7 @@ test('Phase 9.38 — 5: /api/admin/source-monitoring GET & POST actions (approve
     assert.equal(getRes.getStatus(), 200);
     const snapshot = getRes.getBody();
     assert.equal(snapshot.persistenceMode, 'NEON_POSTGRESQL');
-    assert.equal(snapshot.sources.length, 125);
+    assert.equal(snapshot.sources.length, 225);
     assert.equal(snapshot.pendingQueue.length, 3);
 
     // 2. Missing CSRF on POST must be rejected with 403
@@ -667,7 +667,7 @@ test('Phase 9.38 — 5: /api/admin/source-monitoring GET & POST actions (approve
     });
     assert.equal(fallbackPayload.connected, false);
     assert.equal(fallbackPayload.persistenceMode, 'BROWSER_SESSION_PREVIEW_ONLY');
-    assert.equal(fallbackPayload.sources.length, 125);
+    assert.equal(fallbackPayload.sources.length, 225);
 
     // 7. Client helper connects cleanly when API returns 200 NEON_POSTGRESQL
     const livePayload = await fetchLiveSourceMonitoringState({
@@ -680,7 +680,7 @@ test('Phase 9.38 — 5: /api/admin/source-monitoring GET & POST actions (approve
     });
     assert.equal(livePayload.connected, true);
     assert.equal(livePayload.persistenceMode, 'NEON_POSTGRESQL');
-    assert.equal(livePayload.sources.length, 125);
+    assert.equal(livePayload.sources.length, 225);
   } finally {
     await repo.close();
     resetRevokedAdminSessions();

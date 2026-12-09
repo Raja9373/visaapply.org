@@ -1,0 +1,41 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "routeId": "in-to-tr",
+    "originCountryIso": "IN",
+    "destinationCountryIso": "TR",
+    "applicableVisaCategories": [
+      "business",
+      "family",
+      "pr",
+      "student",
+      "tourist",
+      "work"
+    ],
+    "ruleMatrixRef": "matrix:v2:compact-bilateral",
+    "verifiedOverrides": {
+      "visaFree": false,
+      "eVisaEligible": true,
+      "voaEligible": false,
+      "maxStayDays": 30,
+      "overrideProgramIds": [
+        "tr-evisa-short-term-tourist",
+        "tr-work-permit-turkuaz-card",
+        "tr-commercial-investor-residence",
+        "tr-student-residence-permit",
+        "tr-family-residence-permit",
+        "tr-long-term-residence-permit"
+      ],
+      "scopeNote": "Curated India-to-Türkiye conditional 30-day single-entry e-Visa (for valid US/UK/Ireland/Schengen visa or residence permit holders) and consular/e-Ikamet residence corridor backed by evisa.gov.tr and goc.gov.tr."
+    },
+    "routePublicationEligible": true,
+    "verificationMetadata": {
+      "verificationStatus": "AVAILABLE_VERIFIED",
+      "lastVerifiedDate": "2026-12-09",
+      "officialSourceIds": [
+        "SRC-TR-EVISA-PORTAL",
+        "SRC-TR-GOC-MIGRATION"
+      ]
+    }
+  }
+]

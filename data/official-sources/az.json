@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-AZ-SMS-MIGRATION",
+    "countryIso": "AZ",
+    "issuingAuthority": "State Migration Service of the Republic of Azerbaijan",
+    "officialOrganizationName": "State Migration Service Azerbaijan",
+    "officialHttpsUrl": "https://migration.gov.az/en",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory agency governing Work Permits, Temporary Residence Permits (TRP), and Permanent Residence Permits (PRP) under the Migration Code."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-AZ-EVISA-ASAN",
+    "countryIso": "AZ",
+    "issuingAuthority": "Official ASAN Visa Portal of Azerbaijan",
+    "officialOrganizationName": "State Agency for Public Service (ASAN Visa)",
+    "officialHttpsUrl": "https://evisa.gov.az/en/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official sovereign electronic visa system issuing standard (3 business days) and urgent (3 hours) 30-day e-Visas."
+  }
+]

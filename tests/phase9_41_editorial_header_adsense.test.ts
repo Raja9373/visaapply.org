@@ -188,10 +188,11 @@ test('Phase 9.41 (3): Desktop header breakpoint polish (1024/1280/1340px) and Ar
     'Services dropdown must not hardcode left-0'
   );
 
-  // Responsive truncation & compact layout guards at 1024px/1280px/1340px
+  // Crisp compact top-level nav labels avoid mid-word truncation and horizontal overflow at 1024px–1340px
   assert.ok(
-    appSrc.includes('lg:max-w-[82px] xl:max-w-[110px] 2xl:max-w-none truncate'),
-    'Localized top-level nav labels must guard against horizontal overflow at 1024px–1340px'
+    appSrc.includes('aria-label="Global Immigration Hub — 249 Countries"') &&
+      appSrc.includes('<span>Immigration</span>'),
+    'Desktop top-level nav must use crisp non-truncating labels with full aria-label context'
   );
   assert.ok(
     appSrc.includes('hidden sm:flex lg:hidden xl:flex items-center gap-1 xl:gap-1.5 bg-[#072963]'),

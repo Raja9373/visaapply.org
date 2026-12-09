@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-LV-PMLP-OCMA",
+    "countryIso": "LV",
+    "issuingAuthority": "Office of Citizenship and Migration Affairs Latvia (OCMA / PMLP)",
+    "officialOrganizationName": "Office of Citizenship and Migration Affairs Latvia",
+    "officialHttpsUrl": "https://www.pmlp.gov.lv/en",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary Latvian immigration authority adjudicating EU Blue Cards, Startup/Investor TRPs, Study/Family permits, and Permanent Residence."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-LV-MFA-CONSULAR",
+    "countryIso": "LV",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Republic of Latvia (MFA)",
+    "officialOrganizationName": "Ministry of Foreign Affairs Latvia",
+    "officialHttpsUrl": "https://www.mfa.gov.lv/en",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official consular authority governing Schengen Type C and National Type D entry visas."
+  }
+]

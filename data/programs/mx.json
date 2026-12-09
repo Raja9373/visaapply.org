@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mx-temporary-resident-work-visa",
+    "destinationCountryIso": "MX",
+    "programName": "Mexico Temporary Resident Visa with Permission to Work",
+    "localLanguageName": "Visa de Residente Temporal por Oferta de Empleo",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Job offer from an INM-registered Mexican employer (Constancia de Inscripción de Empleador) with NUT approval, consular visa stamp, and onshore INM card exchange (Canje).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MX-INM-MIGRACION",
+        "url": "https://www.gob.mx/inm",
+        "title": "INM Mexico — Work Authorization & Temporary Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ley de Migración Art. 52(VII) & Reglamentos INM",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mx-temporary-resident-student",
+    "destinationCountryIso": "MX",
+    "programName": "Mexico Temporary Resident Student Visa",
+    "localLanguageName": "Visa de Residente Temporal Estudiante",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Official acceptance letter from an institution within the Mexican National Education System for courses exceeding 180 days, plus scholarship or monthly solvency proof.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MX-SRE-CONSULAR",
+        "url": "https://www.sre.gob.mx/",
+        "title": "SRE Mexico — Temporary Resident Student Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ley de Migración Art. 52(VIII)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mx-visitor-fmm-tourist-visa",
+    "destinationCountryIso": "MX",
+    "programName": "Mexico Visitor Visa Without Permission to Work & FMM Tourist Card",
+    "localLanguageName": "Visa de Visitante sin Permiso para Realizar Actividades Remuneradas / FMM",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-term tourism, transit, and unpaid business visits up to 180 days via visa-free entry, valid US/CA/UK/JP/Schengen visa waiver, or consular Visitor Visa.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MX-SRE-CONSULAR",
+        "url": "https://www.sre.gob.mx/",
+        "title": "SRE Mexico — Visitor & Tourist Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ley de Migración Art. 52(I)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mx-economic-solvency-investor-visa",
+    "destinationCountryIso": "MX",
+    "programName": "Mexico Temporary Resident Visa by Economic Solvency or Investment",
+    "localLanguageName": "Visa de Residente Temporal por Solvencia Económica o Inversionista",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Consular proof of statutory monthly remote income, bank/investment balances, Mexican real estate, or qualifying capital share in a Mexican company.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MX-SRE-CONSULAR",
+        "url": "https://www.sre.gob.mx/",
+        "title": "SRE & INM Mexico — Economic Solvency & Investor Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ley de Migración Art. 52(VII) & Lineamientos Generales de Visas",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mx-family-unity-residence-visa",
+    "destinationCountryIso": "MX",
+    "programName": "Mexico Family Unity Temporary & Permanent Residence Visa",
+    "localLanguageName": "Residencia por Vínculo Familiar (Unidad Familiar)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse, concubine, parent, or minor child of a Mexican citizen or legal Temporary/Permanent Resident eligible for onshore INM regularization or consular visa.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MX-INM-MIGRACION",
+        "url": "https://www.gob.mx/inm",
+        "title": "INM Mexico — Family Unity Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ley de Migración Art. 55 & Art. 56 (Unidad Familiar)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mx-permanent-resident-card",
+    "destinationCountryIso": "MX",
+    "programName": "Mexico Permanent Resident Visa & Card (Residente Permanente)",
+    "localLanguageName": "Visa y Tarjeta de Residente Permanente",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Indefinite residency after 4 consecutive years of Temporary Residence (2 years via marriage to a Mexican citizen), or direct consular grant for retirees/pensioners meeting solvency rules.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MX-INM-MIGRACION",
+        "url": "https://www.gob.mx/inm",
+        "title": "INM Mexico — Permanent Resident Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ley de Migración Art. 52(IX) & Art. 54",
+    "applyFrom": "Both"
+  }
+]

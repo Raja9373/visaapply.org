@@ -6,11 +6,13 @@
   "localizedNames": {
     "en": "Cyprus"
   },
-  "officialCountryDomain": "cy",
-  "immigrationAuthorityRefs": [],
+  "officialCountryDomain": "mip.gov.cy",
+  "immigrationAuthorityRefs": [
+    "SRC-CY-MFA-CONSULAR",
+    "SRC-CY-MIP-MIGRATION"
+  ],
   "supportedLanguages": [
     "en",
-    "tr",
     "hi",
     "de",
     "es",
@@ -23,12 +25,20 @@
     "pt",
     "it",
     "nl",
+    "tr",
     "ko"
   ],
-  "availableImmigrationCategories": [],
-  "lastReviewedAt": "2026-11-10",
-  "recordStatus": "QUARANTINED",
+  "availableImmigrationCategories": [
+    "business",
+    "family",
+    "pr",
+    "student",
+    "tourist",
+    "work"
+  ],
+  "lastReviewedAt": "2026-12-09",
+  "recordStatus": "ACTIVE",
   "flag": "🇨🇾",
   "continent": "europe",
-  "notes": "Awaiting primary sovereign official-source verification; no unverified URLs fabricated."
+  "notes": null
 }

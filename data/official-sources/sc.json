@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SC-ICS-IMMIGRATION",
+    "countryIso": "SC",
+    "issuingAuthority": "Department of Immigration and Civil Status Seychelles (ICS)",
+    "officialOrganizationName": "Department of Immigration and Civil Status Seychelles",
+    "officialHttpsUrl": "https://www.ics.gov.sc/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory agency governing Visitor Permits, Gainful Occupation Permits (GOP), Student Permits, Dependent Permits, and Permanent Residence."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SC-MFA-CONSULAR",
+    "countryIso": "SC",
+    "issuingAuthority": "Ministry of Foreign Affairs and Tourism Seychelles",
+    "officialOrganizationName": "Ministry of Foreign Affairs Seychelles",
+    "officialHttpsUrl": "https://www.mfa.gov.sc/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Seychellois foreign affairs portal publishing travel advisories and bilateral diplomatic guidelines."
+  }
+]

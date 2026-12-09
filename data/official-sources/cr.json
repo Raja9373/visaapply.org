@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CR-DGME-MIGRACION",
+    "countryIso": "CR",
+    "issuingAuthority": "General Directorate of Migration and Foreigners Costa Rica (DGME)",
+    "officialOrganizationName": "Dirección General de Migración y Extranjería Costa Rica",
+    "officialHttpsUrl": "https://www.migracion.go.cr/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory authority issuing DIMEX residency cards, Digital Nomad permits, Inversionista/Rentista/Pensionado, Student, and Permanent Residence."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CR-RREE-CONSULAR",
+    "countryIso": "CR",
+    "issuingAuthority": "Ministry of Foreign Affairs and Worship of Costa Rica (RREE)",
+    "officialOrganizationName": "Ministerio de Relaciones Exteriores y Culto Costa Rica",
+    "officialHttpsUrl": "https://www.rree.go.cr/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official consular authority overseeing visa group classifications and embassy visa applications."
+  }
+]

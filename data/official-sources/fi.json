@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-FI-ENTERFINLAND-PORTAL",
+    "countryIso": "FI",
+    "issuingAuthority": "Finnish Immigration Service — Enter Finland",
+    "officialOrganizationName": "Enter Finland Official e-Services (Migri)",
+    "officialHttpsUrl": "https://enterfinland.fi/eServices",
+    "sourceCategory": "GOVERNMENT_VISA_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official online application portal for Finnish work, study, startup, family, and permanent residence permits."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-FI-MIGRI-PORTAL",
+    "countryIso": "FI",
+    "issuingAuthority": "Finnish Immigration Service (Maahanmuuttovirasto)",
+    "officialOrganizationName": "Finnish Immigration Service (Migri)",
+    "officialHttpsUrl": "https://migri.fi/en/home",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory immigration authority of Finland governing all residence permits, citizenship, and processing schedules."
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ge-d1-work-residence-permit",
+    "destinationCountryIso": "GE",
+    "programName": "Georgia Category D1 Work Visa & Work Residence Permit",
+    "localLanguageName": "შრომითი ბინადრობის ნებართვა",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Category D1 immigration visa and SDA Work Residence Permit for foreign employees or entrepreneurs meeting statutory monthly income and enterprise turnover thresholds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GE-SDA-RESIDENCE",
+        "url": "https://sda.gov.ge/",
+        "title": "Public Service Development Agency Georgia (SDA) — Georgia Category D1 Work Visa & Work Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of Georgia on the Legal Status of Aliens and Stateless Persons (Art. 15)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ge-d3-study-residence-permit",
+    "destinationCountryIso": "GE",
+    "programName": "Georgia Category D3 Study Visa & Study Residence Permit",
+    "localLanguageName": "სასწავლო ბინადრობის ნებართვა",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Category D3 entry visa and SDA Study Residence Permit for foreign students enrolled in an authorized Georgian higher education institution.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GE-SDA-RESIDENCE",
+        "url": "https://sda.gov.ge/",
+        "title": "Public Service Development Agency Georgia (SDA) — Georgia Category D3 Study Visa & Study Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of Georgia on the Legal Status of Aliens and Stateless Persons (Art. 15(b))",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ge-c1-tourist-evisa",
+    "destinationCountryIso": "GE",
+    "programName": "Georgia Category C1 Tourist Visa / e-Visa & Visa-Free Entry",
+    "localLanguageName": "ტურისტული ვიზა (C1 / e-Visa)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Official GeoConsul C1 Tourist Visa or e-Visa (30 days within 120 days) for visa-required nationals, alongside up to 1-year visa-free stays for citizens of 90+ exempt countries.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GE-GEOCONSUL-MFA",
+        "url": "https://www.geoconsul.gov.ge/en",
+        "title": "Ministry of Foreign Affairs of Georgia (GeoConsul) — Georgia Category C1 Tourist Visa / e-Visa & Visa-Free Entry"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Legal Status of Aliens & Ordinance No. 255 on Visa-Free Countries",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ge-investment-property-residence",
+    "destinationCountryIso": "GE",
+    "programName": "Georgia Investment & Short-Term Property Residence Permit",
+    "localLanguageName": "საინვესტიციო ბინადრობის ნებართვა",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "5-year Investment Residence Permit for USD 300,000+ qualifying investment/real estate, or 1-year Short-Term Residence Permit for USD 100,000+ appraised non-agricultural real estate.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GE-SDA-RESIDENCE",
+        "url": "https://sda.gov.ge/",
+        "title": "Public Service Development Agency Georgia (SDA) — Georgia Investment & Short-Term Property Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of Georgia on the Legal Status of Aliens (Art. 15(g) & 15(i))",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ge-d4-family-reunification-permit",
+    "destinationCountryIso": "GE",
+    "programName": "Georgia Category D4 Visa & Family Reunification Residence Permit",
+    "localLanguageName": "ოჯახის გაერთიანების ბინადრობის ნებართვა",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence permit issued by SDA for spouses, minor children, and dependents of Georgian citizens or valid residence permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GE-SDA-RESIDENCE",
+        "url": "https://sda.gov.ge/",
+        "title": "Public Service Development Agency Georgia (SDA) — Georgia Category D4 Visa & Family Reunification Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of Georgia on the Legal Status of Aliens (Art. 15(c))",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ge-permanent-residence-permit",
+    "destinationCountryIso": "GE",
+    "programName": "Georgia Permanent Residence Permit",
+    "localLanguageName": "მუდმივი ცხოვრების ნებართვა",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Indefinite Permanent Residence Permit granted to spouses/parents/minor children of Georgian citizens or foreign nationals who have resided in Georgia for 10 consecutive years on temporary permits (excluding study/medical).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GE-SDA-RESIDENCE",
+        "url": "https://sda.gov.ge/",
+        "title": "Public Service Development Agency Georgia (SDA) — Georgia Permanent Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of Georgia on the Legal Status of Aliens (Art. 15(f))",
+    "applyFrom": "Onshore"
+  }
+]

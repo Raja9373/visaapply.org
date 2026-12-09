@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cz-employee-card-blue-card",
+    "destinationCountryIso": "CZ",
+    "programName": "Czech Republic Employee Card & EU Blue Card",
+    "localLanguageName": "Zaměstnanecká karta / Modrá karta",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employment contract for a registered vacancy in the Czech Labour Office database meeting minimum wage (Employee Card) or 1.5x average wage + degree (EU Blue Card).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CZ-IPC-INTERIOR",
+        "url": "https://ipc.gov.cz/en/",
+        "title": "Ministry of the Interior CZ (IPC) — Employee Card & Blue Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Act No. 326/1999 Coll. on the Residence of Foreign Nationals",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cz-long-term-study-permit",
+    "destinationCountryIso": "CZ",
+    "programName": "Czech Republic Long-Term Visa & Residence Permit for Studies",
+    "localLanguageName": "Dlouhodobé vízum / povolení k pobytu za účelem studia",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Confirmation of admission to an accredited Czech university or study programme with proof of accommodation, health insurance, and funds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CZ-IPC-INTERIOR",
+        "url": "https://ipc.gov.cz/en/",
+        "title": "Ministry of the Interior CZ (IPC) — Study Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Act No. 326/1999 Coll. (Study Purpose)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cz-schengen-c-short-stay-visa",
+    "destinationCountryIso": "CZ",
+    "programName": "Czech Republic Schengen Type C Short-Stay Visa",
+    "localLanguageName": "Schengenské krátkodobé vízum (typ C)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-term tourism, sightseeing, and private visits up to 90 days in any 180-day Schengen period with verified accommodation, itinerary, and €30,000 travel insurance.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CZ-MZV-CONSULAR",
+        "url": "https://mzv.gov.cz/jnp/en/information_for_aliens/index.html",
+        "title": "MZV Czech Republic — Short-Term Schengen Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "EU Visa Code (Regulation (EC) No 810/2009)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cz-business-entrepreneur-permit",
+    "destinationCountryIso": "CZ",
+    "programName": "Czech Republic Long-Term Residence for Business (Entrepreneur / Živnost)",
+    "localLanguageName": "Dlouhodobé vízum / pobyt za účelem podnikání",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Valid Czech Trade License (Živnostenský list) or statutory role in a Czech commercial company with verified financial means and accommodation.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CZ-IPC-INTERIOR",
+        "url": "https://ipc.gov.cz/en/",
+        "title": "Ministry of the Interior CZ (IPC) — Business Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Act No. 326/1999 Coll. (Business Purpose)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cz-family-reunification-permit",
+    "destinationCountryIso": "CZ",
+    "programName": "Czech Republic Long-Term Residence Permit for Family Reunification",
+    "localLanguageName": "Povolení k dlouhodobému pobytu za účelem společného soužití rodiny",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse or minor child of a foreign national holding eligible Czech long-term or permanent residence with verified aggregate household income and housing.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CZ-IPC-INTERIOR",
+        "url": "https://ipc.gov.cz/en/",
+        "title": "Ministry of the Interior CZ (IPC) — Family Reunification"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Act No. 326/1999 Coll. § 42a",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cz-permanent-residence-permit",
+    "destinationCountryIso": "CZ",
+    "programName": "Czech Republic Permanent Residence Permit (Trvalý pobyt)",
+    "localLanguageName": "Povolení k trvalému pobytu",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Five years of continuous temporary residence in the Czech Republic plus A2 Czech language exam certificate and proof of regular income and housing.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CZ-IPC-INTERIOR",
+        "url": "https://ipc.gov.cz/en/",
+        "title": "Ministry of the Interior CZ (IPC) — Permanent Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Act No. 326/1999 Coll. § 68",
+    "applyFrom": "Onshore"
+  }
+]

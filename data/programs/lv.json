@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "lv-eu-blue-card-work-permit",
+    "destinationCountryIso": "LV",
+    "programName": "Latvia Employment Residence Permit & EU Blue Card",
+    "localLanguageName": "Termiņuzturēšanās atļauja nodarbinātībai / ES Zilā karte",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Temporary Residence Permit with right to work (registered vacancy via SEA) or EU Blue Card for highly qualified professionals meeting statutory salary multipliers.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LV-PMLP-OCMA",
+        "url": "https://www.pmlp.gov.lv/en",
+        "title": "Office of Citizenship and Migration Affairs Latvia (OCMA / PMLP) — Latvia Employment Residence Permit & EU Blue Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Law of the Republic of Latvia (Imigrācijas likums, Sec. 23)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "lv-student-residence-permit",
+    "destinationCountryIso": "LV",
+    "programName": "Latvia Study Temporary Residence Permit",
+    "localLanguageName": "Termiņuzturēšanās atļauja studijām",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary Residence Permit issued by OCMA (PMLP) for full-time international students admitted to accredited Latvian higher education institutions, including part-time work rights.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LV-PMLP-OCMA",
+        "url": "https://www.pmlp.gov.lv/en",
+        "title": "Office of Citizenship and Migration Affairs Latvia (OCMA / PMLP) — Latvia Study Temporary Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Law of Latvia (Sec. 23(1)(10) — Studies)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "lv-schengen-c-tourist-visa",
+    "destinationCountryIso": "LV",
+    "programName": "Latvia Schengen Type C Short-Stay Tourist Visa",
+    "localLanguageName": "Šengenas īstermiņa vīza (C kategorija)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Schengen short-stay tourist visa permitting up to 90 days in any 180-day period across the Schengen Area with €42,600/€30,000 compliant medical insurance and subsistence proof.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LV-MFA-CONSULAR",
+        "url": "https://www.mfa.gov.lv/en",
+        "title": "Ministry of Foreign Affairs of the Republic of Latvia (MFA) — Latvia Schengen Type C Short-Stay Tourist Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "EU Visa Code (Regulation (EC) No 810/2009) & Latvian Immigration Law",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "lv-startup-investor-trp",
+    "destinationCountryIso": "LV",
+    "programName": "Latvia Startup Visa & Business/Equity Investor Residence Permit",
+    "localLanguageName": "Jaunuzņēmuma / Investora termiņuzturēšanās atļauja",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 3-year Startup TRP for innovative founders, or 5-year Investor TRP for qualifying equity investments (€50,000+ company capital + €10,000 state fee) or €250,000+ real estate.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LV-PMLP-OCMA",
+        "url": "https://www.pmlp.gov.lv/en",
+        "title": "Office of Citizenship and Migration Affairs Latvia (OCMA / PMLP) — Latvia Startup Visa & Business/Equity Investor Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Law of Latvia (Sec. 23(1)(28–31)) & Start-up Law",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "lv-family-reunification-trp",
+    "destinationCountryIso": "LV",
+    "programName": "Latvia Family Reunification Residence Permit",
+    "localLanguageName": "Termiņuzturēšanās atļauja ģimenes apvienošanai",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary Residence Permit for spouses and minor children of Latvian citizens, non-citizens, or legal TRP/PRP holders demonstrating adequate income and accommodation.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LV-PMLP-OCMA",
+        "url": "https://www.pmlp.gov.lv/en",
+        "title": "Office of Citizenship and Migration Affairs Latvia (OCMA / PMLP) — Latvia Family Reunification Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Law of Latvia (Sec. 25–26)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "lv-permanent-residence-permit",
+    "destinationCountryIso": "LV",
+    "programName": "Latvia Permanent Residence Permit & EU Long-Term Resident Status",
+    "localLanguageName": "Pastāvīgās uzturēšanās atļauja",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Residence Permit issued by PMLP after 5 years of continuous lawful residence in Latvia with A2 Latvian language certification and regular financial means.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LV-PMLP-OCMA",
+        "url": "https://www.pmlp.gov.lv/en",
+        "title": "Office of Citizenship and Migration Affairs Latvia (OCMA / PMLP) — Latvia Permanent Residence Permit & EU Long-Term Resident Status"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Law of Latvia (Sec. 24) & EU Directive 2003/109/EC",
+    "applyFrom": "Onshore"
+  }
+]

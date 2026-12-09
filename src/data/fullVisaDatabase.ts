@@ -55,6 +55,7 @@ import { OPTION_E_COUNTRIES, ALL_OPTION_E_DATA } from './optionEVisas.js';
 export { OPTION_E_COUNTRIES, ALL_OPTION_E_DATA };
 
 import { auditAndEnhanceAllVisas } from './specialVisasAudit.js';
+import { OFFICIAL_SOURCE_REGISTRY_249 } from './officialSourceRegistry.js';
 import {
   isSyntheticUsVisaRecord,
   type UsRecordClassification,
@@ -1695,6 +1696,11 @@ export function autoRebuildAllCountries(): void {
     const upper = code.toUpperCase();
     const sourceData = BASE_COUNTRY_VISAS[lower] || BASE_COUNTRY_VISAS[upper] || BASE_COUNTRY_VISAS[code];
 
+    const officialReg = OFFICIAL_SOURCE_REGISTRY_249[upper];
+    const verifiedGovUrl = officialReg && officialReg.primaryGovUrl && officialReg.primaryGovUrl.startsWith('https://')
+      ? officialReg.primaryGovUrl
+      : '';
+
     if (sourceData && !Array.isArray(sourceData)) {
       cats.forEach(cat => {
         const list = (sourceData as any)[cat] || [];
@@ -1704,6 +1710,12 @@ export function autoRebuildAllCountries(): void {
           if (!isPublicLiveVisaItem(visa)) return;
           if (!seenIds.has(visa.id)) {
             seenIds.add(visa.id);
+            if (verifiedGovUrl && (!visa.officialSource || !String(visa.officialSource).startsWith('https://'))) {
+              visa.officialSource =
+                (cat === 'tourist' && officialReg?.consularPortalUrl?.startsWith('https://')
+                  ? officialReg.consularPortalUrl
+                  : verifiedGovUrl);
+            }
             deduped.push(visa);
           }
         });

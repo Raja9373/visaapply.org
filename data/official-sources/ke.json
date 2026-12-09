@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KE-IMMIGRATION-SERVICES",
+    "countryIso": "KE",
+    "issuingAuthority": "Directorate of Immigration Services Kenya",
+    "officialOrganizationName": "Directorate of Immigration Services Kenya",
+    "officialHttpsUrl": "https://immigration.go.ke/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory authority issuing Class D/G/K/N Work & Residence Permits, Student Passes, Dependent Passes, and Permanent Residence."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KE-ETA-PORTAL",
+    "countryIso": "KE",
+    "issuingAuthority": "Official Republic of Kenya Electronic Travel Authorisation (eTA)",
+    "officialOrganizationName": "Directorate of Immigration Services — Kenya eTA",
+    "officialHttpsUrl": "https://www.etakenya.go.ke/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official mandatory Electronic Travel Authorisation portal for short-term visitors to Kenya."
+  }
+]

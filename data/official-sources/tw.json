@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TW-BOCA-CONSULAR",
+    "countryIso": "TW",
+    "issuingAuthority": "Bureau of Consular Affairs (BOCA) — Ministry of Foreign Affairs Taiwan",
+    "officialOrganizationName": "Bureau of Consular Affairs Taiwan (BOCA)",
+    "officialHttpsUrl": "https://www.boca.gov.tw/mp-2.html",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Taiwan consular portal governing Visitor Visas, Resident Visas, visa-exempt entry, and eVisa eligibility."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TW-NIA-IMMIGRATION",
+    "countryIso": "TW",
+    "issuingAuthority": "National Immigration Agency (NIA) — Ministry of the Interior Taiwan",
+    "officialOrganizationName": "National Immigration Agency Taiwan (NIA)",
+    "officialHttpsUrl": "https://www.immigration.gov.tw/5475/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory authority governing Employment Gold Card, Alien Resident Certificate (ARC), and Alien Permanent Resident Certificate (APRC)."
+  }
+]

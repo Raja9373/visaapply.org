@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KH-GDI-IMMIGRATION",
+    "countryIso": "KH",
+    "issuingAuthority": "General Department of Immigration Cambodia (GDI)",
+    "officialOrganizationName": "General Department of Immigration Cambodia",
+    "officialHttpsUrl": "https://www.immigration.gov.kh/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary Cambodian authority managing Type E ordinary visa extensions (EB/ES/ER/EG), FPCS registration, and long-term residence."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KH-EVISA-PORTAL",
+    "countryIso": "KH",
+    "issuingAuthority": "Official Kingdom of Cambodia Ministry of Foreign Affairs e-Visa Portal",
+    "officialOrganizationName": "Ministry of Foreign Affairs Cambodia — e-Visa",
+    "officialHttpsUrl": "https://www.evisa.gov.kh/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official sovereign e-Visa system for Type T tourist and Type E ordinary electronic visas."
+  }
+]

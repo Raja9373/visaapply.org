@@ -6,13 +6,16 @@
   "localizedNames": {
     "en": "Costa Rica"
   },
-  "officialCountryDomain": "cr",
-  "immigrationAuthorityRefs": [],
+  "officialCountryDomain": "migracion.go.cr",
+  "immigrationAuthorityRefs": [
+    "SRC-CR-DGME-MIGRACION",
+    "SRC-CR-RREE-CONSULAR"
+  ],
   "supportedLanguages": [
     "en",
-    "es",
     "hi",
     "de",
+    "es",
     "pl",
     "fr",
     "ar",
@@ -25,10 +28,17 @@
     "tr",
     "ko"
   ],
-  "availableImmigrationCategories": [],
-  "lastReviewedAt": "2026-11-10",
-  "recordStatus": "QUARANTINED",
+  "availableImmigrationCategories": [
+    "business",
+    "family",
+    "pr",
+    "student",
+    "tourist",
+    "work"
+  ],
+  "lastReviewedAt": "2026-12-09",
+  "recordStatus": "ACTIVE",
   "flag": "🇨🇷",
-  "continent": "north_america",
-  "notes": "Awaiting primary sovereign official-source verification; no unverified URLs fabricated."
+  "continent": "north-america",
+  "notes": null
 }

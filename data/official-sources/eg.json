@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-EG-MFA-CONSULAR",
+    "countryIso": "EG",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Arab Republic of Egypt (MFA)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of Egypt (MFA)",
+    "officialHttpsUrl": "https://www.mfa.gov.eg/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Egyptian Foreign Ministry portal governing consular entry visas, work/student clearances, and diplomatic legalization."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-EG-VISA2EGYPT-EVISA",
+    "countryIso": "EG",
+    "issuingAuthority": "Ministry of Interior of Egypt — Official Egypt e-Visa Portal",
+    "officialOrganizationName": "Official Egypt e-Visa Portal (visa2egypt.gov.eg)",
+    "officialHttpsUrl": "https://visa2egypt.gov.eg/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary sovereign online portal issuing official single-entry and multiple-entry Egypt Tourist e-Visas."
+  }
+]

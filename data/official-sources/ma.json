@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MA-CONSULAT-PORTAL",
+    "countryIso": "MA",
+    "issuingAuthority": "Consular Services of the Kingdom of Morocco (consulat.ma)",
+    "officialOrganizationName": "Kingdom of Morocco — Consular Portal",
+    "officialHttpsUrl": "https://www.consulat.ma/en",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official sovereign portal detailing Morocco short-stay, e-Visa, long-stay employment, study, and family visas."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MA-DIPLOMATIE-MFA",
+    "countryIso": "MA",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Kingdom of Morocco",
+    "officialOrganizationName": "Ministry of Foreign Affairs Morocco",
+    "officialHttpsUrl": "https://www.diplomatie.ma/en",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official diplomatic portal publishing visa exemptions, bilateral treaties, and consular directives."
+  }
+]

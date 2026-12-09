@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ma-long-stay-work-visa-carte-sejour",
+    "destinationCountryIso": "MA",
+    "programName": "Morocco Long-Stay Work Visa & Carte de Séjour (ANAPEC)",
+    "localLanguageName": "Visa Long Séjour Travail & Carte d'Immatriculation",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-stay employment visa backed by a Ministry of Labour-approved contract (ANAPEC attestation where required), converted onshore into a renewable Carte de Séjour.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MA-CONSULAT-PORTAL",
+        "url": "https://www.consulat.ma/en",
+        "title": "Consular Services of the Kingdom of Morocco (consulat.ma) — Morocco Long-Stay Work Visa & Carte de Séjour (ANAPEC)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 02-03 on Entry and Stay of Foreigners in Morocco",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ma-student-long-stay-visa",
+    "destinationCountryIso": "MA",
+    "programName": "Morocco Long-Stay Student Visa & Study Residence Card",
+    "localLanguageName": "Visa Long Séjour Études",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-stay study visa and annual Carte de Séjour for international students enrolled in recognized Moroccan public or private universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MA-CONSULAT-PORTAL",
+        "url": "https://www.consulat.ma/en",
+        "title": "Consular Services of the Kingdom of Morocco (consulat.ma) — Morocco Long-Stay Student Visa & Study Residence Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 02-03 (Art. 13 — Student Residence)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ma-tourist-evisa-short-stay",
+    "destinationCountryIso": "MA",
+    "programName": "Morocco Short-Stay Tourist Visa & Official e-Visa",
+    "localLanguageName": "Visa Court Séjour Tourisme / e-Visa",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 90-day visa-free tourist entry for exempt nationalities or 30-day official e-Visa / consular short-stay visa via Moroccan consular services.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MA-CONSULAT-PORTAL",
+        "url": "https://www.consulat.ma/en",
+        "title": "Consular Services of the Kingdom of Morocco (consulat.ma) — Morocco Short-Stay Tourist Visa & Official e-Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 02-03 & Kingdom of Morocco Electronic Visa Framework",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ma-business-investor-residence",
+    "destinationCountryIso": "MA",
+    "programName": "Morocco Business Visa & Investor Carte de Séjour",
+    "localLanguageName": "Visa Affaires / Carte de Séjour Investisseur",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay Business Visa or renewable Investor Residence Card for foreign entrepreneurs establishing and funding registered companies in Morocco.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MA-CONSULAT-PORTAL",
+        "url": "https://www.consulat.ma/en",
+        "title": "Consular Services of the Kingdom of Morocco (consulat.ma) — Morocco Business Visa & Investor Carte de Séjour"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 02-03 & Morocco Investment Charter",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ma-family-reunification-visa",
+    "destinationCountryIso": "MA",
+    "programName": "Morocco Family Reunification Visa & Residence Card",
+    "localLanguageName": "Visa Regroupement Familial",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-stay visa and Carte de Séjour for foreign spouses of Moroccan citizens and immediate family members of legal residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MA-CONSULAT-PORTAL",
+        "url": "https://www.consulat.ma/en",
+        "title": "Consular Services of the Kingdom of Morocco (consulat.ma) — Morocco Family Reunification Visa & Residence Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 02-03 (Art. 16 — Family Reunification)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ma-carte-de-residence-10-year",
+    "destinationCountryIso": "MA",
+    "programName": "Morocco 10-Year Carte de Résidence (Long-Term Residency)",
+    "localLanguageName": "Carte de Résidence (10 ans)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "10-year renewable Carte de Résidence granted after 4 years of uninterrupted lawful residence in Morocco with proof of stable income and integration.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MA-CONSULAT-PORTAL",
+        "url": "https://www.consulat.ma/en",
+        "title": "Consular Services of the Kingdom of Morocco (consulat.ma) — Morocco 10-Year Carte de Résidence (Long-Term Residency)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 02-03 (Art. 16–18 — Carte de Résidence)",
+    "applyFrom": "Onshore"
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-ID-EVISA-IMIGRASI",
+    "countryIso": "ID",
+    "issuingAuthority": "Directorate General of Immigration — Official e-Visa System",
+    "officialOrganizationName": "Official Indonesia e-Visa Portal (evisa.imigrasi.go.id)",
+    "officialHttpsUrl": "https://evisa.imigrasi.go.id/",
+    "sourceCategory": "GOVERNMENT_VISA_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Indonesian sovereign portal for B1 e-VOA, C1 tourist e-Visa, E23 Work KITAS, E33G Remote Worker, and Golden Visa applications."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-ID-IMIGRASI-PORTAL",
+    "countryIso": "ID",
+    "issuingAuthority": "Directorate General of Immigration — Ministry of Immigration and Corrections Indonesia",
+    "officialOrganizationName": "Directorate General of Immigration Indonesia (Imigrasi)",
+    "officialHttpsUrl": "https://www.imigrasi.go.id/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory authority governing Indonesian visas, ITAS/KITAS limited stay permits, and ITAP/KITAP permanent stay permits."
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "id-e23-work-kitas",
+    "destinationCountryIso": "ID",
+    "programName": "Indonesia Work Visa (E23) & Limited Stay Permit (Work KITAS / ITAS)",
+    "localLanguageName": "Visa Bekerja (E23) & Izin Tinggal Terbatas (ITAS)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Approved RPTKA foreign worker utilization plan from the Ministry of Manpower and employer sponsorship from an Indonesian PT/PT PMA company.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ID-EVISA-IMIGRASI",
+        "url": "https://evisa.imigrasi.go.id/",
+        "title": "Indonesia e-Visa Portal (Imigrasi) — E23 Work KITAS"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 6 of 2011 on Immigration & Ministerial Regulation No. 22 of 2023",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "id-e30-student-kitas",
+    "destinationCountryIso": "ID",
+    "programName": "Indonesia Student Visa (E30A/E30B) & Study KITAS",
+    "localLanguageName": "Visa Pendidikan (E30A/E30B) & ITAS Pelajar",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Admission and institutional sponsorship from an accredited Indonesian university or educational institution with financial support proof.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ID-EVISA-IMIGRASI",
+        "url": "https://evisa.imigrasi.go.id/",
+        "title": "Indonesia e-Visa Portal (Imigrasi) — E30 Student Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ministerial Regulation No. 22 of 2023 (E30 Education Visa)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "id-b1-c1-evisa-tourist",
+    "destinationCountryIso": "ID",
+    "programName": "Indonesia Electronic Visa on Arrival (B1 e-VOA) & C1 Tourist e-Visa",
+    "localLanguageName": "Visa Kunjungan Saat Kedatangan Elektronik (B1) / Visa Wisata (C1)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Eligible nationalities applying online for 30-day B1 e-VOA (extendable once for 30 days) or 60-day C1 single-entry tourist e-Visa via evisa.imigrasi.go.id.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ID-EVISA-IMIGRASI",
+        "url": "https://evisa.imigrasi.go.id/",
+        "title": "Indonesia e-Visa Portal (Imigrasi) — B1 e-VOA & C1 Tourist Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ministerial Regulation No. 22 of 2023 (B1 & C1 Visitor Categories)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "id-golden-visa-investor-kitas",
+    "destinationCountryIso": "ID",
+    "programName": "Indonesia Golden Visa (E28) & Investor / Remote Worker (E33G) KITAS",
+    "localLanguageName": "Golden Visa Indonesia (E28) & Visa Pekerja Jarak Jauh (E33G)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "5-year or 10-year Golden Visa via qualifying PT PMA/government bond/property investment, or E33G Remote Worker KITAS with $60,000+/year foreign employment contract.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ID-EVISA-IMIGRASI",
+        "url": "https://evisa.imigrasi.go.id/",
+        "title": "Indonesia e-Visa Portal (Imigrasi) — Golden Visa & E33G Remote Worker"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ministerial Regulation No. 22 of 2023 & No. 11 of 2024 (Golden Visa)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "id-e31-family-reunification-kitas",
+    "destinationCountryIso": "ID",
+    "programName": "Indonesia Family Reunification Visa (E31) & Dependent KITAS",
+    "localLanguageName": "Visa Penyatuan Keluarga (E31) & ITAS Keluarga",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Legally married spouse or minor unmarried child of an Indonesian citizen or valid ITAS/ITAP holder with registered marriage/birth certificates.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ID-IMIGRASI-PORTAL",
+        "url": "https://www.imigrasi.go.id/",
+        "title": "Imigrasi Indonesia — E31 Family Reunification KITAS"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 6 of 2011 & Ministerial Regulation No. 22 of 2023 (E31)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "id-kitap-permanent-stay-permit",
+    "destinationCountryIso": "ID",
+    "programName": "Indonesia Permanent Stay Permit (KITAP / ITAP)",
+    "localLanguageName": "Izin Tinggal Tetap (ITAP / KITAP)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Conversion from ITAS after 3 consecutive years (or 2 years of legal marriage to an Indonesian citizen, or direct Golden Visa/investor eligibility) with sponsor guarantee.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ID-IMIGRASI-PORTAL",
+        "url": "https://www.imigrasi.go.id/",
+        "title": "Imigrasi Indonesia — KITAP / ITAP Permanent Stay"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 6 of 2011 on Immigration Art. 54–63",
+    "applyFrom": "Onshore"
+  }
+]

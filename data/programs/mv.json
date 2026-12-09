@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mv-employment-work-visa",
+    "destinationCountryIso": "MV",
+    "programName": "Maldives Employment Approval & Work Visa",
+    "localLanguageName": "ވަޒީފާ ވީޒާ (Work Visa)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Employment Approval via Xpat Online System and Maldives Immigration Work Visa issued within 15 days of arrival.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MV-IMMIGRATION-PORTAL",
+        "url": "https://www.immigration.gov.mv/",
+        "title": "Maldives Immigration — Maldives Employment Approval & Work Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Maldives Immigration Act (Law No. 1/2007)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mv-student-visa",
+    "destinationCountryIso": "MV",
+    "programName": "Maldives Student Visa",
+    "localLanguageName": "ކިޔެވުމުގެ ވީޒާ (Student Visa)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-stay study authorization for foreign students enrolled in an approved Maldivian higher education or accredited academic institution.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MV-IMMIGRATION-PORTAL",
+        "url": "https://www.immigration.gov.mv/",
+        "title": "Maldives Immigration — Maldives Student Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Maldives Immigration Act (Law No. 1/2007, Student Regulations)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mv-30-day-tourist-visa-imuga",
+    "destinationCountryIso": "MV",
+    "programName": "Maldives 30-Day Free Tourist Visa on Arrival & IMUGA Declaration",
+    "localLanguageName": "ފަތުރުވެރިންގެ ވީޒާ (Tourist Visa)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Complimentary 30-day tourist visa granted on arrival to all nationalities with valid passport, confirmed hotel/resort booking, return ticket, and IMUGA Traveler Declaration within 96 hours of travel.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MV-IMMIGRATION-PORTAL",
+        "url": "https://www.immigration.gov.mv/",
+        "title": "Maldives Immigration — Maldives 30-Day Free Tourist Visa on Arrival & IMUGA Declaration"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Maldives Immigration Act (Law No. 1/2007) — Tourist Entry Provisions",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mv-business-corporate-visa",
+    "destinationCountryIso": "MV",
+    "programName": "Maldives Business Visa & Corporate Resident Visa",
+    "localLanguageName": "ވިޔަފާރި ވީޒާ (Business Visa)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Pre-approved business entry visa via Ministry of Economic Development and Trade for commercial engagements, or 5-year Corporate Resident Visa for qualifying foreign investors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MV-IMMIGRATION-PORTAL",
+        "url": "https://www.immigration.gov.mv/",
+        "title": "Maldives Immigration — Maldives Business Visa & Corporate Resident Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Maldives Immigration Act (Law No. 1/2007) & Foreign Investment Act",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mv-dependent-marriage-visa",
+    "destinationCountryIso": "MV",
+    "programName": "Maldives Dependent & Marriage Visa",
+    "localLanguageName": "އާއިލީ / ކައިވެނި ވީޒާ (Dependent & Marriage Visa)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence authorization for spouses and minor dependents of Work Visa holders or Maldivian citizens registered with Maldives Immigration.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MV-IMMIGRATION-PORTAL",
+        "url": "https://www.immigration.gov.mv/",
+        "title": "Maldives Immigration — Maldives Dependent & Marriage Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Maldives Immigration Act (Law No. 1/2007, Family & Marriage Visa Rules)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mv-corporate-resident-permit",
+    "destinationCountryIso": "MV",
+    "programName": "Maldives Corporate Resident Long-Term Visa",
+    "localLanguageName": "ކޯޕަރޭޓް ރެސިޑެންޓް ވީޒާ (Corporate Resident Visa)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-term 5-year renewable resident visa for qualifying foreign investors maintaining USD 250,000+ deposit or approved business investment under Maldives Immigration rules.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MV-IMMIGRATION-PORTAL",
+        "url": "https://www.immigration.gov.mv/",
+        "title": "Maldives Immigration — Maldives Corporate Resident Long-Term Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Maldives Immigration Act (Second Amendment — Corporate Resident Visa)",
+    "applyFrom": "Both"
+  }
+]

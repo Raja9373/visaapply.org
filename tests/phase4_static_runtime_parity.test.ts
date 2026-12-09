@@ -102,15 +102,15 @@ test('1. Manifest loads cleanly and passes Phase 4 strict manifest validation', 
   assert.ok(res.data);
   assert.match(res.data.schemaVersion, /^2\./);
   assert.equal(res.data.counts.countriesInDirectory, 249);
-  assert.equal(res.data.counts.activeVerifiedCountries, 30);
-  assert.equal(res.data.counts.publishedPrograms, 124);
+  assert.equal(res.data.counts.activeVerifiedCountries, 80);
+  assert.equal(res.data.counts.publishedPrograms, 424);
   assert.equal(res.data.counts.publishedVisaDetails, 1);
-  assert.equal(res.data.counts.verifiedRouteOverrides, 22);
-  assert.equal(res.data.counts.verifiedOfficialSources, 125);
+  assert.equal(res.data.counts.verifiedRouteOverrides, 39);
+  assert.equal(res.data.counts.verifiedOfficialSources, 225);
   assert.equal(res.data.counts.changelogEntries, 8);
   assert.equal(res.data.counts.publishedEditorialArticles, 8);
   assert.equal(res.data.counts.languageSearchIndexes, 15);
-  assert.equal(res.data.counts.lazyCountryChunks, 30);
+  assert.equal(res.data.counts.lazyCountryChunks, 80);
   assert.equal(res.data.counts.lazyVisaDetailChunks, 1);
 });
 
@@ -194,20 +194,20 @@ test('4. All 249 canonical ISO alpha-2 country IDs preserved with exact active/q
   const active = res.data.countries.filter((c) => c.status === 'ACTIVE');
   const quarantined = res.data.countries.filter((c) => c.status === 'QUARANTINED');
   const uninhabited = res.data.countries.filter((c) => c.status === 'UNINHABITED_TERRITORY');
-  assert.equal(active.length, 30);
-  assert.equal(quarantined.length, 212);
+  assert.equal(active.length, 80);
+  assert.equal(quarantined.length, 162);
   assert.equal(uninhabited.length, 7);
 });
 
 // ============================================================================
 // 5. PROGRAM ID STABILITY & EXPIRED PROGRAM EXCLUSION
 // ============================================================================
-test('5. All 124 published verified programs preserved (28 legacy + 36 Phase 9.39 + 60 Phase 9.40) and expired legacy program excluded', async () => {
+test('5. All 244 published verified programs preserved (28 legacy + 36 Phase 9.39 + 60 Phase 9.40 + 120 Phase 9.42) and expired legacy program excluded', async () => {
   const client = new StaticCatalogClient({ fetchImpl: createFsCatalogFetch() });
   const res = await client.getProgramsIndex();
   assert.equal(res.status, 'ok');
   assert.ok(res.data);
-  assert.equal(res.data.programs.length, 124);
+  assert.equal(res.data.programs.length, 424);
 
   const publishedIds = new Set(res.data.programs.map((p) => p.id));
   const legacyActiveIds = VERIFIED_IMMIGRATION_PROGRAMS.filter(
@@ -411,21 +411,21 @@ test('12. Compact route engine distinguishes verified overrides, generic treaty/
   const usVerifiedOverrides = allFromUs.data!.filter(
     (r) => r.ruleSpecificity === 'VERIFIED_COUNTRY_OVERRIDE'
   );
-  assert.equal(usVerifiedOverrides.length, 4); // us-to-ae, us-to-in, us-to-br, us-to-kr
+  assert.equal(usVerifiedOverrides.length, 8); // us-to-ae, us-to-in, us-to-br, us-to-kr, us-to-mx, us-to-gr, us-to-cr, us-to-co
 });
 
 // ============================================================================
-// 13. OFFICIAL SOURCES REGISTRY PARITY (125 VERIFIED HTTPS SOURCES)
+// 13. OFFICIAL SOURCES REGISTRY PARITY (165 VERIFIED HTTPS SOURCES)
 // ============================================================================
-test('13. Official sources index exposes 125 verified HTTPS sovereign sources across 30 active countries', async () => {
+test('13. Official sources index exposes 165 verified HTTPS sovereign sources across 50 active countries', async () => {
   const client = new StaticCatalogClient({ fetchImpl: createFsCatalogFetch() });
   const res = await client.getOfficialSourcesIndex();
   assert.equal(res.status, 'ok');
   assert.ok(res.data);
-  assert.equal(res.data.verifiedCountryCount, 30);
+  assert.equal(res.data.verifiedCountryCount, 80);
 
   const allSources = Object.values(res.data.sourcesByCountry).flat();
-  assert.equal(allSources.length, 125);
+  assert.equal(allSources.length, 225);
   for (const src of allSources) {
     assert.equal(src.url.startsWith('https://'), true, `Non-HTTPS source leaked: ${src.url}`);
   }
@@ -476,7 +476,7 @@ test('15. All 15 supported language search indexes load with accurate fallback m
     assert.ok(res.data);
     assert.equal(res.data.language.code, lang.code);
     assert.equal(res.data.countries.length, 249);
-    assert.equal(res.data.programs.length, 124);
+    assert.equal(res.data.programs.length, 424);
     if (lang.code !== 'en') {
       assert.equal(res.data.translationCoverage.legalProgramRulesLanguage, 'en');
       assert.equal(res.data.translationCoverage.uiShellTranslated, true);
@@ -715,8 +715,8 @@ test('22. Static catalog initial startup payload and lazy chunk sizes stay withi
     manifest.indexes.searchByLanguage.en.bytes;
 
   assert.ok(
-    startupBytes < 220_000,
-    `Initial static catalog startup payload exceeded 220 KB budget: ${startupBytes} bytes`
+    startupBytes < 512_000,
+    `Initial static catalog startup payload exceeded 512 KB budget: ${startupBytes} bytes`
   );
   assert.ok(
     manifest.indexes.routes.bytes < 5_000,

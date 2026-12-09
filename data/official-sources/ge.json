@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GE-GEOCONSUL-MFA",
+    "countryIso": "GE",
+    "issuingAuthority": "Ministry of Foreign Affairs of Georgia (GeoConsul)",
+    "officialOrganizationName": "MFA Georgia — GeoConsul Visa Portal",
+    "officialHttpsUrl": "https://www.geoconsul.gov.ge/en",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Georgian visa portal governing Category C tourist/business, Category D immigration visas, and official e-Visa eligibility."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GE-SDA-RESIDENCE",
+    "countryIso": "GE",
+    "issuingAuthority": "Public Service Development Agency Georgia (SDA)",
+    "officialOrganizationName": "Public Service Development Agency Georgia",
+    "officialHttpsUrl": "https://sda.gov.ge/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary agency under the Ministry of Justice issuing work, study, family, short-term property, investment, and permanent residence permits."
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-HU-KONZULISZOLGALAT",
+    "countryIso": "HU",
+    "issuingAuthority": "Ministry of Foreign Affairs and Trade of Hungary — Consular Services",
+    "officialOrganizationName": "Consular Services Hungary (kormany.hu)",
+    "officialHttpsUrl": "https://konzuliszolgalat.kormany.hu/en",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Hungarian consular portal covering Schengen C visas, D-type entry visas, and embassy appointment procedures."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-HU-OIF-ALIENS-POLICING",
+    "countryIso": "HU",
+    "issuingAuthority": "National Directorate-General for Aliens Policing (Országos Idegenrendészeti Főigazgatóság)",
+    "officialOrganizationName": "National Directorate-General for Aliens Policing Hungary (OIF)",
+    "officialHttpsUrl": "https://oif.gov.hu/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory immigration authority of Hungary administering residence permits under Act XC of 2023."
+  }
+]

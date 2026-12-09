@@ -24,6 +24,7 @@ import {
   parseImmigrationCategoryQuery,
 } from '../config/immigrationCategories';
 import { VisaDetailRenderer } from '../components/VisaDetailRenderer';
+import { StudyAbroadFinderCompanionCard } from '../components/StudyAbroadFinderCompanionCard';
 import {
   adaptStaticVisaDetailForRenderer,
   isStaticCatalogEnabled,
@@ -617,6 +618,15 @@ export function CountryImmigrationDetailPage({
                       onNationalityChange={setApplicantNationality}
                     />
                   ))
+                )}
+
+                {/* Contextual StudyAbroadFinder.com Companion Resource (strictly on Study category) */}
+                {activeCategory === 'student' && (
+                  <StudyAbroadFinderCompanionCard
+                    context="country-study"
+                    countryCode={lowerCode}
+                    countryName={countryName}
+                  />
                 )}
 
                 {/* Official Verified HTTPS Sources Registry for this Country */}

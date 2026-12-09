@@ -1,0 +1,41 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "routeId": "gb-to-cy",
+    "originCountryIso": "GB",
+    "destinationCountryIso": "CY",
+    "applicableVisaCategories": [
+      "business",
+      "family",
+      "pr",
+      "student",
+      "tourist",
+      "work"
+    ],
+    "ruleMatrixRef": "matrix:v2:compact-bilateral",
+    "verifiedOverrides": {
+      "visaFree": true,
+      "eVisaEligible": false,
+      "voaEligible": false,
+      "maxStayDays": 90,
+      "overrideProgramIds": [
+        "cy-short-stay-visitor-visa",
+        "cy-bcs-highly-skilled-work-permit",
+        "cy-fast-track-investor-reg-6-2",
+        "cy-student-entry-residence-permit",
+        "cy-family-reunification-permit",
+        "cy-long-term-immigration-permit"
+      ],
+      "scopeNote": "Curated United Kingdom-to-Cyprus 90-day visa-free entry and MIP BCS work, Reg 6(2) investor PR, and long-term residence corridor backed by mip.gov.cy and mfa.gov.cy."
+    },
+    "routePublicationEligible": true,
+    "verificationMetadata": {
+      "verificationStatus": "AVAILABLE_VERIFIED",
+      "lastVerifiedDate": "2026-12-09",
+      "officialSourceIds": [
+        "SRC-CY-MIP-MIGRATION",
+        "SRC-CY-MFA-CONSULAR"
+      ]
+    }
+  }
+]

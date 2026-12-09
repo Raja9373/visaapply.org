@@ -1331,6 +1331,7 @@ function convertRawToVisaItem(item: RawFinlandItem): VisaItem {
     highlight: item.id.endsWith('-001'),
     isActive: item.record_type !== 'LEGACY_VISA',
     isLegacy: item.record_type === 'LEGACY_VISA',
+    officialSource: item.category === 'tourist' ? 'https://migri.fi/en/home' : 'https://enterfinland.fi/eServices',
     record_type: item.record_type,
     toCountry: item.toCountry,
     fromCountry: item.fromCountry,

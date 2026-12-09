@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "la-lab2-work-visa",
+    "destinationCountryIso": "LA",
+    "programName": "Laos Labor & Employment Visa (LA-B2) & Stay Permit",
+    "localLanguageName": "ວີຊາແຮງງານ (LA-B2)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored LA-B2 labor visa authorized by the Ministry of Labour and Social Welfare and Department of Immigration, paired with a renewable Stay Permit and Work Card.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LA-IMMIGRATION-DEPT",
+        "url": "https://immigration.gov.la/",
+        "title": "Department of Immigration of the Lao PDR — Laos Labor & Employment Visa (LA-B2) & Stay Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Entry, Exit, and Management of Foreigners in Lao PDR (No. 59/NA)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "la-stb2-student-visa",
+    "destinationCountryIso": "LA",
+    "programName": "Laos Student Visa (ST-B2)",
+    "localLanguageName": "ວີຊານັກສຶກສາ (ST-B2)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-stay academic visa issued upon sponsorship by an accredited Lao educational institution and approval from the Ministry of Education and Sports.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LA-IMMIGRATION-DEPT",
+        "url": "https://immigration.gov.la/",
+        "title": "Department of Immigration of the Lao PDR — Laos Student Visa (ST-B2)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Entry, Exit, and Management of Foreigners in Lao PDR (No. 59/NA)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "la-tourist-evisa",
+    "destinationCountryIso": "LA",
+    "programName": "Laos Official 30-Day Tourist eVisa & Visa on Arrival",
+    "localLanguageName": "ວີຊາທ່ອງທ່ຽວ (Lao eVisa)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "30-day single-entry Tourist eVisa issued via laoevisa.gov.la (valid for entry within 60 days) at major international airports and Friendship Bridges.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LA-LAOEVISA-PORTAL",
+        "url": "https://laoevisa.gov.la/",
+        "title": "Official Lao PDR Electronic Visa Portal (Lao eVisa) — Laos Official 30-Day Tourist eVisa & Visa on Arrival"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 59/NA & Lao PDR eVisa Portal Directives",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "la-nib2-business-investor-visa",
+    "destinationCountryIso": "LA",
+    "programName": "Laos Business & Investor Visa (NI-B2)",
+    "localLanguageName": "ວີຊາທຸລະກິດ / ລົງທຶນ (NI-B2)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Single- or multiple-entry NI-B2 Business and Investor Visa for company directors, foreign investors, and commercial delegates sponsored by registered Lao enterprises.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LA-IMMIGRATION-DEPT",
+        "url": "https://immigration.gov.la/",
+        "title": "Department of Immigration of the Lao PDR — Laos Business & Investor Visa (NI-B2)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 59/NA & Law on Investment Promotion Lao PDR",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "la-family-visit-dependent-visa",
+    "destinationCountryIso": "LA",
+    "programName": "Laos Family Visit & Dependent Stay Permit (SP-B2 / V-B3)",
+    "localLanguageName": "ວີຊາຢ້ຽມຢາມຄອບຄົວ (Family Visa)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Dependent stay authorization for spouses and minor children of LA-B2/NI-B2 permit holders or family members of Lao citizens.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LA-IMMIGRATION-DEPT",
+        "url": "https://immigration.gov.la/",
+        "title": "Department of Immigration of the Lao PDR — Laos Family Visit & Dependent Stay Permit (SP-B2 / V-B3)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Entry, Exit, and Management of Foreigners in Lao PDR (No. 59/NA)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "la-permanent-residence-card",
+    "destinationCountryIso": "LA",
+    "programName": "Laos Permanent Residence Permit for Foreign Nationals",
+    "localLanguageName": "ບັດພັກເຊົາຖາວອນ (Permanent Residence)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent residence authorization under Law No. 59/NA for qualifying long-term foreign residents, major investors, or spouses of Lao citizens meeting continuous residence criteria.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LA-IMMIGRATION-DEPT",
+        "url": "https://immigration.gov.la/",
+        "title": "Department of Immigration of the Lao PDR — Laos Permanent Residence Permit for Foreign Nationals"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 59/NA (Permanent Residence Articles)",
+    "applyFrom": "Onshore"
+  }
+]

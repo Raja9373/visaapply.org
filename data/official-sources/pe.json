@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PE-MIGRACIONES-PORTAL",
+    "countryIso": "PE",
+    "issuingAuthority": "National Superintendency of Migrations Peru (Migraciones)",
+    "officialOrganizationName": "Superintendencia Nacional de Migraciones Perú",
+    "officialHttpsUrl": "https://www.migraciones.gob.pe/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary authority governing Carné de Extranjería, Resident Worker, Investor, Student, Family, and Permanent Residence statuses."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PE-RREE-CONSULAR",
+    "countryIso": "PE",
+    "issuingAuthority": "Ministry of Foreign Affairs of Peru (RREE — gob.pe/rree)",
+    "officialOrganizationName": "Ministerio de Relaciones Exteriores del Perú",
+    "officialHttpsUrl": "https://www.gob.pe/rree",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official consular authority issuing embassy Tourist, Business, and Resident entry visas."
+  }
+]

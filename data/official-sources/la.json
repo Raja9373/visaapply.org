@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-LA-IMMIGRATION-DEPT",
+    "countryIso": "LA",
+    "issuingAuthority": "Department of Immigration of the Lao PDR",
+    "officialOrganizationName": "Department of Immigration Lao PDR",
+    "officialHttpsUrl": "https://immigration.gov.la/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary Lao immigration authority governing work visas (LA-B2), student visas (ST-B2), stay permits, and permanent residence."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-LA-LAOEVISA-PORTAL",
+    "countryIso": "LA",
+    "issuingAuthority": "Official Lao PDR Electronic Visa Portal (Lao eVisa)",
+    "officialOrganizationName": "Ministry of Foreign Affairs Lao PDR — eVisa",
+    "officialHttpsUrl": "https://laoevisa.gov.la/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official sovereign portal for 30-day Lao PDR Tourist eVisas across approved international entry ports."
+  }
+]

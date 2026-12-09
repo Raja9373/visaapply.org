@@ -76,7 +76,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "Immediate to 24 Hours (molina.imigrasi.go.id)",
     purpose: "Tourism, vacation, leisure, visiting friends/family in Indonesia",
     eligibility: "Citizens of 90+ eligible countries traveling to Indonesia",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     popular: true,
     highlight: true,
     categoryCode: "tourist",
@@ -104,7 +104,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "1 to 3 Business Days (Online via molina.imigrasi.go.id / Local Immigration Office)",
     purpose: "Extending tourist stay in Indonesia for an additional 30 days",
     eligibility: "Current e-VOA 30 days pass holders in Indonesia",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "tourist",
     record_type: "STATUS_DOCUMENT",
     docs: [
@@ -125,7 +125,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days (molina.imigrasi.go.id)",
     purpose: "Long-term tourism, extended holiday, cultural exploration in Indonesia",
     eligibility: "Foreign tourists seeking stay longer than 30 days",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "tourist",
     record_type: "TOURIST_VISA",
     docs: [
@@ -148,7 +148,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days",
     purpose: "Extending Visa C316 long-term tourist stay in Indonesia",
     eligibility: "Current Visa C316 pass holders",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "tourist",
     record_type: "STATUS_DOCUMENT",
     docs: [
@@ -189,7 +189,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "14 to 30 Business Days (Direktorat Jenderal Imigrasi)",
     purpose: "Long-term residency in Indonesia for retirees, investors, and high-net-worth foreign individuals",
     eligibility: "Foreigners placing IDR 2,000,000,000 (approx. USD 130k) in Indonesian state bank or luxury real estate",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "tourist",
     record_type: "RETIREMENT_VISA",
     docs: [
@@ -211,7 +211,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "14 Business Days",
     purpose: "Extending Second Home Visa for an additional 5-year block",
     eligibility: "Existing Second Home Visa holders maintaining IDR 2B capital deposit",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "tourist",
     record_type: "STATUS_DOCUMENT",
     docs: [
@@ -251,7 +251,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days",
     purpose: "Medical consultation, surgery, or specialized healthcare treatment at Indonesian hospitals",
     eligibility: "Patients seeking healthcare in Indonesia",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "tourist",
     record_type: "MEDICAL_VISA",
     docs: [
@@ -272,7 +272,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days",
     purpose: "Visiting family members, relatives, or friends residing in Indonesia",
     eligibility: "Visitors with sponsor invitation in Indonesia",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "tourist",
     record_type: "TOURIST_VISA",
     docs: [
@@ -294,7 +294,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days",
     purpose: "Cruising Indonesian territorial waters on private yacht or vessel",
     eligibility: "Yacht owners, charter crew, and maritime tourists",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "tourist",
     record_type: "TOURIST_VISA",
     docs: [
@@ -315,7 +315,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "1 to 2 Business Days",
     purpose: "Attending international conventions, academic conferences, or seminars in Indonesia",
     eligibility: "Conference delegates and speakers",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "tourist",
     record_type: "CONFERENCE_VISA",
     docs: [
@@ -335,7 +335,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days",
     purpose: "Participating in sports tournaments, surf competitions, or athletic events",
     eligibility: "Athletes, sports delegates, and team personnel",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "tourist",
     record_type: "SPECIAL_VISA",
     docs: [
@@ -355,7 +355,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "5 to 10 Business Days (Ministry of Foreign Affairs / Information clearance)",
     purpose: "Filming, documentary production, or commercial photography in Indonesia",
     eligibility: "Filmmakers, media crews, and production staff",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "tourist",
     record_type: "PERFORMER_VISA",
     docs: [
@@ -377,7 +377,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days (molina.imigrasi.go.id C2)",
     purpose: "Business meetings, corporate negotiations, purchasing goods, factory audits",
     eligibility: "Business professionals traveling for commercial engagements in Indonesia",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     popular: true,
     highlight: true,
     categoryCode: "business",
@@ -403,7 +403,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days",
     purpose: "Extending C2 business visa stay in Indonesia",
     eligibility: "Current C2 visa holders",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "business",
     record_type: "STATUS_DOCUMENT",
     docs: [
@@ -423,7 +423,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days",
     purpose: "Frequent business trips, executive oversight, commercial partnerships",
     eligibility: "Executives and business owners making multiple trips to Indonesia",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "business",
     record_type: "BUSINESS_VISA",
     docs: [
@@ -444,7 +444,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days",
     purpose: "Renewing 1-Year C11 multiple entry business visa",
     eligibility: "Current C11 visa holders",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "business",
     record_type: "STATUS_DOCUMENT",
     docs: [
@@ -463,7 +463,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days (BKPM / OSS clearance)",
     purpose: "Prospective foreign investors evaluating projects or incorporating PT PMA in Indonesia",
     eligibility: "Investors planning capital placement of IDR 10,000,000,000+",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "business",
     record_type: "INVESTOR_VISA",
     docs: [
@@ -483,7 +483,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days",
     purpose: "Attending corporate board meetings, commercial discussions, or vendor summits",
     eligibility: "Corporate executives traveling for business meetings",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "business",
     record_type: "BUSINESS_VISA",
     docs: [
@@ -504,7 +504,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days",
     purpose: "Attending commercial exhibitions, trade conventions, or industry expos",
     eligibility: "Commercial delegates and trade speakers",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "business",
     record_type: "CONFERENCE_VISA",
     docs: [
@@ -524,7 +524,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days",
     purpose: "Exhibiting or sourcing products at trade fairs and commercial expos",
     eligibility: "Trade fair exhibitors and wholesale buyers",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "business",
     record_type: "BUSINESS_VISA",
     docs: [
@@ -544,7 +544,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days",
     purpose: "Multiple entry business visa for active PT PMA company directors and shareholders",
     eligibility: "Foreign investors owning shares in registered Indonesian company (PT PMA)",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "business",
     record_type: "INVESTOR_VISA",
     docs: [
@@ -585,7 +585,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "10 to 21 Business Days (Kemnaker RPTKA + molina.imigrasi.go.id C312)",
     purpose: "Full-time employment for foreign professionals, directors, and technical experts in Indonesia",
     eligibility: "Expatriates recruited by registered PT PMA or Indonesian enterprise with RPTKA approval",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     popular: true,
     highlight: true,
     categoryCode: "work",
@@ -613,7 +613,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "7 to 10 Business Days",
     purpose: "Renewing KITAS Work C312 for foreign expatriate employee",
     eligibility: "Current KITAS C312 holders with renewed RPTKA and DPKK clearance",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "work",
     record_type: "STATUS_DOCUMENT",
     docs: [
@@ -633,7 +633,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "10 to 14 Business Days (BKPM + molina.imigrasi.go.id C313)",
     purpose: "Investor residency for directors or major shareholders of PT PMA companies",
     eligibility: "Foreign investors holding minimum IDR 10,000,000,000 share value in Indonesian PT PMA",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "work",
     record_type: "INVESTOR_VISA",
     docs: [
@@ -654,7 +654,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "7 to 10 Business Days",
     purpose: "Renewing KITAS Investor C313 for PT PMA shareholders",
     eligibility: "Existing KITAS C313 holders maintaining required equity investment",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "work",
     record_type: "STATUS_DOCUMENT",
     docs: [
@@ -674,7 +674,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "10 to 14 Business Days",
     purpose: "Employment for technical advisors, consultants, and specialized industrial experts",
     eligibility: "Experts with 5+ years specialized industry experience and degree",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "work",
     record_type: "WORK_VISA",
     docs: [
@@ -694,7 +694,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "10 to 14 Business Days",
     purpose: "Senior managerial employment in Indonesian corporate entities",
     eligibility: "Corporate managers recruited under approved RPTKA quota",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "work",
     record_type: "WORK_VISA",
     docs: [
@@ -714,7 +714,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "14 to 30 Business Days (Golden Visa Unit / Imigrasi)",
     purpose: "Residency-by-investment for corporate investors incorporating PT PMA or purchasing state bonds",
     eligibility: "Individual investors investing USD 350,000 (5Y) or USD 700,000 (10Y) in Indonesia",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "work",
     record_type: "INVESTOR_VISA",
     docs: [
@@ -735,7 +735,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "14 Business Days",
     purpose: "Extending Golden Visa residency pass",
     eligibility: "Golden Visa holders maintaining required investment threshold",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "work",
     record_type: "STATUS_DOCUMENT",
     docs: [
@@ -753,7 +753,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "14 Business Days (BRIN + Kemnaker + Imigrasi)",
     purpose: "Scientific research in Indonesian research institutions or universities",
     eligibility: "Researchers approved by BRIN (National Research and Innovation Agency)",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "work",
     record_type: "RESEARCH_VISA",
     docs: [
@@ -773,7 +773,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "10 to 14 Business Days",
     purpose: "Engineering consultancy, infrastructure deployment, technical supervision",
     eligibility: "Engineers employed under Kemnaker engineering quota",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "work",
     record_type: "WORK_VISA",
     docs: [
@@ -793,7 +793,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "14 Business Days (Kemendikbudristek + Kemnaker)",
     purpose: "Lecturers, professors, and academic faculty at Indonesian universities",
     eligibility: "Academic staff recruited by accredited Indonesian higher education institutions",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "work",
     record_type: "WORK_VISA",
     docs: [
@@ -849,7 +849,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "10 Business Days (Kemendikbudristek + Kemnaker)",
     purpose: "Foreign performing artists, musicians, and resident creatives employed in Indonesia",
     eligibility: "Artists contracted by registered Indonesian entertainment promoter or studio",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "work",
     record_type: "PERFORMER_VISA",
     docs: [
@@ -869,7 +869,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "10 Business Days (KONI + Kemnaker)",
     purpose: "Professional sports coaches, technical directors, and contracted professional athletes",
     eligibility: "Sports professionals contracted by Indonesian sports bodies or clubs",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "work",
     record_type: "WORK_VISA",
     docs: [
@@ -889,7 +889,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "14 Business Days (Kemnaker)",
     purpose: "Domestic household assistance for eligible foreign diplomats or executives",
     eligibility: "Domestic helpers recruited under Kemnaker domestic helper quota",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "work",
     record_type: "WORK_VISA",
     docs: [
@@ -909,7 +909,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "14 to 30 Business Days",
     purpose: "Residency pass for world-class scientists, tech pioneers, and global innovators",
     eligibility: "Individuals endorsed by Indonesian Ministry / Government as global talent",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "work",
     record_type: "WORK_VISA",
     docs: [
@@ -929,7 +929,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "14 to 30 Business Days",
     purpose: "Premium retirement residency for foreign seniors aged 60+ with substantial wealth",
     eligibility: "Foreign seniors aged 60+ depositing USD 350,000 in Indonesian state bank",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "work",
     record_type: "RETIREMENT_VISA",
     docs: [
@@ -949,7 +949,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "10 to 14 Business Days",
     purpose: "Intra-corporate transfer of key managers and technical specialists within MNCs",
     eligibility: "Employees transferred from foreign parent entity to Indonesian PT PMA subsidiary",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "work",
     record_type: "WORK_VISA",
     docs: [
@@ -969,7 +969,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "10 to 14 Business Days",
     purpose: "Voluntary and social service with registered Indonesian NGOs / Foundations (Yayasan)",
     eligibility: "Volunteers sponsored by registered Indonesian Yayasan",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "work",
     record_type: "VOLUNTEER_VISA",
     docs: [
@@ -991,7 +991,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "7 to 14 Business Days (Kemendikbudristek + molina.imigrasi.go.id C316)",
     purpose: "Full-time higher education degree programs at Indonesian universities",
     eligibility: "International students accepted by registered Indonesian universities",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     popular: true,
     highlight: true,
     categoryCode: "student",
@@ -1018,7 +1018,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "5 to 7 Business Days",
     purpose: "Renewing student KITAS for ongoing university degree program",
     eligibility: "Enrolled international students maintaining academic progress",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "student",
     record_type: "STATUS_DOCUMENT",
     docs: [
@@ -1038,7 +1038,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "10 to 14 Business Days",
     purpose: "Doctoral research and PhD degree studies in Indonesian universities",
     eligibility: "PhD candidates admitted to doctoral programs in Indonesia",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "student",
     record_type: "STUDENT_VISA",
     docs: [
@@ -1058,7 +1058,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "7 to 10 Business Days",
     purpose: "Intensive Bahasa Indonesia language courses (BIPA) at accredited language centers",
     eligibility: "Students enrolled in BIPA programs at Indonesian universities",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "student",
     record_type: "STUDENT_VISA",
     docs: [
@@ -1078,7 +1078,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "10 Business Days",
     purpose: "Academic internship or student placement in Indonesian firms/NGOs",
     eligibility: "Foreign university students completing required curriculum internship",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "student",
     record_type: "INTERN_VISA",
     docs: [
@@ -1098,7 +1098,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "14 Business Days (BRIN + Kemendikbudristek)",
     purpose: "Visiting student researchers affiliated with foreign universities",
     eligibility: "Student researchers approved by BRIN",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "student",
     record_type: "RESEARCH_VISA",
     docs: [
@@ -1118,7 +1118,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "7 to 10 Business Days",
     purpose: "Recipients of KNS (Kemitraan Negara Berkembang) or Indonesian Government Scholarships",
     eligibility: "International scholarship recipients studying in Indonesia",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "student",
     record_type: "STUDENT_VISA",
     docs: [
@@ -1138,7 +1138,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "7 to 10 Business Days",
     purpose: "Technical or vocational student training at accredited Indonesian institutes",
     eligibility: "Students participating in technical skill training programs",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "student",
     record_type: "STUDENT_VISA",
     docs: [
@@ -1159,7 +1159,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "7 to 10 Business Days (molina.imigrasi.go.id C317)",
     purpose: "Spouse and unmarried minor children of KITAS Work (C312) or KITAS Investor (C313) holders",
     eligibility: "Direct dependents of foreign expatriate pass holders in Indonesia",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     popular: true,
     highlight: true,
     categoryCode: "family",
@@ -1186,7 +1186,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "5 to 7 Business Days",
     purpose: "Renewing Dependent KITAS alongside primary expatriate's KITAS renewal",
     eligibility: "Existing KITAS C317 holders",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "family",
     record_type: "STATUS_DOCUMENT",
     docs: [
@@ -1205,7 +1205,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "10 to 14 Business Days (Imigrasi + molina.imigrasi.go.id C317)",
     purpose: "Foreign spouse legally married to an Indonesian citizen (WNI)",
     eligibility: "Foreign nationals legally married to a WNI citizen",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "family",
     record_type: "FAMILY_VISA",
     docs: [
@@ -1226,7 +1226,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "5 to 7 Business Days",
     purpose: "Extending foreign spouse KITAS in Indonesia",
     eligibility: "Current spouse KITAS holders maintaining valid marriage",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "family",
     record_type: "STATUS_DOCUMENT",
     docs: [
@@ -1246,7 +1246,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "7 to 10 Business Days",
     purpose: "Unmarried minor children under 18 of KITAS Work or Investor holders",
     eligibility: "Biological or legally adopted children of foreign expatriates in Indonesia",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "family",
     record_type: "FAMILY_VISA",
     docs: [
@@ -1266,7 +1266,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "14 Business Days (Court Order + Imigrasi)",
     purpose: "Legally adopted foreign children of Indonesian citizens or KITAS holders",
     eligibility: "Children with valid court adoption decree",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "family",
     record_type: "FAMILY_VISA",
     docs: [
@@ -1285,7 +1285,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "10 to 14 Business Days",
     purpose: "Elderly parents (aged 60+) of primary KITAS Work / Investor holders",
     eligibility: "Parents of qualifying expatriates residing in Indonesia",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "family",
     record_type: "FAMILY_VISA",
     docs: [
@@ -1305,7 +1305,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days",
     purpose: "Short-term family visits to Indonesian citizen or KITAS resident relatives",
     eligibility: "Family members visiting residents in Indonesia",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "family",
     record_type: "FAMILY_VISA",
     docs: [
@@ -1327,7 +1327,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "30 to 60 Business Days (Kemenkumham / Imigrasi)",
     purpose: "Permanent residency status for long-term foreign workers, corporate directors, or foreign spouses",
     eligibility: "Foreigners holding KITAS continuously for 3+ years in Indonesia",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "pr",
     record_type: "PR_VISA",
     docs: [
@@ -1349,7 +1349,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "30 Business Days",
     purpose: "Permanent residence for foreign spouse married to an Indonesian citizen (WNI) for 2+ years",
     eligibility: "Foreign spouses continuously married to a WNI citizen for 2+ years",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "pr",
     record_type: "PR_VISA",
     docs: [
@@ -1369,7 +1369,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "30 Business Days (BKPM + Imigrasi)",
     purpose: "Permanent residency for foreign directors and major shareholders of PT PMA companies",
     eligibility: "Investors holding KITAS C313 for 3+ years with minimum IDR 10B share value",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "pr",
     record_type: "PR_VISA",
     docs: [
@@ -1389,7 +1389,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "30 Business Days",
     purpose: "Permanent residence under Second Home framework for high-net-worth retirees/investors",
     eligibility: "Second Home Visa holders maintaining IDR 2 Billion deposit for 3+ years",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "pr",
     record_type: "PR_VISA",
     docs: [
@@ -1408,7 +1408,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "14 Business Days",
     purpose: "5-Year extension block for Second Home / Golden Visa holders",
     eligibility: "Second Home holders maintaining IDR 2B deposit",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "tourist",
     record_type: "STATUS_DOCUMENT",
     docs: [
@@ -1484,7 +1484,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "Immediate at Port / Airport Control",
     purpose: "Airline crew and maritime vessel crew entering Indonesian ports or airports",
     eligibility: "Active commercial airline and maritime crew",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "tourist",
     record_type: "CREW_VISA",
     docs: [
@@ -1522,7 +1522,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "10 Business Days (BRIN)",
     purpose: "Short-term scientific research or academic fieldwork",
     eligibility: "Researchers approved by BRIN",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "student",
     record_type: "RESEARCH_VISA",
     docs: [
@@ -1541,7 +1541,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days",
     purpose: "Short-term voluntary work with registered Indonesian NGOs / Yayasan",
     eligibility: "Volunteers sponsored by registered Indonesian Yayasan",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "tourist",
     record_type: "VOLUNTEER_VISA",
     docs: [
@@ -1559,7 +1559,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days",
     purpose: "Attending athletic competitions or sporting tournaments",
     eligibility: "Sports delegates and athletes",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "tourist",
     record_type: "SPECIAL_VISA",
     docs: [
@@ -1577,7 +1577,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "5 to 10 Business Days",
     purpose: "Short-term filming or documentary shooting",
     eligibility: "Film crew members",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "tourist",
     record_type: "PERFORMER_VISA",
     docs: [
@@ -1595,7 +1595,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days (Kemenag approval)",
     purpose: "Attending religious conventions or spiritual gatherings",
     eligibility: "Religious delegates",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "tourist",
     record_type: "SPECIAL_VISA",
     docs: [
@@ -1613,7 +1613,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days",
     purpose: "Short-term educational courses or exchange study",
     eligibility: "Short-term students",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "student",
     record_type: "STUDENT_VISA",
     docs: [
@@ -1631,7 +1631,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "3 to 5 Business Days",
     purpose: "Short-term student internship placement",
     eligibility: "Internship trainees",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "student",
     record_type: "INTERN_VISA",
     docs: [
@@ -1649,7 +1649,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "14 Business Days",
     purpose: "Extending KITAP Permanent Residence Card for next 5-year term",
     eligibility: "KITAP holders maintaining residency eligibility",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "pr",
     record_type: "STATUS_DOCUMENT",
     docs: [
@@ -1668,7 +1668,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "14 Business Days",
     purpose: "Special Golden Visa for major international event organizers / VIP delegates (G20, ASEAN Summit, World Water Forum)",
     eligibility: "World event delegates nominated by Indonesian Government",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "business",
     record_type: "BUSINESS_VISA",
     docs: [
@@ -1707,7 +1707,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "-",
     purpose: "Official e-Visa and e-VOA portal (molina.imigrasi.go.id)",
     eligibility: "Official Classification",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "supporting",
     record_type: "SUPPORTING_CLASSIFICATION",
     docs: ["Molina Authority Reference (molina.imigrasi.go.id) ⭐"]
@@ -1737,7 +1737,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "-",
     purpose: "Limited Stay Permit Card (Kartu Izin Tinggal Terbatas - KITAS) framework",
     eligibility: "Official Classification",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "supporting",
     record_type: "SUPPORTING_CLASSIFICATION",
     docs: ["KITAS Framework Reference ⭐"]
@@ -1752,7 +1752,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "-",
     purpose: "Permanent Stay Permit Card (Kartu Izin Tinggal Tetap - KITAP) framework",
     eligibility: "Official Classification",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "supporting",
     record_type: "SUPPORTING_CLASSIFICATION",
     docs: ["KITAP Framework Reference ⭐"]
@@ -1797,7 +1797,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "-",
     purpose: "Indonesian Golden Visa policy authority",
     eligibility: "Official Classification",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "supporting",
     record_type: "SUPPORTING_CLASSIFICATION",
     docs: ["Golden Visa Framework Reference ⭐"]
@@ -1812,7 +1812,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "-",
     purpose: "e-VOA Electronic Visa on Arrival system authority",
     eligibility: "Official Classification",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "supporting",
     record_type: "SUPPORTING_CLASSIFICATION",
     docs: ["e-VOA System Reference ⭐"]
@@ -1827,7 +1827,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "-",
     purpose: "Index C312 Work KITAS classification framework",
     eligibility: "Official Classification",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "supporting",
     record_type: "SUPPORTING_CLASSIFICATION",
     docs: ["C312 Framework Reference ⭐"]
@@ -1842,7 +1842,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "-",
     purpose: "Index C316 Tourist & Student classification framework",
     eligibility: "Official Classification",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "supporting",
     record_type: "SUPPORTING_CLASSIFICATION",
     docs: ["C316 Framework Reference ⭐"]
@@ -1857,7 +1857,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "-",
     purpose: "Index C317 Family KITAS classification framework",
     eligibility: "Official Classification",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "supporting",
     record_type: "SUPPORTING_CLASSIFICATION",
     docs: ["C317 Framework Reference ⭐"]
@@ -1872,7 +1872,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "-",
     purpose: "Index C2 Business Visa classification framework",
     eligibility: "Official Classification",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "supporting",
     record_type: "SUPPORTING_CLASSIFICATION",
     docs: ["C2 Framework Reference ⭐"]
@@ -1887,7 +1887,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "-",
     purpose: "Second Home Visa framework authority",
     eligibility: "Official Classification",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "supporting",
     record_type: "SUPPORTING_CLASSIFICATION",
     docs: ["Second Home Framework Reference ⭐"]
@@ -1932,7 +1932,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "Archived / Legacy System",
     purpose: "Legacy paper VOA system (upgraded to online e-VOA molina.imigrasi.go.id)",
     eligibility: "Archived classification",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "supporting",
     record_type: "LEGACY_VISA",
     docs: ["Archived classification record ⭐"]
@@ -1947,7 +1947,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "Archived / Legacy System",
     purpose: "Legacy 30-day C316 visa (upgraded to 60–180 days system)",
     eligibility: "Archived classification",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "supporting",
     record_type: "LEGACY_VISA",
     docs: ["Archived classification record ⭐"]
@@ -1962,7 +1962,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "Archived / Legacy System",
     purpose: "Legacy 30-day C2 business visa (upgraded to 60-day extendable framework)",
     eligibility: "Archived classification",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "supporting",
     record_type: "LEGACY_VISA",
     docs: ["Archived classification record ⭐"]
@@ -1977,7 +1977,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "Archived / Legacy System",
     purpose: "Legacy manual work KITAS (replaced by Kemnaker e-RPTKA & Molina E-KITAS C312)",
     eligibility: "Archived classification",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "supporting",
     record_type: "LEGACY_VISA",
     docs: ["Archived classification record ⭐"]
@@ -1992,7 +1992,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "Archived / Legacy System",
     purpose: "Legacy 1-year investor KITAS (upgraded to 2-year C313 framework)",
     eligibility: "Archived classification",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "supporting",
     record_type: "LEGACY_VISA",
     docs: ["Archived classification record ⭐"]
@@ -2007,7 +2007,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "Archived / Legacy System",
     purpose: "Legacy retirement visa (upgraded to 5-10 year Second Home Visa framework)",
     eligibility: "Archived classification",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "supporting",
     record_type: "LEGACY_VISA",
     docs: ["Archived classification record ⭐"]
@@ -2022,7 +2022,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "Archived / Legacy System",
     purpose: "Legacy student visa (upgraded to C316 student KITAS)",
     eligibility: "Archived classification",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "supporting",
     record_type: "LEGACY_VISA",
     docs: ["Archived classification record ⭐"]
@@ -2037,7 +2037,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "Archived / Legacy System",
     purpose: "Legacy family KITAS (upgraded to C317 family KITAS)",
     eligibility: "Archived classification",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "supporting",
     record_type: "LEGACY_VISA",
     docs: ["Archived classification record ⭐"]
@@ -2052,7 +2052,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "Archived / Legacy System",
     purpose: "Legacy 2-year KITAP (upgraded to 5-year renewable KITAP PR)",
     eligibility: "Archived classification",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "supporting",
     record_type: "LEGACY_VISA",
     docs: ["Archived classification record ⭐"]
@@ -2067,7 +2067,7 @@ const RAW_ID_VISAS: VisaItem[] = [
     processing: "Archived / Legacy System",
     purpose: "Legacy investor permit (upgraded to 5-10 year Golden Visa framework)",
     eligibility: "Archived classification",
-    officialSource: "https://molina.imigrasi.go.id",
+    officialSource: "https://evisa.imigrasi.go.id",
     categoryCode: "supporting",
     record_type: "LEGACY_VISA",
     docs: ["Archived classification record ⭐"]

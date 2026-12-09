@@ -6,15 +6,18 @@
   "localizedNames": {
     "en": "Luxembourg"
   },
-  "officialCountryDomain": "lu",
-  "immigrationAuthorityRefs": [],
+  "officialCountryDomain": "guichet.public.lu",
+  "immigrationAuthorityRefs": [
+    "SRC-LU-GUICHET-IMMIGRATION",
+    "SRC-LU-MAEE-CONSULAR"
+  ],
   "supportedLanguages": [
     "en",
-    "fr",
     "hi",
     "de",
     "es",
     "pl",
+    "fr",
     "ar",
     "ru",
     "zh",
@@ -25,10 +28,17 @@
     "tr",
     "ko"
   ],
-  "availableImmigrationCategories": [],
-  "lastReviewedAt": "2026-11-10",
-  "recordStatus": "QUARANTINED",
+  "availableImmigrationCategories": [
+    "business",
+    "family",
+    "pr",
+    "student",
+    "tourist",
+    "work"
+  ],
+  "lastReviewedAt": "2026-12-09",
+  "recordStatus": "ACTIVE",
   "flag": "🇱🇺",
   "continent": "europe",
-  "notes": "Awaiting primary sovereign official-source verification; no unverified URLs fabricated."
+  "notes": null
 }

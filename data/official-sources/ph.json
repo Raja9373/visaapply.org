@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PH-BI-IMMIGRATION",
+    "countryIso": "PH",
+    "issuingAuthority": "Bureau of Immigration — Department of Justice Philippines",
+    "officialOrganizationName": "Bureau of Immigration of the Republic of the Philippines (BI)",
+    "officialHttpsUrl": "https://immigration.gov.ph/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory authority governing 9(g) work visas, 9(f) student visas, 13(a) marriage visas, and ACR I-Card registration."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PH-DFA-CONSULAR",
+    "countryIso": "PH",
+    "issuingAuthority": "Department of Foreign Affairs of the Philippines (DFA)",
+    "officialOrganizationName": "Department of Foreign Affairs Philippines (DFA)",
+    "officialHttpsUrl": "https://dfa.gov.ph/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Philippine consular authority publishing 9(a) visitor visa rules, visa-free nationality lists, and embassy requirements."
+  }
+]

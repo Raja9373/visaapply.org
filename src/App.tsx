@@ -3591,28 +3591,31 @@ export default function App() {
 
           {/* Nav Links */}
           <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 2xl:gap-2.5 text-[11px] xl:text-xs font-medium text-blue-100 whitespace-nowrap min-w-0 shrink">
-            <button type="button" onClick={() => navigate('/')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap lg:max-w-[82px] xl:max-w-[110px] 2xl:max-w-none truncate ${isHome ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navHome}</button>
-            <button type="button" onClick={() => navigate('/routes')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap lg:max-w-[92px] xl:max-w-[125px] 2xl:max-w-none truncate ${isRoutes ? 'text-amber-300 font-bold' : 'text-amber-200 hover:text-white'}`}>{getUIString(uiLang).navRoutes}</button>
-            <button type="button" onClick={() => navigate('/flights')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap lg:max-w-[82px] xl:max-w-[110px] 2xl:max-w-none truncate ${isFlights ? 'text-emerald-300 font-bold' : 'text-emerald-200 hover:text-white'}`}>{getUIString(uiLang).navFlights}</button>
+            <button type="button" aria-label="VisaApply.org Home" onClick={() => navigate('/')} className={`min-h-[32px] px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isHome ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navHome}</button>
+            <button type="button" aria-label="61,752 Global Visa Routes Directory" onClick={() => navigate('/routes')} className={`min-h-[32px] px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isRoutes ? 'text-amber-300 font-bold' : 'text-amber-200 hover:text-white'}`}>{getUIString(uiLang).navRoutes}</button>
+            <button type="button" aria-label="International Flight Search" onClick={() => navigate('/flights')} className={`min-h-[32px] px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isFlights ? 'text-emerald-300 font-bold' : 'text-emerald-200 hover:text-white'}`}>{getUIString(uiLang).navFlights}</button>
             <button
               type="button"
+              aria-label="Global Immigration Hub — 249 Countries"
+              title="Global Immigration Hub (249 Countries)"
               onClick={() => navigate('/immigration')}
-              className={`min-h-[32px] flex items-center gap-1 xl:gap-1.5 transition-colors cursor-pointer px-1.5 xl:px-2.5 py-1.5 rounded-full whitespace-nowrap shrink-0 ${
+              className={`min-h-[32px] flex items-center gap-1 xl:gap-1.5 transition-colors cursor-pointer px-2 xl:px-2.5 py-1.5 rounded-full whitespace-nowrap shrink-0 ${
                 isImmigrationHub || immigrationDetailMatch
                   ? 'bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/40'
                   : 'bg-emerald-600/15 text-emerald-200 hover:text-white font-semibold hover:bg-emerald-600/30 border border-emerald-500/20'
               }`}
             >
               <Globe className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-emerald-400 shrink-0" aria-hidden="true" />
-              <span>Global Immigration</span>
+              <span>Immigration</span>
               <span className="hidden 2xl:inline-block bg-emerald-800 text-white text-[10px] font-black uppercase px-1.5 py-0.5 rounded tracking-wide shadow-sm">
                 NEW
               </span>
             </button>
             <button
               type="button"
+              aria-label="Golden Visa & Sovereign Residency by Investment Directory"
               onClick={() => navigate('/golden-visa')}
-              className="golden-visa-premium-btn min-h-[32px] px-1.5 xl:px-2.5 py-1.5 text-[11px] xl:text-xs whitespace-nowrap shrink-0"
+              className="golden-visa-premium-btn min-h-[32px] px-2 xl:px-2.5 py-1.5 text-[11px] xl:text-xs whitespace-nowrap shrink-0"
               title="Sovereign Residency by Investment Directory"
             >
               <span aria-hidden="true">✨</span>
@@ -3872,9 +3875,9 @@ export default function App() {
               )}
             </div>
 
-            <button type="button" onClick={() => navigate('/blogs')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap lg:max-w-[82px] xl:max-w-[115px] 2xl:max-w-none truncate ${isBlogs ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navBlogs}</button>
-            <button type="button" onClick={() => navigate('/interview-prep/us')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap lg:max-w-[92px] xl:max-w-[125px] 2xl:max-w-none truncate ${interviewMatch ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navInterview}</button>
-            <button type="button" onClick={() => navigate('/about')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap lg:max-w-[78px] xl:max-w-[110px] 2xl:max-w-none truncate ${isAbout ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navAbout}</button>
+            <button type="button" aria-label="Verified Visa Guides & Blogs" onClick={() => navigate('/blogs')} className={`min-h-[32px] px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isBlogs ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navBlogs}</button>
+            <button type="button" aria-label="Consular Visa Interview Preparation" onClick={() => navigate('/interview-prep/us')} className={`min-h-[32px] px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${interviewMatch ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navInterview}</button>
+            <button type="button" aria-label="About VisaApply.org & Free Embed Widget" onClick={() => navigate('/about')} className={`min-h-[32px] px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isAbout ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navAbout}</button>
           </nav>
 
           {/* Primary Action / 15-Language Switcher + Geo Indicator */}

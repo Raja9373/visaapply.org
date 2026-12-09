@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CL-MINREL-CONSULAR",
+    "countryIso": "CL",
+    "issuingAuthority": "Ministry of Foreign Affairs of Chile (MINREL)",
+    "officialOrganizationName": "Ministry of Foreign Affairs Chile (MINREL)",
+    "officialHttpsUrl": "https://www.minrel.gob.cl/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Chilean Foreign Ministry portal governing Permanencia Transitoria visitor visas and diplomatic consular services."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CL-SERMIG-PORTAL",
+    "countryIso": "CL",
+    "issuingAuthority": "Servicio Nacional de Migraciones (SERMIG) — Chile",
+    "officialOrganizationName": "National Migration Service of Chile (SERMIG)",
+    "officialHttpsUrl": "https://serviciomigraciones.cl/en/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory authority under Migration Law No. 21.325 administering Temporary Residence permits and Residencia Definitiva."
+  }
+]

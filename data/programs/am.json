@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "am-work-permit-temporary-residence",
+    "destinationCountryIso": "AM",
+    "programName": "Armenia Work Permit & Employment Temporary Residence Card",
+    "localLanguageName": "Աշխատանքի թույլտվություն և ժամանակավոր կացության կարգավիճակ",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Unified employer-sponsored Work Permit and 1-year renewable Temporary Residence Card processed electronically through the Migration and Citizenship Service.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AM-MIGRATION-EGOV",
+        "url": "https://migration.e-gov.am/en/",
+        "title": "Migration and Citizenship Service of Armenia — Armenia Work Permit & Employment Temporary Residence Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of the Republic of Armenia on Foreigners (Art. 15 & Art. 22)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "am-student-temporary-residence",
+    "destinationCountryIso": "AM",
+    "programName": "Armenia Student Temporary Residence Status",
+    "localLanguageName": "Ուսման ժամանակավոր կացության կարգավիճակ",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "1-year renewable Temporary Residence Card for international students enrolled in accredited Armenian higher education institutions.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AM-MIGRATION-EGOV",
+        "url": "https://migration.e-gov.am/en/",
+        "title": "Migration and Citizenship Service of Armenia — Armenia Student Temporary Residence Status"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of the Republic of Armenia on Foreigners (Art. 15(1)(a))",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "am-visitor-evisa",
+    "destinationCountryIso": "AM",
+    "programName": "Armenia Official Visitor e-Visa (21-Day & 120-Day)",
+    "localLanguageName": "Այցելության էլեկտրոնային վիզա (e-Visa)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Official 21-day or 120-day single-entry electronic visitor visa issued online via evisa.mfa.am for tourism, family visits, and short commercial trips.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AM-EVISA-MFA",
+        "url": "https://evisa.mfa.am/",
+        "title": "Ministry of Foreign Affairs of the Republic of Armenia — e-Visa — Armenia Official Visitor e-Visa (21-Day & 120-Day)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of the Republic of Armenia on Foreigners (Visitor Visa Rules)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "am-business-entrepreneur-residence",
+    "destinationCountryIso": "AM",
+    "programName": "Armenia Business & Entrepreneur Temporary Residence Permit",
+    "localLanguageName": "Գործարարության ժամանակավոր կացության կարգավիճակ",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "1-year renewable Temporary Residence Card for founders, shareholders, and registered private entrepreneurs operating an active business entity in Armenia.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AM-MIGRATION-EGOV",
+        "url": "https://migration.e-gov.am/en/",
+        "title": "Migration and Citizenship Service of Armenia — Armenia Business & Entrepreneur Temporary Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of the Republic of Armenia on Foreigners (Art. 15(1)(d))",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "am-family-residence-status",
+    "destinationCountryIso": "AM",
+    "programName": "Armenia Family Reunification Residence Status",
+    "localLanguageName": "Ընտանիքի վերամիավորման կացության կարգավիճակ",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary or Permanent Residence Card for spouses, parents, and children of Armenian citizens or legal residence card holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AM-MIGRATION-EGOV",
+        "url": "https://migration.e-gov.am/en/",
+        "title": "Migration and Citizenship Service of Armenia — Armenia Family Reunification Residence Status"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of the Republic of Armenia on Foreigners (Art. 15 & Art. 16)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "am-permanent-special-residence",
+    "destinationCountryIso": "AM",
+    "programName": "Armenia 5-Year Permanent & 10-Year Special Residence Status",
+    "localLanguageName": "Մշտական և հատուկ կացության կարգավիճակ",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "5-year Permanent Residence Card (after 3 years of residence with close relatives or active enterprise in Armenia) or 10-year Special Residence Passport for persons of Armenian descent and qualifying investors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AM-MIGRATION-EGOV",
+        "url": "https://migration.e-gov.am/en/",
+        "title": "Migration and Citizenship Service of Armenia — Armenia 5-Year Permanent & 10-Year Special Residence Status"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of the Republic of Armenia on Foreigners (Art. 16 & Art. 18)",
+    "applyFrom": "Both"
+  }
+]

@@ -109,6 +109,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/ae" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/immigration/am</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/am" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/am" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/ar</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/ar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/ar" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/immigration/at</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -125,6 +141,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/au" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/immigration/az</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/az" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/az" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/immigration/be</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -133,12 +157,36 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/be" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/immigration/bg</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/bg" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/bg" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/bh</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/bh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/bh" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/immigration/br</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/br" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/br" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/bt</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/bt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/bt" />
   </url>
   <url>
     <loc>https://www.visaapply.org/immigration/ca</loc>
@@ -157,6 +205,46 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/ch" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/immigration/cl</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/cl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/cl" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/co</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/co" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/co" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/cr</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/cr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/cr" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/cy</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/cy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/cy" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/cz</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/cz" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/cz" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/immigration/de</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -173,12 +261,44 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/dk" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/immigration/ee</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/ee" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/ee" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/eg</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/eg" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/eg" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/immigration/es</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/es" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/es" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/fi</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/fi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/fi" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/fj</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/fj" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/fj" />
   </url>
   <url>
     <loc>https://www.visaapply.org/immigration/fr</loc>
@@ -195,6 +315,46 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/gb" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/gb" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/ge</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/ge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/ge" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/gr</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/gr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/gr" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/hr</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/hr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/hr" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/hu</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/hu" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/hu" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/id</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/id" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/id" />
   </url>
   <url>
     <loc>https://www.visaapply.org/immigration/ie</loc>
@@ -221,6 +381,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/it" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/immigration/jo</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/jo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/jo" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/immigration/jp</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -229,12 +397,124 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/jp" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/immigration/ke</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/ke" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/ke" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/kh</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/kh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/kh" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/immigration/kr</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/kr" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/kr" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/kw</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/kw" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/kw" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/kz</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/kz" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/kz" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/la</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/la" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/la" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/lk</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/lk" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/lk" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/lt</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/lt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/lt" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/lu</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/lu" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/lu" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/lv</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/lv" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/lv" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/ma</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/ma" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/ma" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/mt</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/mt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/mt" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/mu</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/mu" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/mu" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/mv</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/mv" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/mv" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/mx</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/mx" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/mx" />
   </url>
   <url>
     <loc>https://www.visaapply.org/immigration/my</loc>
@@ -261,12 +541,52 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/no" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/immigration/np</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/np" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/np" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/immigration/nz</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/nz" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/nz" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/om</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/om" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/om" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/pa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/pa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/pa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/pe</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/pe" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/pe" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/ph</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/ph" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/ph" />
   </url>
   <url>
     <loc>https://www.visaapply.org/immigration/pl</loc>
@@ -293,12 +613,28 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/qa" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/immigration/ro</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/ro" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/ro" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/immigration/sa</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/sa" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/sa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/sc</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/sc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/sc" />
   </url>
   <url>
     <loc>https://www.visaapply.org/immigration/se</loc>
@@ -317,6 +653,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/sg" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/immigration/si</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/si" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/si" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/sk</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/sk" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/sk" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/immigration/th</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -325,12 +677,60 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/th" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/immigration/tr</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/tr" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/tw</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/tw" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/tw" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/tz</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/tz" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/tz" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/immigration/us</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/us" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/us" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/uy</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/uy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/uy" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/uz</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/uz" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/uz" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/immigration/vn</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/vn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/vn" />
   </url>
   <url>
     <loc>https://www.visaapply.org/immigration/za</loc>
@@ -355,6 +755,102 @@
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ae/uae-golden-visa-investor" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ae/uae-golden-visa-investor" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/am/am-work-permit-temporary-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/am/am-work-permit-temporary-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/am/am-work-permit-temporary-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/am/am-student-temporary-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/am/am-student-temporary-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/am/am-student-temporary-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/am/am-visitor-evisa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/am/am-visitor-evisa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/am/am-visitor-evisa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/am/am-business-entrepreneur-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/am/am-business-entrepreneur-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/am/am-business-entrepreneur-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/am/am-family-residence-status</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/am/am-family-residence-status" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/am/am-family-residence-status" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/am/am-permanent-special-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/am/am-permanent-special-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/am/am-permanent-special-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ar/ar-trabajador-migrante-work-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ar/ar-trabajador-migrante-work-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ar/ar-trabajador-migrante-work-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ar/ar-student-temporary-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ar/ar-student-temporary-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ar/ar-student-temporary-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ar/ar-tourist-entry-ave-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ar/ar-tourist-entry-ave-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ar/ar-tourist-entry-ave-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ar/ar-rentista-investor-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ar/ar-rentista-investor-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ar/ar-rentista-investor-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ar/ar-family-reunification-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ar/ar-family-reunification-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ar/ar-family-reunification-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ar/ar-permanent-residence-dni</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ar/ar-permanent-residence-dni" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ar/ar-permanent-residence-dni" />
   </url>
   <url>
     <loc>https://www.visaapply.org/visa/at/at-red-white-red-card-work</loc>
@@ -429,6 +925,54 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/au/au-tss-482-work" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/visa/az/az-work-permit-trp</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/az/az-work-permit-trp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/az/az-work-permit-trp" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/az/az-student-trp</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/az/az-student-trp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/az/az-student-trp" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/az/az-asan-30-day-evisa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/az/az-asan-30-day-evisa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/az/az-asan-30-day-evisa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/az/az-investor-entrepreneur-trp</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/az/az-investor-entrepreneur-trp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/az/az-investor-entrepreneur-trp" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/az/az-family-reunification-trp</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/az/az-family-reunification-trp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/az/az-family-reunification-trp" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/az/az-permanent-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/az/az-permanent-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/az/az-permanent-residence-permit" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/visa/be/be-single-permit-work-blue-card</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -477,6 +1021,102 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/be/be-eu-long-term-permanent-residence" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/visa/bg/bg-single-work-eu-blue-card</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/bg/bg-single-work-eu-blue-card" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/bg/bg-single-work-eu-blue-card" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/bg/bg-type-d-student-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/bg/bg-type-d-student-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/bg/bg-type-d-student-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/bg/bg-schengen-c-short-stay-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/bg/bg-schengen-c-short-stay-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/bg/bg-schengen-c-short-stay-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/bg/bg-trade-representative-startup-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/bg/bg-trade-representative-startup-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/bg/bg-trade-representative-startup-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/bg/bg-family-reunification-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/bg/bg-family-reunification-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/bg/bg-family-reunification-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/bg/bg-permanent-long-term-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/bg/bg-permanent-long-term-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/bg/bg-permanent-long-term-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/bh/bh-lmra-work-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/bh/bh-lmra-work-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/bh/bh-lmra-work-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/bh/bh-student-residence-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/bh/bh-student-residence-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/bh/bh-student-residence-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/bh/bh-official-evisa-visitor</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/bh/bh-official-evisa-visitor" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/bh/bh-official-evisa-visitor" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/bh/bh-investor-business-evisa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/bh/bh-investor-business-evisa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/bh/bh-investor-business-evisa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/bh/bh-family-dependent-residency</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/bh/bh-family-dependent-residency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/bh/bh-family-dependent-residency" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/bh/bh-golden-residency-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/bh/bh-golden-residency-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/bh/bh-golden-residency-visa" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/visa/br/br-vitem-v-work-visa</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -523,6 +1163,54 @@
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/br/br-indefinite-residence-permit" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/br/br-indefinite-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/bt/bt-work-permit-employment</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/bt/bt-work-permit-employment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/bt/bt-work-permit-employment" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/bt/bt-student-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/bt/bt-student-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/bt/bt-student-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/bt/bt-tourist-visa-sdf</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/bt/bt-tourist-visa-sdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/bt/bt-tourist-visa-sdf" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/bt/bt-business-investor-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/bt/bt-business-investor-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/bt/bt-business-investor-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/bt/bt-dependent-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/bt/bt-dependent-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/bt/bt-dependent-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/bt/bt-immigration-card-long-term</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/bt/bt-immigration-card-long-term" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/bt/bt-immigration-card-long-term" />
   </url>
   <url>
     <loc>https://www.visaapply.org/visa/ca/ca-citizenship</loc>
@@ -605,6 +1293,246 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ch/ch-c-settlement-permit" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/visa/cl/cl-remunerated-activities-work-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cl/cl-remunerated-activities-work-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cl/cl-remunerated-activities-work-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cl/cl-student-temporary-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cl/cl-student-temporary-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cl/cl-student-temporary-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cl/cl-permanencia-transitoria-tourist</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cl/cl-permanencia-transitoria-tourist" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cl/cl-permanencia-transitoria-tourist" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cl/cl-investor-business-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cl/cl-investor-business-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cl/cl-investor-business-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cl/cl-family-reunification-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cl/cl-family-reunification-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cl/cl-family-reunification-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cl/cl-residencia-definitiva-pr</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cl/cl-residencia-definitiva-pr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cl/cl-residencia-definitiva-pr" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/co/co-m-worker-v-digital-nomad-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/co/co-m-worker-v-digital-nomad-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/co/co-m-worker-v-digital-nomad-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/co/co-v-student-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/co/co-v-student-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/co/co-v-student-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/co/co-pip-tourist-v-visitor-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/co/co-pip-tourist-v-visitor-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/co/co-pip-tourist-v-visitor-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/co/co-m-investor-business-owner-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/co/co-m-investor-business-owner-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/co/co-m-investor-business-owner-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/co/co-m-spouse-family-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/co/co-m-spouse-family-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/co/co-m-spouse-family-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/co/co-r-permanent-resident-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/co/co-r-permanent-resident-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/co/co-r-permanent-resident-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cr/cr-work-permit-digital-nomad-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cr/cr-work-permit-digital-nomad-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cr/cr-work-permit-digital-nomad-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cr/cr-student-special-category</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cr/cr-student-special-category" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cr/cr-student-special-category" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cr/cr-tourist-entry-consular-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cr/cr-tourist-entry-consular-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cr/cr-tourist-entry-consular-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cr/cr-inversionista-rentista-residency</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cr/cr-inversionista-rentista-residency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cr/cr-inversionista-rentista-residency" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cr/cr-family-vinculo-residency</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cr/cr-family-vinculo-residency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cr/cr-family-vinculo-residency" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cr/cr-permanent-residency-dimex</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cr/cr-permanent-residency-dimex" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cr/cr-permanent-residency-dimex" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cy/cy-bcs-highly-skilled-work-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cy/cy-bcs-highly-skilled-work-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cy/cy-bcs-highly-skilled-work-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cy/cy-student-entry-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cy/cy-student-entry-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cy/cy-student-entry-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cy/cy-short-stay-visitor-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cy/cy-short-stay-visitor-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cy/cy-short-stay-visitor-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cy/cy-fast-track-investor-reg-6-2</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cy/cy-fast-track-investor-reg-6-2" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cy/cy-fast-track-investor-reg-6-2" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cy/cy-family-reunification-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cy/cy-family-reunification-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cy/cy-family-reunification-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cy/cy-long-term-immigration-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cy/cy-long-term-immigration-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cy/cy-long-term-immigration-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cz/cz-employee-card-blue-card</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cz/cz-employee-card-blue-card" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cz/cz-employee-card-blue-card" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cz/cz-long-term-study-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cz/cz-long-term-study-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cz/cz-long-term-study-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cz/cz-schengen-c-short-stay-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cz/cz-schengen-c-short-stay-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cz/cz-schengen-c-short-stay-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cz/cz-business-entrepreneur-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cz/cz-business-entrepreneur-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cz/cz-business-entrepreneur-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cz/cz-family-reunification-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cz/cz-family-reunification-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cz/cz-family-reunification-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/cz/cz-permanent-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/cz/cz-permanent-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/cz/cz-permanent-residence-permit" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/visa/de/de-eu-blue-card</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -677,6 +1605,102 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/dk/dk-permanent-residence-permit" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/visa/ee/ee-eu-blue-card-digital-nomad-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ee/ee-eu-blue-card-digital-nomad-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ee/ee-eu-blue-card-digital-nomad-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ee/ee-student-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ee/ee-student-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ee/ee-student-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ee/ee-schengen-c-tourist-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ee/ee-schengen-c-tourist-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ee/ee-schengen-c-tourist-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ee/ee-startup-visa-enterprise-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ee/ee-startup-visa-enterprise-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ee/ee-startup-visa-enterprise-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ee/ee-family-reunification-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ee/ee-family-reunification-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ee/ee-family-reunification-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ee/ee-long-term-resident-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ee/ee-long-term-resident-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ee/ee-long-term-resident-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/eg/eg-work-permit-residence-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/eg/eg-work-permit-residence-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/eg/eg-work-permit-residence-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/eg/eg-student-residence-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/eg/eg-student-residence-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/eg/eg-student-residence-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/eg/eg-official-evisa-tourist</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/eg/eg-official-evisa-tourist" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/eg/eg-official-evisa-tourist" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/eg/eg-business-investor-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/eg/eg-business-investor-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/eg/eg-business-investor-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/eg/eg-family-spouse-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/eg/eg-family-spouse-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/eg/eg-family-spouse-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/eg/eg-long-term-ordinary-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/eg/eg-long-term-ordinary-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/eg/eg-long-term-ordinary-residence" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/visa/es/es-digital-nomad-visa</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -691,6 +1715,102 @@
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/es/es-family-reunification" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/es/es-family-reunification" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/fi/fi-specialist-work-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/fi/fi-specialist-work-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/fi/fi-specialist-work-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/fi/fi-student-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/fi/fi-student-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/fi/fi-student-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/fi/fi-schengen-c-short-stay-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/fi/fi-schengen-c-short-stay-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/fi/fi-schengen-c-short-stay-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/fi/fi-startup-entrepreneur-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/fi/fi-startup-entrepreneur-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/fi/fi-startup-entrepreneur-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/fi/fi-family-ties-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/fi/fi-family-ties-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/fi/fi-family-ties-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/fi/fi-permanent-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/fi/fi-permanent-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/fi/fi-permanent-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/fj/fj-work-permit-employment</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/fj/fj-work-permit-employment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/fj/fj-work-permit-employment" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/fj/fj-student-study-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/fj/fj-student-study-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/fj/fj-student-study-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/fj/fj-visitor-visa-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/fj/fj-visitor-visa-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/fj/fj-visitor-visa-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/fj/fj-investor-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/fj/fj-investor-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/fj/fj-investor-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/fj/fj-co-residence-family-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/fj/fj-co-residence-family-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/fj/fj-co-residence-family-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/fj/fj-permit-to-reside-assured-income</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/fj/fj-permit-to-reside-assured-income" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/fj/fj-permit-to-reside-assured-income" />
   </url>
   <url>
     <loc>https://www.visaapply.org/visa/fr/fr-talent-passport</loc>
@@ -731,6 +1851,246 @@
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/gb/uk-youth-mobility-scheme" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/gb/uk-youth-mobility-scheme" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ge/ge-d1-work-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ge/ge-d1-work-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ge/ge-d1-work-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ge/ge-d3-study-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ge/ge-d3-study-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ge/ge-d3-study-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ge/ge-c1-tourist-evisa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ge/ge-c1-tourist-evisa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ge/ge-c1-tourist-evisa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ge/ge-investment-property-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ge/ge-investment-property-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ge/ge-investment-property-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ge/ge-d4-family-reunification-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ge/ge-d4-family-reunification-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ge/ge-d4-family-reunification-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ge/ge-permanent-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ge/ge-permanent-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ge/ge-permanent-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/gr/gr-eu-blue-card-work-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/gr/gr-eu-blue-card-work-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/gr/gr-eu-blue-card-work-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/gr/gr-national-d-student-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/gr/gr-national-d-student-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/gr/gr-national-d-student-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/gr/gr-schengen-c-short-stay-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/gr/gr-schengen-c-short-stay-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/gr/gr-schengen-c-short-stay-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/gr/gr-golden-visa-investor-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/gr/gr-golden-visa-investor-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/gr/gr-golden-visa-investor-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/gr/gr-family-reunification-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/gr/gr-family-reunification-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/gr/gr-family-reunification-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/gr/gr-long-term-resident-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/gr/gr-long-term-resident-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/gr/gr-long-term-resident-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/hr/hr-stay-and-work-eu-blue-card</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/hr/hr-stay-and-work-eu-blue-card" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/hr/hr-stay-and-work-eu-blue-card" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/hr/hr-temporary-stay-study</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/hr/hr-temporary-stay-study" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/hr/hr-temporary-stay-study" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/hr/hr-schengen-c-short-stay-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/hr/hr-schengen-c-short-stay-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/hr/hr-schengen-c-short-stay-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/hr/hr-digital-nomad-business-stay</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/hr/hr-digital-nomad-business-stay" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/hr/hr-digital-nomad-business-stay" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/hr/hr-family-reunification-stay</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/hr/hr-family-reunification-stay" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/hr/hr-family-reunification-stay" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/hr/hr-long-term-permanent-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/hr/hr-long-term-permanent-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/hr/hr-long-term-permanent-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/hu/hu-hungarian-card-eu-blue-card</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/hu/hu-hungarian-card-eu-blue-card" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/hu/hu-hungarian-card-eu-blue-card" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/hu/hu-study-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/hu/hu-study-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/hu/hu-study-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/hu/hu-schengen-c-short-stay-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/hu/hu-schengen-c-short-stay-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/hu/hu-schengen-c-short-stay-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/hu/hu-guest-investor-business-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/hu/hu-guest-investor-business-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/hu/hu-guest-investor-business-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/hu/hu-family-cohabitation-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/hu/hu-family-cohabitation-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/hu/hu-family-cohabitation-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/hu/hu-national-residence-card-pr</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/hu/hu-national-residence-card-pr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/hu/hu-national-residence-card-pr" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/id/id-e23-work-kitas</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/id/id-e23-work-kitas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/id/id-e23-work-kitas" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/id/id-e30-student-kitas</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/id/id-e30-student-kitas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/id/id-e30-student-kitas" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/id/id-b1-c1-evisa-tourist</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/id/id-b1-c1-evisa-tourist" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/id/id-b1-c1-evisa-tourist" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/id/id-golden-visa-investor-kitas</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/id/id-golden-visa-investor-kitas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/id/id-golden-visa-investor-kitas" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/id/id-e31-family-reunification-kitas</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/id/id-e31-family-reunification-kitas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/id/id-e31-family-reunification-kitas" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/id/id-kitap-permanent-stay-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/id/id-kitap-permanent-stay-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/id/id-kitap-permanent-stay-permit" />
   </url>
   <url>
     <loc>https://www.visaapply.org/visa/ie/ie-critical-skills-employment</loc>
@@ -781,6 +2141,150 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ie/ie-long-term-residency-stamp4" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/visa/jo/jo-work-permit-residency</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/jo/jo-work-permit-residency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/jo/jo-work-permit-residency" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/jo/jo-student-residency-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/jo/jo-student-residency-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/jo/jo-student-residency-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/jo/jo-tourist-evisa-jordan-pass</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/jo/jo-tourist-evisa-jordan-pass" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/jo/jo-tourist-evisa-jordan-pass" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/jo/jo-investor-5-year-residency</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/jo/jo-investor-5-year-residency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/jo/jo-investor-5-year-residency" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/jo/jo-family-dependent-residency</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/jo/jo-family-dependent-residency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/jo/jo-family-dependent-residency" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/jo/jo-five-year-long-term-residency</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/jo/jo-five-year-long-term-residency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/jo/jo-five-year-long-term-residency" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ke/ke-class-d-work-class-n-nomad-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ke/ke-class-d-work-class-n-nomad-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ke/ke-class-d-work-class-n-nomad-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ke/ke-student-pass</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ke/ke-student-pass" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ke/ke-student-pass" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ke/ke-electronic-travel-authorisation-eta</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ke/ke-electronic-travel-authorisation-eta" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ke/ke-electronic-travel-authorisation-eta" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ke/ke-class-g-investor-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ke/ke-class-g-investor-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ke/ke-class-g-investor-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ke/ke-dependent-pass</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ke/ke-dependent-pass" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ke/ke-dependent-pass" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ke/ke-permanent-residence-certificate</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ke/ke-permanent-residence-certificate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ke/ke-permanent-residence-certificate" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/kh/kh-eb-ordinary-work-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/kh/kh-eb-ordinary-work-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/kh/kh-eb-ordinary-work-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/kh/kh-es-student-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/kh/kh-es-student-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/kh/kh-es-student-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/kh/kh-t-evisa-tourist</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/kh/kh-t-evisa-tourist" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/kh/kh-t-evisa-tourist" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/kh/kh-business-investor-cm2h</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/kh/kh-business-investor-cm2h" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/kh/kh-business-investor-cm2h" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/kh/kh-family-dependent-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/kh/kh-family-dependent-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/kh/kh-family-dependent-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/kh/kh-er-retirement-long-term-resident</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/kh/kh-er-retirement-long-term-resident" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/kh/kh-er-retirement-long-term-resident" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/visa/kr/kr-e7-professional-work-visa</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -827,6 +2331,582 @@
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/kr/kr-f5-permanent-residence" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/kr/kr-f5-permanent-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/kw/kw-article-18-work-residency</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/kw/kw-article-18-work-residency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/kw/kw-article-18-work-residency" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/kw/kw-article-23-student-residency</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/kw/kw-article-23-student-residency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/kw/kw-article-23-student-residency" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/kw/kw-official-evisa-visit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/kw/kw-official-evisa-visit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/kw/kw-official-evisa-visit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/kw/kw-commercial-visit-investor-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/kw/kw-commercial-visit-investor-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/kw/kw-commercial-visit-investor-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/kw/kw-article-22-dependent-residency</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/kw/kw-article-22-dependent-residency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/kw/kw-article-22-dependent-residency" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/kw/kw-article-24-long-term-residency</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/kw/kw-article-24-long-term-residency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/kw/kw-article-24-long-term-residency" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/kz/kz-c3-work-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/kz/kz-c3-work-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/kz/kz-c3-work-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/kz/kz-c9-student-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/kz/kz-c9-student-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/kz/kz-c9-student-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/kz/kz-b12-tourist-evisa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/kz/kz-b12-tourist-evisa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/kz/kz-b12-tourist-evisa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/kz/kz-a5-investor-b1-business-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/kz/kz-a5-investor-b1-business-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/kz/kz-a5-investor-b1-business-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/kz/kz-c2-family-reunification-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/kz/kz-c2-family-reunification-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/kz/kz-c2-family-reunification-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/kz/kz-permanent-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/kz/kz-permanent-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/kz/kz-permanent-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/la/la-lab2-work-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/la/la-lab2-work-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/la/la-lab2-work-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/la/la-stb2-student-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/la/la-stb2-student-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/la/la-stb2-student-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/la/la-tourist-evisa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/la/la-tourist-evisa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/la/la-tourist-evisa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/la/la-nib2-business-investor-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/la/la-nib2-business-investor-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/la/la-nib2-business-investor-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/la/la-family-visit-dependent-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/la/la-family-visit-dependent-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/la/la-family-visit-dependent-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/la/la-permanent-residence-card</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/la/la-permanent-residence-card" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/la/la-permanent-residence-card" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lk/lk-employment-residence-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lk/lk-employment-residence-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lk/lk-employment-residence-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lk/lk-student-residence-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lk/lk-student-residence-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lk/lk-student-residence-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lk/lk-eta-short-stay-tourist-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lk/lk-eta-short-stay-tourist-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lk/lk-eta-short-stay-tourist-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lk/lk-business-eta-investor-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lk/lk-business-eta-investor-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lk/lk-business-eta-investor-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lk/lk-spouse-dependent-residence-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lk/lk-spouse-dependent-residence-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lk/lk-spouse-dependent-residence-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lk/lk-long-term-resident-guest-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lk/lk-long-term-resident-guest-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lk/lk-long-term-resident-guest-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lt/lt-eu-blue-card-work-trp</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lt/lt-eu-blue-card-work-trp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lt/lt-eu-blue-card-work-trp" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lt/lt-student-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lt/lt-student-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lt/lt-student-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lt/lt-schengen-c-tourist-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lt/lt-schengen-c-tourist-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lt/lt-schengen-c-tourist-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lt/lt-startup-visa-business-trp</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lt/lt-startup-visa-business-trp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lt/lt-startup-visa-business-trp" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lt/lt-family-reunification-trp</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lt/lt-family-reunification-trp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lt/lt-family-reunification-trp" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lt/lt-permanent-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lt/lt-permanent-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lt/lt-permanent-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lu/lu-eu-blue-card-salaried-worker</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lu/lu-eu-blue-card-salaried-worker" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lu/lu-eu-blue-card-salaried-worker" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lu/lu-student-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lu/lu-student-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lu/lu-student-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lu/lu-schengen-c-tourist-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lu/lu-schengen-c-tourist-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lu/lu-schengen-c-tourist-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lu/lu-investor-self-employed-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lu/lu-investor-self-employed-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lu/lu-investor-self-employed-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lu/lu-family-reunification-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lu/lu-family-reunification-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lu/lu-family-reunification-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lu/lu-long-term-resident-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lu/lu-long-term-resident-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lu/lu-long-term-resident-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lv/lv-eu-blue-card-work-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lv/lv-eu-blue-card-work-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lv/lv-eu-blue-card-work-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lv/lv-student-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lv/lv-student-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lv/lv-student-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lv/lv-schengen-c-tourist-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lv/lv-schengen-c-tourist-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lv/lv-schengen-c-tourist-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lv/lv-startup-investor-trp</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lv/lv-startup-investor-trp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lv/lv-startup-investor-trp" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lv/lv-family-reunification-trp</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lv/lv-family-reunification-trp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lv/lv-family-reunification-trp" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/lv/lv-permanent-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/lv/lv-permanent-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/lv/lv-permanent-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ma/ma-long-stay-work-visa-carte-sejour</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ma/ma-long-stay-work-visa-carte-sejour" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ma/ma-long-stay-work-visa-carte-sejour" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ma/ma-student-long-stay-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ma/ma-student-long-stay-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ma/ma-student-long-stay-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ma/ma-tourist-evisa-short-stay</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ma/ma-tourist-evisa-short-stay" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ma/ma-tourist-evisa-short-stay" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ma/ma-business-investor-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ma/ma-business-investor-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ma/ma-business-investor-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ma/ma-family-reunification-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ma/ma-family-reunification-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ma/ma-family-reunification-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ma/ma-carte-de-residence-10-year</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ma/ma-carte-de-residence-10-year" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ma/ma-carte-de-residence-10-year" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mt/mt-single-permit-kei-blue-card</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mt/mt-single-permit-kei-blue-card" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mt/mt-single-permit-kei-blue-card" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mt/mt-student-national-visa-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mt/mt-student-national-visa-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mt/mt-student-national-visa-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mt/mt-schengen-c-tourist-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mt/mt-schengen-c-tourist-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mt/mt-schengen-c-tourist-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mt/mt-startup-mprp-investor-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mt/mt-startup-mprp-investor-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mt/mt-startup-mprp-investor-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mt/mt-family-reunification-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mt/mt-family-reunification-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mt/mt-family-reunification-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mt/mt-eu-long-term-resident-status</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mt/mt-eu-long-term-resident-status" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mt/mt-eu-long-term-resident-status" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mu/mu-occupation-permit-professional</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mu/mu-occupation-permit-professional" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mu/mu-occupation-permit-professional" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mu/mu-student-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mu/mu-student-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mu/mu-student-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mu/mu-tourist-visa-premium-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mu/mu-tourist-visa-premium-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mu/mu-tourist-visa-premium-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mu/mu-investor-self-employed-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mu/mu-investor-self-employed-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mu/mu-investor-self-employed-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mu/mu-dependent-family-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mu/mu-dependent-family-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mu/mu-dependent-family-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mu/mu-20-year-permanent-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mu/mu-20-year-permanent-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mu/mu-20-year-permanent-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mv/mv-employment-work-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mv/mv-employment-work-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mv/mv-employment-work-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mv/mv-student-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mv/mv-student-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mv/mv-student-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mv/mv-30-day-tourist-visa-imuga</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mv/mv-30-day-tourist-visa-imuga" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mv/mv-30-day-tourist-visa-imuga" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mv/mv-business-corporate-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mv/mv-business-corporate-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mv/mv-business-corporate-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mv/mv-dependent-marriage-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mv/mv-dependent-marriage-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mv/mv-dependent-marriage-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mv/mv-corporate-resident-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mv/mv-corporate-resident-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mv/mv-corporate-resident-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mx/mx-temporary-resident-work-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mx/mx-temporary-resident-work-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mx/mx-temporary-resident-work-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mx/mx-temporary-resident-student</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mx/mx-temporary-resident-student" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mx/mx-temporary-resident-student" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mx/mx-visitor-fmm-tourist-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mx/mx-visitor-fmm-tourist-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mx/mx-visitor-fmm-tourist-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mx/mx-economic-solvency-investor-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mx/mx-economic-solvency-investor-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mx/mx-economic-solvency-investor-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mx/mx-family-unity-residence-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mx/mx-family-unity-residence-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mx/mx-family-unity-residence-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/mx/mx-permanent-resident-card</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/mx/mx-permanent-resident-card" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/mx/mx-permanent-resident-card" />
   </url>
   <url>
     <loc>https://www.visaapply.org/visa/my/my-employment-pass-ep</loc>
@@ -973,6 +3053,246 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/no/no-permanent-residence-permit" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/visa/np/np-non-tourist-working-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/np/np-non-tourist-working-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/np/np-non-tourist-working-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/np/np-study-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/np/np-study-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/np/np-study-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/np/np-tourist-visa-on-arrival</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/np/np-tourist-visa-on-arrival" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/np/np-tourist-visa-on-arrival" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/np/np-business-investor-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/np/np-business-investor-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/np/np-business-investor-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/np/np-marriage-relationship-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/np/np-marriage-relationship-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/np/np-marriage-relationship-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/np/np-residential-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/np/np-residential-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/np/np-residential-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/om/om-employment-residence-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/om/om-employment-residence-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/om/om-employment-residence-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/om/om-student-residence-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/om/om-student-residence-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/om/om-student-residence-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/om/om-rop-unsponsored-evisa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/om/om-rop-unsponsored-evisa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/om/om-rop-unsponsored-evisa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/om/om-investor-golden-residency</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/om/om-investor-golden-residency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/om/om-investor-golden-residency" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/om/om-family-joining-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/om/om-family-joining-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/om/om-family-joining-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/om/om-long-term-investor-residency</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/om/om-long-term-investor-residency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/om/om-long-term-investor-residency" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/pa/pa-friendly-nations-work-nomad-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/pa/pa-friendly-nations-work-nomad-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/pa/pa-friendly-nations-work-nomad-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/pa/pa-student-temporary-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/pa/pa-student-temporary-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/pa/pa-student-temporary-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/pa/pa-tourist-entry-stamped-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/pa/pa-tourist-entry-stamped-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/pa/pa-tourist-entry-stamped-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/pa/pa-qualified-investor-golden-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/pa/pa-qualified-investor-golden-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/pa/pa-qualified-investor-golden-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/pa/pa-family-marriage-dependent-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/pa/pa-family-marriage-dependent-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/pa/pa-family-marriage-dependent-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/pa/pa-pensionado-permanent-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/pa/pa-pensionado-permanent-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/pa/pa-pensionado-permanent-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/pe/pe-trabajador-residente-work-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/pe/pe-trabajador-residente-work-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/pe/pe-trabajador-residente-work-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/pe/pe-formacion-residente-student-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/pe/pe-formacion-residente-student-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/pe/pe-formacion-residente-student-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/pe/pe-turista-short-stay-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/pe/pe-turista-short-stay-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/pe/pe-turista-short-stay-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/pe/pe-inversionista-business-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/pe/pe-inversionista-business-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/pe/pe-inversionista-business-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/pe/pe-familiar-residente-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/pe/pe-familiar-residente-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/pe/pe-familiar-residente-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/pe/pe-permanente-resident-status</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/pe/pe-permanente-resident-status" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/pe/pe-permanente-resident-status" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ph/ph-9g-pre-arranged-employment</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ph/ph-9g-pre-arranged-employment" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ph/ph-9g-pre-arranged-employment" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ph/ph-9f-student-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ph/ph-9f-student-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ph/ph-9f-student-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ph/ph-9a-temporary-visitor-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ph/ph-9a-temporary-visitor-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ph/ph-9a-temporary-visitor-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ph/ph-sirv-srrv-investor-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ph/ph-sirv-srrv-investor-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ph/ph-sirv-srrv-investor-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ph/ph-13a-marriage-immigrant-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ph/ph-13a-marriage-immigrant-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ph/ph-13a-marriage-immigrant-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ph/ph-13-quota-permanent-resident</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ph/ph-13-quota-permanent-resident" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ph/ph-13-quota-permanent-resident" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/visa/pl/pl-work-permit-eu-blue-card</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -1085,6 +3405,54 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/qa/qa-permanent-residency-card" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/visa/ro/ro-work-permit-eu-blue-card</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ro/ro-work-permit-eu-blue-card" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ro/ro-work-permit-eu-blue-card" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ro/ro-student-long-stay-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ro/ro-student-long-stay-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ro/ro-student-long-stay-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ro/ro-schengen-c-short-stay-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ro/ro-schengen-c-short-stay-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ro/ro-schengen-c-short-stay-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ro/ro-commercial-activities-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ro/ro-commercial-activities-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ro/ro-commercial-activities-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ro/ro-family-reunification-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ro/ro-family-reunification-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ro/ro-family-reunification-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/ro/ro-long-term-right-of-stay</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/ro/ro-long-term-right-of-stay" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/ro/ro-long-term-right-of-stay" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/visa/sa/sa-employment-work-visa-iqama</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -1131,6 +3499,54 @@
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/sa/sa-premium-residency-pr" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/sa/sa-premium-residency-pr" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/sc/sc-gainful-occupation-permit-gop</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/sc/sc-gainful-occupation-permit-gop" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/sc/sc-gainful-occupation-permit-gop" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/sc/sc-student-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/sc/sc-student-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/sc/sc-student-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/sc/sc-visitor-permit-eta</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/sc/sc-visitor-permit-eta" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/sc/sc-visitor-permit-eta" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/sc/sc-self-employed-investor-gop</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/sc/sc-self-employed-investor-gop" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/sc/sc-self-employed-investor-gop" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/sc/sc-dependent-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/sc/sc-dependent-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/sc/sc-dependent-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/sc/sc-permanent-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/sc/sc-permanent-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/sc/sc-permanent-residence-permit" />
   </url>
   <url>
     <loc>https://www.visaapply.org/visa/se/se-work-permit-arbejdstillstand</loc>
@@ -1181,6 +3597,102 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/se/se-permanent-residence-put" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/visa/si/si-single-permit-eu-blue-card</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/si/si-single-permit-eu-blue-card" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/si/si-single-permit-eu-blue-card" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/si/si-student-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/si/si-student-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/si/si-student-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/si/si-schengen-c-tourist-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/si/si-schengen-c-tourist-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/si/si-schengen-c-tourist-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/si/si-business-investor-single-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/si/si-business-investor-single-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/si/si-business-investor-single-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/si/si-family-reunification-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/si/si-family-reunification-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/si/si-family-reunification-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/si/si-permanent-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/si/si-permanent-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/si/si-permanent-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/sk/sk-eu-blue-card-employment-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/sk/sk-eu-blue-card-employment-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/sk/sk-eu-blue-card-employment-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/sk/sk-student-temporary-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/sk/sk-student-temporary-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/sk/sk-student-temporary-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/sk/sk-schengen-c-tourist-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/sk/sk-schengen-c-tourist-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/sk/sk-schengen-c-tourist-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/sk/sk-business-trade-temporary-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/sk/sk-business-trade-temporary-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/sk/sk-business-trade-temporary-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/sk/sk-family-reunification-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/sk/sk-family-reunification-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/sk/sk-family-reunification-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/sk/sk-permanent-residence-5-year-long-term</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/sk/sk-permanent-residence-5-year-long-term" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/sk/sk-permanent-residence-5-year-long-term" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/visa/th/th-non-immigrant-b-work</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -1227,6 +3739,150 @@
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/th/th-permanent-residence-quota" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/th/th-permanent-residence-quota" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/tr/tr-work-permit-turkuaz-card</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/tr/tr-work-permit-turkuaz-card" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/tr/tr-work-permit-turkuaz-card" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/tr/tr-student-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/tr/tr-student-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/tr/tr-student-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/tr/tr-evisa-short-term-tourist</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/tr/tr-evisa-short-term-tourist" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/tr/tr-evisa-short-term-tourist" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/tr/tr-commercial-investor-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/tr/tr-commercial-investor-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/tr/tr-commercial-investor-residence" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/tr/tr-family-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/tr/tr-family-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/tr/tr-family-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/tr/tr-long-term-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/tr/tr-long-term-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/tr/tr-long-term-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/tw/tw-employment-gold-card-work-arc</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/tw/tw-employment-gold-card-work-arc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/tw/tw-employment-gold-card-work-arc" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/tw/tw-resident-student-visa-arc</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/tw/tw-resident-student-visa-arc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/tw/tw-resident-student-visa-arc" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/tw/tw-visitor-visa-exempt-entry</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/tw/tw-visitor-visa-exempt-entry" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/tw/tw-visitor-visa-exempt-entry" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/tw/tw-entrepreneur-investor-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/tw/tw-entrepreneur-investor-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/tw/tw-entrepreneur-investor-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/tw/tw-joining-family-resident-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/tw/tw-joining-family-resident-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/tw/tw-joining-family-resident-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/tw/tw-aprc-permanent-resident-card</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/tw/tw-aprc-permanent-resident-card" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/tw/tw-aprc-permanent-resident-card" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/tz/tz-class-b-employment-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/tz/tz-class-b-employment-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/tz/tz-class-b-employment-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/tz/tz-student-visa-pass</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/tz/tz-student-visa-pass" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/tz/tz-student-visa-pass" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/tz/tz-ordinary-tourist-evisa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/tz/tz-ordinary-tourist-evisa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/tz/tz-ordinary-tourist-evisa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/tz/tz-class-a-investor-business-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/tz/tz-class-a-investor-business-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/tz/tz-class-a-investor-business-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/tz/tz-dependent-pass</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/tz/tz-dependent-pass" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/tz/tz-dependent-pass" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/tz/tz-class-c-long-term-residence</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/tz/tz-class-c-long-term-residence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/tz/tz-class-c-long-term-residence" />
   </url>
   <url>
     <loc>https://www.visaapply.org/visa/us/us-eb1a-extraordinary</loc>
@@ -1283,6 +3939,150 @@
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/us/us-tou-001" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/us/us-tou-001" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/uy/uy-work-residency-digital-nomad-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/uy/uy-work-residency-digital-nomad-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/uy/uy-work-residency-digital-nomad-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/uy/uy-student-temporary-residency</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/uy/uy-student-temporary-residency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/uy/uy-student-temporary-residency" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/uy/uy-tourist-visa-90-day-entry</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/uy/uy-tourist-visa-90-day-entry" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/uy/uy-tourist-visa-90-day-entry" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/uy/uy-tax-investor-business-residency</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/uy/uy-tax-investor-business-residency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/uy/uy-tax-investor-business-residency" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/uy/uy-family-reunification-residency</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/uy/uy-family-reunification-residency" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/uy/uy-family-reunification-residency" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/uy/uy-residencia-legal-definitiva</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/uy/uy-residencia-legal-definitiva" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/uy/uy-residencia-legal-definitiva" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/uz/uz-e-work-it-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/uz/uz-e-work-it-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/uz/uz-e-work-it-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/uz/uz-a2-student-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/uz/uz-a2-student-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/uz/uz-a2-student-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/uz/uz-official-30-day-evisa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/uz/uz-official-30-day-evisa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/uz/uz-official-30-day-evisa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/uz/uz-b1-business-investment-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/uz/uz-b1-business-investment-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/uz/uz-b1-business-investment-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/uz/uz-family-vatandosh-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/uz/uz-family-vatandosh-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/uz/uz-family-vatandosh-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/uz/uz-permanent-residence-permit</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/uz/uz-permanent-residence-permit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/uz/uz-permanent-residence-permit" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/vn/vn-ld-work-visa-trc</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/vn/vn-ld-work-visa-trc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/vn/vn-ld-work-visa-trc" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/vn/vn-dh-student-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/vn/vn-dh-student-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/vn/vn-dh-student-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/vn/vn-90-day-evisa-tourist</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/vn/vn-90-day-evisa-tourist" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/vn/vn-90-day-evisa-tourist" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/vn/vn-dn-dt-business-investor-visa</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/vn/vn-dn-dt-business-investor-visa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/vn/vn-dn-dt-business-investor-visa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/vn/vn-tt-family-visit-trc</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/vn/vn-tt-family-visit-trc" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/vn/vn-tt-family-visit-trc" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa/vn/vn-permanent-residence-card</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa/vn/vn-permanent-residence-card" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa/vn/vn-permanent-residence-card" />
   </url>
   <url>
     <loc>https://www.visaapply.org/visa/za/za-critical-skills-general-work-visa</loc>
@@ -1377,6 +4177,28 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-at" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/in-to-az</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/in-to-az" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/in-to-az" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/in-to-az" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/in-to-az" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/in-to-az" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/in-to-az" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/in-to-az" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/in-to-az" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/in-to-az" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/in-to-az" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/in-to-az" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/in-to-az" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/in-to-az" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/in-to-az" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/in-to-az" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-az" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/in-to-be</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -1443,6 +4265,72 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-ch" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/us-to-co</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/us-to-co" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/us-to-co" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/us-to-co" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/us-to-co" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/us-to-co" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/us-to-co" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/us-to-co" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/us-to-co" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/us-to-co" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/us-to-co" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/us-to-co" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/us-to-co" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/us-to-co" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/us-to-co" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/us-to-co" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/us-to-co" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/us-to-cr</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/us-to-cr" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/us-to-cr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/us-to-cr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/us-to-cr" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/us-to-cr" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/us-to-cr" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/us-to-cr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/us-to-cr" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/us-to-cr" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/us-to-cr" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/us-to-cr" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/us-to-cr" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/us-to-cr" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/us-to-cr" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/us-to-cr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/us-to-cr" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/gb-to-cy</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/gb-to-cy" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/gb-to-cy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/gb-to-cy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/gb-to-cy" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/gb-to-cy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/gb-to-cy" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/gb-to-cy" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/gb-to-cy" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/gb-to-cy" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/gb-to-cy" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/gb-to-cy" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/gb-to-cy" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/gb-to-cy" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/gb-to-cy" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/gb-to-cy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/gb-to-cy" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/in-to-dk</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -1485,6 +4373,94 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/gb-to-es" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/gb-to-es" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/gb-to-es" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/in-to-ge</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/in-to-ge" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/in-to-ge" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/in-to-ge" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/in-to-ge" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/in-to-ge" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/in-to-ge" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/in-to-ge" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/in-to-ge" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/in-to-ge" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/in-to-ge" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/in-to-ge" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/in-to-ge" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/in-to-ge" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/in-to-ge" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/in-to-ge" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-ge" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/us-to-gr</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/us-to-gr" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/us-to-gr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/us-to-gr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/us-to-gr" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/us-to-gr" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/us-to-gr" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/us-to-gr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/us-to-gr" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/us-to-gr" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/us-to-gr" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/us-to-gr" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/us-to-gr" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/us-to-gr" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/us-to-gr" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/us-to-gr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/us-to-gr" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/gb-to-gr</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/gb-to-gr" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/gb-to-gr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/gb-to-gr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/gb-to-gr" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/gb-to-gr" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/gb-to-gr" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/gb-to-gr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/gb-to-gr" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/gb-to-gr" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/gb-to-gr" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/gb-to-gr" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/gb-to-gr" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/gb-to-gr" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/gb-to-gr" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/gb-to-gr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/gb-to-gr" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/in-to-id</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/in-to-id" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/in-to-id" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/in-to-id" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/in-to-id" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/in-to-id" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/in-to-id" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/in-to-id" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/in-to-id" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/in-to-id" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/in-to-id" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/in-to-id" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/in-to-id" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/in-to-id" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/in-to-id" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/in-to-id" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-id" />
   </url>
   <url>
     <loc>https://www.visaapply.org/in-to-ie</loc>
@@ -1575,6 +4551,138 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/us-to-kr" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/in-to-kz</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/in-to-kz" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/in-to-kz" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/in-to-kz" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/in-to-kz" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/in-to-kz" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/in-to-kz" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/in-to-kz" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/in-to-kz" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/in-to-kz" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/in-to-kz" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/in-to-kz" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/in-to-kz" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/in-to-kz" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/in-to-kz" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/in-to-kz" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-kz" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/in-to-lk</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/in-to-lk" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/in-to-lk" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/in-to-lk" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/in-to-lk" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/in-to-lk" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/in-to-lk" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/in-to-lk" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/in-to-lk" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/in-to-lk" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/in-to-lk" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/in-to-lk" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/in-to-lk" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/in-to-lk" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/in-to-lk" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/in-to-lk" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-lk" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/gb-to-mt</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/gb-to-mt" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/gb-to-mt" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/gb-to-mt" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/gb-to-mt" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/gb-to-mt" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/gb-to-mt" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/gb-to-mt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/gb-to-mt" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/gb-to-mt" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/gb-to-mt" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/gb-to-mt" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/gb-to-mt" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/gb-to-mt" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/gb-to-mt" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/gb-to-mt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/gb-to-mt" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/in-to-mu</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/in-to-mu" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/in-to-mu" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/in-to-mu" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/in-to-mu" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/in-to-mu" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/in-to-mu" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/in-to-mu" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/in-to-mu" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/in-to-mu" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/in-to-mu" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/in-to-mu" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/in-to-mu" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/in-to-mu" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/in-to-mu" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/in-to-mu" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-mu" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/in-to-mv</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/in-to-mv" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/in-to-mv" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/in-to-mv" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/in-to-mv" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/in-to-mv" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/in-to-mv" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/in-to-mv" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/in-to-mv" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/in-to-mv" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/in-to-mv" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/in-to-mv" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/in-to-mv" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/in-to-mv" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/in-to-mv" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/in-to-mv" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-mv" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/us-to-mx</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/us-to-mx" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/us-to-mx" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/us-to-mx" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/us-to-mx" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/us-to-mx" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/us-to-mx" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/us-to-mx" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/us-to-mx" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/us-to-mx" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/us-to-mx" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/us-to-mx" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/us-to-mx" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/us-to-mx" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/us-to-mx" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/us-to-mx" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/us-to-mx" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/in-to-my</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -1639,6 +4747,28 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/in-to-no" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/in-to-no" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-no" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/in-to-om</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/in-to-om" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/in-to-om" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/in-to-om" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/in-to-om" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/in-to-om" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/in-to-om" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/in-to-om" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/in-to-om" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/in-to-om" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/in-to-om" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/in-to-om" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/in-to-om" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/in-to-om" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/in-to-om" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/in-to-om" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-om" />
   </url>
   <url>
     <loc>https://www.visaapply.org/in-to-pl</loc>
@@ -1773,6 +4903,28 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-th" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/in-to-tr</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/in-to-tr" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/in-to-tr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/in-to-tr" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/in-to-tr" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/in-to-tr" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/in-to-tr" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/in-to-tr" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/in-to-tr" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/in-to-tr" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/in-to-tr" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/in-to-tr" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/in-to-tr" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/in-to-tr" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/in-to-tr" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/in-to-tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-tr" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/ae-to-us</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -1793,6 +4945,28 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/ae-to-us" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/ae-to-us" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/ae-to-us" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/in-to-vn</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/in-to-vn" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/in-to-vn" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/in-to-vn" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/in-to-vn" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/in-to-vn" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/in-to-vn" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/in-to-vn" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/in-to-vn" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/in-to-vn" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/in-to-vn" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/in-to-vn" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/in-to-vn" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/in-to-vn" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/in-to-vn" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/in-to-vn" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-vn" />
   </url>
   <url>
     <loc>https://www.visaapply.org/in-to-za</loc>

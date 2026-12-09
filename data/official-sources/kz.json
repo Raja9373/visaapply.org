@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KZ-GOV-PORTAL",
+    "countryIso": "KZ",
+    "issuingAuthority": "Unified Platform of Government Bodies of Kazakhstan (gov.kz)",
+    "officialOrganizationName": "Government of the Republic of Kazakhstan",
+    "officialHttpsUrl": "https://www.gov.kz/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official sovereign government portal publishing migration statutes, work permit rules, and permanent residence services."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KZ-VMP-EVISA",
+    "countryIso": "KZ",
+    "issuingAuthority": "Kazakhstan Visa and Migration Portal (vmp.gov.kz)",
+    "officialOrganizationName": "Ministry of Internal Affairs & MFA Kazakhstan — VMP",
+    "officialHttpsUrl": "https://www.vmp.gov.kz/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official electronic visa portal for single-entry B1/B2/B3 business, B12 tourist, and C3 employment invitations."
+  }
+]

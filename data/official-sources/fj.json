@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-FJ-IMMIGRATION-DEPT",
+    "countryIso": "FJ",
+    "issuingAuthority": "Department of Immigration of the Republic of Fiji",
+    "officialOrganizationName": "Department of Immigration Fiji",
+    "officialHttpsUrl": "https://www.immigration.gov.fj/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory authority issuing Work Permits, Study Permits, Visitor Visas, Investor Permits, Co-Residence Permits, and Permanent Residence."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-FJ-MFA-FOREIGN-AFFAIRS",
+    "countryIso": "FJ",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Republic of Fiji",
+    "officialOrganizationName": "Ministry of Foreign Affairs Fiji",
+    "officialHttpsUrl": "https://www.foreignaffairs.gov.fj/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Fijian diplomatic portal managing overseas missions and bilateral visa-exempt listings."
+  }
+]

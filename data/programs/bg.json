@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bg-single-work-eu-blue-card",
+    "destinationCountryIso": "BG",
+    "programName": "Bulgaria Single Residence & Work Permit and EU Blue Card",
+    "localLanguageName": "Единно разрешение за пребиваване и работа / Синя карта на ЕС",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employment contract with a Bulgarian employer approved by the Employment Agency and Migration Directorate, followed by Type D visa entry.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BG-MVR-MIGRATION",
+        "url": "https://www.mvr.bg/en",
+        "title": "MVR Bulgaria — Single Work Permit & EU Blue Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Foreigners in the Republic of Bulgaria Act (FRBA) Art. 24i & 33k",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bg-type-d-student-residence",
+    "destinationCountryIso": "BG",
+    "programName": "Bulgaria Type D Long-Stay Student Visa & Residence Permit",
+    "localLanguageName": "Виза тип D и разрешение за пребиваване за обучение",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Certificate of admission from the Bulgarian Ministry of Education and Science and an accredited Bulgarian university with paid tuition and living funds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BG-MFA-CONSULAR",
+        "url": "https://www.mfa.bg/en/",
+        "title": "MFA Bulgaria — Type D Student Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Foreigners in the Republic of Bulgaria Act Art. 24c",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bg-schengen-c-short-stay-visa",
+    "destinationCountryIso": "BG",
+    "programName": "Bulgaria Schengen Type C Short-Stay Tourist Visa",
+    "localLanguageName": "Шенгенска виза за краткосрочно пребиваване (тип C)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-term tourism and private visits up to 90 days in any 180-day Schengen window with €30,000 travel medical insurance and return bookings.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BG-MFA-CONSULAR",
+        "url": "https://www.mfa.bg/en/",
+        "title": "MFA Bulgaria — Schengen Type C Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "EU Visa Code (Regulation (EC) No 810/2009) & Schengen Acquis",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bg-trade-representative-startup-visa",
+    "destinationCountryIso": "BG",
+    "programName": "Bulgaria Trade Representative, Startup Visa & Business Residence",
+    "localLanguageName": "Търговско представителство / Стартъп виза",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Registered foreign company trade representative office (BCCI certified) or Ministry of Innovation Startup Visa certificate for high-tech founders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BG-MFA-CONSULAR",
+        "url": "https://www.mfa.bg/en/",
+        "title": "MFA & MVR Bulgaria — Trade Representative & Startup Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Foreigners in the Republic of Bulgaria Act Art. 24(1)(6) & Art. 24p",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bg-family-reunification-permit",
+    "destinationCountryIso": "BG",
+    "programName": "Bulgaria Family Reunification Long-Stay Type D & Residence Permit",
+    "localLanguageName": "Разрешение за събиране на семейство",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse and minor children of a Bulgarian citizen or legal long-term resident following Migration Directorate approval, housing proof, and income verification.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BG-MVR-MIGRATION",
+        "url": "https://www.mvr.bg/en",
+        "title": "MVR Bulgaria — Family Reunification"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Foreigners in the Republic of Bulgaria Act Art. 24(1)(13) & 24(1)(18)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bg-permanent-long-term-residence",
+    "destinationCountryIso": "BG",
+    "programName": "Bulgaria Permanent & EU Long-Term Residence Permit",
+    "localLanguageName": "Постоянно / Дългосрочно пребиваване",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Five years of continuous lawful residence in Bulgaria without exceeding statutory absence limits, with stable means of subsistence and health insurance.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BG-MVR-MIGRATION",
+        "url": "https://www.mvr.bg/en",
+        "title": "MVR Bulgaria — Permanent & Long-Term Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Foreigners in the Republic of Bulgaria Act Art. 24d & Art. 25",
+    "applyFrom": "Onshore"
+  }
+]

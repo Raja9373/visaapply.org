@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "lt-eu-blue-card-work-trp",
+    "destinationCountryIso": "LT",
+    "programName": "Lithuania EU Blue Card & Employment Temporary Residence Permit",
+    "localLanguageName": "Leidimas laikinai gyventi darbo pagrindu / ES mėlynoji kortelė",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 3-year EU Blue Card (salary ≥1.5x or 1.2x shortage Lithuanian average gross wage) or standard Employment Temporary Residence Permit processed digitally via MIGRIS.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LT-MIGRACIJA-PORTAL",
+        "url": "https://www.migracija.lrv.lt/en/",
+        "title": "Migration Department under the Ministry of the Interior Lithuania — Lithuania EU Blue Card & Employment Temporary Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on the Legal Status of Aliens of Lithuania (Art. 44 & Art. 44-1)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "lt-student-residence-permit",
+    "destinationCountryIso": "LT",
+    "programName": "Lithuania Temporary Residence Permit for Study",
+    "localLanguageName": "Leidimas laikinai gyventi studijų pagrindu",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary Residence Permit for full-time higher education students admitted to accredited Lithuanian universities, permitting up to 40 hours/week work and 12-month post-graduation job search.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LT-MIGRACIJA-PORTAL",
+        "url": "https://www.migracija.lrv.lt/en/",
+        "title": "Migration Department under the Ministry of the Interior Lithuania — Lithuania Temporary Residence Permit for Study"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on the Legal Status of Aliens of Lithuania (Art. 46)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "lt-schengen-c-tourist-visa",
+    "destinationCountryIso": "LT",
+    "programName": "Lithuania Schengen Type C Short-Stay Tourist Visa",
+    "localLanguageName": "Šengeno trumpalaikė vīza (C kategorija)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Schengen Type C short-stay visa valid up to 90 days in any 180-day period across the Schengen Area with €30,000 travel medical insurance and confirmed accommodation.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LT-URM-CONSULAR",
+        "url": "https://www.urm.lt/default/en/",
+        "title": "Ministry of Foreign Affairs of the Republic of Lithuania (URM) — Lithuania Schengen Type C Short-Stay Tourist Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "EU Visa Code (Regulation (EC) No 810/2009) & Law on Legal Status of Aliens",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "lt-startup-visa-business-trp",
+    "destinationCountryIso": "LT",
+    "programName": "Lithuania Startup Visa & Lawful Business Activity Residence Permit",
+    "localLanguageName": "Startuolių viza / Leidimas gyventi verslo pagrindu",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Startup Lithuania-endorsed 2-year Startup Temporary Residence Permit for innovative tech founders, or Business Activity TRP for company owners holding €28,000+ equity and local hires.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LT-MIGRACIJA-PORTAL",
+        "url": "https://www.migracija.lrv.lt/en/",
+        "title": "Migration Department under the Ministry of the Interior Lithuania — Lithuania Startup Visa & Lawful Business Activity Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on the Legal Status of Aliens of Lithuania (Art. 45)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "lt-family-reunification-trp",
+    "destinationCountryIso": "LT",
+    "programName": "Lithuania Family Reunification Temporary Residence Permit",
+    "localLanguageName": "Leidimas laikinai gyventi šeimos susijungimo pagrindu",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary Residence Permit via MIGRIS for spouses, registered partners, and minor children joining Lithuanian citizens or qualifying TRP/PR holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LT-MIGRACIJA-PORTAL",
+        "url": "https://www.migracija.lrv.lt/en/",
+        "title": "Migration Department under the Ministry of the Interior Lithuania — Lithuania Family Reunification Temporary Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on the Legal Status of Aliens of Lithuania (Art. 43)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "lt-permanent-residence-permit",
+    "destinationCountryIso": "LT",
+    "programName": "Lithuania Permanent Residence Permit (EU Long-Term Resident)",
+    "localLanguageName": "Leidimas nuolat gyventi Lietuvos Respublikoje",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "5-year renewable Permanent Residence Permit granted after 5 consecutive years of lawful residence in Lithuania upon passing Lithuanian language and Constitution fundamentals exams.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LT-MIGRACIJA-PORTAL",
+        "url": "https://www.migracija.lrv.lt/en/",
+        "title": "Migration Department under the Ministry of the Interior Lithuania — Lithuania Permanent Residence Permit (EU Long-Term Resident)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on the Legal Status of Aliens of Lithuania (Art. 53) & EU Directive 2003/109/EC",
+    "applyFrom": "Onshore"
+  }
+]

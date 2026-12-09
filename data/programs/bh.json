@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bh-lmra-work-residence-permit",
+    "destinationCountryIso": "BH",
+    "programName": "Bahrain Employer-Sponsored Work Visa & LMRA/NPRA Residence Permit",
+    "localLanguageName": "تأشيرة عمل وإقامة (هيئة تنظيم سوق العمل)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Work visa sponsored by a Bahraini employer registered with the Labour Market Regulatory Authority (LMRA) plus medical exam and CPR biometric registration.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BH-NPRA-PORTAL",
+        "url": "https://www.npra.gov.bh/en/",
+        "title": "NPRA Bahrain — Work Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Bahrain Aliens (Immigration and Residence) Act 1965 & LMRA Law 19/2006",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bh-student-residence-visa",
+    "destinationCountryIso": "BH",
+    "programName": "Bahrain Student Residence Visa",
+    "localLanguageName": "تأشيرة إقامة طالب",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Admission and institutional sponsorship from a Higher Education Council (HEC) licensed university or school in the Kingdom of Bahrain.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BH-NPRA-PORTAL",
+        "url": "https://www.npra.gov.bh/en/",
+        "title": "NPRA Bahrain — Student Residency Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Bahrain Aliens (Immigration and Residence) Regulations (Student Permit)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bh-official-evisa-visitor",
+    "destinationCountryIso": "BH",
+    "programName": "Bahrain Official Tourist & Visit eVisa (evisa.gov.bh)",
+    "localLanguageName": "التأشيرة السياحية الإلكترونية لمملكة البحرين",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "2-week, 30-day, or 1-year multi-entry tourist eVisas applied directly via evisa.gov.bh with passport valid 6+ months, onward ticket, and proof of funds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BH-EVISA-PORTAL",
+        "url": "https://www.evisa.gov.bh/",
+        "title": "Official Kingdom of Bahrain eVisa Portal (evisa.gov.bh)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "NPRA Bahrain eVisa Regulations",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bh-investor-business-evisa",
+    "destinationCountryIso": "BH",
+    "programName": "Bahrain Investor Residency & Multi-Entry Business Visit Visa",
+    "localLanguageName": "إقامة مستثمر وتأشيرة زيارة عمل",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Commercial Visit eVisa for meetings/trade or Investor Residence Permit for foreign shareholders owning qualifying Commercial Registration (CR) capital in Bahrain.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BH-EVISA-PORTAL",
+        "url": "https://www.evisa.gov.bh/",
+        "title": "Official Bahrain eVisa & NPRA — Business & Investor Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "NPRA Bahrain Business & Investor Residency Framework",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bh-family-dependent-residency",
+    "destinationCountryIso": "BH",
+    "programName": "Bahrain Family & Dependent Residence Permit",
+    "localLanguageName": "تأشيرة التحاق عائلي (إقامة تابع)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse and children under 24 of an employed foreign resident in Bahrain meeting the statutory BHD 400+ minimum monthly income benchmark and valid housing.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BH-NPRA-PORTAL",
+        "url": "https://www.npra.gov.bh/en/",
+        "title": "NPRA Bahrain — Family Dependent Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "NPRA Bahrain Dependent Residency Regulations",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bh-golden-residency-visa",
+    "destinationCountryIso": "BH",
+    "programName": "Bahrain 10-Year Renewable Golden Residency Visa",
+    "localLanguageName": "تأشيرة الإقامة الذهبية (10 سنوات)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "10-year renewable self-sponsored residency for real estate owners (BHD 200,000+), retirees (BHD 4,000/mo income), 5-year residents earning BHD 2,000+/mo, or exceptional talents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BH-NPRA-PORTAL",
+        "url": "https://www.npra.gov.bh/en/",
+        "title": "NPRA Bahrain — Golden Residency Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Cabinet Resolution Establishing Bahrain Golden Residency Visa (2022)",
+    "applyFrom": "Both"
+  }
+]

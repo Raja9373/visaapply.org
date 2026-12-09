@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SI-INFOTUJCI-PORTAL",
+    "countryIso": "SI",
+    "issuingAuthority": "Official Portal for Foreigners in Slovenia (infotujci.si)",
+    "officialOrganizationName": "Ministry of the Interior Slovenia — Info Tujci",
+    "officialHttpsUrl": "https://infotujci.si/en/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary Slovenian statutory portal governing Single Work & Residence Permits, EU Blue Cards, Study, Family, and Permanent Residence."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SI-GOV-ENTRY",
+    "countryIso": "SI",
+    "issuingAuthority": "Government of the Republic of Slovenia — Entry and Residence",
+    "officialOrganizationName": "Government of Slovenia (gov.si)",
+    "officialHttpsUrl": "https://www.gov.si/en/topics/entry-and-residence/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official sovereign government portal detailing Schengen visa rules, consular entry, and immigration legislation."
+  }
+]

@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { EmailSubscribeBox } from '../components/EmailSubscribeBox';
 import { PageBackBar, PageBottomBack } from '../components/PageBackBar';
+import { StudyAbroadFinderCompanionCard } from '../components/StudyAbroadFinderCompanionCard';
 
 interface ScholarshipFinderPageProps {
   onNavigate: (path: string) => void;
@@ -783,6 +784,12 @@ export const ScholarshipFinderPage: React.FC<ScholarshipFinderPageProps> = ({ on
             </button>
           </div>
         </div>
+
+        {/* Contextual StudyAbroadFinder.com Companion Resource */}
+        <StudyAbroadFinderCompanionCard
+          context="scholarship"
+          countryName={selectedCountry === 'All' ? undefined : selectedCountry}
+        />
 
         {/* FAQ Section */}
         <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-5">

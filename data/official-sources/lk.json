@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-LK-IMMIGRATION-DEPT",
+    "countryIso": "LK",
+    "issuingAuthority": "Department of Immigration and Emigration Sri Lanka",
+    "officialOrganizationName": "Department of Immigration and Emigration Sri Lanka",
+    "officialHttpsUrl": "https://www.immigration.gov.lk/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory authority governing residence visas, employment/investor schemes, student residence, and My Dream Home long-stay permits."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-LK-ETA-PORTAL",
+    "countryIso": "LK",
+    "issuingAuthority": "Official Sri Lanka Electronic Travel Authorization (ETA)",
+    "officialOrganizationName": "Department of Immigration and Emigration — ETA Portal",
+    "officialHttpsUrl": "https://eta.gov.lk/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official sovereign portal for short-term tourist, business, and transit Electronic Travel Authorization."
+  }
+]

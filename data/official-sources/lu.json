@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-LU-GUICHET-IMMIGRATION",
+    "countryIso": "LU",
+    "issuingAuthority": "Guichet.lu — Directorate of Immigration Luxembourg",
+    "officialOrganizationName": "Government of the Grand Duchy of Luxembourg (Guichet.lu)",
+    "officialHttpsUrl": "https://guichet.public.lu/en/citoyens/immigration.html",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory portal detailing Salaried Worker, EU Blue Card, Student, Investor, Family, and Long-Term Residence Authorisations to Stay."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-LU-MAEE-CONSULAR",
+    "countryIso": "LU",
+    "issuingAuthority": "Ministry of Foreign and European Affairs Luxembourg (MAEE)",
+    "officialOrganizationName": "Ministry of Foreign and European Affairs Luxembourg",
+    "officialHttpsUrl": "https://maee.gouvernement.lu/en.html",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official ministry governing Luxembourg visas, diplomatic missions, and Immigration Directorate statutory orders."
+  }
+]

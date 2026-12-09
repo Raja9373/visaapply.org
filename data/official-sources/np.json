@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NP-IMMIGRATION-DEPT",
+    "countryIso": "NP",
+    "issuingAuthority": "Department of Immigration Nepal",
+    "officialOrganizationName": "Department of Immigration Nepal",
+    "officialHttpsUrl": "https://www.immigration.gov.np/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory authority governing Nepal Tourist, Working, Study, Business, Relationship/Marriage, and Residential Visas."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NP-MOFA-CONSULAR",
+    "countryIso": "NP",
+    "issuingAuthority": "Ministry of Foreign Affairs of Nepal (MOFA)",
+    "officialOrganizationName": "Ministry of Foreign Affairs Nepal",
+    "officialHttpsUrl": "https://mofa.gov.np/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Nepali diplomatic and consular portal publishing mission visa rules and bilateral agreements."
+  }
+]

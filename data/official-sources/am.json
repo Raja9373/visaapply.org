@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-AM-MIGRATION-EGOV",
+    "countryIso": "AM",
+    "issuingAuthority": "Migration and Citizenship Service of Armenia",
+    "officialOrganizationName": "Migration and Citizenship Service Armenia",
+    "officialHttpsUrl": "https://migration.e-gov.am/en/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory authority operating WorkPermit.am and processing Temporary, Permanent, and Special Residence statuses."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-AM-EVISA-MFA",
+    "countryIso": "AM",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Republic of Armenia — e-Visa",
+    "officialOrganizationName": "MFA Armenia — Official E-Visa Portal",
+    "officialHttpsUrl": "https://evisa.mfa.am/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official sovereign portal for 21-day and 120-day Armenian Visitor e-Visas."
+  }
+]

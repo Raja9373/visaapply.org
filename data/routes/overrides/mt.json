@@ -1,0 +1,41 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "routeId": "gb-to-mt",
+    "originCountryIso": "GB",
+    "destinationCountryIso": "MT",
+    "applicableVisaCategories": [
+      "business",
+      "family",
+      "pr",
+      "student",
+      "tourist",
+      "work"
+    ],
+    "ruleMatrixRef": "matrix:v2:compact-bilateral",
+    "verifiedOverrides": {
+      "visaFree": true,
+      "eVisaEligible": false,
+      "voaEligible": false,
+      "maxStayDays": 90,
+      "overrideProgramIds": [
+        "mt-schengen-c-tourist-visa",
+        "mt-single-permit-kei-blue-card",
+        "mt-startup-mprp-investor-residence",
+        "mt-student-national-visa-residence",
+        "mt-family-reunification-permit",
+        "mt-eu-long-term-resident-status"
+      ],
+      "scopeNote": "Curated United Kingdom-to-Malta 90/180-day Schengen visa-free travel and Identità Malta Single Permit / KEI / Nomad / MPRP corridor backed by identita.gov.mt and foreign.gov.mt."
+    },
+    "routePublicationEligible": true,
+    "verificationMetadata": {
+      "verificationStatus": "AVAILABLE_VERIFIED",
+      "lastVerifiedDate": "2026-12-09",
+      "officialSourceIds": [
+        "SRC-MT-IDENTITA-PORTAL",
+        "SRC-MT-FOREIGN-MFA"
+      ]
+    }
+  }
+]

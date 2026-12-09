@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hr-stay-and-work-eu-blue-card",
+    "destinationCountryIso": "HR",
+    "programName": "Croatia Stay and Work Permit & EU Blue Card",
+    "localLanguageName": "Dozvola za boravak i rad / EU plava karta",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Binding Croatian employment contract with Croatian Employment Service (HZZ) labor-market opinion or shortage exemption / EU Blue Card salary qualification.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HR-MUP-ALIENS",
+        "url": "https://mup.gov.hr/aliens-281621/281621",
+        "title": "MUP Croatia — Stay and Work Permit & EU Blue Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Croatian Aliens Act (Zakon o strancima, NN 133/2020 & Amendments)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hr-temporary-stay-study",
+    "destinationCountryIso": "HR",
+    "programName": "Croatia Temporary Stay for Higher Education & Studies",
+    "localLanguageName": "Privremeni boravak u svrhu studiranja",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Enrollment in a recognized Croatian university or higher education programme with proof of health insurance, accommodation, and sufficient funds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HR-MUP-ALIENS",
+        "url": "https://mup.gov.hr/aliens-281621/281621",
+        "title": "MUP Croatia — Temporary Stay for Studies"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Croatian Aliens Act (Study Temporary Stay)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hr-schengen-c-short-stay-visa",
+    "destinationCountryIso": "HR",
+    "programName": "Croatia Schengen Type C Short-Stay Visitor Visa",
+    "localLanguageName": "Schengenska viza za kratkotrajni boravak (tip C)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-term tourism and visitor stays up to 90 days in any 180-day Schengen period with €30,000 travel medical insurance and return itinerary.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HR-MVEP-CONSULAR",
+        "url": "https://mvep.gov.hr/en",
+        "title": "MVEP Croatia — Schengen Short-Stay Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "EU Visa Code (Regulation (EC) No 810/2009)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hr-digital-nomad-business-stay",
+    "destinationCountryIso": "HR",
+    "programName": "Croatia Digital Nomad & Entrepreneur Temporary Stay Permit",
+    "localLanguageName": "Privremeni boravak digitalnih nomada / poslovni boravak",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Remote employment or contract for a company registered outside Croatia meeting statutory monthly income threshold, or qualifying Croatian company management/investment.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HR-MUP-ALIENS",
+        "url": "https://mup.gov.hr/aliens-281621/281621",
+        "title": "MUP Croatia — Digital Nomad & Business Stay"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Croatian Aliens Act (NN 133/2020, Digital Nomad & Business Provisions)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hr-family-reunification-stay",
+    "destinationCountryIso": "HR",
+    "programName": "Croatia Temporary Stay for Family Reunification",
+    "localLanguageName": "Privremeni boravak u svrhu spajanja obitelji",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse, unmarried partner, or minor children of a Croatian national or eligible temporary/permanent resident demonstrating housing, health insurance, and means.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HR-MUP-ALIENS",
+        "url": "https://mup.gov.hr/aliens-281621/281621",
+        "title": "MUP Croatia — Family Reunification"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Croatian Aliens Act (Family Reunification)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hr-long-term-permanent-residence",
+    "destinationCountryIso": "HR",
+    "programName": "Croatia Long-Term & Permanent Residence Permit",
+    "localLanguageName": "Dugotrajno boravište / Stalni boravak",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Five years of continuous lawful temporary stay in Croatia with verified livelihood, health insurance, and Croatian language and Latin script proficiency.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HR-MUP-ALIENS",
+        "url": "https://mup.gov.hr/aliens-281621/281621",
+        "title": "MUP Croatia — Long-Term & Permanent Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Croatian Aliens Act (Long-Term & Permanent Residence)",
+    "applyFrom": "Onshore"
+  }
+]

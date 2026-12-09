@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MU-EDB-PERMITS",
+    "countryIso": "MU",
+    "issuingAuthority": "Economic Development Board Mauritius (EDB)",
+    "officialOrganizationName": "Economic Development Board Mauritius",
+    "officialHttpsUrl": "https://edbmauritius.org/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Mauritius statutory authority processing Occupation Permits (Professional, Investor, Self-Employed), Premium Visas, and Permanent Residence Permits."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MU-PASSPORT-IMMIGRATION",
+    "countryIso": "MU",
+    "issuingAuthority": "Passport and Immigration Office of the Republic of Mauritius",
+    "officialOrganizationName": "Passport and Immigration Office Mauritius",
+    "officialHttpsUrl": "https://passport.govmu.org/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official immigration authority governing tourist entry, student visas, family residence permits, and border control."
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mt-single-permit-kei-blue-card",
+    "destinationCountryIso": "MT",
+    "programName": "Malta Single Work Permit, Key Employee Initiative (KEI) & Nomad Residence",
+    "localLanguageName": "Single Permit / Key Employee Initiative / EU Blue Card",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Single Permit (or fast-track Key Employee Initiative / Specialist Employee Initiative & EU Blue Card) administered by Identità Malta, plus Residency Malta Nomad Residence Permit.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MT-IDENTITA-PORTAL",
+        "url": "https://identita.gov.mt/",
+        "title": "Identità Malta (Expatriates Unit & Central Visa Unit) — Malta Single Work Permit, Key Employee Initiative (KEI) & Nomad Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Malta Immigration Act (Cap. 217) & Subsidiary Legislation 217.17",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mt-student-national-visa-residence",
+    "destinationCountryIso": "MT",
+    "programName": "Malta National Student Visa & Study Residence Permit",
+    "localLanguageName": "Student Residence Permit (Identità Malta)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-stay Type D Student Visa and Residence Permit for international students enrolled in MFHEA-licensed Maltese universities or accredited colleges, allowing up to 20 hours/week work after 90 days.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MT-IDENTITA-PORTAL",
+        "url": "https://identita.gov.mt/",
+        "title": "Identità Malta (Expatriates Unit & Central Visa Unit) — Malta National Student Visa & Study Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Subsidiary Legislation 217.22 (Students & Researchers Regulations)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mt-schengen-c-tourist-visa",
+    "destinationCountryIso": "MT",
+    "programName": "Malta Schengen Type C Short-Stay Tourist Visa",
+    "localLanguageName": "Schengen Short-Stay Visa (Type C)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay Schengen visa for tourism and visits up to 90 days in any 180-day period across Malta and the Schengen Area with €30,000 travel medical insurance.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MT-FOREIGN-MFA",
+        "url": "https://foreign.gov.mt/",
+        "title": "Ministry for Foreign and European Affairs and Trade of Malta — Malta Schengen Type C Short-Stay Tourist Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "EU Visa Code (Regulation (EC) No 810/2009) & Malta Immigration Act",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mt-startup-mprp-investor-residence",
+    "destinationCountryIso": "MT",
+    "programName": "Malta Startup Residence Programme & Permanent Residence Programme (MPRP)",
+    "localLanguageName": "Malta Startup Residence / MPRP Investor Programme",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "3-year extendable Startup Residence Permit for innovative non-EU founders endorsed by Malta Enterprise, or MPRP investment residency via qualifying property lease/purchase and statutory contribution.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MT-IDENTITA-PORTAL",
+        "url": "https://identita.gov.mt/",
+        "title": "Identità Malta (Expatriates Unit & Central Visa Unit) — Malta Startup Residence Programme & Permanent Residence Programme (MPRP)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Subsidiary Legislation 217.26 (MPRP) & Malta Startup Residence Framework",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mt-family-reunification-permit",
+    "destinationCountryIso": "MT",
+    "programName": "Malta Family Reunification Residence Permit",
+    "localLanguageName": "Family Reunification Residence Permit",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence authorization via Identità Malta for spouses and minor children joining a Maltese citizen or third-country sponsor meeting statutory income and accommodation thresholds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MT-IDENTITA-PORTAL",
+        "url": "https://identita.gov.mt/",
+        "title": "Identità Malta (Expatriates Unit & Central Visa Unit) — Malta Family Reunification Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Subsidiary Legislation 217.06 (Family Reunification Regulations)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mt-eu-long-term-resident-status",
+    "destinationCountryIso": "MT",
+    "programName": "Malta Long-Term Resident Status (EU PR — 5 Years)",
+    "localLanguageName": "Long-Term Residence Permit (S.L. 217.05)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "5-year renewable EU Long-Term Residence granted by Identità Malta after 5 years of continuous lawful residence with stable income, Maltese/English language & integration courses.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MT-IDENTITA-PORTAL",
+        "url": "https://identita.gov.mt/",
+        "title": "Identità Malta (Expatriates Unit & Central Visa Unit) — Malta Long-Term Resident Status (EU PR — 5 Years)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Subsidiary Legislation 217.05 & EU Directive 2003/109/EC",
+    "applyFrom": "Onshore"
+  }
+]

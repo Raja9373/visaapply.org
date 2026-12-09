@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-EE-PPA-POLITSEI",
+    "countryIso": "EE",
+    "issuingAuthority": "Estonian Police and Border Guard Board (PPA)",
+    "officialOrganizationName": "Police and Border Guard Board Estonia",
+    "officialHttpsUrl": "https://www.politsei.ee/en",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary Estonian authority adjudicating EU Blue Cards, Startup Visas, Digital Nomad Visas, Study/Family Permits, and Long-Term Residence."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-EE-VM-CONSULAR",
+    "countryIso": "EE",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Republic of Estonia (vm.ee)",
+    "officialOrganizationName": "Ministry of Foreign Affairs Estonia",
+    "officialHttpsUrl": "https://vm.ee/en",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official diplomatic portal governing Schengen Type C and National Type D visa applications at Estonian representations."
+  }
+]

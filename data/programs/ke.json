@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ke-class-d-work-class-n-nomad-permit",
+    "destinationCountryIso": "KE",
+    "programName": "Kenya Class D Employment Permit & Class N Digital Nomad Permit",
+    "localLanguageName": "Class D Work Permit / Class N Digital Nomad",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Class D Work Permit for specialized skills not locally available, plus Class N Digital Nomad Permit for remote workers earning USD 55,000+/year from outside Kenya.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KE-IMMIGRATION-SERVICES",
+        "url": "https://immigration.go.ke/",
+        "title": "Directorate of Immigration Services Kenya — Kenya Class D Employment Permit & Class N Digital Nomad Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Kenya Citizenship and Immigration Act 2011 (Sec. 40)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ke-student-pass",
+    "destinationCountryIso": "KE",
+    "programName": "Kenya Student Pass",
+    "localLanguageName": "Student Pass (eFNS Portal)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Student Pass issued via Directorate of Immigration Services (eFNS) to foreign nationals admitted to an accredited Kenyan university, college, or school.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KE-IMMIGRATION-SERVICES",
+        "url": "https://immigration.go.ke/",
+        "title": "Directorate of Immigration Services Kenya — Kenya Student Pass"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Kenya Citizenship and Immigration Regulations 2012 (Reg. 30)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ke-electronic-travel-authorisation-eta",
+    "destinationCountryIso": "KE",
+    "programName": "Kenya Official Electronic Travel Authorisation (eTA — 90 Days)",
+    "localLanguageName": "Kenya eTA (etakenya.go.ke)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Mandatory pre-travel Electronic Travel Authorisation (up to 90 days) processed online via etakenya.go.ke for foreign visitors entering Kenya for tourism or short visits.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KE-ETA-PORTAL",
+        "url": "https://www.etakenya.go.ke/",
+        "title": "Official Republic of Kenya Electronic Travel Authorisation (eTA) — Kenya Official Electronic Travel Authorisation (eTA — 90 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Kenya Citizenship and Immigration Act & Legal Notice No. 1/2024 (eTA)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ke-class-g-investor-permit",
+    "destinationCountryIso": "KE",
+    "programName": "Kenya Class G Specific Trade, Business or Consultancy Investor Permit",
+    "localLanguageName": "Class G Investor Permit",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "2-year renewable Investor Permit for foreign nationals investing minimum USD 100,000 in a registered Kenyan business enterprise or trade.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KE-IMMIGRATION-SERVICES",
+        "url": "https://immigration.go.ke/",
+        "title": "Directorate of Immigration Services Kenya — Kenya Class G Specific Trade, Business or Consultancy Investor Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Kenya Citizenship and Immigration Act 2011 (Class G Schedule)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ke-dependent-pass",
+    "destinationCountryIso": "KE",
+    "programName": "Kenya Dependent Pass",
+    "localLanguageName": "Dependent Pass (eFNS)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence authorization for spouses, minor children, and dependent parents of Kenyan citizens, permanent residents, or valid permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KE-IMMIGRATION-SERVICES",
+        "url": "https://immigration.go.ke/",
+        "title": "Directorate of Immigration Services Kenya — Kenya Dependent Pass"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Kenya Citizenship and Immigration Regulations 2012 (Reg. 27)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ke-permanent-residence-certificate",
+    "destinationCountryIso": "KE",
+    "programName": "Kenya Permanent Residence Certificate (Category B / C / D)",
+    "localLanguageName": "Permanent Residence Certificate",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Residence granted to foreign nationals who have lawfully held Kenyan work permits for at least 7 years (continuous 3 years preceding application), spouses of Kenyan citizens (3+ years married), or children of citizens.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KE-IMMIGRATION-SERVICES",
+        "url": "https://immigration.go.ke/",
+        "title": "Directorate of Immigration Services Kenya — Kenya Permanent Residence Certificate (Category B / C / D)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Kenya Citizenship and Immigration Act 2011 (Sec. 37)",
+    "applyFrom": "Onshore"
+  }
+]

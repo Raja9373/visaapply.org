@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "co-m-worker-v-digital-nomad-visa",
+    "destinationCountryIso": "CO",
+    "programName": "Colombia Type M Worker Visa & Type V Digital Nomad Visa",
+    "localLanguageName": "Visa M Trabajador / Visa V Nómada Digital",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Type M Worker Visa (up to 3 years) or 2-year Type V Digital Nomad Visa for remote workers earning at least 3 Colombian statutory minimum monthly salaries from foreign employers.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CO-CANCILLERIA-VISAS",
+        "url": "https://www.cancilleria.gov.co/",
+        "title": "Ministry of Foreign Affairs of Colombia (Cancillería) — Colombia Type M Worker Visa & Type V Digital Nomad Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Colombia Ministry of Foreign Affairs Resolution 5477 of 2022",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "co-v-student-visa",
+    "destinationCountryIso": "CO",
+    "programName": "Colombia Type V Student Visa",
+    "localLanguageName": "Visa V Estudiante",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 2-year renewable Type V Student Visa for foreign students enrolled in certified Colombian universities, degree programs, or language institutions.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CO-CANCILLERIA-VISAS",
+        "url": "https://www.cancilleria.gov.co/",
+        "title": "Ministry of Foreign Affairs of Colombia (Cancillería) — Colombia Type V Student Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Resolution 5477 of 2022 (Art. 37 — Visa V Estudiante)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "co-pip-tourist-v-visitor-visa",
+    "destinationCountryIso": "CO",
+    "programName": "Colombia PIP 90-Day Visitor Entry & Type V Tourist Visa",
+    "localLanguageName": "Permiso de Ingreso y Permanencia (PIP) / Visa V Turismo",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "90-day visa-free entry (extendable to 180 days/year via Migración Colombia) for exempt nationalities (including US/UK/EU), or online Type V Tourist Visa via Cancillería.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CO-MIGRACION-COLOMBIA",
+        "url": "https://www.migracioncolombia.gov.co/",
+        "title": "Migración Colombia — Colombia PIP 90-Day Visitor Entry & Type V Tourist Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Resolution 5477 of 2022 & Migración Colombia PIP Regulations",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "co-m-investor-business-owner-visa",
+    "destinationCountryIso": "CO",
+    "programName": "Colombia Type M Partner/Owner & Real Estate Investor Visa",
+    "localLanguageName": "Visa M Socio o Propietario / Inversionista",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "3-year renewable Type M Migrant Visa for foreign investors investing 100+ SMLMV in a Colombian company or 350+ SMLMV in Colombian real estate (or direct Type R at 650+ SMLMV).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CO-CANCILLERIA-VISAS",
+        "url": "https://www.cancilleria.gov.co/",
+        "title": "Ministry of Foreign Affairs of Colombia (Cancillería) — Colombia Type M Partner/Owner & Real Estate Investor Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Resolution 5477 of 2022 (Art. 77, 78 & 90)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "co-m-spouse-family-visa",
+    "destinationCountryIso": "CO",
+    "programName": "Colombia Type M Spouse / Permanent Partner & Beneficiary Visa",
+    "localLanguageName": "Visa M Cónyuge / Compañero Permanente",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 3-year Type M visa for foreign spouses/partners of Colombian nationals, plus Beneficiary Visas for dependents of Type M/R visa holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CO-CANCILLERIA-VISAS",
+        "url": "https://www.cancilleria.gov.co/",
+        "title": "Ministry of Foreign Affairs of Colombia (Cancillería) — Colombia Type M Spouse / Permanent Partner & Beneficiary Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Resolution 5477 of 2022 (Art. 67–70)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "co-r-permanent-resident-visa",
+    "destinationCountryIso": "CO",
+    "programName": "Colombia Type R Permanent Resident Visa",
+    "localLanguageName": "Visa R Residente Permanente",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Indefinite Permanent Resident status (card renewed every 5 years) granted after 2–5 continuous years on eligible Type M visas or via qualifying 650+ SMLMV direct foreign investment.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CO-CANCILLERIA-VISAS",
+        "url": "https://www.cancilleria.gov.co/",
+        "title": "Ministry of Foreign Affairs of Colombia (Cancillería) — Colombia Type R Permanent Resident Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Resolution 5477 of 2022 (Chapter 4 — Visa de Residente)",
+    "applyFrom": "Both"
+  }
+]

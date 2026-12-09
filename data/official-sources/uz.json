@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-UZ-MFA-CONSULAR",
+    "countryIso": "UZ",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Republic of Uzbekistan",
+    "officialOrganizationName": "Ministry of Foreign Affairs Uzbekistan",
+    "officialHttpsUrl": "https://mfa.uz/en/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary authority governing Uzbek visa categories (E work, A-2 study, B-1/B-2 business, IT-Visa, and Vatandosh/family visas)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-UZ-EVISA-PORTAL",
+    "countryIso": "UZ",
+    "issuingAuthority": "Official Electronic Visa Portal of Uzbekistan (e-visa.gov.uz)",
+    "officialOrganizationName": "MFA & State Personalization Center Uzbekistan — e-Visa",
+    "officialHttpsUrl": "https://e-visa.gov.uz/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official sovereign portal for 30-day single, double, and multiple-entry Uzbekistan electronic visas."
+  }
+]

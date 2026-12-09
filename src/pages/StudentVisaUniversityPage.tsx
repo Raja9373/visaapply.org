@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { EmailSubscribeBox } from '../components/EmailSubscribeBox';
 import { PageBackBar, PageBottomBack } from '../components/PageBackBar';
+import { StudyAbroadFinderCompanionCard } from '../components/StudyAbroadFinderCompanionCard';
 
 interface StudentVisaUniversityPageProps {
   onNavigate?: (path: string) => void;
@@ -727,6 +728,12 @@ export const StudentVisaUniversityPage: React.FC<StudentVisaUniversityPageProps>
             </button>
           </div>
         </div>
+
+        {/* Contextual StudyAbroadFinder.com Companion Resource */}
+        <StudyAbroadFinderCompanionCard
+          context="student-visa"
+          countryName={selectedCountry}
+        />
 
         {/* FAQs */}
         <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">

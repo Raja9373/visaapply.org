@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "om-employment-residence-visa",
+    "destinationCountryIso": "OM",
+    "programName": "Oman Employment Visa & Work Residence Card",
+    "localLanguageName": "تأشيرة عمل وبطاقة مقيم",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Ministry of Labour clearance and employer sponsorship by an Omani company with attested qualifications, medical fitness report, and valid passport.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-OM-ROP-EVISA",
+        "url": "https://evisa.rop.gov.om/",
+        "title": "Royal Oman Police (ROP) — Employment Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Oman Foreigners’ Residence Law (Royal Decree 16/95)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "om-student-residence-visa",
+    "destinationCountryIso": "OM",
+    "programName": "Oman Student Residence Visa",
+    "localLanguageName": "تأشيرة طالب",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Official admission and sponsorship from an accredited Omani university or educational institute approved by the Ministry of Higher Education.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-OM-ROP-EVISA",
+        "url": "https://evisa.rop.gov.om/",
+        "title": "Royal Oman Police (ROP) — Student Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Oman Foreigners’ Residence Law (Student Sponsorship)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "om-rop-unsponsored-evisa",
+    "destinationCountryIso": "OM",
+    "programName": "Oman Royal Oman Police Official eVisa (26A/26B Tourist & GCC Resident)",
+    "localLanguageName": "التأشيرة السياحية الإلكترونية (26A / 26B)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "10-day (26A) and 30-day (26B) unsponsored tourist eVisas or GCC resident eVisas (29A) applied directly via evisa.rop.gov.om, plus 14-day visa-free entry for eligible nationalities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-OM-ROP-EVISA",
+        "url": "https://evisa.rop.gov.om/",
+        "title": "Royal Oman Police — Official eVisa Portal"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Royal Oman Police Visa Regulations (26A/26B/29A)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "om-investor-golden-residency",
+    "destinationCountryIso": "OM",
+    "programName": "Oman 5-Year & 10-Year Investor Residency Program",
+    "localLanguageName": "برنامج إقامة مستثمر (5 / 10 سنوات)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Qualifying real estate purchase, commercial company capital, or government bond investment (OMR 250,000 for 5-year Tier 2 / OMR 500,000 for 10-year Tier 1).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-OM-ROP-EVISA",
+        "url": "https://evisa.rop.gov.om/",
+        "title": "Royal Oman Police & MOCIIP Oman — Investor Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ministerial Decision No. 72/2021 (Investor Residency Programme)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "om-family-joining-visa",
+    "destinationCountryIso": "OM",
+    "programName": "Oman Family Joining Residence Visa",
+    "localLanguageName": "تأشيرة التحاق عائلي",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse and children under 21 of a foreign resident employed in Oman meeting statutory monthly salary, attested marriage/birth certificate, and housing criteria.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-OM-ROP-EVISA",
+        "url": "https://evisa.rop.gov.om/",
+        "title": "Royal Oman Police (ROP) — Family Joining Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Oman Foreigners’ Residence Law (Family Joining Provisions)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "om-long-term-investor-residency",
+    "destinationCountryIso": "OM",
+    "programName": "Oman 10-Year Renewable Long-Term Residency Permit",
+    "localLanguageName": "الإقامة طويلة الأمد (10 سنوات قابلة للتجديد)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Renewable 10-year self-sponsored residency for qualifying Tier-1 investors, Integrated Tourism Complex (ITC) property owners, and eligible retirees meeting income benchmarks.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-OM-ROP-EVISA",
+        "url": "https://evisa.rop.gov.om/",
+        "title": "Royal Oman Police (ROP) — 10-Year Long-Term Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ministerial Decision No. 72/2021 & Foreigners’ Residence Law",
+    "applyFrom": "Both"
+  }
+]

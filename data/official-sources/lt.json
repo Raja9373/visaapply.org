@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-LT-MIGRACIJA-PORTAL",
+    "countryIso": "LT",
+    "issuingAuthority": "Migration Department under the Ministry of the Interior Lithuania",
+    "officialOrganizationName": "Migration Department Lithuania (MIGRIS)",
+    "officialHttpsUrl": "https://www.migracija.lrv.lt/en/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary Lithuanian statutory agency managing MIGRIS e-applications for EU Blue Cards, Startup Visas, Study/Family Permits, and Permanent Residence."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-LT-URM-CONSULAR",
+    "countryIso": "LT",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Republic of Lithuania (URM)",
+    "officialOrganizationName": "Ministry of Foreign Affairs Lithuania",
+    "officialHttpsUrl": "https://www.urm.lt/default/en/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official diplomatic portal governing Schengen short-stay visas and Lithuanian consular representations."
+  }
+]

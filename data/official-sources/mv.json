@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MV-IMMIGRATION-PORTAL",
+    "countryIso": "MV",
+    "issuingAuthority": "Maldives Immigration",
+    "officialOrganizationName": "Maldives Immigration — Official Sovereign Portal",
+    "officialHttpsUrl": "https://www.immigration.gov.mv/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary Maldivian immigration portal governing IMUGA traveler declarations, tourist visas, work visas, business visas, dependent visas, and corporate resident visas."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MV-FOREIGN-MFA",
+    "countryIso": "MV",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Republic of Maldives",
+    "officialOrganizationName": "Ministry of Foreign Affairs Maldives",
+    "officialHttpsUrl": "https://foreign.gov.mv/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Maldivian foreign affairs portal publishing bilateral entry guidance and consular directives."
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BG-MFA-CONSULAR",
+    "countryIso": "BG",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Republic of Bulgaria",
+    "officialOrganizationName": "Ministry of Foreign Affairs of Bulgaria (MFA)",
+    "officialHttpsUrl": "https://www.mfa.bg/en/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Bulgarian MFA portal publishing Schengen Type C and National Long-Stay Type D visa rules."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BG-MVR-MIGRATION",
+    "countryIso": "BG",
+    "issuingAuthority": "Ministry of Interior of the Republic of Bulgaria — Migration Directorate",
+    "officialOrganizationName": "Ministry of Interior of Bulgaria (MVR Migration Directorate)",
+    "officialHttpsUrl": "https://www.mvr.bg/en",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory authority for Bulgarian residence permits, EU Blue Card, family reunification, and permanent residence."
+  }
+]

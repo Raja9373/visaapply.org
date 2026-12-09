@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mu-occupation-permit-professional",
+    "destinationCountryIso": "MU",
+    "programName": "Mauritius Occupation Permit — Professional",
+    "localLanguageName": "Occupation Permit (Professional)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Combined 10-year work and residence permit administered by EDB Mauritius for skilled foreign employees earning at least the statutory monthly basic salary threshold.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MU-EDB-PERMITS",
+        "url": "https://edbmauritius.org/",
+        "title": "Economic Development Board Mauritius (EDB) — Mauritius Occupation Permit — Professional"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2022 & Economic Development Board Act Mauritius",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mu-student-residence-permit",
+    "destinationCountryIso": "MU",
+    "programName": "Mauritius Student Residence Permit",
+    "localLanguageName": "Student Residence Permit",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence permit issued by Passport and Immigration Office for full-time international students admitted to an HEC-accredited Mauritian tertiary institution.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MU-PASSPORT-IMMIGRATION",
+        "url": "https://passport.govmu.org/",
+        "title": "Passport and Immigration Office of the Republic of Mauritius — Mauritius Student Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2022 (Student Entry & Residence Provisions)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mu-tourist-visa-premium-visa",
+    "destinationCountryIso": "MU",
+    "programName": "Mauritius Tourist Visa & 1-Year Renewable Premium Visa",
+    "localLanguageName": "Tourist Visa / Premium Travel Visa",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay tourist entry (up to 60–90 days depending on nationality) or 1-year renewable Premium Visa for long-stay tourists and remote workers with foreign income.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MU-PASSPORT-IMMIGRATION",
+        "url": "https://passport.govmu.org/",
+        "title": "Passport and Immigration Office of the Republic of Mauritius — Mauritius Tourist Visa & 1-Year Renewable Premium Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2022 & Mauritius Premium Visa Framework",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mu-investor-self-employed-permit",
+    "destinationCountryIso": "MU",
+    "programName": "Mauritius Occupation Permit — Investor & Self-Employed",
+    "localLanguageName": "Occupation Permit (Investor / Self-Employed)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "10-year renewable business and residence permit via EDB Mauritius for foreign investors transferring minimum USD 50,000 initial capital or self-employed professionals transferring USD 35,000.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MU-EDB-PERMITS",
+        "url": "https://edbmauritius.org/",
+        "title": "Economic Development Board Mauritius (EDB) — Mauritius Occupation Permit — Investor & Self-Employed"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Economic Development Board Act & Immigration Act 2022",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mu-dependent-family-permit",
+    "destinationCountryIso": "MU",
+    "programName": "Mauritius Dependent Residence Permit",
+    "localLanguageName": "Dependent Residence Permit",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence authorization for spouses, common-law partners, parents, and unmarried dependent children of Occupation Permit or Residence Permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MU-PASSPORT-IMMIGRATION",
+        "url": "https://passport.govmu.org/",
+        "title": "Passport and Immigration Office of the Republic of Mauritius — Mauritius Dependent Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2022 (Dependent & Family Residence Rules)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mu-20-year-permanent-residence-permit",
+    "destinationCountryIso": "MU",
+    "programName": "Mauritius 20-Year Permanent Residence Permit",
+    "localLanguageName": "Permanent Residence Permit (20 Years)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "20-year Permanent Residence Permit available via EDB Mauritius after 3 consecutive years on an Occupation Permit meeting statutory salary/turnover thresholds or via qualifying USD 375,000+ real estate investment.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MU-EDB-PERMITS",
+        "url": "https://edbmauritius.org/",
+        "title": "Economic Development Board Mauritius (EDB) — Mauritius 20-Year Permanent Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2022 & EDB Permanent Residence Regulations",
+    "applyFrom": "Onshore"
+  }
+]

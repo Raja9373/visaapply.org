@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kw-article-18-work-residency",
+    "destinationCountryIso": "KW",
+    "programName": "Kuwait Article 18 Private-Sector Work Visa & Civil ID Residency",
+    "localLanguageName": "إقامة عمل قطاع أهلي (مادة 18)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Work permit issued by the Public Authority for Manpower (PAM) and sponsorship by a licensed Kuwaiti private-sector employer with GAMCA/MOI medical clearance.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KW-MOI-PORTAL",
+        "url": "https://www.moi.gov.kw/",
+        "title": "Ministry of Interior Kuwait — Article 18 Work Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Kuwait Aliens Residence Law (Decree-Law No. 114 of 2024 — Art. 18)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kw-article-23-student-residency",
+    "destinationCountryIso": "KW",
+    "programName": "Kuwait Article 23 Study Residency Permit",
+    "localLanguageName": "إقامة دراسة (مادة 23)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Official enrollment and institutional sponsorship from Kuwait University or an accredited higher education institution in Kuwait.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KW-EGOV-PORTAL",
+        "url": "https://e.gov.kw/sites/kgoenglish/Pages/HomePage.aspx",
+        "title": "Kuwait Government Online — Study Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Kuwait Aliens Residence Law (Article 23 — Study)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kw-official-evisa-visit",
+    "destinationCountryIso": "KW",
+    "programName": "Kuwait Official Tourist & Visit e-Visa",
+    "localLanguageName": "تأشيرة زيارة سياحية إلكترونية",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Eligible nationalities and qualified GCC residents applying through official MOI Kuwait e-Visa services for short-term tourist or family visits (up to 30–90 days).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KW-MOI-PORTAL",
+        "url": "https://www.moi.gov.kw/",
+        "title": "Ministry of Interior Kuwait — Official e-Visa Services"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Kuwait Ministry of Interior Entry Visa Regulations",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kw-commercial-visit-investor-visa",
+    "destinationCountryIso": "KW",
+    "programName": "Kuwait Commercial Visit Visa & Article 19 Partner/Investor Residency",
+    "localLanguageName": "تأشيرة زيارة تجارية / إقامة شريك مستثمر (مادة 19)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Commercial visit invitation by a registered Kuwaiti company (30-day stay) or Article 19 residency for foreign investors/partners holding qualifying statutory share capital.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KW-EGOV-PORTAL",
+        "url": "https://e.gov.kw/sites/kgoenglish/Pages/HomePage.aspx",
+        "title": "Kuwait Government Online — Commercial Visit & Article 19 Investor"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Kuwait Aliens Residence Law (Commercial Visit & Art. 19)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kw-article-22-dependent-residency",
+    "destinationCountryIso": "KW",
+    "programName": "Kuwait Article 22 Family Dependent Residency Visa",
+    "localLanguageName": "إقامة التحاق بعائل (مادة 22)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse and eligible children of a legal Kuwait resident meeting the statutory MOI minimum monthly salary requirement (KWD 800+) and university degree/occupation rules.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KW-MOI-PORTAL",
+        "url": "https://www.moi.gov.kw/",
+        "title": "Ministry of Interior Kuwait — Article 22 Family Dependent Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Kuwait Aliens Residence Law (Article 22 — Ministerial Decision 56/2024)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kw-article-24-long-term-residency",
+    "destinationCountryIso": "KW",
+    "programName": "Kuwait Article 24 Self-Sponsored & Long-Term Residency",
+    "localLanguageName": "إقامة كفيل نفسه / الإقامة طويلة الأمد (مادة 24)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Renewable long-term residency (up to 10–15 years under Decree-Law 114/2024) for qualifying foreign real estate owners, major KDIPA investors, or eligible self-sponsored residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KW-MOI-PORTAL",
+        "url": "https://www.moi.gov.kw/",
+        "title": "Ministry of Interior Kuwait — Long-Term & Self-Sponsored Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Kuwait Aliens Residence Law (Decree-Law No. 114 of 2024)",
+    "applyFrom": "Onshore"
+  }
+]

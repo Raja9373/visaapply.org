@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GR-MFA-CONSULAR",
+    "countryIso": "GR",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Hellenic Republic (MFA)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of the Hellenic Republic",
+    "officialHttpsUrl": "https://www.mfa.gr/en/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Greek diplomatic and consular portal covering Schengen Type C and National Type D visas."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GR-MIGRATION-GOV",
+    "countryIso": "GR",
+    "issuingAuthority": "Ministry of Migration and Asylum of the Hellenic Republic",
+    "officialOrganizationName": "Ministry of Migration and Asylum Greece",
+    "officialHttpsUrl": "https://migration.gov.gr/en/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary Greek statutory portal governing residence permits, EU Blue Card, Golden Visa (Law 5038/2023), and long-term residency."
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KW-EGOV-PORTAL",
+    "countryIso": "KW",
+    "issuingAuthority": "Central Agency for Information Technology (CAIT) — Kuwait Government Online",
+    "officialOrganizationName": "Kuwait Government Online Official Portal (e.gov.kw)",
+    "officialHttpsUrl": "https://e.gov.kw/sites/kgoenglish/Pages/HomePage.aspx",
+    "sourceCategory": "GOVERNMENT_VISA_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official State of Kuwait e-government portal detailing entry visas, Civil ID, residency articles, and public services."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KW-MOI-PORTAL",
+    "countryIso": "KW",
+    "issuingAuthority": "Ministry of Interior of the State of Kuwait — General Department of Residency",
+    "officialOrganizationName": "Ministry of Interior Kuwait (MOI)",
+    "officialHttpsUrl": "https://www.moi.gov.kw/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory immigration authority of Kuwait administering e-Visas and Residency Law Articles 17–24."
+  }
+]

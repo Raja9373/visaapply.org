@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SK-MINV-RESIDENCE",
+    "countryIso": "SK",
+    "issuingAuthority": "Ministry of Interior of the Slovak Republic — Foreign Police",
+    "officialOrganizationName": "Ministry of Interior Slovakia",
+    "officialHttpsUrl": "https://www.minv.sk/?residence-of-foreigners",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary Slovak authority governing EU Blue Cards, Single Permits for Employment, Business/Study/Family Temporary Residence, and Permanent Residence."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SK-MZV-CONSULAR",
+    "countryIso": "SK",
+    "issuingAuthority": "Ministry of Foreign and European Affairs of Slovakia (MZV)",
+    "officialOrganizationName": "Ministry of Foreign Affairs Slovakia",
+    "officialHttpsUrl": "https://www.mzv.sk/en/web/en",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official consular authority issuing Schengen Type C and National Type D entry visas abroad."
+  }
+]

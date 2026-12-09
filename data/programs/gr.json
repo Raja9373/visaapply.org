@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gr-eu-blue-card-work-permit",
+    "destinationCountryIso": "GR",
+    "programName": "Greece EU Blue Card & Dependent Employment Residence Permit",
+    "localLanguageName": "Άδεια Διαμονής για Εξαρτημένη Εργασία / Μπλε Κάρτα ΕΕ",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Binding Greek employment contract meeting Law 5038/2023 salary and qualification requirements, with Type D entry visa from a Greek consulate.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GR-MIGRATION-GOV",
+        "url": "https://migration.gov.gr/en/",
+        "title": "Ministry of Migration and Asylum Greece — Work & EU Blue Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Greek Migration Code (Law 5038/2023) & EU Directive 2021/1883",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gr-national-d-student-visa",
+    "destinationCountryIso": "GR",
+    "programName": "Greece Type D National Student Visa & Study Residence Permit",
+    "localLanguageName": "Εθνική Θεώρηση Εισόδου Σπουδών (Τύπος D)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Admission to an accredited Greek higher education institution with proof of tuition coverage, comprehensive health insurance, and monthly subsistence funds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GR-MFA-CONSULAR",
+        "url": "https://www.mfa.gr/en/",
+        "title": "MFA Greece — National Type D Student Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Greek Migration Code (Law 5038/2023, Student Residence)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gr-schengen-c-short-stay-visa",
+    "destinationCountryIso": "GR",
+    "programName": "Greece Schengen Type C Short-Stay Tourist Visa",
+    "localLanguageName": "Θεώρηση Βραχείας Διαμονής Schengen (Τύπος C)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-term tourism and visitor stays up to 90 days in any 180-day period across the Schengen Area with €30,000 travel medical insurance and return itinerary.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GR-MFA-CONSULAR",
+        "url": "https://www.mfa.gr/en/",
+        "title": "MFA Greece — Schengen Short-Stay Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "EU Visa Code (Regulation (EC) No 810/2009)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gr-golden-visa-investor-permit",
+    "destinationCountryIso": "GR",
+    "programName": "Greece Golden Visa Permanent Residence Permit for Investors",
+    "localLanguageName": "Άδεια Διαμονής Επενδυτή (Golden Visa)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Qualifying real estate or capital investment meeting Law 5038/2023 (as amended in 2024) regional minimum thresholds (€250,000 conversion / €400,000 / €800,000 tiers).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GR-MIGRATION-GOV",
+        "url": "https://migration.gov.gr/en/",
+        "title": "Ministry of Migration and Asylum Greece — Golden Visa Investor Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Greek Migration Code Law 5038/2023 Art. 100 & Law 5100/2024",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gr-family-reunification-permit",
+    "destinationCountryIso": "GR",
+    "programName": "Greece Family Reunification Residence Permit",
+    "localLanguageName": "Άδεια Διαμονής για Οικογενειακή Επανένωση",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse and minor children of a Greek citizen or legally resident third-country sponsor demonstrating stable income, housing, and health coverage.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GR-MIGRATION-GOV",
+        "url": "https://migration.gov.gr/en/",
+        "title": "Ministry of Migration and Asylum Greece — Family Reunification"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Greek Migration Code Law 5038/2023 & EU Directive 2003/86/EC",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gr-long-term-resident-permit",
+    "destinationCountryIso": "GR",
+    "programName": "Greece EU Long-Term Resident & Permanent Residence Permit",
+    "localLanguageName": "Άδεια Διαμονής Επί Μακρόν Διαμένοντος",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Five years of continuous lawful residence in Greece with stable regular income, health insurance, and Greek language/integration certification.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GR-MIGRATION-GOV",
+        "url": "https://migration.gov.gr/en/",
+        "title": "Ministry of Migration and Asylum Greece — Long-Term Resident Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Greek Migration Code Law 5038/2023 & EU Directive 2003/109/EC",
+    "applyFrom": "Onshore"
+  }
+]

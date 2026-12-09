@@ -1,0 +1,41 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "routeId": "in-to-mu",
+    "originCountryIso": "IN",
+    "destinationCountryIso": "MU",
+    "applicableVisaCategories": [
+      "business",
+      "family",
+      "pr",
+      "student",
+      "tourist",
+      "work"
+    ],
+    "ruleMatrixRef": "matrix:v2:compact-bilateral",
+    "verifiedOverrides": {
+      "visaFree": true,
+      "eVisaEligible": false,
+      "voaEligible": false,
+      "maxStayDays": 60,
+      "overrideProgramIds": [
+        "mu-tourist-visa-premium-visa",
+        "mu-occupation-permit-professional",
+        "mu-investor-self-employed-permit",
+        "mu-student-residence-permit",
+        "mu-dependent-family-permit",
+        "mu-20-year-permanent-residence-permit"
+      ],
+      "scopeNote": "Curated India-to-Mauritius 60-day visa-free tourism corridor and EDB Occupation/Premium/Investor/PR pathways backed by passport.govmu.org and edbmauritius.org."
+    },
+    "routePublicationEligible": true,
+    "verificationMetadata": {
+      "verificationStatus": "AVAILABLE_VERIFIED",
+      "lastVerifiedDate": "2026-12-09",
+      "officialSourceIds": [
+        "SRC-MU-PASSPORT-IMMIGRATION",
+        "SRC-MU-EDB-PERMITS"
+      ]
+    }
+  }
+]

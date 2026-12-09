@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-JO-MOI-IMMIGRATION",
+    "countryIso": "JO",
+    "issuingAuthority": "Ministry of Interior of the Hashemite Kingdom of Jordan (MOI)",
+    "officialOrganizationName": "Ministry of Interior Jordan",
+    "officialHttpsUrl": "https://moi.gov.jo/EN/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary sovereign authority managing Jordan e-Visas, annual residence permits, investor residency, and family residency."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-JO-MFA-CONSULAR",
+    "countryIso": "JO",
+    "issuingAuthority": "Ministry of Foreign Affairs and Expatriates of Jordan",
+    "officialOrganizationName": "Ministry of Foreign Affairs Jordan",
+    "officialHttpsUrl": "https://www.mfa.gov.jo/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official consular authority issuing embassy visas and bilateral nationality entry classifications."
+  }
+]

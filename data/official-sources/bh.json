@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BH-EVISA-PORTAL",
+    "countryIso": "BH",
+    "issuingAuthority": "NPRA — Kingdom of Bahrain Official eVisa System",
+    "officialOrganizationName": "Official Kingdom of Bahrain eVisa Portal (evisa.gov.bh)",
+    "officialHttpsUrl": "https://www.evisa.gov.bh/",
+    "sourceCategory": "GOVERNMENT_VISA_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official sovereign Bahrain eVisa portal for 14-day, 30-day, and 1-year multi-entry tourist and business visas."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BH-NPRA-PORTAL",
+    "countryIso": "BH",
+    "issuingAuthority": "Nationality, Passports & Residence Affairs (NPRA) — Ministry of Interior Bahrain",
+    "officialOrganizationName": "Nationality, Passports & Residence Affairs Bahrain (NPRA)",
+    "officialHttpsUrl": "https://www.npra.gov.bh/en/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory authority governing Bahrain residence permits, family visas, and the 10-Year Golden Residency Visa."
+  }
+]

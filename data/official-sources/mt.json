@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MT-IDENTITA-PORTAL",
+    "countryIso": "MT",
+    "issuingAuthority": "Identità Malta (Expatriates Unit & Central Visa Unit)",
+    "officialOrganizationName": "Identità Malta",
+    "officialHttpsUrl": "https://identita.gov.mt/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary Maltese statutory agency processing Single Work Permits, Key Employee Initiative, EU Blue Cards, Student, Family, and Long-Term Residence."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MT-FOREIGN-MFA",
+    "countryIso": "MT",
+    "issuingAuthority": "Ministry for Foreign and European Affairs and Trade of Malta",
+    "officialOrganizationName": "Ministry for Foreign Affairs Malta",
+    "officialHttpsUrl": "https://foreign.gov.mt/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official diplomatic portal publishing Schengen consular procedures and overseas mission guidance."
+  }
+]

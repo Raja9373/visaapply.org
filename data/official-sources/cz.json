@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CZ-IPC-INTERIOR",
+    "countryIso": "CZ",
+    "issuingAuthority": "Ministry of the Interior of the Czech Republic (OAMP / IPC)",
+    "officialOrganizationName": "Information Portal for Foreigners — Ministry of the Interior CZ",
+    "officialHttpsUrl": "https://ipc.gov.cz/en/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Czech Ministry of the Interior portal covering Employee Cards, EU Blue Cards, study, business, family, and permanent residence."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CZ-MZV-CONSULAR",
+    "countryIso": "CZ",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Czech Republic (MZV)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of the Czech Republic",
+    "officialHttpsUrl": "https://mzv.gov.cz/jnp/en/information_for_aliens/index.html",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Czech Foreign Ministry portal for Schengen short-stay visas and embassy long-term visa lodging."
+  }
+]

@@ -1025,6 +1025,20 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
         )
         .join('\n');
 
+      const studyCountrySlug = countryName
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      const studyAbroadCompanionHtml =
+        catMeta.canonicalKey === 'student'
+          ? `\n  <aside aria-label="Study Abroad Companion Resource" style="margin:0 0 20px 0;padding:16px 18px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;">
+    <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#475569;margin:0 0 6px 0;">Independent Study Companion Resource</p>
+    <h2 style="font-size:17px;font-weight:700;margin:0 0 6px 0;color:#0f172a;">Compare ${escapeHtml(countryName)} Universities, Tuition &amp; Scholarships</h2>
+    <p style="font-size:14px;color:#334155;margin:0 0 10px 0;">Planning your ${escapeHtml(countryName)} student visa alongside university admissions? Explore verified degree programs, tuition benchmarks, and scholarship databases on our companion study platform.</p>
+    <a href="https://www.studyabroadfinder.com/study-in-${escapeHtml(studyCountrySlug)}" target="_blank" rel="noopener" style="font-size:14px;font-weight:700;color:#1d4ed8;text-decoration:underline;">Explore Universities &amp; Scholarships in ${escapeHtml(countryName)} on StudyAbroadFinder.com &rarr;</a>
+  </aside>`
+          : '';
+
       const categoryBodyHtml = `<main class="ssr-active-country-category" data-active-country="true" data-immigration-category="${escapeHtml(catMeta.canonicalKey)}" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
   <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;">
     <a href="/">Home</a> &rsaquo; <a href="/immigration">Global Immigration Hub</a> &rsaquo; <a href="/immigration/${escapeHtml(code)}">${escapeHtml(countryName)} Immigration Hub</a> &rsaquo; <span>${escapeHtml(catMeta.label)}</span>
@@ -1035,7 +1049,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
   <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(countryName)} ${escapeHtml(catMeta.label)} (2026 Official Guide)</h1>
   <p style="font-size:16px;color:#334155;margin:0 0 14px 0;">${escapeHtml(description)}</p>
   ${activePortal ? `<p style="font-size:14px;color:#1e40af;margin:0 0 16px 0;">Primary Official Government Portal: <a href="${escapeHtml(activePortal.primaryPortalUrl)}" rel="noopener noreferrer">${escapeHtml(activePortal.primaryPortalUrl)}</a> • Consular Portal: <a href="${escapeHtml(activePortal.consularPortalUrl)}" rel="noopener noreferrer">${escapeHtml(activePortal.consularPortalUrl)}</a></p>` : ''}
-  ${programListHtml ? `<h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified ${escapeHtml(countryName)} ${escapeHtml(catMeta.label)}</h2>\n  <ul style="padding-left:20px;margin:0 0 24px 0;">${programListHtml}</ul>` : ''}
+  ${programListHtml ? `<h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified ${escapeHtml(countryName)} ${escapeHtml(catMeta.label)}</h2>\n  <ul style="padding-left:20px;margin:0 0 24px 0;">${programListHtml}</ul>` : ''}${studyAbroadCompanionHtml}
   <p style="font-size:12px;color:#475569;margin:0 0 16px 0;">Independent Information Portal: VisaApply.org is not affiliated with any government, embassy, or VFS Global.</p>
   <p><a href="/immigration/${escapeHtml(code)}">All ${escapeHtml(countryName)} Immigration Categories</a> • <a href="/immigration">Global Immigration Hub</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
 </main>`;
@@ -1755,7 +1769,7 @@ function buildPublishedEditorialSsrHtml(params: {
     <ul style="margin:0 0 20px 0;padding-left:20px;">
       ${!isGlobalGuide && CANONICAL_ACTIVE_COUNTRY_SET.has(toCode) ? `<li><a href="/immigration/${toCode}">${escapeHtml(toName)} Official Immigration Hub</a></li>` : ''}
       ${!isGlobalGuide && CANONICAL_ACTIVE_COUNTRY_SET.has(fromCode) ? `<li><a href="/immigration/${fromCode}">${escapeHtml(fromName)} Official Immigration Hub</a></li>` : ''}
-      <li><a href="/immigration">Global Immigration Hub (30 Verified Countries)</a></li>
+      <li><a href="/immigration">Global Immigration Hub (${CANONICAL_ACTIVE_COUNTRY_CODES_14.length} Verified Countries)</a></li>
       ${buildVerifiedBilateralDirectoryLinksHtml()}
     </ul>
   </nav>
@@ -1913,6 +1927,19 @@ function buildCountryHubSsrHtml(params: {
 
   const otherActiveHubs = buildActiveCountryHubDirectoryLinksHtml(code);
   const verifiedBilateralLinks = buildVerifiedBilateralDirectoryLinksHtml();
+  const isCountryStudyRoute = /\/immigration\/[a-z]{2,3}\/(?:study|student)\/?$/i.test(params.cleanPath);
+  const studyCountrySlug = countryName
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  const studyCompanionHtml = isCountryStudyRoute
+    ? `<aside aria-label="StudyAbroadFinder.com Companion Resource" style="border:1px solid #c7d2fe;background:#eef2ff;border-radius:12px;padding:16px;margin:0 0 24px 0;">
+    <h2 style="font-size:18px;font-weight:700;margin:0 0 6px 0;">Compare Universities, Tuition &amp; Scholarships in ${escapeHtml(countryName)}</h2>
+    <p style="font-size:14px;color:#334155;margin:0 0 8px 0;">Planning to study in ${escapeHtml(countryName)}? Compare accredited universities, annual tuition ranges, and international scholarships on our companion education directory.</p>
+    <a href="https://www.studyabroadfinder.com/study-in-${escapeHtml(studyCountrySlug)}" target="_blank" rel="noopener">Compare ${escapeHtml(countryName)} Universities &amp; Scholarships on StudyAbroadFinder.com &rarr;</a>
+  </aside>`
+    : '';
 
   return `<main class="ssr-active-country" data-active-country="true" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
   <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;">
@@ -1928,6 +1955,7 @@ function buildCountryHubSsrHtml(params: {
   ${portal ? `<p style="font-size:14px;color:#1e40af;margin:0 0 16px 0;">Primary Official Government Portal: <a href="${escapeHtml(portal.primaryPortalUrl)}" rel="noopener noreferrer">${escapeHtml(portal.primaryPortalUrl)}</a> • Consular Portal: <a href="${escapeHtml(portal.consularPortalUrl)}" rel="noopener noreferrer">${escapeHtml(portal.consularPortalUrl)}</a></p>` : ''}
   <p style="font-size:12px;color:#475569;margin:0 0 20px 0;">Independent Information Portal: VisaApply.org is not affiliated with any government, embassy, or VFS Global.</p>
   ${verifiedProgramsForCountry ? `<h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Statutory Immigration Programs in ${escapeHtml(countryName)}</h2>\n  <ul style="padding-left:20px;margin:0 0 24px 0;">${verifiedProgramsForCountry}</ul>` : ''}
+  ${studyCompanionHtml}
   <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Other Verified Active Country Immigration Hubs</h2>
   <ul style="padding-left:20px;margin:0 0 24px 0;">${otherActiveHubs}</ul>
   <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Bilateral Travel &amp; Visa Guides</h2>
@@ -2023,13 +2051,23 @@ function buildStaticDirectorySsrHtml(params: {
   title: string;
   description: string;
 }): string {
-  const { title, description } = params;
+  const { title, description, cleanPath } = params;
   const hubLinks = buildActiveCountryHubDirectoryLinksHtml();
   const verifiedRouteLinks = buildVerifiedBilateralDirectoryLinksHtml();
+  const isStudentToolRoute =
+    cleanPath === '/student-visa-university' || cleanPath === '/scholarship-finder';
+  const studentToolCompanionHtml = isStudentToolRoute
+    ? `<aside aria-label="StudyAbroadFinder.com Companion Resource" style="border:1px solid #c7d2fe;background:#eef2ff;border-radius:12px;padding:16px;margin:0 0 20px 0;">
+    <h2 style="font-size:18px;font-weight:700;margin:0 0 6px 0;">Compare Universities, Tuition &amp; Scholarships</h2>
+    <p style="font-size:14px;color:#334155;margin:0 0 8px 0;">Explore accredited universities, annual tuition ranges, intake calendars, and international scholarships on our companion education portal StudyAbroadFinder.com.</p>
+    <a href="${cleanPath === '/scholarship-finder' ? 'https://www.studyabroadfinder.com/scholarships' : 'https://www.studyabroadfinder.com'}" target="_blank" rel="noopener">Visit StudyAbroadFinder.com &rarr;</a>
+  </aside>`
+    : '';
 
   return `<main style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
   <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(title)}</h1>
   <p style="font-size:16px;color:#334155;margin:0 0 20px 0;">${escapeHtml(description)}</p>
+  ${studentToolCompanionHtml}
   <nav aria-label="Core Visa Directories">
     <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Primary Global Visa &amp; Immigration Directories</h2>
     <ul style="padding-left:20px;margin:0 0 20px 0;">
@@ -2042,7 +2080,7 @@ function buildStaticDirectorySsrHtml(params: {
       <li><a href="/golden-visa">Golden Visa &amp; Residency by Investment Guide</a></li>
       <li><a href="/sitemap">Complete HTML Sitemap</a></li>
     </ul>
-    <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Active Country Immigration Hubs (14 Countries)</h2>
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Active Country Immigration Hubs (${CANONICAL_ACTIVE_COUNTRY_CODES_14.length} Countries)</h2>
     <ul style="padding-left:20px;margin:0 0 20px 0;">${hubLinks}</ul>
     <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Bilateral Routes &amp; Editorial Visa Guides</h2>
     <ul style="padding-left:20px;margin:0;">${verifiedRouteLinks}</ul>

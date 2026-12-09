@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MX-INM-MIGRACION",
+    "countryIso": "MX",
+    "issuingAuthority": "Instituto Nacional de Migración (INM) — Secretaría de Gobernación Mexico",
+    "officialOrganizationName": "National Migration Institute of Mexico (INM — gob.mx/inm)",
+    "officialHttpsUrl": "https://www.gob.mx/inm",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory authority governing FMM visitor cards, Canje residence card issuance, work authorizations, and Permanent Resident cards."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MX-SRE-CONSULAR",
+    "countryIso": "MX",
+    "issuingAuthority": "Secretaría de Relaciones Exteriores (SRE) — Mexico",
+    "officialOrganizationName": "Secretariat of Foreign Affairs of Mexico (SRE)",
+    "officialHttpsUrl": "https://www.sre.gob.mx/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Mexican Foreign Ministry governing consular visitor, temporary resident, student, and permanent resident visa interviews."
+  }
+]

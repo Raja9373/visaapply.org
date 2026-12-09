@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CO-CANCILLERIA-VISAS",
+    "countryIso": "CO",
+    "issuingAuthority": "Ministry of Foreign Affairs of Colombia (Cancillería)",
+    "officialOrganizationName": "Cancillería de Colombia — Visas",
+    "officialHttpsUrl": "https://www.cancilleria.gov.co/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory authority adjudicating all Colombian Type V (Visitor/Digital Nomad), Type M (Migrant), and Type R (Resident) visas online."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CO-MIGRACION-COLOMBIA",
+    "countryIso": "CO",
+    "issuingAuthority": "Migración Colombia",
+    "officialOrganizationName": "Unidad Administrativa Especial Migración Colombia",
+    "officialHttpsUrl": "https://www.migracioncolombia.gov.co/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Border control and Cédula de Extranjería registration authority managing PIP visitor entry stamps and visa registrations."
+  }
+]

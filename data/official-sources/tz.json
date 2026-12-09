@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TZ-IMMIGRATION-DEPT",
+    "countryIso": "TZ",
+    "issuingAuthority": "Tanzania Immigration Services Department",
+    "officialOrganizationName": "Tanzania Immigration Services Department",
+    "officialHttpsUrl": "https://www.immigration.go.tz/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory authority issuing Class A/B/C Residence Permits, Dependent Passes, Student Passes, and e-Permit services."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TZ-EVISA-PORTAL",
+    "countryIso": "TZ",
+    "issuingAuthority": "Official Tanzania Online Visa Application Portal",
+    "officialOrganizationName": "Tanzania Immigration Services — e-Visa",
+    "officialHttpsUrl": "https://visa.immigration.go.tz/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official sovereign portal for Ordinary, Multiple-Entry, Business, Transit, and Student e-Visas."
+  }
+]

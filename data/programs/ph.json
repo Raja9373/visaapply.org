@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ph-9g-pre-arranged-employment",
+    "destinationCountryIso": "PH",
+    "programName": "Philippines 9(g) Pre-Arranged Employment Visa",
+    "localLanguageName": "Section 9(g) Pre-Arranged Employment Commercial Visa",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employment contract with a Philippine-registered company plus Alien Employment Permit (AEP) issued by the Department of Labor and Employment (DOLE).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PH-BI-IMMIGRATION",
+        "url": "https://immigration.gov.ph/",
+        "title": "Bureau of Immigration Philippines — 9(g) Work Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Philippine Immigration Act of 1940 (Commonwealth Act No. 613) Sec. 9(g)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ph-9f-student-visa",
+    "destinationCountryIso": "PH",
+    "programName": "Philippines 9(f) Student Visa & Special Study Permit (SSP)",
+    "localLanguageName": "Section 9(f) Non-Immigrant Student Visa",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Foreign students aged 18+ admitted to a CHED-accredited Philippine college or university with Notice of Acceptance (NOA), medical clearance, and financial proof.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PH-BI-IMMIGRATION",
+        "url": "https://immigration.gov.ph/",
+        "title": "Bureau of Immigration Philippines — 9(f) Student Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Commonwealth Act No. 613 Sec. 9(f) & Executive Order No. 285",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ph-9a-temporary-visitor-visa",
+    "destinationCountryIso": "PH",
+    "programName": "Philippines 9(a) Temporary Visitor & Tourist Visa",
+    "localLanguageName": "Section 9(a) Temporary Visitor Visa",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-term tourism, leisure, or business visits via 30-day visa-free entry (EO 408 nationalities) or 9(a) consular/e-Visa with onward ticket and passport valid 6+ months.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PH-DFA-CONSULAR",
+        "url": "https://dfa.gov.ph/",
+        "title": "DFA Philippines — 9(a) Temporary Visitor Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Commonwealth Act No. 613 Sec. 9(a) & Executive Order No. 408",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ph-sirv-srrv-investor-visa",
+    "destinationCountryIso": "PH",
+    "programName": "Philippines Special Investor’s Resident Visa (SIRV) & 9(d) Treaty Trader",
+    "localLanguageName": "Special Investor’s Resident Visa (SIRV)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Minimum USD $75,000 remitted investment into eligible Philippine equities or enterprises through the Board of Investments (BOI) for indefinite residency while investment is maintained.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PH-BI-IMMIGRATION",
+        "url": "https://immigration.gov.ph/",
+        "title": "Bureau of Immigration & BOI Philippines — SIRV Investor Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Executive Order No. 226 (Omnibus Investments Code — SIRV)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ph-13a-marriage-immigrant-visa",
+    "destinationCountryIso": "PH",
+    "programName": "Philippines 13(a) Non-Quota Immigrant Visa by Marriage",
+    "localLanguageName": "Section 13(a) Non-Quota Immigrant Visa by Marriage",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Legally married spouse (and unmarried minor children) of a Filipino citizen from a reciprocity-eligible country, starting with a 1-year probationary permit leading to permanent status.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PH-BI-IMMIGRATION",
+        "url": "https://immigration.gov.ph/",
+        "title": "Bureau of Immigration Philippines — 13(a) Marriage Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Commonwealth Act No. 613 Sec. 13(a)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ph-13-quota-permanent-resident",
+    "destinationCountryIso": "PH",
+    "programName": "Philippines Section 13 Quota & Permanent Resident Immigrant Visa",
+    "localLanguageName": "Section 13 Quota Immigrant Visa",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Reciprocity-eligible foreign nationals demonstrating special qualifications or USD $50,000+ deposited capital under the annual 50-per-nationality statutory quota.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PH-BI-IMMIGRATION",
+        "url": "https://immigration.gov.ph/",
+        "title": "Bureau of Immigration Philippines — Section 13 Permanent Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Commonwealth Act No. 613 Sec. 13",
+    "applyFrom": "Onshore"
+  }
+]

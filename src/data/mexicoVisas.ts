@@ -66,7 +66,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       highlight: true,
       isActive: true,
       record_type: "TOURIST_VISA",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "tourist", "Visitor FMM Tourist Mexico"),
       docs: [
         "Valid Foreign Passport (minimum 6 months validity, 2 blank pages) ⭐",
@@ -90,7 +90,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       popular: true,
       isActive: true,
       record_type: "TOURIST_VISA",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "tourist", "eFMM Electronic Tourist Card"),
       docs: ["Valid Foreign Passport ⭐", "Online eFMM Registration Confirmation & Payment Voucher ⭐", "Return Flight Ticket"]
     },
@@ -106,7 +106,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Valid passport, return flight ticket, 3-6M bank statements (USD 2,000+), employment proof ⭐",
       isActive: true,
       record_type: "TOURIST_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "tourist", "Visitor Visa Tourist Sticker"),
       docs: ["Valid Passport ⭐", "3-6 Months Bank Statements showing USD 2,000+ balance ⭐", "Consular Application Form & Appointment Pass"]
     },
@@ -122,7 +122,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Confirmed onward ticket to third country + valid visa for final destination ⭐",
       isActive: true,
       record_type: "TRANSIT_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "tourist", "Visitor Transit Visa"),
       docs: ["Confirmed Onward Flight Ticket within 30 days ⭐", "Valid Visa for Destination Country ⭐", "Passport valid 6+ months"]
     },
@@ -138,7 +138,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Official appointment confirmation from Mexican medical institution + attending doctor report + advance payment proof ⭐",
       isActive: true,
       record_type: "MEDICAL_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "tourist", "Visitor Medical Treatment Visa"),
       docs: ["Official Appointment Letter from Mexican Hospital/Clinic ⭐", "Medical Certificate from Home Doctor ⭐", "Proof of Payment / Hospital Guarantee"]
     },
@@ -154,7 +154,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Approved group tour roster + tour operator registration in Mexico (SECTUR) ⭐",
       isActive: true,
       record_type: "TOURIST_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "tourist", "Visitor Group Tourist Visa"),
       docs: ["Official Group Tour Roster & Itinerary ⭐", "SECTUR Registered Tour Operator Guarantee ⭐", "Prepaid Hotel Voucher"]
     },
@@ -170,7 +170,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Official event invitation / registration from Mexican event organizer ⭐",
       isActive: true,
       record_type: "CULTURAL_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "tourist", "Visitor Cultural Event Visa"),
       docs: ["Official Event Invitation / Entry Ticket Confirmation ⭐", "Event Organizer Registration in Mexico ⭐", "Bank Statements 3M"]
     },
@@ -186,7 +186,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Documentary proof of emergency (hospital letter / death certificate) ⭐",
       isActive: true,
       record_type: "TOURIST_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "tourist", "Visitor Urgent Visa"),
       docs: ["Official Emergency Evidence ⭐", "Flight Reservation ⭐", "Bank Statements"]
     },
@@ -204,7 +204,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       highlight: true,
       isActive: true,
       record_type: "STATUS_DOCUMENT",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "tourist", "Visitor Extension INM"),
       docs: [
         "INM Extension Application Form & Payment Voucher ⭐",
@@ -224,7 +224,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "INM official authorization under acute hardship, disaster relief, or human rights protection ⭐",
       isActive: true,
       record_type: "HUMANITARIAN_VISA",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "tourist", "Humanitarian Visitor Card INM"),
       docs: ["Official INM Humanitarian Authorization Certificate ⭐", "Proof of Hardship / Protection Circumstance ⭐", "Identity Documents"]
     }
@@ -245,7 +245,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       highlight: true,
       isActive: true,
       record_type: "BUSINESS_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "business", "Visitor Business Visa"),
       docs: [
         "Official Invitation Letter from Mexican Host Company (including Company RFC tax ID number) ⭐",
@@ -266,7 +266,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Proven ongoing commercial relations with Mexican RFC enterprise + 6M corporate bank proof ⭐",
       isActive: true,
       record_type: "BUSINESS_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "business", "Visitor Business 1Y"),
       docs: ["Ongoing Commercial Contract with Mexican RFC Firm ⭐", "Corporate Bank Statements 6M ⭐", "Cover letter requesting 1Y multiple entry"]
     },
@@ -284,7 +284,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       highlight: true,
       isActive: true,
       record_type: "BUSINESS_VISA",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "business", "Temporary Resident Business Investor"),
       docs: [
         "Proof of Min MXN 2,100,000 Direct Capital Investment Escrow Transfer ⭐",
@@ -305,7 +305,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Invitation from Mexican RFC enterprise + foreign employer dispatch + financial proof ⭐",
       isActive: true,
       record_type: "BUSINESS_VISA",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "business", "Temporary Resident Business Long"),
       docs: ["Mexican RFC Enterprise Board Resolution / Invitation ⭐", "Foreign Employer Executive Dispatch Letter ⭐", "Corporate Financial Records"]
     },
@@ -321,7 +321,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Valid APEC Business Travel Card with 'MEX' clearance code + passport ⭐",
       isActive: true,
       record_type: "BUSINESS_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "business", "APEC Business Travel Card Mexico"),
       docs: ["Valid APEC Business Card (showing MEX clearance) ⭐", "Valid Passport ⭐", "Business Details"]
     },
@@ -337,7 +337,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Submitted before Visitor Business visa expires + letter from Mexican RFC company ⭐",
       isActive: true,
       record_type: "STATUS_DOCUMENT",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "business", "Visitor Business Extension INM"),
       docs: ["Mexican RFC Company Letter Explaining Extension ⭐", "INM Fee Payment Receipt ⭐", "Bank Statements"]
     },
@@ -353,7 +353,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Ongoing long-term business operation + RFC host company confirmation ⭐",
       isActive: true,
       record_type: "STATUS_DOCUMENT",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "business", "Temporary Resident Business Extension INM"),
       docs: ["INM Temporary Resident Extension Application ⭐", "RFC Host Company Confirmation ⭐", "Bank Statements"]
     },
@@ -369,7 +369,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Film permit from Mexican Film Commission (IMCINE) / municipal authorities + co-production agreement ⭐",
       isActive: true,
       record_type: "BUSINESS_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "business", "Film Filming Business Visa"),
       docs: ["IMCINE Film Permit / Production Approval ⭐", "Co-Production Contract with Local Mexican Firm (RFC) ⭐", "Equipment Inventory"]
     }
@@ -390,7 +390,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       highlight: true,
       isActive: true,
       record_type: "WORK_VISA",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "work", "Temporary Resident Work Visa"),
       docs: [
         "Official INM Work Permit Authorization Letter (*Constancia de Autorización de Visa de Trabajo*) ⭐",
@@ -412,7 +412,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Professional degree / license registered in Mexico + SAT RFC tax registration + proof of financial solvency ⭐",
       isActive: true,
       record_type: "WORK_VISA",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "work", "Temporary Resident Independent Work"),
       docs: ["SAT RFC Professional Tax Registration ⭐", "Professional Degree / License Registration ⭐", "Financial Solvency Bank Proof"]
     },
@@ -428,7 +428,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Technical assistance contract between foreign supplier and Mexican RFC firm + INM authorization ⭐",
       isActive: true,
       record_type: "WORK_VISA",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "work", "Temporary Resident Technical Work"),
       docs: ["Technical Assistance Contract with Mexican RFC Enterprise ⭐", "INM Technical Work Authorization ⭐", "Engineering Credentials"]
     },
@@ -444,7 +444,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Internship agreement with Mexican employer + university degree + INM internship authorization ⭐",
       isActive: true,
       record_type: "INTERN_VISA",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "work", "Temporary Resident Internship Work"),
       docs: ["Internship Contract with Sponsoring Mexican Enterprise ⭐", "University Graduation Diploma ⭐", "INM Authorization"]
     },
@@ -460,7 +460,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Appointment by SEGOB registered religious association + INM authorization ⭐",
       isActive: true,
       record_type: "WORK_VISA",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "work", "Temporary Resident Religious Work"),
       docs: ["SEGOB Registered Religious Association Appointment ⭐", "INM Religious Work Authorization ⭐", "Maintenance Proof"]
     },
@@ -476,7 +476,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Contract with Mexican cultural venue / sports club + INM authorization ⭐",
       isActive: true,
       record_type: "WORK_VISA",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "work", "Temporary Resident Artist Sports Work"),
       docs: ["Contract with Mexican Sports Club / Cultural Venue ⭐", "INM Performance Work Authorization ⭐", "Professional Credentials"]
     },
@@ -492,7 +492,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Submitted to INM before current permit expires + continuing employment contract ⭐",
       isActive: true,
       record_type: "STATUS_DOCUMENT",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "work", "Temporary Resident Work Extension INM"),
       docs: ["INM Work Permit Extension Application Form ⭐", "Continuing RFC Employment Contract ⭐", "Tax Clearance"]
     },
@@ -510,7 +510,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       highlight: true,
       isActive: true,
       record_type: "DIGITAL_NOMAD_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "work", "Temporary Resident Digital Nomad Visa"),
       docs: [
         "Proof of Employment / Remote Contract with non-Mexican Company ⭐",
@@ -531,7 +531,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Seasonal contract with registered Mexican agricultural employer + INM seasonal approval ⭐",
       isActive: true,
       record_type: "WORK_VISA",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "work", "Temporary Resident Seasonal Work Visa"),
       docs: ["Seasonal Agricultural Job Offer Contract ⭐", "INM Seasonal Labor Clearance ⭐", "Passport"]
     },
@@ -547,7 +547,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "4 years continuous Temporary Resident status in Mexico + continuous employment ⭐",
       isActive: true,
       record_type: "PR_VISA",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "work", "Permanent Resident Work Conversion INM"),
       docs: ["4 Years Temporary Resident History Proof ⭐", "INM Permanent Residence Conversion Form ⭐", "Continuous Employment Verification"]
     }
@@ -568,7 +568,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       highlight: true,
       isActive: true,
       record_type: "STUDENT_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "student", "Temporary Resident Student Visa"),
       docs: [
         "Official Acceptance Letter (*Carta de Aceptación*) from Recognized Mexican University (UNAM / Tec / IPN) ⭐",
@@ -589,7 +589,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Exchange acceptance letter + home university nomination + financial proof ⭐",
       isActive: true,
       record_type: "STUDENT_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "student", "Temporary Resident Student Exchange"),
       docs: ["Official Mexican University Exchange Acceptance Letter ⭐", "Home University Nomination Certificate ⭐", "Financial Proof"]
     },
@@ -605,7 +605,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Enrollment letter from accredited language center (min 20 hours/week) + financial proof ⭐",
       isActive: true,
       record_type: "STUDENT_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "student", "Temporary Resident Student Language"),
       docs: ["Accredited Language School Enrolment Letter (CEPE UNAM) ⭐", "Prepaid Tuition Fee Receipt ⭐", "Bank Statements"]
     },
@@ -622,7 +622,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       popular: true,
       isActive: true,
       record_type: "STUDENT_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "student", "Temporary Resident PhD Student"),
       docs: ["Official PhD Admission Confirmation & Supervisor Letter ⭐", "Master's Degree Certificate ⭐", "CONACYT Research Scholarship Letter"]
     },
@@ -638,7 +638,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "University letter confirming mandatory curriculum internship + Mexican firm agreement ⭐",
       isActive: true,
       record_type: "INTERN_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "student", "Temporary Resident Student Internship"),
       docs: ["Mandatory Internship Certificate from University ⭐", "Mexican Host Enterprise Agreement ⭐", "Financial Proof"]
     },
@@ -654,7 +654,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Continuing enrolment certificate + academic progress report + bank proof ⭐",
       isActive: true,
       record_type: "STATUS_DOCUMENT",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "student", "Temporary Resident Student Extension INM"),
       docs: ["Continuing Enrolment Certificate ⭐", "Academic Progress Report ⭐", "Bank Statements"]
     },
@@ -670,7 +670,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Research agreement with Mexican university + academic supervisor endorsement ⭐",
       isActive: true,
       record_type: "RESEARCH_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "student", "Temporary Resident Research Student"),
       docs: ["Joint Research Agreement with Mexican University ⭐", "Research Proposal ⭐", "Bank Statements"]
     },
@@ -686,7 +686,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Completed studies or job offer from INM registered employer ⭐",
       isActive: true,
       record_type: "STATUS_DOCUMENT",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "student", "Student to Work Status Change INM"),
       docs: ["Graduation Degree / Academic Completion Proof ⭐", "INM Registered Employer Job Offer ⭐", "INM Status Change Form"]
     }
@@ -707,7 +707,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       highlight: true,
       isActive: true,
       record_type: "FAMILY_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "family", "Temporary Resident Family Reunification Visa"),
       docs: [
         "Apostilled Marriage Certificate OR Birth Certificate (with Sworn Spanish Translation *Perito Traductor*) ⭐",
@@ -730,7 +730,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       popular: true,
       isActive: true,
       record_type: "FAMILY_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "family", "Temporary Resident Spouse Visa"),
       docs: ["Apostilled Marriage Certificate ⭐", "Perito Traductor Spanish Translation ⭐", "Sponsor INE & Income Proof"]
     },
@@ -746,7 +746,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Apostilled birth certificate + host parent INE ⭐",
       isActive: true,
       record_type: "FAMILY_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "family", "Temporary Resident Child Visa"),
       docs: ["Apostilled Birth Certificate with Spanish Translation ⭐", "Parent Mexican Passport / INE Copy ⭐", "School Enrolment Certificate"]
     },
@@ -762,7 +762,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Apostilled birth certificate proving parentage + proof of financial dependency on child ⭐",
       isActive: true,
       record_type: "FAMILY_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "family", "Temporary Resident Parent Visa"),
       docs: ["Apostilled Birth Certificate of Adult Child ⭐", "Proof of Parent Dependency ⭐", "Child Income Tax Proof in Mexico"]
     },
@@ -778,7 +778,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Submitted before card expires + ongoing marital / family cohabitation ⭐",
       isActive: true,
       record_type: "STATUS_DOCUMENT",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "family", "Temporary Resident Family Extension INM"),
       docs: ["INM Family Residence Renewal Application ⭐", "Proof of Ongoing Cohabitation ⭐", "Sponsor Income Proof"]
     },
@@ -794,7 +794,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Official Mexican court / notary certificate of concubinage (*Acta de Concubinato*) + host INE ⭐",
       isActive: true,
       record_type: "FAMILY_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "family", "Temporary Resident Common Law Visa"),
       docs: ["Official Concubinage Certificate (*Acta de Concubinato*) ⭐", "Joint Cohabitation Evidence ⭐", "Sponsor INE ID Card"]
     },
@@ -810,7 +810,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Judicial adoption decree recognized by Mexican Family Court ⭐",
       isActive: true,
       record_type: "FAMILY_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "family", "Temporary Resident Adoption Visa"),
       docs: ["Apostilled Judicial Adoption Decree ⭐", "Mexican Adoptive Parent Passport & INE ⭐", "Birth Certificate"]
     },
@@ -828,7 +828,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       highlight: true,
       isActive: true,
       record_type: "PR_VISA",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "family", "Permanent Resident Family Reunification Conversion"),
       docs: ["Apostilled Marriage / Birth Certificate ⭐", "Mexican Citizen Spouse / Child Passport & INE ⭐", "INM Permanent Application Form"]
     }
@@ -849,7 +849,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       highlight: true,
       isActive: true,
       record_type: "PR_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "pr", "Temporary Resident Economic Solvency Visa"),
       docs: [
         "Personal Bank Statements for past 12 months showing unbroken average balance of min USD 48,000 ⭐",
@@ -872,7 +872,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       highlight: true,
       isActive: true,
       record_type: "PR_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "pr", "Temporary Resident Real Estate Visa"),
       docs: [
         "Public Real Estate Title Deed (*Escritura Pública*) registered with Public Land Registry ⭐",
@@ -893,7 +893,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       popular: true,
       isActive: true,
       record_type: "RETIREMENT_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "pr", "Temporary Resident Retiree Visa"),
       docs: ["Official Pension Certificate showing min USD 4,000/month ⭐", "Bank Statements for past 6 months ⭐", "Passport"]
     },
@@ -911,7 +911,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       highlight: true,
       isActive: true,
       record_type: "PR_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "pr", "Permanent Resident Economic Solvency Visa"),
       docs: [
         "Bank Statements for past 12 months showing unbroken average balance of min USD 96,000 ⭐",
@@ -931,7 +931,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Registered real estate title deed + meeting permanent solvency rules ⭐",
       isActive: true,
       record_type: "PR_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "pr", "Permanent Resident Real Estate Visa"),
       docs: ["Public Real Estate Title Deed (*Escritura Pública*) ⭐", "Property Tax Receipt ⭐", "INM Permanent Registration"]
     },
@@ -947,7 +947,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Official pension statement meeting permanent retiree threshold ⭐",
       isActive: true,
       record_type: "RETIREMENT_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "pr", "Permanent Resident Retiree Visa"),
       docs: ["Official Pension Statement ⭐", "12M Bank Statements ⭐", "Passport"]
     },
@@ -965,7 +965,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       highlight: true,
       isActive: true,
       record_type: "PR_VISA",
-      officialSource: "https://www.inm.gob.mx/",
+      officialSource: "https://www.gob.mx/inm",
       ...getMexicoMicroDetails("MX", "pr", "Permanent Resident 4 Year Conversion INM"),
       docs: [
         "Proof of 4 Consecutive Years Temporary Resident Card Status in Mexico ⭐",
@@ -987,7 +987,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       highlight: true,
       isActive: true,
       record_type: "PR_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "pr", "Mexican Naturalization Citizenship"),
       docs: [
         "Proof of 5 Years Continuous Residence in Mexico (INM Permanent Card history) ⭐",
@@ -1008,7 +1008,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Diplomatic passport + Note Verbale from foreign ministry ⭐",
       isActive: true,
       record_type: "DIPLOMAT_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "pr", "Diplomatic Official Visa SRE"),
       docs: ["Diplomatic Passport ⭐", "Official Note Verbale ⭐", "SRE Accreditation"]
     },
@@ -1056,7 +1056,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Hospital attestation confirming need for accompanying caregiver + bank proof ⭐",
       isActive: true,
       record_type: "MEDICAL_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "pr", "Medical Companion Visitor Visa"),
       docs: ["Hospital Letter Confirming Required Companion ⭐", "Relationship Proof ⭐", "Bank Statements"]
     },
@@ -1072,7 +1072,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Official / Service Passport + Note Verbale ⭐",
       isActive: true,
       record_type: "OFFICIAL_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "pr", "Official Mission Visitor Visa"),
       docs: ["Official Passport ⭐", "Foreign Ministry Note Verbale ⭐", "SRE Invitation"]
     },
@@ -1088,7 +1088,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "International Press Card + assignment letter from media organization ⭐",
       isActive: true,
       record_type: "JOURNALIST_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "pr", "Foreign Press Journalist Visa"),
       docs: ["International Press Card ⭐", "Official Media Assignment Letter ⭐", "SRE Press Clearance"]
     },
@@ -1104,7 +1104,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "SEGOB registered religious association invitation ⭐",
       isActive: true,
       record_type: "RELIGIOUS_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "pr", "Religious Minister Visitor Visa"),
       docs: ["SEGOB Registered Religious Association Invitation ⭐", "Financial Maintenance Certificate ⭐", "Passport"]
     },
@@ -1120,7 +1120,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Event invitation / contract with Mexican cultural/sports entity ⭐",
       isActive: true,
       record_type: "SPORTS_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "pr", "Sports Artist Visitor Visa"),
       docs: ["Event Invitation Contract ⭐", "Organizer Credentials ⭐", "Bank Statements"]
     },
@@ -1136,7 +1136,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Exchange program invitation from Mexican university ⭐",
       isActive: true,
       record_type: "EXCHANGE_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "pr", "Educational Exchange Visitor Visa"),
       docs: ["Mexican University Exchange Invitation ⭐", "Home University Letter ⭐", "Bank Statements"]
     },
@@ -1153,7 +1153,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       popular: true,
       isActive: true,
       record_type: "PR_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "pr", "Accelerated Naturalization Spouse Parent"),
       docs: ["2 Years Continuous Residence Proof ⭐", "Apostilled Marriage / Child Birth Certificate ⭐", "SRE Spanish Exam Certificate"]
     },
@@ -1169,7 +1169,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Native-born citizen of an Ibero-American country or Spain + 2 years continuous residence in Mexico ⭐",
       isActive: true,
       record_type: "PR_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "pr", "Ibero American Accelerated Naturalization"),
       docs: ["Apostilled Birth Certificate from Ibero-American Country ⭐", "2 Years Residence Proof ⭐", "SRE History Exam"]
     },
@@ -1185,7 +1185,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "Official pension statement meeting direct permanent retiree criteria ⭐",
       isActive: true,
       record_type: "RETIREMENT_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "pr", "Indefinite Retirement Permanent Visa"),
       docs: ["Official Pension Statement ⭐", "12M Bank Statements ⭐", "Passport"]
     },
@@ -1201,7 +1201,7 @@ export const MEXICO_74_VISAS: CountryVisas = {
       eligibility: "CONAHCYT / SRE endorsement for scientific/cultural contribution ⭐",
       isActive: true,
       record_type: "PR_VISA",
-      officialSource: "https://gob.mx/sre/",
+      officialSource: "https://www.sre.gob.mx/",
       ...getMexicoMicroDetails("MX", "pr", "Scientific Contribution Permanent PR"),
       docs: ["CONAHCYT / Cultural Ministry Official Endorsement ⭐", "Academic / Scientific Distinction Portfolio ⭐", "INM Permanent Form"]
     }

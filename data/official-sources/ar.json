@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-AR-CANCILLERIA-CONSULAR",
+    "countryIso": "AR",
+    "issuingAuthority": "Ministry of Foreign Affairs, International Trade and Worship Argentina (Cancillería)",
+    "officialOrganizationName": "Ministry of Foreign Affairs Argentina (Cancillería)",
+    "officialHttpsUrl": "https://www.cancilleria.gob.ar/en",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official Argentine diplomatic portal covering tourist visas, Electronic Travel Authorization (AVE), and consular residence visas."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-AR-MIGRACIONES-PORTAL",
+    "countryIso": "AR",
+    "issuingAuthority": "Dirección Nacional de Migraciones (DNM) — Argentina",
+    "officialOrganizationName": "National Directorate of Migration Argentina (Migraciones)",
+    "officialHttpsUrl": "https://www.argentina.gob.ar/interior/migraciones",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory authority governing RaDEX online residency filings, work, student, rentista, Mercosur, and permanent residence permits."
+  }
+]

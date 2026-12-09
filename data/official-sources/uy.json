@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-UY-DNM-MIGRACION",
+    "countryIso": "UY",
+    "issuingAuthority": "National Directorate of Migration Uruguay (DNM)",
+    "officialOrganizationName": "Dirección Nacional de Migración Uruguay",
+    "officialHttpsUrl": "https://dnm.minterior.gub.uy/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary agency under the Ministry of Interior processing Legal Residency, Mercosur Residency, Nomad Provisional Identity Sheets, and entry visas."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-UY-GUB-PORTAL",
+    "countryIso": "UY",
+    "issuingAuthority": "Official Government Portal of Uruguay (gub.uy)",
+    "officialOrganizationName": "Gobierno de la República Oriental del Uruguay",
+    "officialHttpsUrl": "https://www.gub.uy/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Unified sovereign digital government portal hosting online residency applications, legal residency guides, and consular procedures."
+  }
+]

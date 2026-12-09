@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TR-EVISA-PORTAL",
+    "countryIso": "TR",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Republic of Türkiye — e-Visa System",
+    "officialOrganizationName": "Official Republic of Türkiye e-Visa Portal (evisa.gov.tr)",
+    "officialHttpsUrl": "https://www.evisa.gov.tr/en/",
+    "sourceCategory": "GOVERNMENT_VISA_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Official sovereign electronic visa platform of the Republic of Türkiye for eligible tourist and commerce visitors."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TR-GOC-MIGRATION",
+    "countryIso": "TR",
+    "issuingAuthority": "Presidency of Migration Management — Ministry of Interior Republic of Türkiye",
+    "officialOrganizationName": "Presidency of Migration Management Türkiye (Göç İdaresi)",
+    "officialHttpsUrl": "https://en.goc.gov.tr/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary statutory authority governing e-Ikamet residence permits, student permits, family permits, and long-term indefinite residency."
+  }
+]

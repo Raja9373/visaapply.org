@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ee-eu-blue-card-digital-nomad-visa",
+    "destinationCountryIso": "EE",
+    "programName": "Estonia Employment Residence Permit, EU Blue Card & Digital Nomad Visa",
+    "localLanguageName": "Elamisluba töötamiseks / EU Blue Card / Diginomaadi viisa",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary Residence Permit for Employment / EU Blue Card via PPA, plus Estonia's statutory 1-year Type D Digital Nomad Visa for location-independent remote employees meeting gross monthly income rules.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-EE-PPA-POLITSEI",
+        "url": "https://www.politsei.ee/en",
+        "title": "Estonian Police and Border Guard Board (PPA) — Estonia Employment Residence Permit, EU Blue Card & Digital Nomad Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Estonian Aliens Act (Välismaalaste seadus) & EU Directive 2021/1883",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ee-student-residence-permit",
+    "destinationCountryIso": "EE",
+    "programName": "Estonia Temporary Residence Permit for Study",
+    "localLanguageName": "Tähtajaline elamisluba õppimiseks",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Study Residence Permit for full-time degree students admitted to accredited Estonian universities, permitting employment alongside studies and a 9-month post-graduation job-search extension.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-EE-PPA-POLITSEI",
+        "url": "https://www.politsei.ee/en",
+        "title": "Estonian Police and Border Guard Board (PPA) — Estonia Temporary Residence Permit for Study"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Estonian Aliens Act (Chapter 3, Division 3 — Study)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ee-schengen-c-tourist-visa",
+    "destinationCountryIso": "EE",
+    "programName": "Estonia Schengen Type C Short-Stay Tourist Visa",
+    "localLanguageName": "Schengeni lühiajaline viisa (C-viisa)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay Schengen visa for tourism and visits up to 90 days within any 180-day period across the Schengen Area with €30,000 medical insurance and proof of funds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-EE-VM-CONSULAR",
+        "url": "https://vm.ee/en",
+        "title": "Ministry of Foreign Affairs of the Republic of Estonia (vm.ee) — Estonia Schengen Type C Short-Stay Tourist Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "EU Visa Code (Regulation (EC) No 810/2009) & Estonian Aliens Act",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ee-startup-visa-enterprise-permit",
+    "destinationCountryIso": "EE",
+    "programName": "Estonia Startup Visa & Enterprise Residence Permit",
+    "localLanguageName": "Iduettevõtte elamisluba (Startup Visa)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Startup Committee-endorsed Type D Startup Visa or 5-year Temporary Residence Permit for innovative startup founders, or standard Enterprise Residence Permit (€65,000+ invested equity).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-EE-PPA-POLITSEI",
+        "url": "https://www.politsei.ee/en",
+        "title": "Estonian Police and Border Guard Board (PPA) — Estonia Startup Visa & Enterprise Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Estonian Aliens Act (Startup & Enterprise Residence Provisions)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ee-family-reunification-permit",
+    "destinationCountryIso": "EE",
+    "programName": "Estonia Family Reunification Residence Permit",
+    "localLanguageName": "Elamisluba abikaasa/lähisugulase juurde elama asumiseks",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary Residence Permit issued by PPA for spouses and minor children joining an Estonian citizen or legal resident with adequate income and registered housing.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-EE-PPA-POLITSEI",
+        "url": "https://www.politsei.ee/en",
+        "title": "Estonian Police and Border Guard Board (PPA) — Estonia Family Reunification Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Estonian Aliens Act (Settlement with Spouse / Close Relative)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ee-long-term-resident-permit",
+    "destinationCountryIso": "EE",
+    "programName": "Estonia Long-Term Resident Residence Permit (EU PR)",
+    "localLanguageName": "Pikaajalise elaniku elamisluba",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent EU Long-Term Residence granted after 5 years of continuous temporary residence in Estonia with B1 Estonian language proficiency, health insurance, and stable legal income.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-EE-PPA-POLITSEI",
+        "url": "https://www.politsei.ee/en",
+        "title": "Estonian Police and Border Guard Board (PPA) — Estonia Long-Term Resident Residence Permit (EU PR)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Estonian Aliens Act (Chapter 4 — Long-Term Resident) & EU Directive 2003/109/EC",
+    "applyFrom": "Onshore"
+  }
+]

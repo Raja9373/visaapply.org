@@ -1,0 +1,41 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "routeId": "in-to-mv",
+    "originCountryIso": "IN",
+    "destinationCountryIso": "MV",
+    "applicableVisaCategories": [
+      "business",
+      "family",
+      "pr",
+      "student",
+      "tourist",
+      "work"
+    ],
+    "ruleMatrixRef": "matrix:v2:compact-bilateral",
+    "verifiedOverrides": {
+      "visaFree": true,
+      "eVisaEligible": false,
+      "voaEligible": true,
+      "maxStayDays": 30,
+      "overrideProgramIds": [
+        "mv-30-day-tourist-visa-imuga",
+        "mv-employment-work-visa",
+        "mv-business-corporate-visa",
+        "mv-student-visa",
+        "mv-dependent-marriage-visa",
+        "mv-corporate-resident-permit"
+      ],
+      "scopeNote": "Curated India-to-Maldives 30-day free tourist visa on arrival (IMUGA required) and Employment/Business/Resident pathways backed by immigration.gov.mv and foreign.gov.mv."
+    },
+    "routePublicationEligible": true,
+    "verificationMetadata": {
+      "verificationStatus": "AVAILABLE_VERIFIED",
+      "lastVerifiedDate": "2026-12-09",
+      "officialSourceIds": [
+        "SRC-MV-IMMIGRATION-PORTAL",
+        "SRC-MV-FOREIGN-MFA"
+      ]
+    }
+  }
+]

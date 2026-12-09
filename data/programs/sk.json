@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sk-eu-blue-card-employment-permit",
+    "destinationCountryIso": "SK",
+    "programName": "Slovakia Single Permit for Employment & EU Blue Card",
+    "localLanguageName": "Prechodný pobyt na účel zamestnania / Modrá karta EÚ",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary Residence for Employment (up to 5 years) or EU Blue Card issued by the Slovak Foreign Police with Labour Office vacancy confirmation and qualifying salary.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SK-MINV-RESIDENCE",
+        "url": "https://www.minv.sk/?residence-of-foreigners",
+        "title": "Ministry of Interior of the Slovak Republic — Foreign Police — Slovakia Single Permit for Employment & EU Blue Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Act No. 404/2011 Coll. on Residence of Foreigners in Slovakia (Sec. 23 & 37)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sk-student-temporary-residence",
+    "destinationCountryIso": "SK",
+    "programName": "Slovakia Temporary Residence for Study",
+    "localLanguageName": "Prechodný pobyt na účel štúdia",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary Residence Permit for international students enrolled in accredited Slovak universities or language preparatory courses, with up to 20 hours/week part-time work rights.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SK-MINV-RESIDENCE",
+        "url": "https://www.minv.sk/?residence-of-foreigners",
+        "title": "Ministry of Interior of the Slovak Republic — Foreign Police — Slovakia Temporary Residence for Study"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Act No. 404/2011 Coll. on Residence of Foreigners (Sec. 24)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sk-schengen-c-tourist-visa",
+    "destinationCountryIso": "SK",
+    "programName": "Slovakia Schengen Type C Short-Stay Tourist Visa",
+    "localLanguageName": "Schengenské krátkodobé vízum (typ C)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay Schengen visa for tourism and visiting up to 90 days in any 180-day period across the Schengen Area with €30,000 medical insurance and proof of means.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SK-MZV-CONSULAR",
+        "url": "https://www.mzv.sk/en/web/en",
+        "title": "Ministry of Foreign and European Affairs of Slovakia (MZV) — Slovakia Schengen Type C Short-Stay Tourist Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "EU Visa Code (Regulation (EC) No 810/2009) & Act No. 404/2011 Coll.",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sk-business-trade-temporary-residence",
+    "destinationCountryIso": "SK",
+    "programName": "Slovakia Temporary Residence for Business (Živnosť / s.r.o.)",
+    "localLanguageName": "Prechodný pobyt na účel podnikania",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 3-year renewable Temporary Residence for foreign trade license holders (živnosť) or statutory directors of Slovak s.r.o. companies with verified business account capital.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SK-MINV-RESIDENCE",
+        "url": "https://www.minv.sk/?residence-of-foreigners",
+        "title": "Ministry of Interior of the Slovak Republic — Foreign Police — Slovakia Temporary Residence for Business (Živnosť / s.r.o.)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Act No. 404/2011 Coll. on Residence of Foreigners (Sec. 22)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sk-family-reunification-residence",
+    "destinationCountryIso": "SK",
+    "programName": "Slovakia Temporary Residence for Family Reunification",
+    "localLanguageName": "Prechodný pobyt na účel zlúčenia rodiny",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary Residence Permit for spouses and unmarried minor children joining a Slovak citizen or foreign holder of Temporary/Permanent Residence.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SK-MINV-RESIDENCE",
+        "url": "https://www.minv.sk/?residence-of-foreigners",
+        "title": "Ministry of Interior of the Slovak Republic — Foreign Police — Slovakia Temporary Residence for Family Reunification"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Act No. 404/2011 Coll. on Residence of Foreigners (Sec. 27)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sk-permanent-residence-5-year-long-term",
+    "destinationCountryIso": "SK",
+    "programName": "Slovakia 5-Year & Unlimited Permanent Residence / EU Long-Term Residence",
+    "localLanguageName": "Trvalý pobyt / Dlhodobý pobyt EÚ",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Unlimited Permanent Residence (after 4 years on a 5-year family PR) or EU Long-Term Residence after 5 consecutive years of lawful residence in Slovakia with stable income and health insurance.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SK-MINV-RESIDENCE",
+        "url": "https://www.minv.sk/?residence-of-foreigners",
+        "title": "Ministry of Interior of the Slovak Republic — Foreign Police — Slovakia 5-Year & Unlimited Permanent Residence / EU Long-Term Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Act No. 404/2011 Coll. (Sec. 43–52) & EU Directive 2003/109/EC",
+    "applyFrom": "Onshore"
+  }
+]

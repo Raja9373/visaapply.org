@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tz-class-b-employment-residence-permit",
+    "destinationCountryIso": "TZ",
+    "programName": "Tanzania Class B Work & Residence Permit",
+    "localLanguageName": "Residence Permit Class B (Employment)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "2-year renewable Class B Residence Permit issued following Ministry of Labour Work Permit approval for foreign professionals hired by a Tanzanian employer.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TZ-IMMIGRATION-DEPT",
+        "url": "https://www.immigration.go.tz/",
+        "title": "Tanzania Immigration Services Department — Tanzania Class B Work & Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 54) & Non-Citizens (Employment Regulation) Act 2015",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tz-student-visa-pass",
+    "destinationCountryIso": "TZ",
+    "programName": "Tanzania Student Visa & Class C / Student Pass",
+    "localLanguageName": "Student Visa / Student Pass",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Student e-Visa and renewable Student Pass issued via Tanzania Immigration Services for international students enrolled in accredited Tanzanian institutions.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TZ-EVISA-PORTAL",
+        "url": "https://visa.immigration.go.tz/",
+        "title": "Official Tanzania Online Visa Application Portal — Tanzania Student Visa & Class C / Student Pass"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Tanzania Immigration Act (Cap. 54) & Immigration Regulations",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tz-ordinary-tourist-evisa",
+    "destinationCountryIso": "TZ",
+    "programName": "Tanzania Official Ordinary Tourist e-Visa (90 Days)",
+    "localLanguageName": "Ordinary Visa (Single Entry e-Visa)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Single-entry 90-day Ordinary Tourist e-Visa (or Multiple-Entry Visa for eligible nationals such as U.S. citizens) issued online via visa.immigration.go.tz.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TZ-EVISA-PORTAL",
+        "url": "https://visa.immigration.go.tz/",
+        "title": "Official Tanzania Online Visa Application Portal — Tanzania Official Ordinary Tourist e-Visa (90 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Tanzania Immigration Act (Cap. 54) & Online Visa Regulations",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tz-class-a-investor-business-visa",
+    "destinationCountryIso": "TZ",
+    "programName": "Tanzania Business e-Visa & Class A Investor Residence Permit",
+    "localLanguageName": "Residence Permit Class A (Investors)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "90-day Business e-Visa for short commercial assignments, or 2-year renewable Class A Residence Permit for self-employed foreign investors registered with TIC/ZIPAs.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TZ-IMMIGRATION-DEPT",
+        "url": "https://www.immigration.go.tz/",
+        "title": "Tanzania Immigration Services Department — Tanzania Business e-Visa & Class A Investor Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 54 — Class A Investor Permits)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tz-dependent-pass",
+    "destinationCountryIso": "TZ",
+    "programName": "Tanzania Dependent Pass (Spouse & Children)",
+    "localLanguageName": "Dependant Pass (Immigration Tanzania)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence authorization for spouses and minor dependents of Tanzanian citizens or Class A, B, and C Residence Permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TZ-IMMIGRATION-DEPT",
+        "url": "https://www.immigration.go.tz/",
+        "title": "Tanzania Immigration Services Department — Tanzania Dependent Pass (Spouse & Children)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Tanzania Immigration Regulations (Dependent Pass Provisions)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tz-class-c-long-term-residence",
+    "destinationCountryIso": "TZ",
+    "programName": "Tanzania Class C Long-Term Residence & Renewable Investor Stay",
+    "localLanguageName": "Residence Permit Class C & Long-Term Stay",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Renewable multi-year Class C Residence Permits for qualifying retirees, researchers, and long-standing Class A/B permit holders (with citizenship pathway after statutory residence).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TZ-IMMIGRATION-DEPT",
+        "url": "https://www.immigration.go.tz/",
+        "title": "Tanzania Immigration Services Department — Tanzania Class C Long-Term Residence & Renewable Investor Stay"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Tanzania Immigration Act (Cap. 54) & Tanzania Citizenship Act",
+    "applyFrom": "Onshore"
+  }
+]

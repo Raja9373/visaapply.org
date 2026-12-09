@@ -6,11 +6,13 @@
   "localizedNames": {
     "en": "Turkey"
   },
-  "officialCountryDomain": "tr",
-  "immigrationAuthorityRefs": [],
+  "officialCountryDomain": "goc.gov.tr",
+  "immigrationAuthorityRefs": [
+    "SRC-TR-EVISA-PORTAL",
+    "SRC-TR-GOC-MIGRATION"
+  ],
   "supportedLanguages": [
     "en",
-    "tr",
     "hi",
     "de",
     "es",
@@ -23,12 +25,20 @@
     "pt",
     "it",
     "nl",
+    "tr",
     "ko"
   ],
-  "availableImmigrationCategories": [],
-  "lastReviewedAt": "2026-11-10",
-  "recordStatus": "QUARANTINED",
+  "availableImmigrationCategories": [
+    "business",
+    "family",
+    "pr",
+    "student",
+    "tourist",
+    "work"
+  ],
+  "lastReviewedAt": "2026-12-09",
+  "recordStatus": "ACTIVE",
   "flag": "🇹🇷",
   "continent": "middle_east",
-  "notes": "Awaiting primary sovereign official-source verification; no unverified URLs fabricated."
+  "notes": null
 }

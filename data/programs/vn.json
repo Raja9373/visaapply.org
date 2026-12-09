@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vn-ld-work-visa-trc",
+    "destinationCountryIso": "VN",
+    "programName": "Vietnam LD1/LD2 Work Visa & Temporary Residence Card (TRC)",
+    "localLanguageName": "Thị thực lao động (LĐ1/LĐ2) & Thẻ tạm trú",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Valid Vietnam Work Permit or Work Permit Exemption Certificate sponsored by a registered Vietnamese employer, eligible for up to 2-year TRC.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VN-IMMIGRATION-DEPT",
+        "url": "https://xuatnhapcanh.gov.vn/en",
+        "title": "Vietnam Immigration Department — LD Work Visa & TRC"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 47/2014/QH13 & Law No. 23/2023/QH15",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vn-dh-student-visa",
+    "destinationCountryIso": "VN",
+    "programName": "Vietnam DH Student Visa & Study Temporary Residence Card",
+    "localLanguageName": "Thị thực du học (DH)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Admission and sponsorship from an accredited Vietnamese university or educational institution with entry approval letter from the Immigration Department.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VN-IMMIGRATION-DEPT",
+        "url": "https://xuatnhapcanh.gov.vn/en",
+        "title": "Vietnam Immigration Department — DH Student Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 47/2014/QH13 Art. 8 (DH Category)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vn-90-day-evisa-tourist",
+    "destinationCountryIso": "VN",
+    "programName": "Vietnam 90-Day National e-Visa (Single & Multiple Entry)",
+    "localLanguageName": "Thị thực điện tử (EV - 90 ngày)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Citizens of all countries and territories applying online directly via evisa.gov.vn for single or multiple-entry tourism/short visits up to 90 days.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VN-EVISA-PORTAL",
+        "url": "https://evisa.gov.vn/",
+        "title": "Official Vietnam National e-Visa Portal (evisa.gov.vn)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 23/2023/QH15 & Government Resolution 127/NQ-CP",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vn-dn-dt-business-investor-visa",
+    "destinationCountryIso": "VN",
+    "programName": "Vietnam DN Business Visa & DT1–DT4 Investor Visa / TRC",
+    "localLanguageName": "Thị thực doanh nghiệp (DN) & Đầu tư (ĐT1-ĐT4)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Foreign business delegates sponsored by Vietnamese enterprises (DN1/DN2) or foreign investors contributing registered capital in Vietnam (DT1–DT4, TRC up to 10 years for DT1).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VN-IMMIGRATION-DEPT",
+        "url": "https://xuatnhapcanh.gov.vn/en",
+        "title": "Vietnam Immigration Department — DN Business & DT Investor Visas"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 51/2019/QH14 (DT1–DT4 Investor Classifications)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vn-tt-family-visit-trc",
+    "destinationCountryIso": "VN",
+    "programName": "Vietnam TT Family Visit Visa & Dependent Temporary Residence Card",
+    "localLanguageName": "Thị thực thăm thân (TT) & Thẻ tạm trú thăm thân",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse and minor children of Vietnamese citizens or foreign LD/DT/LV visa holders, plus 5-Year Visa Exemption Certificate for overseas Vietnamese families.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VN-IMMIGRATION-DEPT",
+        "url": "https://xuatnhapcanh.gov.vn/en",
+        "title": "Vietnam Immigration Department — TT Family Visit Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 47/2014/QH13 Art. 8 (TT Category)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vn-permanent-residence-card",
+    "destinationCountryIso": "VN",
+    "programName": "Vietnam Permanent Residence Card (PRC)",
+    "localLanguageName": "Thẻ thường trú",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Foreign nationals sponsored by a Vietnamese citizen parent, spouse, or child after 3+ consecutive years of lawful temporary stay in Vietnam, or distinguished experts/scientists.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VN-IMMIGRATION-DEPT",
+        "url": "https://xuatnhapcanh.gov.vn/en",
+        "title": "Vietnam Immigration Department — Permanent Residence Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 47/2014/QH13 Art. 39–43",
+    "applyFrom": "Onshore"
+  }
+]

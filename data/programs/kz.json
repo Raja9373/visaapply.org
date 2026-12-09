@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kz-c3-work-visa",
+    "destinationCountryIso": "KZ",
+    "programName": "Kazakhstan Category C3 Work Visa & Neo Nomad Visa (B12-1)",
+    "localLanguageName": "Жұмыс визасы (C3 Work Visa)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Category C3 employment visa issued with a local executive body work permit (or exemption for executives/Astana Hub), plus B12-1 Neo Nomad visa for foreign remote workers.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KZ-VMP-EVISA",
+        "url": "https://www.vmp.gov.kz/",
+        "title": "Kazakhstan Visa and Migration Portal (vmp.gov.kz) — Kazakhstan Category C3 Work Visa & Neo Nomad Visa (B12-1)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of the Republic of Kazakhstan on Population Migration (No. 477-IV)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kz-c9-student-visa",
+    "destinationCountryIso": "KZ",
+    "programName": "Kazakhstan Category C9 Study Visa",
+    "localLanguageName": "Оқу визасы (C9 Student Visa)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multiple-entry Category C9 visa issued upon official invitation from an accredited Kazakhstani university or educational institution.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KZ-VMP-EVISA",
+        "url": "https://www.vmp.gov.kz/",
+        "title": "Kazakhstan Visa and Migration Portal (vmp.gov.kz) — Kazakhstan Category C9 Study Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Population Migration & Joint MFA/MIA Visa Issuance Rules",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kz-b12-tourist-evisa",
+    "destinationCountryIso": "KZ",
+    "programName": "Kazakhstan Category B12 Tourist e-Visa & Visa-Free Entry",
+    "localLanguageName": "Туристік виза (B12 e-Visa)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Official B12 single-entry Tourist e-Visa via vmp.gov.kz with registered Kazakhstani invitation number, alongside statutory 14- to 30-day visa-free entry for eligible nationalities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KZ-VMP-EVISA",
+        "url": "https://www.vmp.gov.kz/",
+        "title": "Kazakhstan Visa and Migration Portal (vmp.gov.kz) — Kazakhstan Category B12 Tourist e-Visa & Visa-Free Entry"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Government Decree on Visa-Free Regimes & VMP e-Visa Rules",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kz-a5-investor-b1-business-visa",
+    "destinationCountryIso": "KZ",
+    "programName": "Kazakhstan Category A5 Investor Visa & B1/B2 Business Visa",
+    "localLanguageName": "Инвесторлық виза (A5 / B1-B3)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Category A5 Investor Visa (up to 3–5 years) for qualifying foreign investors and executives, plus B1/B2/B3 business e-Visas for commercial visits.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KZ-VMP-EVISA",
+        "url": "https://www.vmp.gov.kz/",
+        "title": "Kazakhstan Visa and Migration Portal (vmp.gov.kz) — Kazakhstan Category A5 Investor Visa & B1/B2 Business Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Entrepreneurial Code of Kazakhstan & Migration Law (Category A5)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kz-c2-family-reunification-visa",
+    "destinationCountryIso": "KZ",
+    "programName": "Kazakhstan Category C2 Family Reunification Visa",
+    "localLanguageName": "Отбасын біріктіру визасы (C2)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-stay Category C2 visa for spouses and dependent children joining Kazakhstani citizens or legally resident foreign sponsors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KZ-GOV-PORTAL",
+        "url": "https://www.gov.kz/",
+        "title": "Unified Platform of Government Bodies of Kazakhstan (gov.kz) — Kazakhstan Category C2 Family Reunification Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of the Republic of Kazakhstan on Population Migration (C2 Rules)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kz-permanent-residence-permit",
+    "destinationCountryIso": "KZ",
+    "programName": "Kazakhstan Permanent Residence Permit (ВНЖ / Residence Card)",
+    "localLanguageName": "Тұрақты тұруға рұқсат (Permanent Residence)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "10-year Permanent Residence Permit issued by MIA Migration Police to foreign nationals proving solvency (minimum statutory bank balance), clean criminal record, and housing in Kazakhstan.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KZ-GOV-PORTAL",
+        "url": "https://www.gov.kz/",
+        "title": "Unified Platform of Government Bodies of Kazakhstan (gov.kz) — Kazakhstan Permanent Residence Permit (ВНЖ / Residence Card)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Population Migration (Art. 49 Permanent Residence)",
+    "applyFrom": "Onshore"
+  }
+]
