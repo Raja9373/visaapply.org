@@ -15,7 +15,7 @@ import {
 } from './data/embassyAddresses';
 import { TRANSLATIONS, LANGUAGE_MAP, getTranslation } from './data/translations';
 import { getLanguageForCountry, LANGUAGE_NAMES } from './data/languageMap';
-import { AdSenseBanner } from './components/AdSenseBanner';
+import { AdSenseBanner, isAdFreeTrustRoute } from './components/AdSenseBanner';
 import { findGeneratedBlogBySlug, getPreservedPublishedDate } from './data/blogGenerator';
 import { TRAVELPAYOUTS_CONFIG, FLIGHT_LINKS_249, AIRPORT_IATA_MAP, getFlightLinkForCountry, getFlightWidgetWithTP } from './data/travelpayoutsConfig';
 import { sanitizeHtml } from './utils/htmlSanitizer';
@@ -3548,9 +3548,14 @@ export default function App() {
     !staticProgramRouteMatch && /^\/visa\/[a-z0-9-]+\/[a-z0-9-]+$/i.test(routePath);
   const blogSlugMatch = routePath.match(/^\/(?:blog|blogs)\/([a-z0-9-]+)\/?$/i);
 
+  const isCanonicalPublishedEditorialSlug = Object.prototype.hasOwnProperty.call(
+    CANONICAL_PUBLISHED_EDITORIAL_GUIDES,
+    cleanPathSlug
+  );
+
   const isBlogMatch = !isHome && !isAnyAdminRoute && !isCanonicalPathway && !staticProgramRouteMatch && !isAtlysVsVisaApply && !isGoldenVisa && !isDummyTicket && !isCoverLetter && !isSlotAlert && !isPhotoResizer && !isRejectionAppeal && !isSopGenerator && !isVisaTracking && !isVisaMap && !isMultiCountryPlanner && !isBankStatementGuide && !isTravelInsuranceCompare && !isEsim249 && !isForexCardCompare && !isSponsorshipFinder && !isWorkPermitGuide && !isStudentVisaUniversity && !isPassportSevaGuide && !isOciPioGuide && !isScholarshipFinder && !isImmigrationHub && !immigrationDetailMatch && !isRoutes && !isAbout && !isFlights && !isBlogs && !interviewMatch && !isAudit && !isContact && !isPrivacy && !isTerms && !isSitemap && !isVerification && !isCostCalculator && !isFundsCalculator && !isTimelinePlanner && !isDocumentChecklist && !isStayCalculator && !isReadinessChecker && !isEligibilityChecker && !isFamilyPlanner && !isVisaComparison && !isSourceVerifier && !isIntelligenceHub && !isGlobalDataCoverage && !isGlobalVerificationPilot && !isEvidenceTraceability && !isOfficialSourceMonitoring && !isGlobalVisaCoverageAudit &&
     !isLevel1Match && !isLevel2Match && !isLevel3Match && (
-      Boolean(blogSlugMatch) || Boolean(matchedBlogArticle) || (
+      isCanonicalPublishedEditorialSlug || Boolean(blogSlugMatch) || Boolean(matchedBlogArticle) || (
         !cleanPathSlug.includes('/') && (cleanPathSlug.includes('guide') || cleanPathSlug.includes('blog') || cleanPathSlug.includes('visa'))
       )
     );
@@ -3559,7 +3564,7 @@ export default function App() {
     <div dir={uiLang === 'ar' ? 'rtl' : 'ltr'} className="min-h-screen flex flex-col text-slate-900 font-sans">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-[#0B3D91] focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-[100] focus:bg-white focus:text-[#0B3D91] focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold focus:shadow-lg"
       >
         {getUIString(uiLang).skipToContent}
       </a>
@@ -3586,13 +3591,13 @@ export default function App() {
 
           {/* Nav Links */}
           <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 2xl:gap-2.5 text-[11px] xl:text-xs font-medium text-blue-100 whitespace-nowrap min-w-0 shrink">
-            <button type="button" onClick={() => navigate('/')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${isHome ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navHome}</button>
-            <button type="button" onClick={() => navigate('/routes')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${isRoutes ? 'text-amber-300 font-bold' : 'text-amber-200 hover:text-white'}`}>{getUIString(uiLang).navRoutes}</button>
-            <button type="button" onClick={() => navigate('/flights')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${isFlights ? 'text-emerald-300 font-bold' : 'text-emerald-200 hover:text-white'}`}>{getUIString(uiLang).navFlights}</button>
+            <button type="button" onClick={() => navigate('/')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap lg:max-w-[82px] xl:max-w-[110px] 2xl:max-w-none truncate ${isHome ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navHome}</button>
+            <button type="button" onClick={() => navigate('/routes')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap lg:max-w-[92px] xl:max-w-[125px] 2xl:max-w-none truncate ${isRoutes ? 'text-amber-300 font-bold' : 'text-amber-200 hover:text-white'}`}>{getUIString(uiLang).navRoutes}</button>
+            <button type="button" onClick={() => navigate('/flights')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap lg:max-w-[82px] xl:max-w-[110px] 2xl:max-w-none truncate ${isFlights ? 'text-emerald-300 font-bold' : 'text-emerald-200 hover:text-white'}`}>{getUIString(uiLang).navFlights}</button>
             <button
               type="button"
               onClick={() => navigate('/immigration')}
-              className={`min-h-[32px] flex items-center gap-1 xl:gap-1.5 transition-colors cursor-pointer px-2 xl:px-2.5 py-1.5 rounded-full whitespace-nowrap ${
+              className={`min-h-[32px] flex items-center gap-1 xl:gap-1.5 transition-colors cursor-pointer px-1.5 xl:px-2.5 py-1.5 rounded-full whitespace-nowrap shrink-0 ${
                 isImmigrationHub || immigrationDetailMatch
                   ? 'bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/40'
                   : 'bg-emerald-600/15 text-emerald-200 hover:text-white font-semibold hover:bg-emerald-600/30 border border-emerald-500/20'
@@ -3607,7 +3612,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigate('/golden-visa')}
-              className="golden-visa-premium-btn min-h-[32px] px-2 xl:px-2.5 py-1.5 text-[11px] xl:text-xs whitespace-nowrap"
+              className="golden-visa-premium-btn min-h-[32px] px-1.5 xl:px-2.5 py-1.5 text-[11px] xl:text-xs whitespace-nowrap shrink-0"
               title="Sovereign Residency by Investment Directory"
             >
               <span aria-hidden="true">✨</span>
@@ -3616,7 +3621,7 @@ export default function App() {
 
             {/* Services Dropdown */}
             <div 
-              className="relative"
+              className="relative shrink-0"
               onMouseEnter={() => setServicesDropdownOpen(true)}
               onMouseLeave={() => setServicesDropdownOpen(false)}
             >
@@ -3637,11 +3642,11 @@ export default function App() {
               </button>
 
               {servicesDropdownOpen && (
-                <div id="desktop-services-menu" className="absolute top-full left-0 w-72 max-h-[80vh] overflow-y-auto bg-[#0B2A5B] border border-blue-800 rounded-xl shadow-2xl py-2 z-50">
+                <div id="desktop-services-menu" className="absolute top-full start-0 w-72 max-w-[calc(100vw-2rem)] max-h-[80vh] overflow-y-auto bg-[#0B2A5B] border border-blue-800 rounded-xl shadow-2xl py-2 z-50">
                   <button
                     type="button"
                     onClick={() => { navigate('/immigration'); setServicesDropdownOpen(false); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <Globe className="w-4 h-4 text-amber-300 shrink-0" />
                     <div>
@@ -3653,7 +3658,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { navigate('/scholarship-finder'); setServicesDropdownOpen(false); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <Award className="w-4 h-4 text-amber-300 shrink-0" />
                     <div>
@@ -3664,7 +3669,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { navigate('/work-permit-guide'); setServicesDropdownOpen(false); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <Briefcase className="w-4 h-4 text-emerald-300 shrink-0" />
                     <div>
@@ -3675,7 +3680,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { navigate('/student-visa-university'); setServicesDropdownOpen(false); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <GraduationCap className="w-4 h-4 text-cyan-300 shrink-0" />
                     <div>
@@ -3686,7 +3691,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { navigate('/passport-seva-guide'); setServicesDropdownOpen(false); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <FileText className="w-4 h-4 text-amber-300 shrink-0" />
                     <div>
@@ -3697,7 +3702,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { navigate('/oci-pio-guide'); setServicesDropdownOpen(false); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <Globe className="w-4 h-4 text-emerald-300 shrink-0" />
                     <div>
@@ -3709,7 +3714,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { navigate('/sponsorship-finder'); setServicesDropdownOpen(false); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <Briefcase className="w-4 h-4 text-emerald-300 shrink-0" />
                     <div>
@@ -3720,7 +3725,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { navigate('/multi-country-planner'); setServicesDropdownOpen(false); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <Compass className="w-4 h-4 text-amber-300 shrink-0" />
                     <div>
@@ -3731,7 +3736,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { navigate('/visa-map'); setServicesDropdownOpen(false); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <Globe className="w-4 h-4 text-emerald-300 shrink-0" />
                     <div>
@@ -3743,7 +3748,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { navigate('/bank-statement-guide'); setServicesDropdownOpen(false); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <Landmark className="w-4 h-4 text-emerald-300 shrink-0" />
                     <div>
@@ -3754,7 +3759,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { navigate('/travel-insurance-compare'); setServicesDropdownOpen(false); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <HeartPulse className="w-4 h-4 text-rose-300 shrink-0" />
                     <div>
@@ -3765,7 +3770,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { navigate('/esim-249'); setServicesDropdownOpen(false); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <Wifi className="w-4 h-4 text-cyan-300 shrink-0" />
                     <div>
@@ -3776,7 +3781,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { navigate('/forex-card-compare'); setServicesDropdownOpen(false); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <CreditCard className="w-4 h-4 text-amber-300 shrink-0" />
                     <div>
@@ -3788,7 +3793,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { navigate('/dummy-ticket'); setServicesDropdownOpen(false); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <Plane className="w-4 h-4 text-amber-300 shrink-0" />
                     <div>
@@ -3799,7 +3804,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { navigate('/cover-letter-generator'); setServicesDropdownOpen(false); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <FileText className="w-4 h-4 text-emerald-300 shrink-0" />
                     <div>
@@ -3810,7 +3815,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { navigate('/embassy-slot-alert'); setServicesDropdownOpen(false); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <Zap className="w-4 h-4 text-yellow-300 shrink-0" />
                     <div>
@@ -3821,7 +3826,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { navigate('/photo-resizer'); setServicesDropdownOpen(false); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <Camera className="w-4 h-4 text-purple-300 shrink-0" />
                     <div>
@@ -3833,7 +3838,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { navigate('/visa-rejection-appeal'); setServicesDropdownOpen(false); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <Shield className="w-4 h-4 text-rose-300 shrink-0" />
                     <div>
@@ -3844,7 +3849,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { navigate('/sop-generator'); setServicesDropdownOpen(false); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <GraduationCap className="w-4 h-4 text-cyan-300 shrink-0" />
                     <div>
@@ -3855,7 +3860,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => { navigate('/visa-tracking'); setServicesDropdownOpen(false); }}
-                    className="w-full text-left px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <Search className="w-4 h-4 text-amber-300 shrink-0" />
                     <div>
@@ -3867,15 +3872,15 @@ export default function App() {
               )}
             </div>
 
-            <button type="button" onClick={() => navigate('/blogs')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${isBlogs ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navBlogs}</button>
-            <button type="button" onClick={() => navigate('/interview-prep/us')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${interviewMatch ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navInterview}</button>
-            <button type="button" onClick={() => navigate('/about')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${isAbout ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navAbout}</button>
+            <button type="button" onClick={() => navigate('/blogs')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap lg:max-w-[82px] xl:max-w-[115px] 2xl:max-w-none truncate ${isBlogs ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navBlogs}</button>
+            <button type="button" onClick={() => navigate('/interview-prep/us')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap lg:max-w-[92px] xl:max-w-[125px] 2xl:max-w-none truncate ${interviewMatch ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navInterview}</button>
+            <button type="button" onClick={() => navigate('/about')} className={`min-h-[32px] px-1 xl:px-1.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap lg:max-w-[78px] xl:max-w-[110px] 2xl:max-w-none truncate ${isAbout ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navAbout}</button>
           </nav>
 
           {/* Primary Action / 15-Language Switcher + Geo Indicator */}
           <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
             {/* Part B: Auto Language Switcher Dropdown */}
-            <div className="flex items-center gap-1 bg-[#072963] hover:bg-[#093278] px-1.5 sm:px-2 xl:px-2.5 py-1.5 rounded-xl border border-white/25 text-xs min-h-[32px]">
+            <div className="flex items-center gap-1 bg-[#072963] hover:bg-[#093278] px-1.5 sm:px-2 xl:px-2.5 py-1.5 rounded-xl border border-white/25 text-xs min-h-[32px] shrink-0">
               <span aria-hidden="true">🌐</span>
               <select
                 aria-label={getUIString(uiLang).selectLanguageLabel}
@@ -3892,7 +3897,7 @@ export default function App() {
             </div>
 
             {(selectedOrigin || detectedCountry) && (
-              <div className="hidden sm:flex items-center gap-1 xl:gap-1.5 bg-[#072963] px-2 xl:px-2.5 py-1.5 rounded-full text-xs text-white border border-white/20 min-h-[32px]">
+              <div className="hidden sm:flex lg:hidden xl:flex items-center gap-1 xl:gap-1.5 bg-[#072963] px-2 xl:px-2.5 py-1.5 rounded-full text-xs text-white border border-white/20 min-h-[32px] shrink-0">
                 <span>{(selectedOrigin || detectedCountry)!.flag}</span>
                 <span className="font-bold">{(selectedOrigin || detectedCountry)!.code}</span>
                 <span className="hidden 2xl:inline truncate max-w-[100px]">{getLocalizedCountryName((selectedOrigin || detectedCountry)!.code, uiLang, (selectedOrigin || detectedCountry)!.name)}</span>
@@ -3941,12 +3946,12 @@ export default function App() {
         >
           <div>
             <div className="px-6 py-4 space-y-3">
-              <button onClick={() => { navigate('/'); setMobileMenuOpen(false); }} className="block w-full text-left py-2 text-blue-100 hover:text-white font-medium transition-colors">{getUIString(uiLang).navHome}</button>
-              <button onClick={() => { navigate('/routes'); setMobileMenuOpen(false); }} className="block w-full text-left py-2 text-amber-300 hover:text-white font-bold transition-colors">{getUIString(uiLang).navRoutes}</button>
-              <button onClick={() => { navigate('/flights'); setMobileMenuOpen(false); }} className="block w-full text-left py-2 text-emerald-300 hover:text-white font-bold transition-colors">{getUIString(uiLang).navFlights}</button>
+              <button onClick={() => { navigate('/'); setMobileMenuOpen(false); }} className="block w-full text-start py-2 text-blue-100 hover:text-white font-medium transition-colors">{getUIString(uiLang).navHome}</button>
+              <button onClick={() => { navigate('/routes'); setMobileMenuOpen(false); }} className="block w-full text-start py-2 text-amber-300 hover:text-white font-bold transition-colors">{getUIString(uiLang).navRoutes}</button>
+              <button onClick={() => { navigate('/flights'); setMobileMenuOpen(false); }} className="block w-full text-start py-2 text-emerald-300 hover:text-white font-bold transition-colors">{getUIString(uiLang).navFlights}</button>
               <button
                 onClick={() => { navigate('/immigration'); setMobileMenuOpen(false); }}
-                className="flex items-center justify-between w-full text-left py-2 text-emerald-300 hover:text-white font-bold transition-colors bg-emerald-500/10 px-3 py-2 rounded-xl border border-emerald-500/30"
+                className="flex items-center justify-between w-full text-start py-2 text-emerald-300 hover:text-white font-bold transition-colors bg-emerald-500/10 px-3 py-2 rounded-xl border border-emerald-500/30"
               >
                 <span className="flex items-center gap-2">
                   <Globe className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -3972,69 +3977,69 @@ export default function App() {
                 <span className="text-[11px] font-extrabold text-amber-300 uppercase tracking-wider block px-1">
                   Free Services &amp; Tools
                 </span>
-                <button onClick={() => { navigate('/scholarship-finder'); setMobileMenuOpen(false); }} className="block w-full text-left py-1.5 px-2 text-xs text-amber-300 hover:text-white font-bold transition-colors">
+                <button onClick={() => { navigate('/scholarship-finder'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-amber-300 hover:text-white font-bold transition-colors">
                   🏆 Scholarship Finder (100% Free)
                 </button>
-                <button onClick={() => { navigate('/work-permit-guide'); setMobileMenuOpen(false); }} className="block w-full text-left py-1.5 px-2 text-xs text-emerald-300 hover:text-white font-bold transition-colors">
+                <button onClick={() => { navigate('/work-permit-guide'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-emerald-300 hover:text-white font-bold transition-colors">
                   🛠️ Work Permit Guide (Jobs Abroad)
                 </button>
-                <button onClick={() => { navigate('/student-visa-university'); setMobileMenuOpen(false); }} className="block w-full text-left py-1.5 px-2 text-xs text-cyan-300 hover:text-white font-bold transition-colors">
+                <button onClick={() => { navigate('/student-visa-university'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-cyan-300 hover:text-white font-bold transition-colors">
                   🎓 Student Visa + University Finder
                 </button>
-                <button onClick={() => { navigate('/passport-seva-guide'); setMobileMenuOpen(false); }} className="block w-full text-left py-1.5 px-2 text-xs text-amber-300 hover:text-white font-bold transition-colors">
+                <button onClick={() => { navigate('/passport-seva-guide'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-amber-300 hover:text-white font-bold transition-colors">
                   📘 Passport Seva Guide (New / Tatkal)
                 </button>
-                <button onClick={() => { navigate('/oci-pio-guide'); setMobileMenuOpen(false); }} className="block w-full text-left py-1.5 px-2 text-xs text-emerald-300 hover:text-white font-bold transition-colors">
+                <button onClick={() => { navigate('/oci-pio-guide'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-emerald-300 hover:text-white font-bold transition-colors">
                   🇮🇳 OCI / PIO Card Guide for NRI
                 </button>
-                <button onClick={() => { navigate('/sponsorship-finder'); setMobileMenuOpen(false); }} className="block w-full text-left py-1.5 px-2 text-xs text-emerald-300 hover:text-white font-bold transition-colors">
+                <button onClick={() => { navigate('/sponsorship-finder'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-emerald-300 hover:text-white font-bold transition-colors">
                   💼 Visa Sponsorship Finder (100% Free)
                 </button>
-                <button onClick={() => { navigate('/multi-country-planner'); setMobileMenuOpen(false); }} className="block w-full text-left py-1.5 px-2 text-xs text-amber-300 hover:text-white font-bold transition-colors">
+                <button onClick={() => { navigate('/multi-country-planner'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-amber-300 hover:text-white font-bold transition-colors">
                   🧭 Multi-Country Trip Planner (2–5 Stops)
                 </button>
-                <button onClick={() => { navigate('/visa-map'); setMobileMenuOpen(false); }} className="block w-full text-left py-1.5 px-2 text-xs text-emerald-300 hover:text-white font-bold transition-colors">
+                <button onClick={() => { navigate('/visa-map'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-emerald-300 hover:text-white font-bold transition-colors">
                   🗺️ Global Visa Map (249 Passports)
                 </button>
-                <button onClick={() => { navigate('/bank-statement-guide'); setMobileMenuOpen(false); }} className="block w-full text-left py-1.5 px-2 text-xs text-emerald-300 hover:text-white font-semibold transition-colors">
+                <button onClick={() => { navigate('/bank-statement-guide'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-emerald-300 hover:text-white font-semibold transition-colors">
                   🏦 Bank Statement Guide for Visa (PDF)
                 </button>
-                <button onClick={() => { navigate('/travel-insurance-compare'); setMobileMenuOpen(false); }} className="block w-full text-left py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
+                <button onClick={() => { navigate('/travel-insurance-compare'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
                   🛡️ Travel Insurance Compare
                 </button>
-                <button onClick={() => { navigate('/esim-249'); setMobileMenuOpen(false); }} className="block w-full text-left py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
+                <button onClick={() => { navigate('/esim-249'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
                   📶 eSIM for 249 Countries (FREE Compare)
                 </button>
-                <button onClick={() => { navigate('/forex-card-compare'); setMobileMenuOpen(false); }} className="block w-full text-left py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
+                <button onClick={() => { navigate('/forex-card-compare'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
                   💳 Forex Card Compare (0% Markup)
                 </button>
-                <button onClick={() => { navigate('/dummy-ticket'); setMobileMenuOpen(false); }} className="block w-full text-left py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
+                <button onClick={() => { navigate('/dummy-ticket'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
                   ✈️ Dummy Ticket (Flight &amp; Hotel)
                 </button>
-                <button onClick={() => { navigate('/cover-letter-generator'); setMobileMenuOpen(false); }} className="block w-full text-left py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
+                <button onClick={() => { navigate('/cover-letter-generator'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
                   📄 Cover Letter Generator (PDF)
                 </button>
-                <button onClick={() => { navigate('/embassy-slot-alert'); setMobileMenuOpen(false); }} className="block w-full text-left py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
+                <button onClick={() => { navigate('/embassy-slot-alert'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
                   🔔 Embassy Slot Alert (USA / Schengen)
                 </button>
-                <button onClick={() => { navigate('/photo-resizer'); setMobileMenuOpen(false); }} className="block w-full text-left py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
+                <button onClick={() => { navigate('/photo-resizer'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
                   📷 Visa Photo Resizer (300 DPI)
                 </button>
-                <button onClick={() => { navigate('/visa-rejection-appeal'); setMobileMenuOpen(false); }} className="block w-full text-left py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
+                <button onClick={() => { navigate('/visa-rejection-appeal'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
                   ⚖️ Visa Rejection Appeal Guide (100% Free)
                 </button>
-                <button onClick={() => { navigate('/sop-generator'); setMobileMenuOpen(false); }} className="block w-full text-left py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
+                <button onClick={() => { navigate('/sop-generator'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
                   🎓 Free SOP Generator for Student Visa
                 </button>
-                <button onClick={() => { navigate('/visa-tracking'); setMobileMenuOpen(false); }} className="block w-full text-left py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
+                <button onClick={() => { navigate('/visa-tracking'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
                   🔍 Track Your Visa Application Status
                 </button>
               </div>
 
-              <button onClick={() => { navigate('/blogs'); setMobileMenuOpen(false); }} className="block w-full text-left py-2 text-blue-100 hover:text-white font-medium transition-colors">{getUIString(uiLang).navBlogs}</button>
-              <button onClick={() => { navigate('/interview-prep/us'); setMobileMenuOpen(false); }} className="block w-full text-left py-2 text-blue-100 hover:text-white font-medium transition-colors">{getUIString(uiLang).navInterview}</button>
-              <button onClick={() => { navigate('/about'); setMobileMenuOpen(false); }} className="block w-full text-left py-2 text-blue-100 hover:text-white font-medium transition-colors">{getUIString(uiLang).navAbout}</button>
-              <button onClick={() => { navigate('/contact'); setMobileMenuOpen(false); }} className="block w-full text-left py-2 text-blue-100 hover:text-white font-medium transition-colors">Contact Us</button>
+              <button onClick={() => { navigate('/blogs'); setMobileMenuOpen(false); }} className="block w-full text-start py-2 text-blue-100 hover:text-white font-medium transition-colors">{getUIString(uiLang).navBlogs}</button>
+              <button onClick={() => { navigate('/interview-prep/us'); setMobileMenuOpen(false); }} className="block w-full text-start py-2 text-blue-100 hover:text-white font-medium transition-colors">{getUIString(uiLang).navInterview}</button>
+              <button onClick={() => { navigate('/about'); setMobileMenuOpen(false); }} className="block w-full text-start py-2 text-blue-100 hover:text-white font-medium transition-colors">{getUIString(uiLang).navAbout}</button>
+              <button onClick={() => { navigate('/contact'); setMobileMenuOpen(false); }} className="block w-full text-start py-2 text-blue-100 hover:text-white font-medium transition-colors">Contact Us</button>
             </div>
           </div>
         </div>
@@ -4291,8 +4296,10 @@ export default function App() {
         <VisaChatbot onNavigate={navigate} />
       </React.Suspense>
 
-      {/* Google AdSense Banner */}
-      <AdSenseBanner />
+      {/* Google AdSense Banner (strictly suppressed on trust/legal/verification/admin routes) */}
+      {!isAdFreeTrustRoute(routePath) && (
+        <AdSenseBanner placement="footer" currentPath={routePath} />
+      )}
 
       {/* Footer */}
       <footer className="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
@@ -4307,6 +4314,9 @@ export default function App() {
             </p>
             <p className="text-xs text-slate-300">
               Disclaimer: We are not affiliated with VFS Global, IRCC, USCIS, UKVI, or any government embassy. Official applications must be submitted through official government portals.
+            </p>
+            <p className="text-xs text-slate-400" data-footer-affiliate-disclosure="true">
+              Affiliate Disclosure: Some travel comparison links (flights, hotels, travel insurance, eSIM, and forex cards via partners such as Travelpayouts, Aviasales, and Booking.com) are affiliate links. VisaApply.org may earn a commission at no extra cost to you.
             </p>
             <div className="pt-2 text-xs text-slate-200 font-medium flex items-center gap-2">
               <Mail className="w-4 h-4 text-blue-300" />

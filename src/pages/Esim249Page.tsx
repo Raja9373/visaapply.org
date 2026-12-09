@@ -14,6 +14,7 @@ import {
 import { NAME_MAP_249, FLAG_MAP_249 } from '../data/countryLightRegistry';
 import { EmailSubscribeBox } from '../components/EmailSubscribeBox';
 import { PageBackBar, PageBottomBack } from '../components/PageBackBar';
+import { AffiliateDisclosureBanner } from '../components/AffiliateDisclosureBanner';
 
 interface Esim249PageProps {
   onNavigate?: (path: string) => void;
@@ -168,6 +169,10 @@ export const Esim249Page: React.FC<Esim249PageProps> = ({
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 space-y-8">
+        <AffiliateDisclosureBanner
+          partnerContext="international travel eSIM providers (such as Airalo, Holafly, and Nomad)"
+          className="shadow-sm"
+        />
         {/* Search Tool Card */}
         <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-200">

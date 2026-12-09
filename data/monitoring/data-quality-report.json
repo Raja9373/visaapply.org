@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1.0",
   "catalogSchemaVersion": "2.0.0",
-  "generatedAt": "2026-12-09T10:15:32.163Z",
+  "generatedAt": "2026-12-09T10:40:09.539Z",
   "reportIntegrity": {
     "noFabricatedCoveragePercentages": true,
     "strictMetricSeparationEnforced": true,
@@ -20,8 +20,8 @@
     "programsConfirmedUnavailableOrExpired": 1,
     "verifiedOfficialSourcesRegistered": 125,
     "verifiedRouteOverrides": 22,
-    "publishedEditorialArticles": 2,
-    "excludedDraftEditorialArticles": 3
+    "publishedEditorialArticles": 8,
+    "excludedDraftEditorialArticles": 0
   },
   "monitoringMetrics": {
     "sourcesCheckedInLatestRun": 0,
@@ -38,7 +38,7 @@
   },
   "timestamps": {
     "lastSuccessfulMonitoringRun": null,
-    "latestCatalogBuildHash": "0582cfea53bd033248c4b0d61da32a2603e0fd2936a71a1a332861c6af272f44",
-    "latestCatalogGenerationTime": "2026-12-09T10:15:32.471Z"
+    "latestCatalogBuildHash": "737114a1579f16cd1d8df17ba9d6fc2027f64daa98f5350ccf0409e16d86568e",
+    "latestCatalogGenerationTime": "2026-12-09T10:40:09.919Z"
   }
 }

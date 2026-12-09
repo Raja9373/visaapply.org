@@ -429,6 +429,7 @@ export interface CanonicalPublishedEditorialMeta {
   updatedDate: string;
   officialReferences: string[];
   summaryPoints: string[];
+  faqs: Array<{ question: string; answer: string }>;
 }
 
 export const CANONICAL_PUBLISHED_EDITORIAL_GUIDES: Record<string, CanonicalPublishedEditorialMeta> = {
@@ -450,6 +451,23 @@ export const CANONICAL_PUBLISHED_EDITORIAL_GUIDES: Record<string, CanonicalPubli
       'Core Supporting Documentation: Valid passport, proof of financial support, travel itinerary and purpose of visit, and evidence of ties to home country.',
       'Official Application Process: Review official eligibility on the Government of Canada Visit Canada portal, submit online via the IRCC portal, upload documents, and attend biometrics if instructed.',
     ],
+    faqs: [
+      {
+        question: 'Do Indian citizens need a visa to visit Canada for tourism?',
+        answer:
+          'Yes. Indian ordinary passport holders require a Canadian Temporary Resident Visa (TRV / Visitor Visa) issued by IRCC before traveling to Canada.',
+      },
+      {
+        question: 'Are biometrics mandatory for a Canada Visitor Visa from India?',
+        answer:
+          'Most applicants aged 14 to 79 must submit biometrics after receiving an official IRCC Biometric Instruction Letter (BIL), unless previously provided within the last 10 years.',
+      },
+      {
+        question: 'Where do I verify current IRCC Visitor Visa fees and processing times?',
+        answer:
+          'Always verify live CAD fee schedules and India processing windows directly on canada.ca via the official IRCC portal.',
+      },
+    ],
   },
   'us-to-uk-tourist': {
     slug: 'us-to-uk-tourist',
@@ -470,14 +488,268 @@ export const CANONICAL_PUBLISHED_EDITORIAL_GUIDES: Record<string, CanonicalPubli
       'General Supporting Documentation: Valid passport (and proof of legal US residence status if applicable), documentation of sufficient financial means, accommodation and return travel details.',
       'Official Application Steps: Check visa or ETA requirement on GOV.UK, complete the online application on GOV.UK, attend biometrics at an approved application support center if required, and follow UKVI instructions.',
     ],
+    faqs: [
+      {
+        question: 'Do U.S. citizens need a UK ETA or Standard Visitor Visa?',
+        answer:
+          'U.S. citizens visiting the UK for short tourism or business stays up to 6 months require an Electronic Travel Authorisation (ETA) rather than a Standard Visitor Visa, while visa-national U.S. residents must apply for a Standard Visitor Visa on GOV.UK.',
+      },
+      {
+        question: 'How long can I stay in the UK as a standard visitor?',
+        answer:
+          'Standard visits are typically permitted for up to 6 months per entry, subject to UK Border Force inspection and compliance with visitor conditions.',
+      },
+      {
+        question: 'Where can I confirm live UK ETA and Standard Visitor fees?',
+        answer:
+          'Check current GBP government fees directly on gov.uk/standard-visitor and gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta.',
+      },
+    ],
+  },
+  'ga-to-fj-student': {
+    slug: 'ga-to-fj-student',
+    title: 'Gabon to Fiji Student Permit Complete Guide (Official Fiji Immigration Rules)',
+    description:
+      'Fact-checked guide for Gabonese passport holders applying for a Fiji Student Permit, covering official Fiji Department of Immigration eligibility rules, required clearances, fee verification, and permit conditions.',
+    originIso: 'ga',
+    destinationIso: 'fj',
+    category: 'student',
+    publicationDate: '2026-12-09',
+    updatedDate: '2026-12-09',
+    officialReferences: [
+      'https://www.immigration.gov.fj/',
+      'https://www.immigration.gov.fj/student-permit/',
+      'https://www.foreignaffairs.gov.fj/',
+    ],
+    summaryPoints: [
+      'Entry Clearance & Eligibility: Gabon is not visa-exempt for Fiji; applicants must confirm entry authority and obtain an official Fiji Student Permit backed by an accredited FHEC-registered institution offer letter.',
+      'Official FJD Fees & Lead Time: Statutory application fees and security bonds are set in Fijian Dollars (FJD) on immigration.gov.fj/student-permit/; lodge complete packets at least 6–8 weeks prior to orientation.',
+      'Clearances & Translations: Requires certified medical report, Gabonese police clearance (ages 18+), financial/scholarship proof, and certified English translations for all French-language documents.',
+    ],
+    faqs: [
+      {
+        question: 'Can Gabonese students enter Fiji visa-free and apply for a Student Permit after arrival?',
+        answer:
+          'No. Gabon is not on Fiji’s visa-exempt list; students must confirm entry clearance and Student Permit approval directly with the Fiji Department of Immigration prior to travel.',
+      },
+      {
+        question: 'Must French-language civil and police documents from Gabon be translated?',
+        answer:
+          'Yes. The Fiji Department of Immigration requires certified English translations alongside certified copies of original French-language academic, civil, and police records.',
+      },
+      {
+        question: 'Where can I verify live Fiji Student Permit fees in FJD?',
+        answer:
+          'Confirm current FJD statutory fees and security bond rules directly on immigration.gov.fj/student-permit/ and foreignaffairs.gov.fj.',
+      },
+    ],
+  },
+  'ga-to-fj-work': {
+    slug: 'ga-to-fj-work',
+    title: 'Gabon to Fiji Work Permit Complete Guide (Official Fiji Immigration Rules)',
+    description:
+      'Fact-checked guide for Gabonese professionals applying for a Fiji Short-Term or Long-Term Work Permit, detailing employer sponsorship, local labor market rules, clearances, and official Fiji Department of Immigration portals.',
+    originIso: 'ga',
+    destinationIso: 'fj',
+    category: 'work',
+    publicationDate: '2026-12-09',
+    updatedDate: '2026-12-09',
+    officialReferences: [
+      'https://www.immigration.gov.fj/',
+      'https://www.immigration.gov.fj/work-permit/',
+      'https://www.foreignaffairs.gov.fj/',
+    ],
+    summaryPoints: [
+      'Permit Streams: Fiji issues employer-sponsored Short-Term Work Permits (up to 12 months) and Long-Term Work Permits (commonly up to 3 years) under the Fiji Immigration Act.',
+      'Employer Sponsorship & Labor Test: Sponsoring Fiji companies must generally provide local vacancy advertising proof, skills-transfer/understudy plans, TIN compliance, and repatriation bond commitments.',
+      'Core Clearances: Requires signed employment contract, verified diplomas, Gabonese police clearance, official medical exam, and certified English translations of French documents; verify current FJD fees on immigration.gov.fj/work-permit/.',
+    ],
+    faqs: [
+      {
+        question: 'Can a Gabonese citizen self-sponsor a standard Fiji Work Permit?',
+        answer:
+          'No. Both Short-Term and Long-Term Fiji Work Permits require sponsorship from a registered employer operating in Fiji.',
+      },
+      {
+        question: 'Are French academic and police documents from Gabon accepted as-is?',
+        answer:
+          'No. All French-language degrees, references, and police clearances must be accompanied by certified English translations.',
+      },
+      {
+        question: 'Where do employers and applicants verify live Fiji Work Permit fees?',
+        answer:
+          'Check current FJD application fees, bond tariffs, and official forms directly on immigration.gov.fj/work-permit/.',
+      },
+    ],
+  },
+  'jp-to-ae-business': {
+    slug: 'jp-to-ae-business',
+    title: 'Japan to UAE Business Visa & Short-Term Entry Guide (Official ICP & GDRFA Rules)',
+    description:
+      'Fact-checked guide for Japanese citizens traveling to the United Arab Emirates for business meetings, trade delegations, or business setup, citing official UAE ICP, u.ae, GDRFA Dubai, and MOFA Japan sovereign portals.',
+    originIso: 'jp',
+    destinationIso: 'ae',
+    category: 'business',
+    publicationDate: '2026-12-09',
+    updatedDate: '2026-12-09',
+    officialReferences: [
+      'https://icp.gov.ae/en/',
+      'https://u.ae/en/information-and-services/visa-and-emirates-id/visit-visas/business-exploration-visa',
+      'https://www.gdrfad.gov.ae/en',
+      'https://www.mofa.go.jp/j_info/visit/visa/index.html',
+    ],
+    summaryPoints: [
+      'Short Business Trips (Visa on Arrival): Japanese ordinary passport holders (6+ months validity) qualify for UAE Visa on Arrival for short non-remunerated business meetings and trade shows without an advance embassy sticker.',
+      'Business Exploration Entry Permit (60/90/120 Days): Entrepreneurs exploring UAE company setup without a local host can apply online via ICP Smart Services or GDRFA Dubai by showing financial solvency and business track record.',
+      'Compliance & Residency Upgrade: Neither Visa on Arrival nor Business Exploration permits salaried local employment; verify live AED fees on icp.gov.ae or gdrfad.gov.ae and transition to Investor, Green, or Golden Visa residency when operating locally.',
+    ],
+    faqs: [
+      {
+        question: 'Do Japanese citizens need an advance visa for a short business meeting in Dubai or Abu Dhabi?',
+        answer:
+          'No. Ordinary Japanese passport holders with at least 6 months passport validity qualify for a UAE Visa on Arrival for short non-remunerated business meetings and conferences.',
+      },
+      {
+        question: 'Can Japanese founders apply for a 60–120 day UAE Business Exploration Visa without a local sponsor?',
+        answer:
+          'Yes. Eligible applicants can apply digitally via UAE ICP Smart Services or GDRFA Dubai for the Entry Permit to Explore Business Opportunities without requiring a UAE local sponsor.',
+      },
+      {
+        question: 'Where can I confirm official AED fees and extension rules?',
+        answer:
+          'Verify live statutory AED fees and grace/extension policies directly on icp.gov.ae, gdrfad.gov.ae, and u.ae.',
+      },
+    ],
+  },
+  'schengen-90-180-ees-etias-guide': {
+    slug: 'schengen-90-180-ees-etias-guide',
+    title: 'Schengen 90/180-Day Rule & EES/ETIAS Border Compliance Guide (Official EU Rules)',
+    description:
+      'Comprehensive guide to the Schengen Borders Code 90/180-day rolling stay rule, the EU Entry/Exit System (EES) biometric border controls, and ETIAS travel authorisation, citing official European Union sovereign portals.',
+    originIso: 'global',
+    destinationIso: 'global',
+    category: 'tourist',
+    publicationDate: '2026-12-09',
+    updatedDate: '2026-12-09',
+    officialReferences: [
+      'https://travel-europe.europa.eu/ees_en',
+      'https://travel-europe.europa.eu/etias_en',
+      'https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en',
+      'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0399',
+      'https://france-visas.gouv.fr/en/',
+      'https://ind.nl/en',
+    ],
+    summaryPoints: [
+      'Rolling 90/180-Day Formula: Under Regulation (EU) 2016/399, non-EU short-stay visitors may spend no more than 90 days in any backward-looking 180-day window across all 29 Schengen Member States combined; both entry and exit days count in full.',
+      'EU Entry/Exit System (EES): Replaces manual passport ink stamping with automated biometric entry/exit logs (facial image and four fingerprints), calculating remaining stay days and flagging overstays electronically.',
+      'ETIAS vs. Schengen Type C Visa: ETIAS (EUR €7 for ages 18–70, valid 3 years) applies strictly to visa-exempt nationals; visa-required travelers continue applying for a Schengen Type C visa (standard adult fee EUR €90, mandatory EUR €30,000 travel medical insurance).',
+    ],
+    faqs: [
+      {
+        question: 'If I stay 90 consecutive days in the Schengen Area and depart, when can I re-enter?',
+        answer:
+          'You must remain completely outside the Schengen Area for 90 consecutive days before a single new short-stay day becomes available under the rolling 180-day window.',
+      },
+      {
+        question: 'Do I need both ETIAS and a Schengen Type C Visa?',
+        answer:
+          'No. ETIAS applies strictly to visa-exempt third-country nationals. Travelers who hold a valid Schengen Type C visa, national Type D long-stay visa, or EU residence permit do not apply for ETIAS.',
+      },
+      {
+        question: 'Do days spent in the UK or Ireland count toward the Schengen 90/180-day limit?',
+        answer:
+          'No. Neither the United Kingdom nor Ireland is part of the Schengen Area, so days spent in the UK or Ireland do not consume your 90-day Schengen allowance.',
+      },
+    ],
+  },
+  'proof-of-funds-bank-statement-standards': {
+    slug: 'proof-of-funds-bank-statement-standards',
+    title:
+      'Proof of Funds & Bank Statement Standards Across Top Study & Work Destinations (UK, Canada, Germany, Australia, Netherlands)',
+    description:
+      'Fact-checked comparison of official sovereign financial proof standards, 28-day holding rules, blocked accounts (Sperrkonto), GIC thresholds, and acceptable bank documentation across the UK, Canada, Germany, Australia, and the Netherlands.',
+    originIso: 'global',
+    destinationIso: 'global',
+    category: 'student',
+    publicationDate: '2026-12-09',
+    updatedDate: '2026-12-09',
+    officialReferences: [
+      'https://www.gov.uk/student-visa/money',
+      'https://www.gov.uk/skilled-worker-visa/how-much-it-costs',
+      'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html',
+      'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/proof-funds.html',
+      'https://www.make-it-in-germany.com/en/visa-residence/types/studying',
+      'https://www.auswaertiges-amt.de/en/visa-service',
+      'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500',
+      'https://ind.nl/en/requirements-income-amounts',
+    ],
+    summaryPoints: [
+      'UKVI 28-Day Rule: Liquid cash must remain at or above the full required balance (£1,483/mo London or £1,136/mo outside London up to 9 months; £1,270 Skilled Worker unless sponsor certifies maintenance) for 28 consecutive days without a single-day dip, dated within 31 days of application.',
+      'Canada IRCC & Germany Sperrkonto: Canada requires first-year tuition plus IRCC’s annually indexed living cost (CAD $20,635+ outside Quebec) via GIC, 4–6 months statements, or approved loan; Germany standardizes student proof via a Sperrkonto (€11,904/year = €992/month) or formal Verpflichtungserklärung.',
+      'Australia Home Affairs & Netherlands IND: Australia Subclass 500 uses an indexed 12-month living benchmark (AUD $29,710 primary student) plus tuition and OSHC; the Netherlands IND updates student and Highly Skilled Migrant income norms every January 1 and July 1 on ind.nl.',
+    ],
+    faqs: [
+      {
+        question: 'Can I use stocks, cryptocurrency, or property valuations as primary proof of funds?',
+        answer:
+          'No. UKVI, IRCC, German missions, Australian Home Affairs, and the Netherlands IND require liquid, immediately accessible cash funds (or approved GICs, education loans, or scholarships) rather than equities, crypto, or real estate.',
+      },
+      {
+        question: 'What happens if my bank balance drops below the UKVI minimum for one day during the 28-day window?',
+        answer:
+          'UKVI strictly enforces 28 consecutive days; dropping even £1 below the required minimum on any single day invalidates the statement and requires restarting a clean 28-day holding period.',
+      },
+      {
+        question: 'Where should I verify current statutory living-cost thresholds before filing?',
+        answer:
+          'Check live indexed figures directly on gov.uk/student-visa/money, canada.ca, make-it-in-germany.com, immi.homeaffairs.gov.au, and ind.nl/en/requirements-income-amounts.',
+      },
+    ],
+  },
+  '221g-administrative-processing-refusal-appeal-playbook': {
+    slug: '221g-administrative-processing-refusal-appeal-playbook',
+    title: '221(g) Administrative Processing & Visa Refusal Appeal Playbook (Official Consular Procedures)',
+    description:
+      'Evidence-based procedural playbook explaining U.S. INA Section 221(g) administrative processing, INA 214(b) refusals, UKVI Administrative Review, Schengen Visa Code Article 32 appeals, and IRCC GCMS notes via official government portals.',
+    originIso: 'global',
+    destinationIso: 'global',
+    category: 'tourist',
+    publicationDate: '2026-12-09',
+    updatedDate: '2026-12-09',
+    officialReferences: [
+      'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/administrative-processing-information.html',
+      'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-denials.html',
+      'https://ceac.state.gov/CEACStatTracker/Status.aspx',
+      'https://www.gov.uk/ask-for-a-visa-administrative-review',
+      'https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en',
+      'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/access-information-privacy/requests-information-act.html',
+    ],
+    summaryPoints: [
+      'U.S. INA § 221(g) vs. § 214(b): Section 221(g) is a temporary refusal pending missing documents (1-year submission window, no new MRV fee) or interagency security processing (CEAC shows "Refused" while pending); INA § 214(b) has no appeal and warrants reapplication only after material changes.',
+      'UKVI Administrative Review: Available for eligible Skilled Worker/Student routes within 28 days outside the UK (14 days inside) for £80 (refunded if overturned); Standard Visitor refusals normally require a fresh application addressing every refusal reason.',
+      'Schengen Art. 32(3) & Canada IRCC GCMS: Schengen refusals must be issued on the standardized Annex VI form with national appeal deadlines; for Canada IRCC refusals, ordering GCMS officer notes via ATIP (CAD $5 fee) reveals exact officer reasoning before reapplying.',
+    ],
+    faqs: [
+      {
+        question: 'Does a U.S. Section 221(g) notice or CEAC "Refused" status mean my visa is permanently denied?',
+        answer:
+          'No. Section 221(g) indicates missing documentation or pending administrative processing, and CEAC displays "Refused" during active processing until final adjudication is completed.',
+      },
+      {
+        question: 'Can I appeal a U.S. INA 214(b) or UK Standard Visitor visa refusal?',
+        answer:
+          'Neither U.S. INA 214(b) nor standard UK Visitor visa refusals provide a standard administrative appeal; applicants generally submit a fresh application addressing all refusal grounds with verifiable new evidence.',
+      },
+      {
+        question: 'How can I find out the detailed officer notes behind a Canadian IRCC visa refusal?',
+        answer:
+          'Eligible individuals inside Canada (or authorized representatives) can request official GCMS officer notes under the Access to Information Act via the IRCC ATIP portal for the statutory CAD $5 fee.',
+      },
+    ],
   },
 };
 
-export const CANONICAL_DRAFT_EDITORIAL_SLUGS = new Set<string>([
-  'ga-to-fj-student',
-  'ga-to-fj-work',
-  'jp-to-ae-business',
-]);
+export const CANONICAL_DRAFT_EDITORIAL_SLUGS = new Set<string>([]);
 
 export const CANONICAL_EXPIRED_OR_QUARANTINED_PROGRAM_IDS = new Set<string>([
   'pt-golden-visa-expired-realestate',

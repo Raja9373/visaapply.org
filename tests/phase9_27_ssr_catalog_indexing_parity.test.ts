@@ -192,29 +192,31 @@ test('Phase 9.27 (10): /us-to-uk-tourist (published editorial) → HTTP 200, ind
   assert.ok(res.body.includes('rel="canonical" href="https://www.visaapply.org/us-to-uk-tourist"'));
 });
 
-test('Phase 9.27 (11): /ga-to-fj-student and /ga-to-fj-work (draft editorial) → HTTP 404, noindex, nofollow', () => {
-  for (const draftSlug of ['ga-to-fj-student', 'ga-to-fj-work']) {
-    assert.equal(CANONICAL_DRAFT_EDITORIAL_SLUGS.has(draftSlug), true);
-    for (const draftPath of [`/${draftSlug}`, `/blog/${draftSlug}`, `/blogs/${draftSlug}`]) {
-      const res = invokeRenderApi(draftPath);
-      assert.equal(res.statusCode, 404, `Draft editorial ${draftPath} must return HTTP 404`);
-      assert.equal(res.headers['x-robots-tag'], 'noindex, nofollow');
-      assert.ok(res.body.includes('<meta name="robots" content="noindex, nofollow" />'));
-      assert.equal(res.body.includes('Verified Official Guide'), false);
-      assert.equal(/<link\s+rel="canonical"/i.test(res.body), false);
+test('Phase 9.27 (11): /ga-to-fj-student and /ga-to-fj-work (graduated Phase 9.41 published editorial) → HTTP 200, index, follow; unpublished drafts → 404', () => {
+  for (const graduatedSlug of ['ga-to-fj-student', 'ga-to-fj-work']) {
+    assert.equal(CANONICAL_DRAFT_EDITORIAL_SLUGS.has(graduatedSlug), false);
+    for (const guidePath of [`/${graduatedSlug}`, `/blog/${graduatedSlug}`, `/blogs/${graduatedSlug}`]) {
+      const res = invokeRenderApi(guidePath);
+      assert.equal(res.statusCode, 200, `Graduated published editorial ${guidePath} must return HTTP 200`);
+      assert.ok(res.headers['x-robots-tag']?.startsWith('index, follow'));
+      assert.ok(res.body.includes('data-published-editorial="true"'));
+      assert.ok(res.body.includes('Published Editorial Guide • Verified Sovereign References'));
     }
   }
+  const unpublishedRes = invokeRenderApi('/blogs/unpublished-draft-verification-check');
+  assert.equal(unpublishedRes.statusCode, 404);
+  assert.equal(unpublishedRes.headers['x-robots-tag'], 'noindex, nofollow');
+  assert.equal(/<link\s+rel="canonical"/i.test(unpublishedRes.body), false);
 });
 
-test('Phase 9.27 (12): /jp-to-ae-business (draft editorial) → HTTP 404, noindex, nofollow', () => {
-  assert.equal(CANONICAL_DRAFT_EDITORIAL_SLUGS.has('jp-to-ae-business'), true);
-  for (const draftPath of ['/jp-to-ae-business', '/blog/jp-to-ae-business', '/blogs/jp-to-ae-business']) {
-    const res = invokeRenderApi(draftPath);
-    assert.equal(res.statusCode, 404, `Draft editorial ${draftPath} must return HTTP 404`);
-    assert.equal(res.headers['x-robots-tag'], 'noindex, nofollow');
-    assert.ok(res.body.includes('<meta name="robots" content="noindex, nofollow" />'));
-    assert.equal(res.body.includes('Verified Official Guide'), false);
-    assert.equal(/<link\s+rel="canonical"/i.test(res.body), false);
+test('Phase 9.27 (12): /jp-to-ae-business (graduated Phase 9.41 published editorial) → HTTP 200, index, follow', () => {
+  assert.equal(CANONICAL_DRAFT_EDITORIAL_SLUGS.has('jp-to-ae-business'), false);
+  for (const guidePath of ['/jp-to-ae-business', '/blog/jp-to-ae-business', '/blogs/jp-to-ae-business']) {
+    const res = invokeRenderApi(guidePath);
+    assert.equal(res.statusCode, 200, `Graduated published editorial ${guidePath} must return HTTP 200`);
+    assert.ok(res.headers['x-robots-tag']?.startsWith('index, follow'));
+    assert.ok(res.body.includes('data-published-editorial="true"'));
+    assert.ok(res.body.includes('Published Editorial Guide • Verified Sovereign References'));
   }
 });
 
@@ -341,8 +343,6 @@ test('Phase 9.27 (17 / P1-1): SSR internal directory links never point to quaran
         );
       }
       assert.equal(href.includes('pt-golden-visa-expired-realestate'), false, `SSR HTML on ${route} linked to expired program`);
-      assert.equal(href.includes('ga-to-fj'), false, `SSR HTML on ${route} linked to draft/unverified ga-to-fj`);
-      assert.equal(href.includes('jp-to-ae-business'), false, `SSR HTML on ${route} linked to draft jp-to-ae-business`);
       assert.equal(href.includes('/in-to-af'), false, `SSR HTML on ${route} linked to quarantined /in-to-af`);
       assert.equal(href.includes('/in-to-dz'), false, `SSR HTML on ${route} linked to quarantined /in-to-dz`);
     }

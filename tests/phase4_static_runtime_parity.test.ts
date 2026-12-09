@@ -108,7 +108,7 @@ test('1. Manifest loads cleanly and passes Phase 4 strict manifest validation', 
   assert.equal(res.data.counts.verifiedRouteOverrides, 22);
   assert.equal(res.data.counts.verifiedOfficialSources, 125);
   assert.equal(res.data.counts.changelogEntries, 8);
-  assert.equal(res.data.counts.publishedEditorialArticles, 2);
+  assert.equal(res.data.counts.publishedEditorialArticles, 8);
   assert.equal(res.data.counts.languageSearchIndexes, 15);
   assert.equal(res.data.counts.lazyCountryChunks, 30);
   assert.equal(res.data.counts.lazyVisaDetailChunks, 1);
@@ -449,9 +449,18 @@ test('14. Changelog index has 8 verified HTTPS entries and editorial index has 2
   }
 
   assert.equal(editorialRes.status, 'ok');
-  assert.equal(editorialRes.data?.articles.length, 2);
+  assert.equal(editorialRes.data?.articles.length, 8);
   const slugs = editorialRes.data!.articles.map((a) => a.slug).sort();
-  assert.deepEqual(slugs, ['in-to-ca-tourist', 'us-to-uk-tourist']);
+  assert.deepEqual(slugs, [
+    '221g-administrative-processing-refusal-appeal-playbook',
+    'ga-to-fj-student',
+    'ga-to-fj-work',
+    'in-to-ca-tourist',
+    'jp-to-ae-business',
+    'proof-of-funds-bank-statement-standards',
+    'schengen-90-180-ees-etias-guide',
+    'us-to-uk-tourist',
+  ]);
 });
 
 // ============================================================================

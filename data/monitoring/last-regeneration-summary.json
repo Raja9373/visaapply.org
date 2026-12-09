@@ -4,13 +4,13 @@
   "dryRun": false,
   "atomicSwapPerformed": true,
   "previousOutputPreservedOnFailure": false,
-  "startedAt": "2026-12-09T10:15:32.163Z",
-  "completedAt": "2026-12-09T10:15:32.687Z",
-  "previousBuildHash": "87cc8945c48000e38a7766881aa6001fbe3b323990c3cf4cb9567dff859d700e",
-  "newBuildHash": "0582cfea53bd033248c4b0d61da32a2603e0fd2936a71a1a332861c6af272f44",
+  "startedAt": "2026-12-09T10:40:09.539Z",
+  "completedAt": "2026-12-09T10:40:10.233Z",
+  "previousBuildHash": "0582cfea53bd033248c4b0d61da32a2603e0fd2936a71a1a332861c6af272f44",
+  "newBuildHash": "737114a1579f16cd1d8df17ba9d6fc2027f64daa98f5350ccf0409e16d86568e",
   "catalogHashChanged": true,
   "validationSummary": {
-    "filesScanned": 336,
+    "filesScanned": 339,
     "countriesChecked": 249,
     "activeCountries": 30,
     "quarantinedCountries": 212,
@@ -23,33 +23,33 @@
     "evidenceChecked": 1,
     "quarantineRecordsChecked": 213,
     "changelogEntriesChecked": 8,
-    "editorialPublishedChecked": 2,
-    "editorialDraftsChecked": 3,
+    "editorialPublishedChecked": 8,
+    "editorialDraftsChecked": 0,
     "errorCount": 0,
-    "warningCount": 2,
+    "warningCount": 1,
     "passedChecks": 17,
     "failedChecks": 0
   },
   "sitemapTotals": {
-    "substantiveUrlsEmitted": 187,
-    "totalHreflangLinks": 738,
+    "substantiveUrlsEmitted": 193,
+    "totalHreflangLinks": 792,
     "byBucket": {
       "core": 9,
       "countries": 30,
       "programs": 124,
       "routes": 22,
-      "editorial": 2
+      "editorial": 8
     },
     "excludedSummary": {
       "quarantinedCountriesExcluded": 212,
       "uninhabitedTerritoriesExcluded": 7,
       "quarantinedOrExpiredProgramsExcluded": 1,
-      "draftArticlesExcluded": 3,
+      "draftArticlesExcluded": 0,
       "thinPlaceholderRoutesExcluded": 61730
     }
   },
   "legacySitemapsCountBefore": 3,
   "legacySitemapsCountAfter": 3,
-  "stagedArtifactsVerified": 76,
+  "stagedArtifactsVerified": 82,
   "errors": []
 }

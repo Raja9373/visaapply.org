@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { EmailSubscribeBox } from '../components/EmailSubscribeBox';
 import { PageBackBar, PageBottomBack } from '../components/PageBackBar';
+import { AffiliateDisclosureBanner } from '../components/AffiliateDisclosureBanner';
 
 interface TravelInsuranceComparePageProps {
   onNavigate?: (path: string) => void;
@@ -147,6 +148,10 @@ export const TravelInsuranceComparePage: React.FC<TravelInsuranceComparePageProp
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 space-y-8">
+        <AffiliateDisclosureBanner
+          partnerContext="travel medical insurance providers"
+          className="shadow-sm"
+        />
         {/* Filter Tool Card */}
         <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">

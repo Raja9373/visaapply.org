@@ -253,19 +253,33 @@ export function BlogArticleView({
     void loadArticle(false);
   }, [loadArticle]);
 
+  const cleanCanonicalSlugForScope = normalizeSlugLocal(staticChunk?.slug || slug || '');
+  const publishedMetaForScope = CANONICAL_PUBLISHED_EDITORIAL_GUIDES[cleanCanonicalSlugForScope];
+  const isGlobalGuide =
+    !staticChunk?.originCountryIso ||
+    !staticChunk?.destinationCountryIso ||
+    publishedMetaForScope?.originIso === 'global' ||
+    publishedMetaForScope?.destinationIso === 'global' ||
+    legacyArticle?.from === 'GLOBAL' ||
+    legacyArticle?.to === 'GLOBAL';
+
   const parsedSlug = parseBlogSlug(slug);
-  const fromCode = (
-    staticChunk?.originCountryIso ||
-    legacyArticle?.from ||
-    parsedSlug.fromCode ||
-    'IN'
-  ).toUpperCase();
-  const toCode = (
-    staticChunk?.destinationCountryIso ||
-    legacyArticle?.to ||
-    parsedSlug.toCode ||
-    'US'
-  ).toUpperCase();
+  const fromCode = isGlobalGuide
+    ? 'GLOBAL'
+    : (
+        staticChunk?.originCountryIso ||
+        legacyArticle?.from ||
+        parsedSlug.fromCode ||
+        'IN'
+      ).toUpperCase();
+  const toCode = isGlobalGuide
+    ? 'GLOBAL'
+    : (
+        staticChunk?.destinationCountryIso ||
+        legacyArticle?.to ||
+        parsedSlug.toCode ||
+        'US'
+      ).toUpperCase();
   const categoryCode = (
     staticChunk?.category ||
     legacyArticle?.type ||
@@ -288,7 +302,7 @@ export function BlogArticleView({
       code: toCode,
     };
 
-  // Update document metadata accurately (noindex when unavailable/draft)
+  // Update document metadata accurately (noindex when unavailable/draft) and emit Article + FAQPage JSON-LD
   useEffect(() => {
     if (typeof window === 'undefined' || loading) return;
     if (status === 'ok' && (staticChunk || legacyArticle)) {
@@ -299,7 +313,9 @@ export function BlogArticleView({
         publishedEditorial?.description ||
         staticChunk?.description ||
         legacyArticle?.excerpt ||
-        `Verified editorial visa guide for ${fromCountry.name} to ${toCountry.name}.`;
+        (isGlobalGuide
+          ? 'Verified official global visa policy and border compliance guide on VisaApply.org.'
+          : `Verified editorial visa guide for ${fromCountry.name} to ${toCountry.name}.`);
       const fullTitle = publishedEditorial
         ? `${publishedEditorial.title} (2026) | VisaApply.org`
         : titleText.includes('VisaApply.org')
@@ -313,17 +329,61 @@ export function BlogArticleView({
             : staticChunk
               ? `/${staticChunk.slug}`
               : `/${slug}`;
+      const ogTarget = isGlobalGuide ? 'default' : (publishedEditorial?.destinationIso || toCode).toLowerCase();
       applySeoMetadataToDom(
         {
           title: fullTitle,
           description: descText,
           ogType: 'article',
-          ogImage: resolveValidOgImageUrl((publishedEditorial?.destinationIso || toCode).toLowerCase()),
+          ogImage: isGlobalGuide ? 'https://www.visaapply.org/og-image.jpg' : resolveValidOgImageUrl(ogTarget),
           ogImageAlt: fullTitle,
           noindex: false,
         },
         canonicalSlugPath
       );
+
+      // Emit Article + FAQPage structured data in #seo-ld-json
+      if (publishedEditorial && typeof document !== 'undefined') {
+        try {
+          const canonicalHref = `https://www.visaapply.org${canonicalSlugPath.startsWith('/') ? canonicalSlugPath : `/${canonicalSlugPath}`}`;
+          const graphNodes: Array<Record<string, unknown>> = [
+            {
+              '@type': 'Article',
+              '@id': `${canonicalHref}#article`,
+              headline: publishedEditorial.title,
+              description: descText,
+              datePublished: publishedEditorial.publicationDate,
+              dateModified: publishedEditorial.updatedDate,
+              mainEntityOfPage: canonicalHref,
+              publisher: { '@id': 'https://www.visaapply.org/#organization' },
+              author: { '@id': 'https://www.visaapply.org/#organization' },
+              citation: publishedEditorial.officialReferences,
+              inLanguage: 'en',
+            },
+          ];
+          if (Array.isArray(publishedEditorial.faqs) && publishedEditorial.faqs.length > 0) {
+            graphNodes.push({
+              '@type': 'FAQPage',
+              '@id': `${canonicalHref}#faq`,
+              mainEntity: publishedEditorial.faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+              })),
+            });
+          }
+          let ldEl = document.getElementById('seo-ld-json') as HTMLScriptElement | null;
+          if (!ldEl) {
+            ldEl = document.createElement('script');
+            ldEl.id = 'seo-ld-json';
+            ldEl.type = 'application/ld+json';
+            document.head.appendChild(ldEl);
+          }
+          ldEl.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graphNodes });
+        } catch {
+          // Non-fatal in non-DOM test environments
+        }
+      }
     } else if (status === 'unavailable') {
       applySeoMetadataToDom(
         {
@@ -336,7 +396,7 @@ export function BlogArticleView({
         window.location.pathname
       );
     }
-  }, [loading, status, staticChunk, legacyArticle, slug, fromCountry.name, toCountry.name, toCode]);
+  }, [loading, status, staticChunk, legacyArticle, slug, isGlobalGuide, fromCountry.name, toCountry.name, toCode]);
 
   const normalizeArticleBodyHeadings = (html: string): string => {
     if (!html) return '';
@@ -382,10 +442,10 @@ export function BlogArticleView({
             </button>
             <button
               type="button"
-              onClick={() => navigate(`/immigration/${toCode.toLowerCase()}`)}
+              onClick={() => navigate(isGlobalGuide ? '/immigration' : `/immigration/${toCode.toLowerCase()}`)}
               className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 bg-slate-100 border border-slate-200 rounded-lg hover:bg-slate-200 text-xs font-medium text-slate-700 cursor-pointer"
             >
-              <span>{toCountry.name} Immigration Hub</span>
+              <span>{isGlobalGuide ? 'Global Immigration Hub' : `${toCountry.name} Immigration Hub`}</span>
             </button>
           </div>
 
@@ -531,18 +591,24 @@ export function BlogArticleView({
         <article className="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-10 space-y-8">
           <header className="space-y-4 pb-6 border-b border-slate-200">
             <div className="flex items-center gap-2 flex-wrap text-xs">
-              <span className="inline-flex items-center gap-1.5 font-bold text-[#0B3D91] bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
-                <span>
-                  {fromCountry.flag} {fromCountry.name} ({fromCode})
+              {isGlobalGuide ? (
+                <span className="inline-flex items-center gap-1.5 font-bold text-[#0B3D91] bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+                  <span>🌐 Global Sovereign Policy Guide</span>
                 </span>
-                <ArrowRight className="w-3.5 h-3.5" />
-                <span>
-                  {toCountry.flag} {toCountry.name} ({toCode})
+              ) : (
+                <span className="inline-flex items-center gap-1.5 font-bold text-[#0B3D91] bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+                  <span>
+                    {fromCountry.flag} {fromCountry.name} ({fromCode})
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>
+                    {toCountry.flag} {toCountry.name} ({toCode})
+                  </span>
                 </span>
-              </span>
+              )}
 
               <span className="uppercase bg-[#0B3D91] text-white text-[11px] font-extrabold px-3 py-1 rounded-full tracking-wide">
-                {categoryCode} Visa
+                {isGlobalGuide ? `${categoryCode} Policy` : `${categoryCode} Visa`}
               </span>
 
               <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-900 border border-emerald-300 text-[11px] font-extrabold px-2.5 py-1 rounded-full">

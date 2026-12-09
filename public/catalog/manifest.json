@@ -2,7 +2,7 @@
   "schemaVersion": "2.0.0",
   "artifactRole": "GENERATED_STATIC_CATALOG_INDEXES",
   "authoritativeSourceDir": "data/",
-  "deterministicBuildHash": "0582cfea53bd033248c4b0d61da32a2603e0fd2936a71a1a332861c6af272f44",
+  "deterministicBuildHash": "737114a1579f16cd1d8df17ba9d6fc2027f64daa98f5350ccf0409e16d86568e",
   "supportedLanguages": [
     "en",
     "hi",
@@ -31,20 +31,20 @@
     "verifiedOfficialSources": 125,
     "verifiedRouteOverrides": 22,
     "publishedVisaDetails": 1,
-    "publishedEditorialArticles": 2,
+    "publishedEditorialArticles": 8,
     "changelogEntries": 8,
     "languageSearchIndexes": 15,
     "lazyCountryChunks": 30,
     "lazyVisaDetailChunks": 1,
-    "lazyEditorialChunks": 2
+    "lazyEditorialChunks": 8
   },
   "indexes": {
     "countries": {
       "logicalId": "index:countries",
-      "filePath": "index-countries.976eba5679.json",
-      "sha256": "976eba56796f56d4f8ab6524303accc25c5d7b899d7542a1279c91ea017342c8",
+      "filePath": "index-countries.dc15a158f6.json",
+      "sha256": "dc15a158f68591d839e15f66d6f3ee4ef848b8ae50ff3d5220223d81a7b761b5",
       "bytes": 49251,
-      "gzipBytes": 5168
+      "gzipBytes": 5167
     },
     "programs": {
       "logicalId": "index:programs",
@@ -83,123 +83,123 @@
     },
     "editorial": {
       "logicalId": "index:editorial",
-      "filePath": "index-editorial.cb677dc269.json",
-      "sha256": "cb677dc2693496a5ae2b6253e2e01bd339b3d622b69a719c031686dca7c48eac",
-      "bytes": 1197,
-      "gzipBytes": 491
+      "filePath": "index-editorial.122e411b32.json",
+      "sha256": "122e411b32d32bc67e8b4570f2991e80e66946c165b4dc2c6460c657579541c5",
+      "bytes": 6879,
+      "gzipBytes": 2143
     },
     "verificationSummary": {
       "logicalId": "index:verification-summary",
-      "filePath": "index-verification-summary.951a725eca.json",
-      "sha256": "951a725eca4b01a6f8c7321aa3981f5721bf8d5ad190fe8b5e1f7ae9aae0cff8",
+      "filePath": "index-verification-summary.0635af0dc7.json",
+      "sha256": "0635af0dc7a50943d0fd25578717c6e20759735e91110fe8ef0fe9eaeb8cc3cd",
       "bytes": 750,
       "gzipBytes": 465
     },
     "searchByLanguage": {
       "en": {
         "logicalId": "index:search:en",
-        "filePath": "search/search-en.fc6c7717e0.json",
-        "sha256": "fc6c7717e084fc265018e7637caee3fcfcaa8bca4c72f78bad3d625c0b8141e4",
-        "bytes": 62105,
-        "gzipBytes": 9964
+        "filePath": "search/search-en.6fd74d6148.json",
+        "sha256": "6fd74d61487440d6ef5febe12051e72c042b6ad15d07c073a2f11e9165c45e1d",
+        "bytes": 63236,
+        "gzipBytes": 10285
       },
       "hi": {
         "logicalId": "index:search:hi",
-        "filePath": "search/search-hi.0d34a11083.json",
-        "sha256": "0d34a11083d22c89f8175cae17e55bdc907c50b843dbb7f1620fe8b1c3745522",
-        "bytes": 62421,
-        "gzipBytes": 10212
+        "filePath": "search/search-hi.973ba9bd93.json",
+        "sha256": "973ba9bd93baa857a50d74210b106d94b9e05c19e47107e40acbffd6b27439f2",
+        "bytes": 63546,
+        "gzipBytes": 10536
       },
       "de": {
         "logicalId": "index:search:de",
-        "filePath": "search/search-de.0163832a91.json",
-        "sha256": "0163832a91c382734913689885e05f33cd5ff41bbc7ed8cf0bfc9a65d7757063",
-        "bytes": 62125,
-        "gzipBytes": 10075
+        "filePath": "search/search-de.6cf26e3c80.json",
+        "sha256": "6cf26e3c8016d58e2127f7d2a4d7e2669b0c9d8e8a85ca0c666fcbdf8ce3a84d",
+        "bytes": 63250,
+        "gzipBytes": 10398
       },
       "es": {
         "logicalId": "index:search:es",
-        "filePath": "search/search-es.37c080f79b.json",
-        "sha256": "37c080f79b32a9b23ed8242275da95f3b5fb0fcf1fa7ccca848607b45ae7c662",
-        "bytes": 62137,
-        "gzipBytes": 10084
+        "filePath": "search/search-es.2ea51e8280.json",
+        "sha256": "2ea51e8280f01de8e3148d8d5679b0f7ad8f5d8f7b682c521fb21fab171a14b0",
+        "bytes": 63262,
+        "gzipBytes": 10408
       },
       "pl": {
         "logicalId": "index:search:pl",
-        "filePath": "search/search-pl.c44e1bdb9e.json",
-        "sha256": "c44e1bdb9e793c7622d1f9198178ae8879a350445ca6c95a0dd9a3f9e5508dde",
-        "bytes": 62111,
-        "gzipBytes": 10095
+        "filePath": "search/search-pl.6728bc6279.json",
+        "sha256": "6728bc627959ad96fc2ae1fc51109745966d9fd87281d68fb9e74feeca96912a",
+        "bytes": 63236,
+        "gzipBytes": 10418
       },
       "fr": {
         "logicalId": "index:search:fr",
-        "filePath": "search/search-fr.55d86e39d9.json",
-        "sha256": "55d86e39d90d1cb8a8f3039228a1b4037c1ead38b6d55ed561a885954c6d9241",
-        "bytes": 62157,
-        "gzipBytes": 10079
+        "filePath": "search/search-fr.1776158743.json",
+        "sha256": "1776158743e11ec90caf695ee2e3901b65ea9c3c8ad05d6247b94cf7f5e52d17",
+        "bytes": 63282,
+        "gzipBytes": 10402
       },
       "ar": {
         "logicalId": "index:search:ar",
-        "filePath": "search/search-ar.703e624bde.json",
-        "sha256": "703e624bdea0359cda500808cd301103d7699d2656c8cce4ab26e9ab8758c2ff",
-        "bytes": 62338,
-        "gzipBytes": 10213
+        "filePath": "search/search-ar.7528582818.json",
+        "sha256": "7528582818eb2953dc2d36f70a1defce6c5ed4dd87b75c4f8fff98348e90e3f2",
+        "bytes": 63463,
+        "gzipBytes": 10538
       },
       "ru": {
         "logicalId": "index:search:ru",
-        "filePath": "search/search-ru.6f55a8d7b4.json",
-        "sha256": "6f55a8d7b47c0c809e0a3fac3217bc5b8171a23f488f9a12fbd2f48efea1d654",
-        "bytes": 62381,
-        "gzipBytes": 10258
+        "filePath": "search/search-ru.f261372cc2.json",
+        "sha256": "f261372cc237e24c1734c52ba3f22ddc7d2237993c99cb02e4809df0220da516",
+        "bytes": 63506,
+        "gzipBytes": 10584
       },
       "zh": {
         "logicalId": "index:search:zh",
-        "filePath": "search/search-zh.657b92d538.json",
-        "sha256": "657b92d538af027a7a4ad3da029725fda58bed8746f848c5a054dd44e9980b8d",
-        "bytes": 62074,
-        "gzipBytes": 10192
+        "filePath": "search/search-zh.3326635dd7.json",
+        "sha256": "3326635dd775b91567861d3e46f8fc926fdb39b93351e54bfc9f5d63c8ce595e",
+        "bytes": 63199,
+        "gzipBytes": 10516
       },
       "ja": {
         "logicalId": "index:search:ja",
-        "filePath": "search/search-ja.228957230c.json",
-        "sha256": "228957230c4ad2d6437e2a70d4e380785a899d97641bee81619ef78411117adb",
-        "bytes": 62168,
-        "gzipBytes": 10262
+        "filePath": "search/search-ja.89dcb2f03e.json",
+        "sha256": "89dcb2f03ee08f6fb9cfa5ac1ff29844b82116b4ba2ca9d7822889665946c6b9",
+        "bytes": 63293,
+        "gzipBytes": 10586
       },
       "pt": {
         "logicalId": "index:search:pt",
-        "filePath": "search/search-pt.5797bc82be.json",
-        "sha256": "5797bc82be46dec434cc6df03655125008ab14a705ec258d4c9ff0f85288d3f6",
-        "bytes": 62127,
-        "gzipBytes": 10067
+        "filePath": "search/search-pt.29081e6409.json",
+        "sha256": "29081e6409dce43ed77e88e0d93c940058dfc0b3bac7ca7a255de161cb19298d",
+        "bytes": 63252,
+        "gzipBytes": 10391
       },
       "it": {
         "logicalId": "index:search:it",
-        "filePath": "search/search-it.a27806f846.json",
-        "sha256": "a27806f846a983c6a42350c32768416c55a0d5ad96279e21ceb307a489aae960",
-        "bytes": 62116,
-        "gzipBytes": 10053
+        "filePath": "search/search-it.348f86b3f4.json",
+        "sha256": "348f86b3f4819b738323ec71c3cd9cfb86c8ed9a529242954b2422ad03c79f10",
+        "bytes": 63241,
+        "gzipBytes": 10376
       },
       "nl": {
         "logicalId": "index:search:nl",
-        "filePath": "search/search-nl.7f89f40e04.json",
-        "sha256": "7f89f40e0467126a5efa6b742a9863e7ef383dcb7832c1ad1db120267f60120f",
-        "bytes": 62120,
-        "gzipBytes": 10061
+        "filePath": "search/search-nl.f026fffb63.json",
+        "sha256": "f026fffb637ac8fd16e6c3b607d42542c1e0989243559e71e58c72221f849dcd",
+        "bytes": 63245,
+        "gzipBytes": 10383
       },
       "tr": {
         "logicalId": "index:search:tr",
-        "filePath": "search/search-tr.59171278b7.json",
-        "sha256": "59171278b7bf0ea07401fb5e87306b9ed94b953890cd63f99ada75df6306a847",
-        "bytes": 62124,
-        "gzipBytes": 10095
+        "filePath": "search/search-tr.ce80983d1a.json",
+        "sha256": "ce80983d1aa5f3ae42a6710dc333cd9718319defbcd5a74b77ddb97a5febc218",
+        "bytes": 63249,
+        "gzipBytes": 10418
       },
       "ko": {
         "logicalId": "index:search:ko",
-        "filePath": "search/search-ko.587f7b0098.json",
-        "sha256": "587f7b0098a95d7467f870b5075351765b8e024b0a943042bcbd8419cf8b2de5",
-        "bytes": 62137,
-        "gzipBytes": 10195
+        "filePath": "search/search-ko.3d311c6e8d.json",
+        "sha256": "3d311c6e8d665d6c86f2cf945efb15b168bd589f745b2d1adfd44b43db15e48d",
+        "bytes": 63262,
+        "gzipBytes": 10519
       }
     }
   },
@@ -207,10 +207,10 @@
     "countries": {
       "ae": {
         "logicalId": "chunk:country:ae",
-        "filePath": "chunks/countries/ae.d031b6c288.json",
-        "sha256": "d031b6c288652ca1e5a26fa7ca45668956408d6e077cc5f0c5861359297942ec",
-        "bytes": 6760,
-        "gzipBytes": 1978
+        "filePath": "chunks/countries/ae.2b717ced11.json",
+        "sha256": "2b717ced111367d13efab69989926ff98be7ac3b4aab23cf90f7728d532fe093",
+        "bytes": 6895,
+        "gzipBytes": 2035
       },
       "at": {
         "logicalId": "chunk:country:at",
@@ -568,12 +568,54 @@
       }
     },
     "editorial": {
+      "221g-administrative-processing-refusal-appeal-playbook": {
+        "logicalId": "chunk:editorial:221g-administrative-processing-refusal-appeal-playbook",
+        "filePath": "chunks/editorial/221g-administrative-processing-refusal-appeal-playbook.d6d06dd992.json",
+        "sha256": "d6d06dd992abdda51426851663356494874e99074baf9218b8b62e4dfd45d1c3",
+        "bytes": 10729,
+        "gzipBytes": 4347
+      },
+      "ga-to-fj-student": {
+        "logicalId": "chunk:editorial:ga-to-fj-student",
+        "filePath": "chunks/editorial/ga-to-fj-student.d691262c88.json",
+        "sha256": "d691262c888cf9577451dee864ec3426e559e449dc62c58ee4a564cd26371b2f",
+        "bytes": 7089,
+        "gzipBytes": 2805
+      },
+      "ga-to-fj-work": {
+        "logicalId": "chunk:editorial:ga-to-fj-work",
+        "filePath": "chunks/editorial/ga-to-fj-work.5823df0798.json",
+        "sha256": "5823df07984fda5686470597f57295eb6e6472c72a01a769c75a4b6dd07877b5",
+        "bytes": 6279,
+        "gzipBytes": 2601
+      },
       "in-to-ca-tourist": {
         "logicalId": "chunk:editorial:in-to-ca-tourist",
         "filePath": "chunks/editorial/in-to-ca-tourist.7cdb807dc5.json",
         "sha256": "7cdb807dc5beb18fbd4998f8232dfc9c376260db1e39063abeaab47e2eb8af7c",
         "bytes": 3123,
         "gzipBytes": 1624
+      },
+      "jp-to-ae-business": {
+        "logicalId": "chunk:editorial:jp-to-ae-business",
+        "filePath": "chunks/editorial/jp-to-ae-business.2d951adb5f.json",
+        "sha256": "2d951adb5f4a7a0b0db7bf42d2422fa421c8b0f4fd629069ac0b3ffac6f31b1f",
+        "bytes": 7867,
+        "gzipBytes": 3219
+      },
+      "proof-of-funds-bank-statement-standards": {
+        "logicalId": "chunk:editorial:proof-of-funds-bank-statement-standards",
+        "filePath": "chunks/editorial/proof-of-funds-bank-statement-standards.714a305fb5.json",
+        "sha256": "714a305fb5296071df879f8cbdce08ebba5e5c3e6d2385ce99d98b279992d060",
+        "bytes": 11152,
+        "gzipBytes": 4555
+      },
+      "schengen-90-180-ees-etias-guide": {
+        "logicalId": "chunk:editorial:schengen-90-180-ees-etias-guide",
+        "filePath": "chunks/editorial/schengen-90-180-ees-etias-guide.6342a65e91.json",
+        "sha256": "6342a65e9164f441e40366afb551601ed43799736b33c49ef191452e6165aa98",
+        "bytes": 8556,
+        "gzipBytes": 3692
       },
       "us-to-uk-tourist": {
         "logicalId": "chunk:editorial:us-to-uk-tourist",
@@ -585,10 +627,10 @@
     }
   },
   "performanceSummary": {
-    "initialCoreIndexBytes": 163624,
-    "initialCoreIndexGzipBytes": 24596,
-    "totalArtifactsBytes": 1337439,
-    "totalArtifactsGzipBytes": 253312,
+    "initialCoreIndexBytes": 164755,
+    "initialCoreIndexGzipBytes": 24916,
+    "totalArtifactsBytes": 1411809,
+    "totalArtifactsGzipBytes": 281092,
     "monolithic61752RoutesAvoided": true
   }
 }

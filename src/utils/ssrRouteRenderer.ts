@@ -417,7 +417,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       };
     }
 
-    // 2b. Canonical Published Editorial Guides (in-to-ca-tourist, us-to-uk-tourist)
+    // 2b. Canonical Published Editorial Guides (corridor guides: in-to-ca-tourist, us-to-uk-tourist, ga-to-fj-student, ga-to-fj-work, jp-to-ae-business)
     const publishedEditorial = CANONICAL_PUBLISHED_EDITORIAL_GUIDES[rawCorridorSlug];
     if (publishedEditorial) {
       const fromCode = publishedEditorial.originIso;
@@ -429,19 +429,12 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       const ogImage = resolveValidOgImageUrl(toCode);
       const metrics = getDeterministicCorridorMetrics(fromCode, toCode);
 
-      const jsonLdGraph = buildBilateralJsonLd({
+      const jsonLdGraph = buildPublishedEditorialJsonLd({
         canonicalUrl,
         title,
         description,
-        fromCode,
-        fromName,
-        toCode,
-        toName,
-        categorySlug: publishedEditorial.category,
-        categoryLabel: CATEGORY_LABELS[publishedEditorial.category] || 'Tourist Visa',
-        metrics,
+        editorial: publishedEditorial,
         inLanguage: langCtx.htmlLang,
-        includeFaqSchema: true,
       });
 
       const ssrBodyHtml = prependLanguageContextBanner(
@@ -1308,27 +1301,21 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
     if (publishedGuide && !CANONICAL_DRAFT_EDITORIAL_SLUGS.has(blogSlug)) {
       const fromCode = publishedGuide.originIso;
       const toCode = publishedGuide.destinationIso;
-      const fromName = ISO2_COUNTRY_NAMES[fromCode] || fromCode.toUpperCase();
-      const toName = ISO2_COUNTRY_NAMES[toCode] || toCode.toUpperCase();
+      const isGlobalGuide = fromCode === 'global' || toCode === 'global';
+      const fromName = isGlobalGuide ? 'Global' : ISO2_COUNTRY_NAMES[fromCode] || fromCode.toUpperCase();
+      const toName = isGlobalGuide ? 'Global' : ISO2_COUNTRY_NAMES[toCode] || toCode.toUpperCase();
       const title = `${publishedGuide.title} (2026) | VisaApply.org`;
       const description = publishedGuide.description;
-      const ogImage = resolveValidOgImageUrl(toCode);
-      const metrics = getDeterministicCorridorMetrics(fromCode, toCode);
+      const ogImage = isGlobalGuide ? 'https://www.visaapply.org/og-image.jpg' : resolveValidOgImageUrl(toCode);
+      const metrics = isGlobalGuide ? null : getDeterministicCorridorMetrics(fromCode, toCode);
 
-      const jsonLdGraph = {
-        '@context': 'https://schema.org',
-        '@graph': [
-          {
-            '@type': 'Article',
-            headline: publishedGuide.title,
-            description,
-            mainEntityOfPage: canonicalUrl,
-            publisher: { '@id': 'https://www.visaapply.org/#organization' },
-            author: { '@id': 'https://www.visaapply.org/#organization' },
-            inLanguage: 'en',
-          },
-        ],
-      };
+      const jsonLdGraph = buildPublishedEditorialJsonLd({
+        canonicalUrl,
+        title,
+        description,
+        editorial: publishedGuide,
+        inLanguage: langCtx.htmlLang,
+      });
 
       return {
         statusCode: 200,
@@ -1380,6 +1367,65 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       jsonLdGraph: {},
       ssrBodyHtml: buildNotFoundSsrHtml(rawRequestPath),
     };
+  }
+
+  // 5c. Root-Level Published Evergreen Editorial Guides (/:slug)
+  //     Supports non-corridor verified guides such as /schengen-90-180-ees-etias-guide,
+  //     /proof-of-funds-bank-statement-standards, and /221g-administrative-processing-refusal-appeal-playbook.
+  const rootEditorialMatch = cleanPath.match(/^\/([a-z0-9-]+)$/);
+  if (rootEditorialMatch) {
+    const rootSlug = rootEditorialMatch[1];
+    const publishedRootGuide = CANONICAL_PUBLISHED_EDITORIAL_GUIDES[rootSlug];
+    if (publishedRootGuide && !CANONICAL_DRAFT_EDITORIAL_SLUGS.has(rootSlug)) {
+      const fromCode = publishedRootGuide.originIso;
+      const toCode = publishedRootGuide.destinationIso;
+      const isGlobalGuide = fromCode === 'global' || toCode === 'global';
+      const fromName = isGlobalGuide ? 'Global' : ISO2_COUNTRY_NAMES[fromCode] || fromCode.toUpperCase();
+      const toName = isGlobalGuide ? 'Global' : ISO2_COUNTRY_NAMES[toCode] || toCode.toUpperCase();
+      const title = `${publishedRootGuide.title} (2026) | VisaApply.org`;
+      const description = publishedRootGuide.description;
+      const ogImage = isGlobalGuide ? 'https://www.visaapply.org/og-image.jpg' : resolveValidOgImageUrl(toCode);
+      const metrics = isGlobalGuide ? null : getDeterministicCorridorMetrics(fromCode, toCode);
+
+      const jsonLdGraph = buildPublishedEditorialJsonLd({
+        canonicalUrl,
+        title,
+        description,
+        editorial: publishedRootGuide,
+        inLanguage: langCtx.htmlLang,
+      });
+
+      return {
+        statusCode: 200,
+        canonicalUrl,
+        cleanPath,
+        title,
+        description,
+        ogImage,
+        ogType: 'article',
+        robots: indexableRobots,
+        htmlLang: langCtx.htmlLang,
+        htmlDir: langCtx.htmlDir,
+        ogLocale: langCtx.ogLocale,
+        requestedLang: langCtx.requestedLang,
+        isEnglishFallback: langCtx.isEnglishFallback,
+        jsonLdGraph,
+        ssrBodyHtml: prependLanguageContextBanner(
+          buildPublishedEditorialSsrHtml({
+            cleanPath,
+            canonicalUrl,
+            editorial: publishedRootGuide,
+            fromCode,
+            fromName,
+            toCode,
+            toName,
+            metrics,
+          }),
+          langCtx,
+          cleanPath
+        ),
+      };
+    }
   }
 
   // 6. Genuine HTTP 404 Not Found (no Soft-404, noindex/nofollow, no self-canonical)
@@ -1548,6 +1594,81 @@ function buildVerifiedBilateralDirectoryLinksHtml(): string {
   ).join('\n');
 }
 
+function buildPublishedEditorialJsonLd(params: {
+  canonicalUrl: string;
+  title: string;
+  description: string;
+  editorial: CanonicalPublishedEditorialMeta;
+  inLanguage?: string;
+}): Record<string, unknown> {
+  const { canonicalUrl, title, description, editorial, inLanguage = 'en' } = params;
+  const graph: Array<Record<string, unknown>> = [
+    {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: title,
+      description,
+      inLanguage,
+      datePublished: editorial.publicationDate,
+      dateModified: editorial.updatedDate,
+      isPartOf: { '@id': 'https://www.visaapply.org/#website' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.visaapply.org/' },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Verified Editorial Visa Guides',
+          item: 'https://www.visaapply.org/blogs',
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: editorial.title,
+          item: canonicalUrl,
+        },
+      ],
+    },
+    {
+      '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
+      headline: editorial.title,
+      description,
+      inLanguage,
+      datePublished: editorial.publicationDate,
+      dateModified: editorial.updatedDate,
+      mainEntityOfPage: canonicalUrl,
+      publisher: { '@id': 'https://www.visaapply.org/#organization' },
+      author: { '@id': 'https://www.visaapply.org/#organization' },
+      citation: editorial.officialReferences,
+    },
+  ];
+
+  if (Array.isArray(editorial.faqs) && editorial.faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: editorial.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  };
+}
+
 function buildPublishedEditorialSsrHtml(params: {
   cleanPath: string;
   canonicalUrl: string;
@@ -1556,9 +1677,10 @@ function buildPublishedEditorialSsrHtml(params: {
   fromName: string;
   toCode: string;
   toName: string;
-  metrics: ReturnType<typeof getDeterministicCorridorMetrics>;
+  metrics: ReturnType<typeof getDeterministicCorridorMetrics> | null;
 }): string {
   const { editorial, fromCode, fromName, toCode, toName, metrics } = params;
+  const isGlobalGuide = fromCode === 'global' || toCode === 'global';
   const refsHtml = editorial.officialReferences
     .map(
       (url) =>
@@ -1568,6 +1690,30 @@ function buildPublishedEditorialSsrHtml(params: {
   const pointsHtml = editorial.summaryPoints
     .map((pt) => `<li>${escapeHtml(pt)}</li>`)
     .join('\n');
+  const faqsHtml =
+    Array.isArray(editorial.faqs) && editorial.faqs.length > 0
+      ? editorial.faqs
+          .map(
+            (faq) => `<div style="margin-bottom:12px;">
+      <h3 style="font-size:16px;font-weight:700;margin:0 0 4px 0;">${escapeHtml(faq.question)}</h3>
+      <p style="margin:0;color:#334155;">${escapeHtml(faq.answer)}</p>
+    </div>`
+          )
+          .join('\n')
+      : metrics
+        ? `<div style="margin-bottom:12px;">
+      <h3 style="font-size:16px;font-weight:700;margin:0 0 4px 0;">Do ${escapeHtml(fromName)} citizens need a visa for ${escapeHtml(toName)} in 2026?</h3>
+      <p style="margin:0;color:#334155;">For ${escapeHtml(fromName)} passport holders traveling to ${escapeHtml(toName)}, the current regime is: ${escapeHtml(metrics.entryRegime)}.</p>
+    </div>
+    <div>
+      <h3 style="font-size:16px;font-weight:700;margin:0 0 4px 0;">How long does ${escapeHtml(toName)} visa processing take from ${escapeHtml(fromName)}?</h3>
+      <p style="margin:0;color:#334155;">Standard processing time is ${escapeHtml(metrics.processingWindow)}. Official fee guidance: ${escapeHtml(metrics.standardFeeUsd)}.</p>
+    </div>`
+        : '';
+
+  const scopeLabel = isGlobalGuide
+    ? 'Evergreen Global Policy Guide'
+    : `Corridor ${fromCode.toUpperCase()} &rarr; ${toCode.toUpperCase()}`;
 
   return `<main class="ssr-editorial-guide" data-published-editorial="true" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,-apple-system,sans-serif;color:#0f172a;line-height:1.6;">
   <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;color:#475569;">
@@ -1578,7 +1724,7 @@ function buildPublishedEditorialSsrHtml(params: {
 
   <header style="border-bottom:1px solid #e2e8f0;padding-bottom:20px;margin-bottom:24px;">
     <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#047857;margin:0 0 8px 0;">
-      Published Editorial Guide • Verified Sovereign References • Corridor ${escapeHtml(fromCode.toUpperCase())} &rarr; ${escapeHtml(toCode.toUpperCase())}
+      Published Editorial Guide • Verified Sovereign References • ${scopeLabel}
     </p>
     <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;color:#0f172a;">${escapeHtml(editorial.title)}</h1>
     <p style="font-size:16px;color:#334155;margin:0 0 8px 0;">${escapeHtml(editorial.description)}</p>
@@ -1600,22 +1746,16 @@ function buildPublishedEditorialSsrHtml(params: {
   </section>
 
   <section aria-label="Frequently Asked Questions" style="margin-bottom:28px;">
-    <h2 style="font-size:20px;font-weight:700;margin:0 0 12px 0;">3. Frequently Asked Questions (${escapeHtml(fromName)} &rarr; ${escapeHtml(toName)})</h2>
-    <div style="margin-bottom:12px;">
-      <h3 style="font-size:16px;font-weight:700;margin:0 0 4px 0;">Do ${escapeHtml(fromName)} citizens need a visa for ${escapeHtml(toName)} in 2026?</h3>
-      <p style="margin:0;color:#334155;">For ${escapeHtml(fromName)} passport holders traveling to ${escapeHtml(toName)}, the current regime is: ${escapeHtml(metrics.entryRegime)}.</p>
-    </div>
-    <div>
-      <h3 style="font-size:16px;font-weight:700;margin:0 0 4px 0;">How long does ${escapeHtml(toName)} visa processing take from ${escapeHtml(fromName)}?</h3>
-      <p style="margin:0;color:#334155;">Standard processing time is ${escapeHtml(metrics.processingWindow)}. Official fee guidance: ${escapeHtml(metrics.standardFeeUsd)}.</p>
-    </div>
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 12px 0;">3. Frequently Asked Questions (${isGlobalGuide ? 'Official Rules' : `${escapeHtml(fromName)} &rarr; ${escapeHtml(toName)}`})</h2>
+    ${faqsHtml}
   </section>
 
   <nav aria-label="Verified Immigration Hubs and Routes" style="border-top:1px solid #e2e8f0;padding-top:20px;margin-top:24px;">
     <h2 style="font-size:18px;font-weight:700;margin:0 0 12px 0;">Explore Verified Immigration Hubs &amp; Bilateral Guides</h2>
     <ul style="margin:0 0 20px 0;padding-left:20px;">
-      ${CANONICAL_ACTIVE_COUNTRY_SET.has(toCode) ? `<li><a href="/immigration/${toCode}">${escapeHtml(toName)} Official Immigration Hub</a></li>` : ''}
-      ${CANONICAL_ACTIVE_COUNTRY_SET.has(fromCode) ? `<li><a href="/immigration/${fromCode}">${escapeHtml(fromName)} Official Immigration Hub</a></li>` : ''}
+      ${!isGlobalGuide && CANONICAL_ACTIVE_COUNTRY_SET.has(toCode) ? `<li><a href="/immigration/${toCode}">${escapeHtml(toName)} Official Immigration Hub</a></li>` : ''}
+      ${!isGlobalGuide && CANONICAL_ACTIVE_COUNTRY_SET.has(fromCode) ? `<li><a href="/immigration/${fromCode}">${escapeHtml(fromName)} Official Immigration Hub</a></li>` : ''}
+      <li><a href="/immigration">Global Immigration Hub (30 Verified Countries)</a></li>
       ${buildVerifiedBilateralDirectoryLinksHtml()}
     </ul>
   </nav>

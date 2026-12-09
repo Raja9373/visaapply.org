@@ -755,6 +755,17 @@ export function isHreflangEligibleRoute(rawPath: string): boolean {
     return false;
   }
 
+  const rootSlug = cleanStripped.replace(/^\//, '');
+  if (Object.prototype.hasOwnProperty.call(CANONICAL_PUBLISHED_EDITORIAL_GUIDES, rootSlug)) {
+    return true;
+  }
+
+  const blogRouteMatch = cleanStripped.match(/^\/(?:blog|blogs)\/([a-z0-9-]+)$/i);
+  if (blogRouteMatch) {
+    const blogSlug = blogRouteMatch[1].toLowerCase();
+    return Object.prototype.hasOwnProperty.call(CANONICAL_PUBLISHED_EDITORIAL_GUIDES, blogSlug);
+  }
+
   const shortVisaMatch = cleanStripped.match(/^\/([a-z]{2,3})-visa$/i);
   if (shortVisaMatch) {
     return isCanonicalVerifiedBilateralRoute('in', shortVisaMatch[1]);

@@ -10,6 +10,7 @@ import { TopFreeToolsStrip } from '../components/TopFreeToolsStrip';
 import { PageBackBar, PageBottomBack } from '../components/PageBackBar';
 import { HotelBookingWidget } from '../components/HotelBookingWidget';
 import { FlightSearchWidget } from '../components/FlightSearchWidget';
+import { AffiliateDisclosureBanner } from '../components/AffiliateDisclosureBanner';
 
 interface FlightsPageProps {
   onNavigate: (path: string) => void;
@@ -152,6 +153,7 @@ export const FlightsPage: React.FC<FlightsPageProps> = ({ onNavigate }) => {
 
       {/* Main Content Area */}
       <div style={{ maxWidth: '1000px', margin: '24px auto', padding: '0 20px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        <AffiliateDisclosureBanner partnerContext="flight and hotel booking partners (Aviasales / Travelpayouts and Booking.com)" />
         
         {/* Route Quick Selector */}
         <div

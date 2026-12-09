@@ -4,6 +4,15 @@ import { getContinentForCountry, CONTINENT_MAP_249 } from './continentMap';
 import { getEmbassyInfo } from './embassyAddresses';
 import { getFlightWidgetWithTP } from './travelpayoutsConfig';
 import { CANONICAL_US_VERIFIED_PROGRAM_COUNT } from '../utils/usVisaQuarantine';
+import { CANONICAL_PUBLISHED_GUIDE_SLUGS } from './defaultArticles';
+
+/**
+ * Returns the canonical verified published editorial guide slugs backed by
+ * official sovereign HTTPS portals in `data/editorial/published/*.md`.
+ */
+export function getVerifiedEditorialGuideSlugs(): readonly string[] {
+  return CANONICAL_PUBLISHED_GUIDE_SLUGS;
+}
 
 export interface GeneratedBlog {
   id: string;
