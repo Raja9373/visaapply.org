@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sn-work-contract-carte-identite-etranger",
+    "destinationCountryIso": "SN",
+    "programName": "Senegal Employment Authorization & Carte d'Identité d'Étranger",
+    "localLanguageName": "Carte d'identité d'étranger (Travail)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Ministry of Labour-approved employment contract and Directorate of Foreigners Police (DPF) Foreign Resident Identity Card.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SN-DIPLOMATIE-MFA",
+        "url": "https://www.diplomatie.gouv.sn/",
+        "title": "Ministry of Foreign Affairs Senegal (diplomatie.gouv.sn) — Senegal Employment Authorization & Carte d'Identité d'Étranger"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 71-10 of 25 January 1971 on Conditions of Admission, Stay and Establishment of Foreigners in Senegal",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sn-student-residence-card",
+    "destinationCountryIso": "SN",
+    "programName": "Senegal Student Visa & Study Residence Card",
+    "localLanguageName": "Carte d'identité d'étranger — Étudiant",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-stay study authorization and renewable resident card for international students enrolled in accredited Senegalese universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SN-DIPLOMATIE-MFA",
+        "url": "https://www.diplomatie.gouv.sn/",
+        "title": "Ministry of Foreign Affairs Senegal (diplomatie.gouv.sn) — Senegal Student Visa & Study Residence Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 71-10 of 25 January 1971 on Conditions of Admission, Stay and Establishment of Foreigners in Senegal",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sn-short-stay-tourist-visa",
+    "destinationCountryIso": "SN",
+    "programName": "Senegal Short-Stay Tourist & Visitor Visa (90 Days)",
+    "localLanguageName": "Visa de court séjour (Tourisme)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay tourist entry (visa-exempt for ECOWAS, EU, US, UK, Canada, India and many partners; consular visa for others) up to 90 days.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SN-INTERIEUR-DPF",
+        "url": "https://www.interieur.gouv.sn/",
+        "title": "Ministry of the Interior of Senegal — Foreigners Police (interieur.gouv.sn) — Senegal Short-Stay Tourist & Visitor Visa (90 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 71-10 of 25 January 1971 on Conditions of Admission, Stay and Establishment of Foreigners in Senegal",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sn-business-investor-establishment-card",
+    "destinationCountryIso": "SN",
+    "programName": "Senegal Business Visa & APIX Foreign Investor Residency",
+    "localLanguageName": "Autorisation d'établissement (Investisseur)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Business entry and Foreign Resident Identity Card for founders and investors establishing enterprises registered via APIX Senegal.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SN-DIPLOMATIE-MFA",
+        "url": "https://www.diplomatie.gouv.sn/",
+        "title": "Ministry of Foreign Affairs Senegal (diplomatie.gouv.sn) — Senegal Business Visa & APIX Foreign Investor Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 71-10 of 25 January 1971 on Conditions of Admission, Stay and Establishment of Foreigners in Senegal",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sn-family-reunification-residence",
+    "destinationCountryIso": "SN",
+    "programName": "Senegal Family Reunification & Spousal Residence Card",
+    "localLanguageName": "Carte d'identité d'étranger (Famille)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence permit for foreign spouses and minor children of Senegalese citizens or lawfully established foreign residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SN-DIPLOMATIE-MFA",
+        "url": "https://www.diplomatie.gouv.sn/",
+        "title": "Ministry of Foreign Affairs Senegal (diplomatie.gouv.sn) — Senegal Family Reunification & Spousal Residence Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 71-10 of 25 January 1971 on Conditions of Admission, Stay and Establishment of Foreigners in Senegal",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sn-permanent-establishment-residence",
+    "destinationCountryIso": "SN",
+    "programName": "Senegal Long-Term Resident Establishment Card",
+    "localLanguageName": "Autorisation d'établissement durable",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Renewable multi-year resident establishment status granted to long-term foreign residents with continuous legal stay and economic ties in Senegal.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SN-DIPLOMATIE-MFA",
+        "url": "https://www.diplomatie.gouv.sn/",
+        "title": "Ministry of Foreign Affairs Senegal (diplomatie.gouv.sn) — Senegal Long-Term Resident Establishment Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 71-10 of 25 January 1971 on Conditions of Admission, Stay and Establishment of Foreigners in Senegal",
+    "applyFrom": "Onshore"
+  }
+]

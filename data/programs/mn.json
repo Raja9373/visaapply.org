@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mn-hg-c-employment-work-visa",
+    "destinationCountryIso": "MN",
+    "programName": "Mongolia Employment Visa (C1–C11) & Residence Permit",
+    "localLanguageName": "Хөдөлмөр эрхлэх виз (C ангилал)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored C-category work visa backed by Ministry of Labour quota approval and Immigration Agency of Mongolia Residence Card.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MN-IMMIGRATION-AGENCY",
+        "url": "https://immigration.gov.mn/en/",
+        "title": "Immigration Agency of Mongolia (immigration.gov.mn) — Mongolia Employment Visa (C1–C11) & Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on the Legal Status of Foreign Citizens of Mongolia (2010 & 2021 Amendments)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mn-e1-student-visa",
+    "destinationCountryIso": "MN",
+    "programName": "Mongolia Student Visa (E1) & Study Residence Permit",
+    "localLanguageName": "Суралцах виз (E1 ангилал)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "E1 study visa and annual renewable residence permit for international students admitted to accredited Mongolian universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MN-IMMIGRATION-AGENCY",
+        "url": "https://immigration.gov.mn/en/",
+        "title": "Immigration Agency of Mongolia (immigration.gov.mn) — Mongolia Student Visa (E1) & Study Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on the Legal Status of Foreign Citizens of Mongolia (2010 & 2021 Amendments)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mn-official-k2-tourist-evisa",
+    "destinationCountryIso": "MN",
+    "programName": "Mongolia Official Tourist e-Visa (K2 — 30 Days)",
+    "localLanguageName": "Монгол Улсын цахим виз (K2 — evisa.mn)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "30-day electronic tourist visa issued online via evisa.mn for eligible nationalities (in addition to Mongolia's temporary visa-free tourism program).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MN-EVISA-PORTAL",
+        "url": "https://evisa.mn/en",
+        "title": "Official Mongolia Electronic Visa Portal (evisa.mn) — Mongolia Official Tourist e-Visa (K2 — 30 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on the Legal Status of Foreign Citizens of Mongolia (2010 & 2021 Amendments)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mn-b1-investor-business-visa",
+    "destinationCountryIso": "MN",
+    "programName": "Mongolia Investor Visa (B1) & Residence Card",
+    "localLanguageName": "Хөрөнгө оруулагчийн виз (B1 ангилал)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-year B1 Investor Visa and Residence Permit for foreign nationals investing minimum USD 100,000 in a registered Mongolian enterprise.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MN-IMMIGRATION-AGENCY",
+        "url": "https://immigration.gov.mn/en/",
+        "title": "Immigration Agency of Mongolia (immigration.gov.mn) — Mongolia Investor Visa (B1) & Residence Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on the Legal Status of Foreign Citizens of Mongolia (2010 & 2021 Amendments)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mn-f1-family-residence-visa",
+    "destinationCountryIso": "MN",
+    "programName": "Mongolia Family & Dependent Visa (F1 / F2)",
+    "localLanguageName": "Гэр бүлийн виз (F ангилал)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-term residence visa for foreign spouses and minor children of Mongolian citizens or lawful foreign work/investor residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MN-IMMIGRATION-AGENCY",
+        "url": "https://immigration.gov.mn/en/",
+        "title": "Immigration Agency of Mongolia (immigration.gov.mn) — Mongolia Family & Dependent Visa (F1 / F2)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on the Legal Status of Foreign Citizens of Mongolia (2010 & 2021 Amendments)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mn-permanent-residence-permit",
+    "destinationCountryIso": "MN",
+    "programName": "Mongolia Permanent Residence Permit",
+    "localLanguageName": "Байнгын оршин суух зөвшөөрөл",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent residence granted by the Immigration Agency of Mongolia after 5 consecutive years of lawful residence (subject to statutory quota and financial criteria).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MN-IMMIGRATION-AGENCY",
+        "url": "https://immigration.gov.mn/en/",
+        "title": "Immigration Agency of Mongolia (immigration.gov.mn) — Mongolia Permanent Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on the Legal Status of Foreign Citizens of Mongolia (2010 & 2021 Amendments)",
+    "applyFrom": "Onshore"
+  }
+]

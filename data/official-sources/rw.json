@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-RW-DGIE-MIGRATION",
+    "countryIso": "RW",
+    "issuingAuthority": "Directorate General of Immigration and Emigration Rwanda (migration.gov.rw)",
+    "officialOrganizationName": "Directorate General of Immigration and Emigration (DGIE) Rwanda & IremboGov",
+    "officialHttpsUrl": "https://www.migration.gov.rw/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Rwanda covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-RW-IREMBO-PORTAL",
+    "countryIso": "RW",
+    "issuingAuthority": "IremboGov — Official Rwanda e-Services & Visa Portal (irembo.gov.rw)",
+    "officialOrganizationName": "IremboGov — Official Rwanda e-Services & Visa Portal (irembo.gov.rw)",
+    "officialHttpsUrl": "https://irembo.gov.rw/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Rwanda governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

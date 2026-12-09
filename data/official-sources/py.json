@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PY-MIGRACIONES-DNM",
+    "countryIso": "PY",
+    "issuingAuthority": "National Directorate of Migration Paraguay (migraciones.gov.py)",
+    "officialOrganizationName": "National Directorate of Migration (DNM) & Ministry of Foreign Affairs (MRE) of Paraguay",
+    "officialHttpsUrl": "https://migraciones.gov.py/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Paraguay covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PY-MRE-CONSULAR",
+    "countryIso": "PY",
+    "issuingAuthority": "Ministry of Foreign Affairs of Paraguay (mre.gov.py)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of Paraguay (mre.gov.py)",
+    "officialHttpsUrl": "https://www.mre.gov.py/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Paraguay governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

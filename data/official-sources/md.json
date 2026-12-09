@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MD-BMA-MIGRATION",
+    "countryIso": "MD",
+    "issuingAuthority": "General Inspectorate for Migration Moldova (bma.gov.md)",
+    "officialOrganizationName": "General Inspectorate for Migration of Moldova (IGM / BMA) & Official eVisa Portal",
+    "officialHttpsUrl": "https://bma.gov.md/en",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Moldova covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MD-EVISA-PORTAL",
+    "countryIso": "MD",
+    "issuingAuthority": "Official Republic of Moldova eVisa Portal (evisa.gov.md)",
+    "officialOrganizationName": "Official Republic of Moldova eVisa Portal (evisa.gov.md)",
+    "officialHttpsUrl": "https://www.evisa.gov.md/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Moldova governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

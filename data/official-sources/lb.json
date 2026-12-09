@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-LB-GDGS-SECURITY",
+    "countryIso": "LB",
+    "issuingAuthority": "General Directorate of General Security Lebanon (general-security.gov.lb)",
+    "officialOrganizationName": "General Directorate of General Security (GDGS) & Ministry of Foreign Affairs and Emigrants of Lebanon",
+    "officialHttpsUrl": "https://www.general-security.gov.lb/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Lebanon covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-LB-MFA-CONSULAR",
+    "countryIso": "LB",
+    "issuingAuthority": "Ministry of Foreign Affairs and Emigrants Lebanon (mfa.gov.lb)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and Emigrants Lebanon (mfa.gov.lb)",
+    "officialHttpsUrl": "https://www.mfa.gov.lb/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Lebanon governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

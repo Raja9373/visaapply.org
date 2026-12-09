@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-ZW-IMMIGRATION-DEPT",
+    "countryIso": "ZW",
+    "issuingAuthority": "Department of Immigration Zimbabwe (zimimmigration.gov.zw)",
+    "officialOrganizationName": "Department of Immigration of Zimbabwe & Official e-Visa Portal",
+    "officialHttpsUrl": "https://www.zimimmigration.gov.zw/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Zimbabwe covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-ZW-EVISA-PORTAL",
+    "countryIso": "ZW",
+    "issuingAuthority": "Zimbabwe Official e-Visa Portal (evisa.gov.zw)",
+    "officialOrganizationName": "Zimbabwe Official e-Visa Portal (evisa.gov.zw)",
+    "officialHttpsUrl": "https://www.evisa.gov.zw/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Zimbabwe governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

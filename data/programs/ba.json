@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ba-work-residence-permit",
+    "destinationCountryIso": "BA",
+    "programName": "Bosnia & Herzegovina Work Permit & Temporary Residence",
+    "localLanguageName": "Dozvola za privremeni boravak po osnovu rada",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary residence based on an entity/district employment bureau work permit or quota-exempt key managerial assignment issued through SPS.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BA-SPS-FOREIGNERS",
+        "url": "https://sps.gov.ba/?lang=en",
+        "title": "Service for Foreigners' Affairs Bosnia and Herzegovina (sps.gov.ba) — Bosnia & Herzegovina Work Permit & Temporary Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Foreigners of Bosnia and Herzegovina (Official Gazette BiH No. 88/15 & 63/23)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ba-student-temporary-residence",
+    "destinationCountryIso": "BA",
+    "programName": "Bosnia & Herzegovina Education Temporary Residence Permit",
+    "localLanguageName": "Privremeni boravak po osnovu obrazovanja",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable residence authorization for foreign nationals enrolled full-time in recognized universities or higher education institutions in BiH.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BA-SPS-FOREIGNERS",
+        "url": "https://sps.gov.ba/?lang=en",
+        "title": "Service for Foreigners' Affairs Bosnia and Herzegovina (sps.gov.ba) — Bosnia & Herzegovina Education Temporary Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Foreigners of Bosnia and Herzegovina (Official Gazette BiH No. 88/15 & 63/23)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ba-short-stay-type-c-visa",
+    "destinationCountryIso": "BA",
+    "programName": "Bosnia & Herzegovina Short-Stay Type C Visitor Visa",
+    "localLanguageName": "Viza za kratkoročni boravak (Viza C)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay consular visa permitting up to 90 days within a 180-day period for tourism, family visits, or transit.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BA-MVP-CONSULAR",
+        "url": "https://www.mvp.gov.ba/",
+        "title": "Ministry of Foreign Affairs of Bosnia and Herzegovina (mvp.gov.ba) — Bosnia & Herzegovina Short-Stay Type C Visitor Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Foreigners of Bosnia and Herzegovina (Official Gazette BiH No. 88/15 & 63/23)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ba-business-company-owner-permit",
+    "destinationCountryIso": "BA",
+    "programName": "Bosnia & Herzegovina Business & Foreign Investor Residence",
+    "localLanguageName": "Privremeni boravak po osnovu osnivanja privrednog društva",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Type D visa and temporary residence permit for foreign founders and investors operating registered commercial enterprises in Bosnia & Herzegovina.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BA-SPS-FOREIGNERS",
+        "url": "https://sps.gov.ba/?lang=en",
+        "title": "Service for Foreigners' Affairs Bosnia and Herzegovina (sps.gov.ba) — Bosnia & Herzegovina Business & Foreign Investor Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Foreigners of Bosnia and Herzegovina (Official Gazette BiH No. 88/15 & 63/23)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ba-family-reunification-permit",
+    "destinationCountryIso": "BA",
+    "programName": "Bosnia & Herzegovina Family Reunification Residence Permit",
+    "localLanguageName": "Privremeni boravak po osnovu spajanja porodice",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary residence for spouses, common-law partners, and minor children of BiH citizens or lawfully resident foreign nationals.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BA-SPS-FOREIGNERS",
+        "url": "https://sps.gov.ba/?lang=en",
+        "title": "Service for Foreigners' Affairs Bosnia and Herzegovina (sps.gov.ba) — Bosnia & Herzegovina Family Reunification Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Foreigners of Bosnia and Herzegovina (Official Gazette BiH No. 88/15 & 63/23)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ba-permanent-residence-permit",
+    "destinationCountryIso": "BA",
+    "programName": "Bosnia & Herzegovina Permanent Residence Permit (Stalni boravak)",
+    "localLanguageName": "Odobrenje stalnog boravka",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent residence granted after 5 uninterrupted years of temporary residence in BiH with proof of housing, health coverage, and basic local language competence.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BA-SPS-FOREIGNERS",
+        "url": "https://sps.gov.ba/?lang=en",
+        "title": "Service for Foreigners' Affairs Bosnia and Herzegovina (sps.gov.ba) — Bosnia & Herzegovina Permanent Residence Permit (Stalni boravak)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Foreigners of Bosnia and Herzegovina (Official Gazette BiH No. 88/15 & 63/23)",
+    "applyFrom": "Onshore"
+  }
+]

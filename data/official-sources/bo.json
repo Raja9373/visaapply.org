@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BO-DIGEMIG-MIGRACION",
+    "countryIso": "BO",
+    "issuingAuthority": "Dirección General de Migración Bolivia (migracion.gob.bo)",
+    "officialOrganizationName": "Dirección General de Migración (DIGEMIG) & Ministry of Foreign Affairs of Bolivia",
+    "officialHttpsUrl": "https://www.migracion.gob.bo/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Bolivia covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BO-CANCILLERIA-MFA",
+    "countryIso": "BO",
+    "issuingAuthority": "Ministry of Foreign Affairs of Bolivia (cancilleria.gob.bo)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of Bolivia (cancilleria.gob.bo)",
+    "officialHttpsUrl": "https://cancilleria.gob.bo/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Bolivia governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

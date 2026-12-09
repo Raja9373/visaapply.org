@@ -426,9 +426,9 @@ export interface AutoUpdateAdminVisibilitySummary {
   persistenceNotice: string;
 }
 
-// Canonical counts matching public/catalog/manifest.json and Phase 9.43 Batch-4 graduation
-const CANONICAL_ACTIVE_COUNTRIES_COUNT = 80;
-const CANONICAL_QUARANTINED_COUNTRIES_COUNT = 162;
+// Canonical counts matching public/catalog/manifest.json and Phase 9.44 Batch-5 graduation
+const CANONICAL_ACTIVE_COUNTRIES_COUNT = 120;
+const CANONICAL_QUARANTINED_COUNTRIES_COUNT = 122;
 const CANONICAL_UNINHABITED_TERRITORIES_COUNT = 7;
 const CANONICAL_QUARANTINED_PROGRAMS_COUNT = 1;
 
@@ -444,7 +444,7 @@ export interface CanonicalOfficialSourceSeed {
 }
 
 /**
- * Canonical 225 verified official government HTTPS sources across the 80 active verified countries.
+ * Canonical 305 verified official government HTTPS sources across the 120 active verified countries.
  * Derived from the shared single source of truth in src/data/officialSourceRegistry.ts.
  */
 const CANONICAL_ACTIVE_OFFICIAL_SOURCES_61: CanonicalOfficialSourceSeed[] =
@@ -719,6 +719,88 @@ const OFFICIAL_GOVERNMENT_DOMAIN_ALLOWLIST: string[] = [
   'public.lu',
   'maee.gouvernement.lu',
   'gouvernement.lu',
+  // Phase 9.44 Batch-5 sovereign domains (40 countries: IS, RS, AL, ME, BA, MK, MD, UA, MC, AD, TN, DZ, NG, GH, ET, UG, RW, NA, BW, ZM, ZW, SN, CI, MG, BO, EC, PY, DO, JM, BS, BB, TT, GT, SV, MN, BN, KG, TJ, LB, PG)
+  'island.is',
+  'utl.is',
+  'mup.gov.rs',
+  'welcometoserbia.gov.rs',
+  'e-albania.al',
+  'punetejashtme.gov.al',
+  'gov.me',
+  'sps.gov.ba',
+  'mvp.gov.ba',
+  'mvr.gov.mk',
+  'mfa.gov.mk',
+  'bma.gov.md',
+  'evisa.gov.md',
+  'dmsu.gov.ua',
+  'evisa.mfa.gov.ua',
+  'mfa.gov.ua',
+  'monservicepublic.gouv.mc',
+  'gouv.mc',
+  'immigracio.ad',
+  'exteriors.ad',
+  'diplomatie.gov.tn',
+  'tunisie.gov.tn',
+  'mae.gov.dz',
+  'interieur.gov.dz',
+  'immigration.gov.ng',
+  'portal.immigration.gov.ng',
+  'gis.gov.gh',
+  'mfa.gov.gh',
+  'ics.gov.et',
+  'evisa.gov.et',
+  'immigration.go.ug',
+  'visas.immigration.go.ug',
+  'migration.gov.rw',
+  'irembo.gov.rw',
+  'mha.gov.na',
+  'mirco.gov.na',
+  'gov.bw',
+  'evisa.gov.bw',
+  'zambiaimmigration.gov.zm',
+  'eservices.zambiaimmigration.gov.zm',
+  'zimimmigration.gov.zw',
+  'evisa.gov.zw',
+  'diplomatie.gouv.sn',
+  'interieur.gouv.sn',
+  'snedai.com',
+  'diplomatie.gouv.ci',
+  'edbm.mg',
+  'diplomatie.gov.mg',
+  'migracion.gob.bo',
+  'cancilleria.gob.bo',
+  'cancilleria.gob.ec',
+  'ministeriodelinterior.gob.ec',
+  'migraciones.gov.py',
+  'mre.gov.py',
+  'migracion.gob.do',
+  'mirex.gob.do',
+  'pica.gov.jm',
+  'mfaft.gov.jm',
+  'immigration.gov.bs',
+  'mofa.gov.bs',
+  'immigration.gov.bb',
+  'foreign.gov.bb',
+  'nationalsecurity.gov.tt',
+  'foreign.gov.tt',
+  'igm.gob.gt',
+  'minex.gob.gt',
+  'migracion.gob.sv',
+  'rree.gob.sv',
+  'immigration.gov.mn',
+  'evisa.mn',
+  'immigration.gov.bn',
+  'mfa.gov.bn',
+  'mfa.gov.kg',
+  'evisa.e-gov.kg',
+  'e-gov.kg',
+  'mfa.tj',
+  'evisa.tj',
+  'general-security.gov.lb',
+  'mfa.gov.lb',
+  'ica.gov.pg',
+  'evisa.ica.gov.pg',
 ];
 
 export function classifySourceAuthority(url: string | null | undefined): {

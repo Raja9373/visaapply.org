@@ -1183,6 +1183,566 @@ const PRIMARY_TIER1_REGISTRY: Record<string, Partial<OfficialSourceEntry>> = {
       business: 'https://guichet.public.lu/en/citoyens/immigration.html',
       digital_nomad: 'https://maee.gouvernement.lu/en.html'
     }
+  },
+  IS: {
+    authorityName: 'Directorate of Immigration of Iceland (Útlendingastofnun / Ísland.is)',
+    primaryGovUrl: 'https://island.is/en/o/directorate-of-immigration',
+    consularPortalUrl: 'https://utl.is/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://island.is/en/o/directorate-of-immigration',
+      citizenship: 'https://island.is/en/o/directorate-of-immigration',
+      work: 'https://island.is/en/o/directorate-of-immigration',
+      family: 'https://island.is/en/o/directorate-of-immigration',
+      business: 'https://island.is/en/o/directorate-of-immigration',
+      digital_nomad: 'https://utl.is/'
+    }
+  },
+  RS: {
+    authorityName: 'Ministry of Interior of the Republic of Serbia (MUP) & Welcome to Serbia Portal',
+    primaryGovUrl: 'https://welcometoserbia.gov.rs/',
+    consularPortalUrl: 'https://www.mup.gov.rs/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://welcometoserbia.gov.rs/',
+      citizenship: 'https://welcometoserbia.gov.rs/',
+      work: 'https://welcometoserbia.gov.rs/',
+      family: 'https://welcometoserbia.gov.rs/',
+      business: 'https://welcometoserbia.gov.rs/',
+      digital_nomad: 'https://www.mup.gov.rs/'
+    }
+  },
+  AL: {
+    authorityName: 'e-Albania National Portal & Ministry for Europe and Foreign Affairs of Albania (MEFA)',
+    primaryGovUrl: 'https://e-albania.al/',
+    consularPortalUrl: 'https://punetejashtme.gov.al/en/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://e-albania.al/',
+      citizenship: 'https://e-albania.al/',
+      work: 'https://e-albania.al/',
+      family: 'https://e-albania.al/',
+      business: 'https://e-albania.al/',
+      digital_nomad: 'https://punetejashtme.gov.al/en/'
+    }
+  },
+  ME: {
+    authorityName: 'Ministry of the Interior (MUP) & Ministry of Foreign Affairs (MVP) of Montenegro',
+    primaryGovUrl: 'https://www.gov.me/en/mup',
+    consularPortalUrl: 'https://www.gov.me/en/mvp',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://www.gov.me/en/mup',
+      citizenship: 'https://www.gov.me/en/mup',
+      work: 'https://www.gov.me/en/mup',
+      family: 'https://www.gov.me/en/mup',
+      business: 'https://www.gov.me/en/mup',
+      digital_nomad: 'https://www.gov.me/en/mvp'
+    }
+  },
+  BA: {
+    authorityName: 'Service for Foreigners\' Affairs (SPS) & Ministry of Foreign Affairs of Bosnia and Herzegovina',
+    primaryGovUrl: 'https://sps.gov.ba/?lang=en',
+    consularPortalUrl: 'https://www.mvp.gov.ba/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://sps.gov.ba/?lang=en',
+      citizenship: 'https://sps.gov.ba/?lang=en',
+      work: 'https://sps.gov.ba/?lang=en',
+      family: 'https://sps.gov.ba/?lang=en',
+      business: 'https://sps.gov.ba/?lang=en',
+      digital_nomad: 'https://www.mvp.gov.ba/'
+    }
+  },
+  MK: {
+    authorityName: 'Ministry of Internal Affairs (MVR) & Ministry of Foreign Affairs (MFA) of North Macedonia',
+    primaryGovUrl: 'https://mvr.gov.mk/',
+    consularPortalUrl: 'https://www.mfa.gov.mk/en',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://mvr.gov.mk/',
+      citizenship: 'https://mvr.gov.mk/',
+      work: 'https://mvr.gov.mk/',
+      family: 'https://mvr.gov.mk/',
+      business: 'https://mvr.gov.mk/',
+      digital_nomad: 'https://www.mfa.gov.mk/en'
+    }
+  },
+  MD: {
+    authorityName: 'General Inspectorate for Migration of Moldova (IGM / BMA) & Official eVisa Portal',
+    primaryGovUrl: 'https://bma.gov.md/en',
+    consularPortalUrl: 'https://www.evisa.gov.md/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://bma.gov.md/en',
+      citizenship: 'https://bma.gov.md/en',
+      work: 'https://bma.gov.md/en',
+      family: 'https://bma.gov.md/en',
+      business: 'https://bma.gov.md/en',
+      digital_nomad: 'https://www.evisa.gov.md/'
+    }
+  },
+  UA: {
+    authorityName: 'State Migration Service of Ukraine (SMS / DMSU) & MFA Ukraine e-Visa Portal',
+    primaryGovUrl: 'https://dmsu.gov.ua/en-home.html',
+    consularPortalUrl: 'https://evisa.mfa.gov.ua/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://dmsu.gov.ua/en-home.html',
+      citizenship: 'https://dmsu.gov.ua/en-home.html',
+      work: 'https://dmsu.gov.ua/en-home.html',
+      family: 'https://dmsu.gov.ua/en-home.html',
+      business: 'https://dmsu.gov.ua/en-home.html',
+      digital_nomad: 'https://evisa.mfa.gov.ua/'
+    }
+  },
+  MC: {
+    authorityName: 'Government of the Principality of Monaco (MonServicePublic & Residents Section)',
+    primaryGovUrl: 'https://monservicepublic.gouv.mc/en',
+    consularPortalUrl: 'https://en.gouv.mc/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://monservicepublic.gouv.mc/en',
+      citizenship: 'https://monservicepublic.gouv.mc/en',
+      work: 'https://monservicepublic.gouv.mc/en',
+      family: 'https://monservicepublic.gouv.mc/en',
+      business: 'https://monservicepublic.gouv.mc/en',
+      digital_nomad: 'https://en.gouv.mc/'
+    }
+  },
+  AD: {
+    authorityName: 'Servei d\'Immigració d\'Andorra & Ministry of Foreign Affairs of Andorra',
+    primaryGovUrl: 'https://www.immigracio.ad/',
+    consularPortalUrl: 'https://www.exteriors.ad/en/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://www.immigracio.ad/',
+      citizenship: 'https://www.immigracio.ad/',
+      work: 'https://www.immigracio.ad/',
+      family: 'https://www.immigracio.ad/',
+      business: 'https://www.immigracio.ad/',
+      digital_nomad: 'https://www.exteriors.ad/en/'
+    }
+  },
+  TN: {
+    authorityName: 'Ministry of Foreign Affairs, Migration and Tunisians Abroad & Government Portal of Tunisia',
+    primaryGovUrl: 'https://www.diplomatie.gov.tn/',
+    consularPortalUrl: 'https://www.tunisie.gov.tn/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://www.diplomatie.gov.tn/',
+      citizenship: 'https://www.diplomatie.gov.tn/',
+      work: 'https://www.diplomatie.gov.tn/',
+      family: 'https://www.diplomatie.gov.tn/',
+      business: 'https://www.diplomatie.gov.tn/',
+      digital_nomad: 'https://www.tunisie.gov.tn/'
+    }
+  },
+  DZ: {
+    authorityName: 'Ministry of Foreign Affairs (MAE) & Ministry of the Interior of Algeria',
+    primaryGovUrl: 'https://www.mae.gov.dz/',
+    consularPortalUrl: 'https://www.interieur.gov.dz/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://www.mae.gov.dz/',
+      citizenship: 'https://www.mae.gov.dz/',
+      work: 'https://www.mae.gov.dz/',
+      family: 'https://www.mae.gov.dz/',
+      business: 'https://www.mae.gov.dz/',
+      digital_nomad: 'https://www.interieur.gov.dz/'
+    }
+  },
+  NG: {
+    authorityName: 'Nigeria Immigration Service (NIS)',
+    primaryGovUrl: 'https://immigration.gov.ng/',
+    consularPortalUrl: 'https://portal.immigration.gov.ng/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://immigration.gov.ng/',
+      citizenship: 'https://immigration.gov.ng/',
+      work: 'https://immigration.gov.ng/',
+      family: 'https://immigration.gov.ng/',
+      business: 'https://immigration.gov.ng/',
+      digital_nomad: 'https://portal.immigration.gov.ng/'
+    }
+  },
+  GH: {
+    authorityName: 'Ghana Immigration Service (GIS) & Ministry of Foreign Affairs Ghana',
+    primaryGovUrl: 'https://home.gis.gov.gh/',
+    consularPortalUrl: 'https://mfa.gov.gh/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://home.gis.gov.gh/',
+      citizenship: 'https://home.gis.gov.gh/',
+      work: 'https://home.gis.gov.gh/',
+      family: 'https://home.gis.gov.gh/',
+      business: 'https://home.gis.gov.gh/',
+      digital_nomad: 'https://mfa.gov.gh/'
+    }
+  },
+  ET: {
+    authorityName: 'Immigration and Citizenship Service of Ethiopia (ICS) & Official e-Visa Portal',
+    primaryGovUrl: 'https://www.ics.gov.et/',
+    consularPortalUrl: 'https://www.evisa.gov.et/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://www.ics.gov.et/',
+      citizenship: 'https://www.ics.gov.et/',
+      work: 'https://www.ics.gov.et/',
+      family: 'https://www.ics.gov.et/',
+      business: 'https://www.ics.gov.et/',
+      digital_nomad: 'https://www.evisa.gov.et/'
+    }
+  },
+  UG: {
+    authorityName: 'Directorate of Citizenship and Immigration Control (DCIC) of Uganda',
+    primaryGovUrl: 'https://immigration.go.ug/',
+    consularPortalUrl: 'https://visas.immigration.go.ug/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://immigration.go.ug/',
+      citizenship: 'https://immigration.go.ug/',
+      work: 'https://immigration.go.ug/',
+      family: 'https://immigration.go.ug/',
+      business: 'https://immigration.go.ug/',
+      digital_nomad: 'https://visas.immigration.go.ug/'
+    }
+  },
+  RW: {
+    authorityName: 'Directorate General of Immigration and Emigration (DGIE) Rwanda & IremboGov',
+    primaryGovUrl: 'https://www.migration.gov.rw/',
+    consularPortalUrl: 'https://irembo.gov.rw/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://www.migration.gov.rw/',
+      citizenship: 'https://www.migration.gov.rw/',
+      work: 'https://www.migration.gov.rw/',
+      family: 'https://www.migration.gov.rw/',
+      business: 'https://www.migration.gov.rw/',
+      digital_nomad: 'https://irembo.gov.rw/'
+    }
+  },
+  NA: {
+    authorityName: 'Ministry of Home Affairs, Immigration, Safety and Security (MHAISS) & MIRCO Namibia',
+    primaryGovUrl: 'https://mha.gov.na/',
+    consularPortalUrl: 'https://mirco.gov.na/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://mha.gov.na/',
+      citizenship: 'https://mha.gov.na/',
+      work: 'https://mha.gov.na/',
+      family: 'https://mha.gov.na/',
+      business: 'https://mha.gov.na/',
+      digital_nomad: 'https://mirco.gov.na/'
+    }
+  },
+  BW: {
+    authorityName: 'Government of Botswana (Ministry of Labour & Home Affairs) & Official e-Visa Portal',
+    primaryGovUrl: 'https://www.gov.bw/',
+    consularPortalUrl: 'https://evisa.gov.bw/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://www.gov.bw/',
+      citizenship: 'https://www.gov.bw/',
+      work: 'https://www.gov.bw/',
+      family: 'https://www.gov.bw/',
+      business: 'https://www.gov.bw/',
+      digital_nomad: 'https://evisa.gov.bw/'
+    }
+  },
+  ZM: {
+    authorityName: 'Department of Immigration of the Republic of Zambia',
+    primaryGovUrl: 'https://www.zambiaimmigration.gov.zm/',
+    consularPortalUrl: 'https://eservices.zambiaimmigration.gov.zm/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://www.zambiaimmigration.gov.zm/',
+      citizenship: 'https://www.zambiaimmigration.gov.zm/',
+      work: 'https://www.zambiaimmigration.gov.zm/',
+      family: 'https://www.zambiaimmigration.gov.zm/',
+      business: 'https://www.zambiaimmigration.gov.zm/',
+      digital_nomad: 'https://eservices.zambiaimmigration.gov.zm/'
+    }
+  },
+  ZW: {
+    authorityName: 'Department of Immigration of Zimbabwe & Official e-Visa Portal',
+    primaryGovUrl: 'https://www.zimimmigration.gov.zw/',
+    consularPortalUrl: 'https://www.evisa.gov.zw/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://www.zimimmigration.gov.zw/',
+      citizenship: 'https://www.zimimmigration.gov.zw/',
+      work: 'https://www.zimimmigration.gov.zw/',
+      family: 'https://www.zimimmigration.gov.zw/',
+      business: 'https://www.zimimmigration.gov.zw/',
+      digital_nomad: 'https://www.evisa.gov.zw/'
+    }
+  },
+  SN: {
+    authorityName: 'Ministry of African Integration and Foreign Affairs & Ministry of the Interior of Senegal',
+    primaryGovUrl: 'https://www.diplomatie.gouv.sn/',
+    consularPortalUrl: 'https://www.interieur.gouv.sn/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://www.diplomatie.gouv.sn/',
+      citizenship: 'https://www.diplomatie.gouv.sn/',
+      work: 'https://www.diplomatie.gouv.sn/',
+      family: 'https://www.diplomatie.gouv.sn/',
+      business: 'https://www.diplomatie.gouv.sn/',
+      digital_nomad: 'https://www.interieur.gouv.sn/'
+    }
+  },
+  CI: {
+    authorityName: 'Ministry of Foreign Affairs of Côte d\'Ivoire & Official SNEDAI Biometric e-Visa Portal',
+    primaryGovUrl: 'https://diplomatie.gouv.ci/',
+    consularPortalUrl: 'https://snedai.com/e-visa/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://diplomatie.gouv.ci/',
+      citizenship: 'https://diplomatie.gouv.ci/',
+      work: 'https://diplomatie.gouv.ci/',
+      family: 'https://diplomatie.gouv.ci/',
+      business: 'https://diplomatie.gouv.ci/',
+      digital_nomad: 'https://snedai.com/e-visa/'
+    }
+  },
+  MG: {
+    authorityName: 'Ministry of Foreign Affairs of Madagascar & Economic Development Board of Madagascar (EDBM)',
+    primaryGovUrl: 'https://www.diplomatie.gov.mg/',
+    consularPortalUrl: 'https://edbm.mg/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://www.diplomatie.gov.mg/',
+      citizenship: 'https://www.diplomatie.gov.mg/',
+      work: 'https://www.diplomatie.gov.mg/',
+      family: 'https://www.diplomatie.gov.mg/',
+      business: 'https://www.diplomatie.gov.mg/',
+      digital_nomad: 'https://edbm.mg/'
+    }
+  },
+  BO: {
+    authorityName: 'Dirección General de Migración (DIGEMIG) & Ministry of Foreign Affairs of Bolivia',
+    primaryGovUrl: 'https://www.migracion.gob.bo/',
+    consularPortalUrl: 'https://cancilleria.gob.bo/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://www.migracion.gob.bo/',
+      citizenship: 'https://www.migracion.gob.bo/',
+      work: 'https://www.migracion.gob.bo/',
+      family: 'https://www.migracion.gob.bo/',
+      business: 'https://www.migracion.gob.bo/',
+      digital_nomad: 'https://cancilleria.gob.bo/'
+    }
+  },
+  EC: {
+    authorityName: 'Ministry of Foreign Affairs and Human Mobility (Cancillería) & Ministry of the Interior of Ecuador',
+    primaryGovUrl: 'https://www.cancilleria.gob.ec/',
+    consularPortalUrl: 'https://www.ministeriodelinterior.gob.ec/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://www.cancilleria.gob.ec/',
+      citizenship: 'https://www.cancilleria.gob.ec/',
+      work: 'https://www.cancilleria.gob.ec/',
+      family: 'https://www.cancilleria.gob.ec/',
+      business: 'https://www.cancilleria.gob.ec/',
+      digital_nomad: 'https://www.ministeriodelinterior.gob.ec/'
+    }
+  },
+  PY: {
+    authorityName: 'National Directorate of Migration (DNM) & Ministry of Foreign Affairs (MRE) of Paraguay',
+    primaryGovUrl: 'https://migraciones.gov.py/',
+    consularPortalUrl: 'https://www.mre.gov.py/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://migraciones.gov.py/',
+      citizenship: 'https://migraciones.gov.py/',
+      work: 'https://migraciones.gov.py/',
+      family: 'https://migraciones.gov.py/',
+      business: 'https://migraciones.gov.py/',
+      digital_nomad: 'https://www.mre.gov.py/'
+    }
+  },
+  DO: {
+    authorityName: 'Dirección General de Migración (DGM) & Ministry of Foreign Affairs (MIREX) Dominican Republic',
+    primaryGovUrl: 'https://migracion.gob.do/',
+    consularPortalUrl: 'https://mirex.gob.do/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://migracion.gob.do/',
+      citizenship: 'https://migracion.gob.do/',
+      work: 'https://migracion.gob.do/',
+      family: 'https://migracion.gob.do/',
+      business: 'https://migracion.gob.do/',
+      digital_nomad: 'https://mirex.gob.do/'
+    }
+  },
+  JM: {
+    authorityName: 'Passport, Immigration and Citizenship Agency (PICA) & MFAFT Jamaica',
+    primaryGovUrl: 'https://www.pica.gov.jm/',
+    consularPortalUrl: 'https://mfaft.gov.jm/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://www.pica.gov.jm/',
+      citizenship: 'https://www.pica.gov.jm/',
+      work: 'https://www.pica.gov.jm/',
+      family: 'https://www.pica.gov.jm/',
+      business: 'https://www.pica.gov.jm/',
+      digital_nomad: 'https://mfaft.gov.jm/'
+    }
+  },
+  BS: {
+    authorityName: 'Department of Immigration & Ministry of Foreign Affairs of The Bahamas',
+    primaryGovUrl: 'https://www.immigration.gov.bs/',
+    consularPortalUrl: 'https://mofa.gov.bs/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://www.immigration.gov.bs/',
+      citizenship: 'https://www.immigration.gov.bs/',
+      work: 'https://www.immigration.gov.bs/',
+      family: 'https://www.immigration.gov.bs/',
+      business: 'https://www.immigration.gov.bs/',
+      digital_nomad: 'https://mofa.gov.bs/'
+    }
+  },
+  BB: {
+    authorityName: 'Barbados Immigration Department & Ministry of Foreign Affairs and Foreign Trade',
+    primaryGovUrl: 'https://immigration.gov.bb/',
+    consularPortalUrl: 'https://foreign.gov.bb/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://immigration.gov.bb/',
+      citizenship: 'https://immigration.gov.bb/',
+      work: 'https://immigration.gov.bb/',
+      family: 'https://immigration.gov.bb/',
+      business: 'https://immigration.gov.bb/',
+      digital_nomad: 'https://foreign.gov.bb/'
+    }
+  },
+  TT: {
+    authorityName: 'Ministry of National Security (Immigration Division) & Ministry of Foreign and CARICOM Affairs of Trinidad and Tobago',
+    primaryGovUrl: 'https://nationalsecurity.gov.tt/',
+    consularPortalUrl: 'https://foreign.gov.tt/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://nationalsecurity.gov.tt/',
+      citizenship: 'https://nationalsecurity.gov.tt/',
+      work: 'https://nationalsecurity.gov.tt/',
+      family: 'https://nationalsecurity.gov.tt/',
+      business: 'https://nationalsecurity.gov.tt/',
+      digital_nomad: 'https://foreign.gov.tt/'
+    }
+  },
+  GT: {
+    authorityName: 'Instituto Guatemalteco de Migración (IGM) & Ministry of Foreign Affairs (MINEX) Guatemala',
+    primaryGovUrl: 'https://igm.gob.gt/',
+    consularPortalUrl: 'https://www.minex.gob.gt/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://igm.gob.gt/',
+      citizenship: 'https://igm.gob.gt/',
+      work: 'https://igm.gob.gt/',
+      family: 'https://igm.gob.gt/',
+      business: 'https://igm.gob.gt/',
+      digital_nomad: 'https://www.minex.gob.gt/'
+    }
+  },
+  SV: {
+    authorityName: 'Dirección General de Migración y Extranjería (DGME) & Ministry of Foreign Affairs (RREE) El Salvador',
+    primaryGovUrl: 'https://www.migracion.gob.sv/',
+    consularPortalUrl: 'https://rree.gob.sv/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://www.migracion.gob.sv/',
+      citizenship: 'https://www.migracion.gob.sv/',
+      work: 'https://www.migracion.gob.sv/',
+      family: 'https://www.migracion.gob.sv/',
+      business: 'https://www.migracion.gob.sv/',
+      digital_nomad: 'https://rree.gob.sv/'
+    }
+  },
+  MN: {
+    authorityName: 'Immigration Agency of Mongolia & Official eVisa Portal (evisa.mn)',
+    primaryGovUrl: 'https://immigration.gov.mn/en/',
+    consularPortalUrl: 'https://evisa.mn/en',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://immigration.gov.mn/en/',
+      citizenship: 'https://immigration.gov.mn/en/',
+      work: 'https://immigration.gov.mn/en/',
+      family: 'https://immigration.gov.mn/en/',
+      business: 'https://immigration.gov.mn/en/',
+      digital_nomad: 'https://evisa.mn/en'
+    }
+  },
+  BN: {
+    authorityName: 'Department of Immigration and National Registration (INRD) & MFA Brunei Darussalam',
+    primaryGovUrl: 'https://www.immigration.gov.bn/',
+    consularPortalUrl: 'https://www.mfa.gov.bn/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://www.immigration.gov.bn/',
+      citizenship: 'https://www.immigration.gov.bn/',
+      work: 'https://www.immigration.gov.bn/',
+      family: 'https://www.immigration.gov.bn/',
+      business: 'https://www.immigration.gov.bn/',
+      digital_nomad: 'https://www.mfa.gov.bn/'
+    }
+  },
+  KG: {
+    authorityName: 'Ministry of Foreign Affairs of the Kyrgyz Republic & Official e-Visa Portal',
+    primaryGovUrl: 'https://mfa.gov.kg/en',
+    consularPortalUrl: 'https://www.evisa.e-gov.kg/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://mfa.gov.kg/en',
+      citizenship: 'https://mfa.gov.kg/en',
+      work: 'https://mfa.gov.kg/en',
+      family: 'https://mfa.gov.kg/en',
+      business: 'https://mfa.gov.kg/en',
+      digital_nomad: 'https://www.evisa.e-gov.kg/'
+    }
+  },
+  TJ: {
+    authorityName: 'Ministry of Foreign Affairs of the Republic of Tajikistan & Official e-Visa Portal',
+    primaryGovUrl: 'https://mfa.tj/en',
+    consularPortalUrl: 'https://www.evisa.tj/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://mfa.tj/en',
+      citizenship: 'https://mfa.tj/en',
+      work: 'https://mfa.tj/en',
+      family: 'https://mfa.tj/en',
+      business: 'https://mfa.tj/en',
+      digital_nomad: 'https://www.evisa.tj/'
+    }
+  },
+  LB: {
+    authorityName: 'General Directorate of General Security (GDGS) & Ministry of Foreign Affairs and Emigrants of Lebanon',
+    primaryGovUrl: 'https://www.general-security.gov.lb/',
+    consularPortalUrl: 'https://www.mfa.gov.lb/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://www.general-security.gov.lb/',
+      citizenship: 'https://www.general-security.gov.lb/',
+      work: 'https://www.general-security.gov.lb/',
+      family: 'https://www.general-security.gov.lb/',
+      business: 'https://www.general-security.gov.lb/',
+      digital_nomad: 'https://www.mfa.gov.lb/'
+    }
+  },
+  PG: {
+    authorityName: 'Papua New Guinea Immigration and Citizenship Authority (ICA)',
+    primaryGovUrl: 'https://ica.gov.pg/',
+    consularPortalUrl: 'https://evisa.ica.gov.pg/',
+    verificationTier: 'Tier-1 Sovereign Government Portal',
+    categorySources: {
+      pr: 'https://ica.gov.pg/',
+      citizenship: 'https://ica.gov.pg/',
+      work: 'https://ica.gov.pg/',
+      family: 'https://ica.gov.pg/',
+      business: 'https://ica.gov.pg/',
+      digital_nomad: 'https://evisa.ica.gov.pg/'
+    }
   }
 };
 
@@ -1260,6 +1820,7 @@ const PHASE939_VERIFIED_TS = '2026-12-09T00:00:00.000Z';
 const PHASE940_VERIFIED_TS = '2026-12-09T00:00:00.000Z';
 const PHASE942_VERIFIED_TS = '2026-12-09T00:00:00.000Z';
 const PHASE943_VERIFIED_TS = '2026-12-09T00:00:00.000Z';
+const PHASE944_VERIFIED_TS = '2026-12-09T00:00:00.000Z';
 
 /**
  * Canonical 225 verified official government HTTPS sources across the 80 active sovereign hubs
@@ -1577,6 +2138,126 @@ export const CANONICAL_61_OFFICIAL_SOURCES: ReadonlyArray<CanonicalOfficialSourc
   // Uzbekistan (2)
   { sourceId: 'SRC-UZ-EVISA-PORTAL', iso2: 'UZ', jurisdictionName: 'Uzbekistan', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup'], authorityName: 'Official Electronic Visa Portal of the Republic of Uzbekistan (e-visa.gov.uz)', portalUrl: 'https://e-visa.gov.uz/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE943_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-UZ-EVISA-PORTAL', active: true },
   { sourceId: 'SRC-UZ-MFA-CONSULAR', iso2: 'UZ', jurisdictionName: 'Uzbekistan', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'family-reunification', 'business-startup', 'pr-citizenship'], authorityName: 'Ministry of Foreign Affairs of the Republic of Uzbekistan (mfa.uz)', portalUrl: 'https://mfa.uz/en/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE943_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-UZ-MFA-CONSULAR', active: true },
+  // Iceland (2)
+  { sourceId: 'SRC-IS-ISLAND-UTL', iso2: 'IS', jurisdictionName: 'Iceland', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Directorate of Immigration Iceland (Ísland.is)', portalUrl: 'https://island.is/en/o/directorate-of-immigration', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-IS-ISLAND-UTL', active: true },
+  { sourceId: 'SRC-IS-UTL-PORTAL', iso2: 'IS', jurisdictionName: 'Iceland', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Útlendingastofnun — Directorate of Immigration (utl.is)', portalUrl: 'https://utl.is/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-IS-UTL-PORTAL', active: true },
+  // Serbia (2)
+  { sourceId: 'SRC-RS-WELCOMETOSERBIA', iso2: 'RS', jurisdictionName: 'Serbia', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Government of Serbia — Welcome to Serbia Unified Visa & Permit Portal', portalUrl: 'https://welcometoserbia.gov.rs/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-RS-WELCOMETOSERBIA', active: true },
+  { sourceId: 'SRC-RS-MUP-INTERIOR', iso2: 'RS', jurisdictionName: 'Serbia', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of Interior of the Republic of Serbia (mup.gov.rs)', portalUrl: 'https://www.mup.gov.rs/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-RS-MUP-INTERIOR', active: true },
+  // Albania (2)
+  { sourceId: 'SRC-AL-EALBANIA-PORTAL', iso2: 'AL', jurisdictionName: 'Albania', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'e-Albania Official Digital Visa & Residence Permit Portal', portalUrl: 'https://e-albania.al/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-AL-EALBANIA-PORTAL', active: true },
+  { sourceId: 'SRC-AL-MEFA-CONSULAR', iso2: 'AL', jurisdictionName: 'Albania', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry for Europe and Foreign Affairs of Albania (punetejashtme.gov.al)', portalUrl: 'https://punetejashtme.gov.al/en/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-AL-MEFA-CONSULAR', active: true },
+  // Montenegro (2)
+  { sourceId: 'SRC-ME-MUP-INTERIOR', iso2: 'ME', jurisdictionName: 'Montenegro', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Ministry of the Interior of Montenegro (gov.me/mup)', portalUrl: 'https://www.gov.me/en/mup', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-ME-MUP-INTERIOR', active: true },
+  { sourceId: 'SRC-ME-MVP-CONSULAR', iso2: 'ME', jurisdictionName: 'Montenegro', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of Foreign Affairs of Montenegro (gov.me/mvp)', portalUrl: 'https://www.gov.me/en/mvp', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-ME-MVP-CONSULAR', active: true },
+  // Bosnia & Herzegovina (2)
+  { sourceId: 'SRC-BA-SPS-FOREIGNERS', iso2: 'BA', jurisdictionName: 'Bosnia & Herzegovina', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Service for Foreigners\' Affairs Bosnia and Herzegovina (sps.gov.ba)', portalUrl: 'https://sps.gov.ba/?lang=en', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-BA-SPS-FOREIGNERS', active: true },
+  { sourceId: 'SRC-BA-MVP-CONSULAR', iso2: 'BA', jurisdictionName: 'Bosnia & Herzegovina', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of Foreign Affairs of Bosnia and Herzegovina (mvp.gov.ba)', portalUrl: 'https://www.mvp.gov.ba/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-BA-MVP-CONSULAR', active: true },
+  // North Macedonia (2)
+  { sourceId: 'SRC-MK-MVR-INTERIOR', iso2: 'MK', jurisdictionName: 'North Macedonia', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Ministry of Internal Affairs of North Macedonia (mvr.gov.mk)', portalUrl: 'https://mvr.gov.mk/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-MK-MVR-INTERIOR', active: true },
+  { sourceId: 'SRC-MK-MFA-CONSULAR', iso2: 'MK', jurisdictionName: 'North Macedonia', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of Foreign Affairs of North Macedonia (mfa.gov.mk)', portalUrl: 'https://www.mfa.gov.mk/en', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-MK-MFA-CONSULAR', active: true },
+  // Moldova (2)
+  { sourceId: 'SRC-MD-BMA-MIGRATION', iso2: 'MD', jurisdictionName: 'Moldova', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'General Inspectorate for Migration Moldova (bma.gov.md)', portalUrl: 'https://bma.gov.md/en', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-MD-BMA-MIGRATION', active: true },
+  { sourceId: 'SRC-MD-EVISA-PORTAL', iso2: 'MD', jurisdictionName: 'Moldova', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Official Republic of Moldova eVisa Portal (evisa.gov.md)', portalUrl: 'https://www.evisa.gov.md/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-MD-EVISA-PORTAL', active: true },
+  // Ukraine (2)
+  { sourceId: 'SRC-UA-DMSU-MIGRATION', iso2: 'UA', jurisdictionName: 'Ukraine', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'State Migration Service of Ukraine (dmsu.gov.ua)', portalUrl: 'https://dmsu.gov.ua/en-home.html', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-UA-DMSU-MIGRATION', active: true },
+  { sourceId: 'SRC-UA-EVISA-MFA', iso2: 'UA', jurisdictionName: 'Ukraine', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of Foreign Affairs of Ukraine — Official e-Visa Portal (evisa.mfa.gov.ua)', portalUrl: 'https://evisa.mfa.gov.ua/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-UA-EVISA-MFA', active: true },
+  // Monaco (2)
+  { sourceId: 'SRC-MC-MONSERVICEPUBLIC', iso2: 'MC', jurisdictionName: 'Monaco', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'MonServicePublic — Official Government Portal of Monaco', portalUrl: 'https://monservicepublic.gouv.mc/en', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-MC-MONSERVICEPUBLIC', active: true },
+  { sourceId: 'SRC-MC-GOUV-PORTAL', iso2: 'MC', jurisdictionName: 'Monaco', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Prince\'s Government of Monaco (en.gouv.mc)', portalUrl: 'https://en.gouv.mc/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-MC-GOUV-PORTAL', active: true },
+  // Andorra (2)
+  { sourceId: 'SRC-AD-IMMIGRACIO', iso2: 'AD', jurisdictionName: 'Andorra', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Servei d\'Immigració — Government of Andorra (immigracio.ad)', portalUrl: 'https://www.immigracio.ad/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-AD-IMMIGRACIO', active: true },
+  { sourceId: 'SRC-AD-EXTERIORS-MFA', iso2: 'AD', jurisdictionName: 'Andorra', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of Foreign Affairs of the Principality of Andorra (exteriors.ad)', portalUrl: 'https://www.exteriors.ad/en/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-AD-EXTERIORS-MFA', active: true },
+  // Tunisia (2)
+  { sourceId: 'SRC-TN-DIPLOMATIE-MFA', iso2: 'TN', jurisdictionName: 'Tunisia', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Ministry of Foreign Affairs Tunisia (diplomatie.gov.tn)', portalUrl: 'https://www.diplomatie.gov.tn/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-TN-DIPLOMATIE-MFA', active: true },
+  { sourceId: 'SRC-TN-TUNISIE-GOV', iso2: 'TN', jurisdictionName: 'Tunisia', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Official Portal of the Government of Tunisia (tunisie.gov.tn)', portalUrl: 'https://www.tunisie.gov.tn/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-TN-TUNISIE-GOV', active: true },
+  // Algeria (2)
+  { sourceId: 'SRC-DZ-MAE-CONSULAR', iso2: 'DZ', jurisdictionName: 'Algeria', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Ministry of Foreign Affairs Algeria (mae.gov.dz)', portalUrl: 'https://www.mae.gov.dz/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-DZ-MAE-CONSULAR', active: true },
+  { sourceId: 'SRC-DZ-INTERIEUR-RESIDENCE', iso2: 'DZ', jurisdictionName: 'Algeria', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of the Interior, Local Authorities and Spatial Planning Algeria (interieur.gov.dz)', portalUrl: 'https://www.interieur.gov.dz/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-DZ-INTERIEUR-RESIDENCE', active: true },
+  // Nigeria (2)
+  { sourceId: 'SRC-NG-NIS-IMMIGRATION', iso2: 'NG', jurisdictionName: 'Nigeria', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Nigeria Immigration Service Official Portal (immigration.gov.ng)', portalUrl: 'https://immigration.gov.ng/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-NG-NIS-IMMIGRATION', active: true },
+  { sourceId: 'SRC-NG-NIS-PORTAL', iso2: 'NG', jurisdictionName: 'Nigeria', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Nigeria Immigration Service e-Services Portal (portal.immigration.gov.ng)', portalUrl: 'https://portal.immigration.gov.ng/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-NG-NIS-PORTAL', active: true },
+  // Ghana (2)
+  { sourceId: 'SRC-GH-GIS-IMMIGRATION', iso2: 'GH', jurisdictionName: 'Ghana', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Ghana Immigration Service (gis.gov.gh)', portalUrl: 'https://home.gis.gov.gh/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-GH-GIS-IMMIGRATION', active: true },
+  { sourceId: 'SRC-GH-MFA-CONSULAR', iso2: 'GH', jurisdictionName: 'Ghana', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of Foreign Affairs and Regional Integration Ghana (mfa.gov.gh)', portalUrl: 'https://mfa.gov.gh/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-GH-MFA-CONSULAR', active: true },
+  // Ethiopia (2)
+  { sourceId: 'SRC-ET-ICS-IMMIGRATION', iso2: 'ET', jurisdictionName: 'Ethiopia', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Immigration and Citizenship Service of Ethiopia (ics.gov.et)', portalUrl: 'https://www.ics.gov.et/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-ET-ICS-IMMIGRATION', active: true },
+  { sourceId: 'SRC-ET-EVISA-PORTAL', iso2: 'ET', jurisdictionName: 'Ethiopia', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Official Ethiopian Electronic Visa Portal (evisa.gov.et)', portalUrl: 'https://www.evisa.gov.et/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-ET-EVISA-PORTAL', active: true },
+  // Uganda (2)
+  { sourceId: 'SRC-UG-DCIC-IMMIGRATION', iso2: 'UG', jurisdictionName: 'Uganda', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Directorate of Citizenship and Immigration Control Uganda (immigration.go.ug)', portalUrl: 'https://immigration.go.ug/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-UG-DCIC-IMMIGRATION', active: true },
+  { sourceId: 'SRC-UG-EVISA-PORTAL', iso2: 'UG', jurisdictionName: 'Uganda', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Uganda Official e-Immigration Portal (visas.immigration.go.ug)', portalUrl: 'https://visas.immigration.go.ug/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-UG-EVISA-PORTAL', active: true },
+  // Rwanda (2)
+  { sourceId: 'SRC-RW-DGIE-MIGRATION', iso2: 'RW', jurisdictionName: 'Rwanda', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Directorate General of Immigration and Emigration Rwanda (migration.gov.rw)', portalUrl: 'https://www.migration.gov.rw/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-RW-DGIE-MIGRATION', active: true },
+  { sourceId: 'SRC-RW-IREMBO-PORTAL', iso2: 'RW', jurisdictionName: 'Rwanda', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'IremboGov — Official Rwanda e-Services & Visa Portal (irembo.gov.rw)', portalUrl: 'https://irembo.gov.rw/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-RW-IREMBO-PORTAL', active: true },
+  // Namibia (2)
+  { sourceId: 'SRC-NA-MHA-IMMIGRATION', iso2: 'NA', jurisdictionName: 'Namibia', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Ministry of Home Affairs, Immigration, Safety and Security Namibia (mha.gov.na)', portalUrl: 'https://mha.gov.na/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-NA-MHA-IMMIGRATION', active: true },
+  { sourceId: 'SRC-NA-MIRCO-CONSULAR', iso2: 'NA', jurisdictionName: 'Namibia', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of International Relations and Cooperation Namibia (mirco.gov.na)', portalUrl: 'https://mirco.gov.na/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-NA-MIRCO-CONSULAR', active: true },
+  // Botswana (2)
+  { sourceId: 'SRC-BW-GOV-PORTAL', iso2: 'BW', jurisdictionName: 'Botswana', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Official Portal of the Government of Botswana (gov.bw)', portalUrl: 'https://www.gov.bw/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-BW-GOV-PORTAL', active: true },
+  { sourceId: 'SRC-BW-EVISA-PORTAL', iso2: 'BW', jurisdictionName: 'Botswana', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Republic of Botswana Official e-Visa System (evisa.gov.bw)', portalUrl: 'https://evisa.gov.bw/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-BW-EVISA-PORTAL', active: true },
+  // Zambia (2)
+  { sourceId: 'SRC-ZM-IMMIGRATION-DEPT', iso2: 'ZM', jurisdictionName: 'Zambia', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Department of Immigration Zambia (zambiaimmigration.gov.zm)', portalUrl: 'https://www.zambiaimmigration.gov.zm/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-ZM-IMMIGRATION-DEPT', active: true },
+  { sourceId: 'SRC-ZM-ESERVICES-PORTAL', iso2: 'ZM', jurisdictionName: 'Zambia', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Zambia Immigration e-Services Portal (eservices.zambiaimmigration.gov.zm)', portalUrl: 'https://eservices.zambiaimmigration.gov.zm/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-ZM-ESERVICES-PORTAL', active: true },
+  // Zimbabwe (2)
+  { sourceId: 'SRC-ZW-IMMIGRATION-DEPT', iso2: 'ZW', jurisdictionName: 'Zimbabwe', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Department of Immigration Zimbabwe (zimimmigration.gov.zw)', portalUrl: 'https://www.zimimmigration.gov.zw/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-ZW-IMMIGRATION-DEPT', active: true },
+  { sourceId: 'SRC-ZW-EVISA-PORTAL', iso2: 'ZW', jurisdictionName: 'Zimbabwe', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Zimbabwe Official e-Visa Portal (evisa.gov.zw)', portalUrl: 'https://www.evisa.gov.zw/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-ZW-EVISA-PORTAL', active: true },
+  // Senegal (2)
+  { sourceId: 'SRC-SN-DIPLOMATIE-MFA', iso2: 'SN', jurisdictionName: 'Senegal', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Ministry of Foreign Affairs Senegal (diplomatie.gouv.sn)', portalUrl: 'https://www.diplomatie.gouv.sn/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-SN-DIPLOMATIE-MFA', active: true },
+  { sourceId: 'SRC-SN-INTERIEUR-DPF', iso2: 'SN', jurisdictionName: 'Senegal', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of the Interior of Senegal — Foreigners Police (interieur.gouv.sn)', portalUrl: 'https://www.interieur.gouv.sn/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-SN-INTERIEUR-DPF', active: true },
+  // Ivory Coast (2)
+  { sourceId: 'SRC-CI-DIPLOMATIE-MFA', iso2: 'CI', jurisdictionName: 'Ivory Coast', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Ministry of Foreign Affairs of Côte d\'Ivoire (diplomatie.gouv.ci)', portalUrl: 'https://diplomatie.gouv.ci/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-CI-DIPLOMATIE-MFA', active: true },
+  { sourceId: 'SRC-CI-SNEDAI-EVISA', iso2: 'CI', jurisdictionName: 'Ivory Coast', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Official Côte d\'Ivoire Biometric e-Visa Platform (snedai.com/e-visa)', portalUrl: 'https://snedai.com/e-visa/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-CI-SNEDAI-EVISA', active: true },
+  // Madagascar (2)
+  { sourceId: 'SRC-MG-DIPLOMATIE-MFA', iso2: 'MG', jurisdictionName: 'Madagascar', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Ministry of Foreign Affairs of Madagascar (diplomatie.gov.mg)', portalUrl: 'https://www.diplomatie.gov.mg/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-MG-DIPLOMATIE-MFA', active: true },
+  { sourceId: 'SRC-MG-EDBM-INVESTOR', iso2: 'MG', jurisdictionName: 'Madagascar', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Economic Development Board of Madagascar — One-Stop Visa Desk (edbm.mg)', portalUrl: 'https://edbm.mg/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-MG-EDBM-INVESTOR', active: true },
+  // Bolivia (2)
+  { sourceId: 'SRC-BO-DIGEMIG-MIGRACION', iso2: 'BO', jurisdictionName: 'Bolivia', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Dirección General de Migración Bolivia (migracion.gob.bo)', portalUrl: 'https://www.migracion.gob.bo/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-BO-DIGEMIG-MIGRACION', active: true },
+  { sourceId: 'SRC-BO-CANCILLERIA-MFA', iso2: 'BO', jurisdictionName: 'Bolivia', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of Foreign Affairs of Bolivia (cancilleria.gob.bo)', portalUrl: 'https://cancilleria.gob.bo/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-BO-CANCILLERIA-MFA', active: true },
+  // Ecuador (2)
+  { sourceId: 'SRC-EC-CANCILLERIA-VISAS', iso2: 'EC', jurisdictionName: 'Ecuador', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Ministry of Foreign Affairs and Human Mobility Ecuador (cancilleria.gob.ec)', portalUrl: 'https://www.cancilleria.gob.ec/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-EC-CANCILLERIA-VISAS', active: true },
+  { sourceId: 'SRC-EC-MININTERIOR', iso2: 'EC', jurisdictionName: 'Ecuador', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of the Interior of Ecuador — Migration Control (ministeriodelinterior.gob.ec)', portalUrl: 'https://www.ministeriodelinterior.gob.ec/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-EC-MININTERIOR', active: true },
+  // Paraguay (2)
+  { sourceId: 'SRC-PY-MIGRACIONES-DNM', iso2: 'PY', jurisdictionName: 'Paraguay', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'National Directorate of Migration Paraguay (migraciones.gov.py)', portalUrl: 'https://migraciones.gov.py/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-PY-MIGRACIONES-DNM', active: true },
+  { sourceId: 'SRC-PY-MRE-CONSULAR', iso2: 'PY', jurisdictionName: 'Paraguay', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of Foreign Affairs of Paraguay (mre.gov.py)', portalUrl: 'https://www.mre.gov.py/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-PY-MRE-CONSULAR', active: true },
+  // Dominican Republic (2)
+  { sourceId: 'SRC-DO-DGM-MIGRACION', iso2: 'DO', jurisdictionName: 'Dominican Republic', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Dirección General de Migración Dominican Republic (migracion.gob.do)', portalUrl: 'https://migracion.gob.do/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-DO-DGM-MIGRACION', active: true },
+  { sourceId: 'SRC-DO-MIREX-CONSULAR', iso2: 'DO', jurisdictionName: 'Dominican Republic', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of Foreign Affairs Dominican Republic (mirex.gob.do)', portalUrl: 'https://mirex.gob.do/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-DO-MIREX-CONSULAR', active: true },
+  // Jamaica (2)
+  { sourceId: 'SRC-JM-PICA-IMMIGRATION', iso2: 'JM', jurisdictionName: 'Jamaica', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Passport, Immigration and Citizenship Agency Jamaica (pica.gov.jm)', portalUrl: 'https://www.pica.gov.jm/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-JM-PICA-IMMIGRATION', active: true },
+  { sourceId: 'SRC-JM-MFAFT-CONSULAR', iso2: 'JM', jurisdictionName: 'Jamaica', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of Foreign Affairs and Foreign Trade Jamaica (mfaft.gov.jm)', portalUrl: 'https://mfaft.gov.jm/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-JM-MFAFT-CONSULAR', active: true },
+  // Bahamas (2)
+  { sourceId: 'SRC-BS-IMMIGRATION-DEPT', iso2: 'BS', jurisdictionName: 'Bahamas', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Department of Immigration of The Bahamas (immigration.gov.bs)', portalUrl: 'https://www.immigration.gov.bs/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-BS-IMMIGRATION-DEPT', active: true },
+  { sourceId: 'SRC-BS-MOFA-CONSULAR', iso2: 'BS', jurisdictionName: 'Bahamas', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of Foreign Affairs of The Bahamas (mofa.gov.bs)', portalUrl: 'https://mofa.gov.bs/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-BS-MOFA-CONSULAR', active: true },
+  // Barbados (2)
+  { sourceId: 'SRC-BB-IMMIGRATION-DEPT', iso2: 'BB', jurisdictionName: 'Barbados', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Barbados Immigration Department (immigration.gov.bb)', portalUrl: 'https://immigration.gov.bb/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-BB-IMMIGRATION-DEPT', active: true },
+  { sourceId: 'SRC-BB-FOREIGN-MFA', iso2: 'BB', jurisdictionName: 'Barbados', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of Foreign Affairs and Foreign Trade Barbados (foreign.gov.bb)', portalUrl: 'https://foreign.gov.bb/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-BB-FOREIGN-MFA', active: true },
+  // Trinidad & Tobago (2)
+  { sourceId: 'SRC-TT-NATSEC-IMMIGRATION', iso2: 'TT', jurisdictionName: 'Trinidad & Tobago', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Ministry of National Security — Immigration Division Trinidad & Tobago (nationalsecurity.gov.tt)', portalUrl: 'https://nationalsecurity.gov.tt/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-TT-NATSEC-IMMIGRATION', active: true },
+  { sourceId: 'SRC-TT-FOREIGN-MFA', iso2: 'TT', jurisdictionName: 'Trinidad & Tobago', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of Foreign and CARICOM Affairs Trinidad & Tobago (foreign.gov.tt)', portalUrl: 'https://foreign.gov.tt/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-TT-FOREIGN-MFA', active: true },
+  // Guatemala (2)
+  { sourceId: 'SRC-GT-IGM-MIGRACION', iso2: 'GT', jurisdictionName: 'Guatemala', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Instituto Guatemalteco de Migración (igm.gob.gt)', portalUrl: 'https://igm.gob.gt/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-GT-IGM-MIGRACION', active: true },
+  { sourceId: 'SRC-GT-MINEX-CONSULAR', iso2: 'GT', jurisdictionName: 'Guatemala', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of Foreign Affairs of Guatemala (minex.gob.gt)', portalUrl: 'https://www.minex.gob.gt/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-GT-MINEX-CONSULAR', active: true },
+  // El Salvador (2)
+  { sourceId: 'SRC-SV-DGME-MIGRACION', iso2: 'SV', jurisdictionName: 'El Salvador', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Dirección General de Migración y Extranjería El Salvador (migracion.gob.sv)', portalUrl: 'https://www.migracion.gob.sv/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-SV-DGME-MIGRACION', active: true },
+  { sourceId: 'SRC-SV-RREE-CONSULAR', iso2: 'SV', jurisdictionName: 'El Salvador', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of Foreign Affairs of El Salvador (rree.gob.sv)', portalUrl: 'https://rree.gob.sv/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-SV-RREE-CONSULAR', active: true },
+  // Mongolia (2)
+  { sourceId: 'SRC-MN-IMMIGRATION-AGENCY', iso2: 'MN', jurisdictionName: 'Mongolia', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Immigration Agency of Mongolia (immigration.gov.mn)', portalUrl: 'https://immigration.gov.mn/en/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-MN-IMMIGRATION-AGENCY', active: true },
+  { sourceId: 'SRC-MN-EVISA-PORTAL', iso2: 'MN', jurisdictionName: 'Mongolia', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Official Mongolia Electronic Visa Portal (evisa.mn)', portalUrl: 'https://evisa.mn/en', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-MN-EVISA-PORTAL', active: true },
+  // Brunei (2)
+  { sourceId: 'SRC-BN-INRD-IMMIGRATION', iso2: 'BN', jurisdictionName: 'Brunei', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Department of Immigration and National Registration Brunei (immigration.gov.bn)', portalUrl: 'https://www.immigration.gov.bn/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-BN-INRD-IMMIGRATION', active: true },
+  { sourceId: 'SRC-BN-MFA-CONSULAR', iso2: 'BN', jurisdictionName: 'Brunei', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of Foreign Affairs Brunei Darussalam (mfa.gov.bn)', portalUrl: 'https://www.mfa.gov.bn/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-BN-MFA-CONSULAR', active: true },
+  // Kyrgyzstan (2)
+  { sourceId: 'SRC-KG-MFA-CONSULAR', iso2: 'KG', jurisdictionName: 'Kyrgyzstan', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Ministry of Foreign Affairs of the Kyrgyz Republic (mfa.gov.kg)', portalUrl: 'https://mfa.gov.kg/en', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-KG-MFA-CONSULAR', active: true },
+  { sourceId: 'SRC-KG-EVISA-PORTAL', iso2: 'KG', jurisdictionName: 'Kyrgyzstan', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Official Electronic Visa Portal of the Kyrgyz Republic (evisa.e-gov.kg)', portalUrl: 'https://www.evisa.e-gov.kg/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-KG-EVISA-PORTAL', active: true },
+  // Tajikistan (2)
+  { sourceId: 'SRC-TJ-MFA-CONSULAR', iso2: 'TJ', jurisdictionName: 'Tajikistan', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Ministry of Foreign Affairs of Tajikistan (mfa.tj)', portalUrl: 'https://mfa.tj/en', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-TJ-MFA-CONSULAR', active: true },
+  { sourceId: 'SRC-TJ-EVISA-PORTAL', iso2: 'TJ', jurisdictionName: 'Tajikistan', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Official Republic of Tajikistan e-Visa Portal (evisa.tj)', portalUrl: 'https://www.evisa.tj/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-TJ-EVISA-PORTAL', active: true },
+  // Lebanon (2)
+  { sourceId: 'SRC-LB-GDGS-SECURITY', iso2: 'LB', jurisdictionName: 'Lebanon', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'General Directorate of General Security Lebanon (general-security.gov.lb)', portalUrl: 'https://www.general-security.gov.lb/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-LB-GDGS-SECURITY', active: true },
+  { sourceId: 'SRC-LB-MFA-CONSULAR', iso2: 'LB', jurisdictionName: 'Lebanon', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Ministry of Foreign Affairs and Emigrants Lebanon (mfa.gov.lb)', portalUrl: 'https://www.mfa.gov.lb/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-LB-MFA-CONSULAR', active: true },
+  // Papua New Guinea (2)
+  { sourceId: 'SRC-PG-ICA-IMMIGRATION', iso2: 'PG', jurisdictionName: 'Papua New Guinea', category: 'work-visa', applicableCategories: ['work-visa', 'student-visa', 'business-startup', 'family-reunification', 'pr-citizenship'], authorityName: 'Papua New Guinea Immigration and Citizenship Authority (ica.gov.pg)', portalUrl: 'https://ica.gov.pg/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-PG-ICA-IMMIGRATION', active: true },
+  { sourceId: 'SRC-PG-EVISA-PORTAL', iso2: 'PG', jurisdictionName: 'Papua New Guinea', category: 'tourist-visitor', applicableCategories: ['tourist-visitor', 'business-startup', 'student-visa'], authorityName: 'Official Papua New Guinea Online eVisa Portal (evisa.ica.gov.pg)', portalUrl: 'https://evisa.ica.gov.pg/', expectedHttpStatus: 200, checkFrequencyHours: 24, lastCheckedAt: PHASE944_VERIFIED_TS, lastStatus: 'VERIFIED_OFFICIAL', contentHash: 'sha256:SRC-PG-EVISA-PORTAL', active: true },
 ];
 
 export const CANONICAL_OFFICIAL_SOURCES = CANONICAL_61_OFFICIAL_SOURCES;

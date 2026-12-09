@@ -209,7 +209,7 @@ export function createAdminHandler(options?: {
             cursor,
             auditLogs
           ] = await Promise.all([
-            repo.getOfficialSources({ iso2: iso2Filter, limit: 250 }),
+            repo.getOfficialSources({ iso2: iso2Filter, limit: 1000 }),
             repo.getSourceRetrievalHistory({ limit }),
             repo.getPendingVerificationQueue({ status: statusFilter, iso2: iso2Filter, limit }),
             repo.getVerificationDecisions({ limit }),

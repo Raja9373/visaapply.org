@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MN-IMMIGRATION-AGENCY",
+    "countryIso": "MN",
+    "issuingAuthority": "Immigration Agency of Mongolia (immigration.gov.mn)",
+    "officialOrganizationName": "Immigration Agency of Mongolia & Official eVisa Portal (evisa.mn)",
+    "officialHttpsUrl": "https://immigration.gov.mn/en/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Mongolia covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MN-EVISA-PORTAL",
+    "countryIso": "MN",
+    "issuingAuthority": "Official Mongolia Electronic Visa Portal (evisa.mn)",
+    "officialOrganizationName": "Official Mongolia Electronic Visa Portal (evisa.mn)",
+    "officialHttpsUrl": "https://evisa.mn/en",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Mongolia governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BB-IMMIGRATION-DEPT",
+    "countryIso": "BB",
+    "issuingAuthority": "Barbados Immigration Department (immigration.gov.bb)",
+    "officialOrganizationName": "Barbados Immigration Department & Ministry of Foreign Affairs and Foreign Trade",
+    "officialHttpsUrl": "https://immigration.gov.bb/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Barbados covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BB-FOREIGN-MFA",
+    "countryIso": "BB",
+    "issuingAuthority": "Ministry of Foreign Affairs and Foreign Trade Barbados (foreign.gov.bb)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and Foreign Trade Barbados (foreign.gov.bb)",
+    "officialHttpsUrl": "https://foreign.gov.bb/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Barbados governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

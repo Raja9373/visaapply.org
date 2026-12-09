@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kg-type-w-work-digital-nomad-visa",
+    "destinationCountryIso": "KG",
+    "programName": "Kyrgyzstan Work Visa (Type W1) & Digital Nomad Status",
+    "localLanguageName": "Рабочая виза (W1) / Digital Nomad",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored W1 Work e-Visa via evisa.e-gov.kg with Ministry of Labour quota permit, plus Digital Nomad status for eligible IT specialists.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KG-MFA-CONSULAR",
+        "url": "https://mfa.gov.kg/en",
+        "title": "Ministry of Foreign Affairs of the Kyrgyz Republic (mfa.gov.kg) — Kyrgyzstan Work Visa (Type W1) & Digital Nomad Status"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on External Migration of the Kyrgyz Republic (No. 61 of 17 July 2000)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kg-type-s-student-visa",
+    "destinationCountryIso": "KG",
+    "programName": "Kyrgyzstan Study Visa (Type S)",
+    "localLanguageName": "Учебная виза (S)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Electronic Type S Study Visa valid up to 1 year (renewable onshore) for international students enrolled in accredited Kyrgyz universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KG-MFA-CONSULAR",
+        "url": "https://mfa.gov.kg/en",
+        "title": "Ministry of Foreign Affairs of the Kyrgyz Republic (mfa.gov.kg) — Kyrgyzstan Study Visa (Type S)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on External Migration of the Kyrgyz Republic (No. 61 of 17 July 2000)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kg-official-tourist-evisa-ts",
+    "destinationCountryIso": "KG",
+    "programName": "Kyrgyzstan Official Tourist e-Visa (Type TS — 30 / 60 Days)",
+    "localLanguageName": "Туристическая электронная виза (TS — evisa.e-gov.kg)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Electronic single or multiple-entry Tourist Visa (30 or 60 days) issued online via evisa.e-gov.kg (60+ nationalities enjoy 60-day visa-free entry).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KG-EVISA-PORTAL",
+        "url": "https://www.evisa.e-gov.kg/",
+        "title": "Official Electronic Visa Portal of the Kyrgyz Republic (evisa.e-gov.kg) — Kyrgyzstan Official Tourist e-Visa (Type TS — 30 / 60 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on External Migration of the Kyrgyz Republic (No. 61 of 17 July 2000)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kg-type-i-investor-business-visa",
+    "destinationCountryIso": "KG",
+    "programName": "Kyrgyzstan Investment Visa (Type I — 3 Years) & Business Visa (Type B)",
+    "localLanguageName": "Инвестиционная виза (I) / Деловая виза (B)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-entry 3-year Investment Visa (Type I) for qualifying foreign investors (KGS 10M+ capital contribution) and Type B Business e-Visa.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KG-MFA-CONSULAR",
+        "url": "https://mfa.gov.kg/en",
+        "title": "Ministry of Foreign Affairs of the Kyrgyz Republic (mfa.gov.kg) — Kyrgyzstan Investment Visa (Type I — 3 Years) & Business Visa (Type B)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on External Migration of the Kyrgyz Republic (No. 61 of 17 July 2000)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kg-type-f-family-visa",
+    "destinationCountryIso": "KG",
+    "programName": "Kyrgyzstan Family Visa (Type F / M)",
+    "localLanguageName": "Семейная виза (F)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Electronic Family Visa and temporary residence card for foreign spouses and minor children of Kyrgyz citizens or lawful work/investor visa holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KG-MFA-CONSULAR",
+        "url": "https://mfa.gov.kg/en",
+        "title": "Ministry of Foreign Affairs of the Kyrgyz Republic (mfa.gov.kg) — Kyrgyzstan Family Visa (Type F / M)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on External Migration of the Kyrgyz Republic (No. 61 of 17 July 2000)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kg-permanent-residence-permit",
+    "destinationCountryIso": "KG",
+    "programName": "Kyrgyzstan Permanent Residence Permit (Вид на жительство)",
+    "localLanguageName": "Постоянный вид на жительство",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "5-year renewable Permanent Residence Permit issued by the Ministry of Digital Development after 5 years of lawful temporary residence or qualifying investment/family grounds.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KG-MFA-CONSULAR",
+        "url": "https://mfa.gov.kg/en",
+        "title": "Ministry of Foreign Affairs of the Kyrgyz Republic (mfa.gov.kg) — Kyrgyzstan Permanent Residence Permit (Вид на жительство)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on External Migration of the Kyrgyz Republic (No. 61 of 17 July 2000)",
+    "applyFrom": "Onshore"
+  }
+]

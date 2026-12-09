@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "is-skilled-work-residence-permit",
+    "destinationCountryIso": "IS",
+    "programName": "Iceland Work & Qualified Professional Residence Permit",
+    "localLanguageName": "Dvalarleyfi vegna starfs sem krefst sérfræðiþekkingar",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored residence and work permit approved by the Directorate of Labour and Directorate of Immigration for qualified professionals and shortage occupations.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IS-ISLAND-UTL",
+        "url": "https://island.is/en/o/directorate-of-immigration",
+        "title": "Directorate of Immigration Iceland (Ísland.is) — Iceland Work & Qualified Professional Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Icelandic Foreign Nationals Act No. 80/2016",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "is-student-residence-permit",
+    "destinationCountryIso": "IS",
+    "programName": "Iceland Higher Education Student Residence Permit",
+    "localLanguageName": "Dvalarleyfi fyrir námsmenn",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-stay residence permit for non-EEA students admitted full-time to an accredited Icelandic university with documented living funds and health insurance.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IS-ISLAND-UTL",
+        "url": "https://island.is/en/o/directorate-of-immigration",
+        "title": "Directorate of Immigration Iceland (Ísland.is) — Iceland Higher Education Student Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Icelandic Foreign Nationals Act No. 80/2016",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "is-schengen-type-c-visitor-visa",
+    "destinationCountryIso": "IS",
+    "programName": "Iceland Schengen Type-C Short-Stay Tourist Visa (90/180)",
+    "localLanguageName": "Schengen ferðamannavegabréfsáritun (Tegund C)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Uniform Schengen short-stay visa permitting tourism and visits up to 90 days in any 180-day period across Iceland and the Schengen Area.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IS-UTL-PORTAL",
+        "url": "https://utl.is/",
+        "title": "Útlendingastofnun — Directorate of Immigration (utl.is) — Iceland Schengen Type-C Short-Stay Tourist Visa (90/180)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Icelandic Foreign Nationals Act No. 80/2016",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "is-long-term-remote-work-business-visa",
+    "destinationCountryIso": "IS",
+    "programName": "Iceland Long-Term Visa for Remote Workers & Business",
+    "localLanguageName": "Langtímavegabréfsáritun vegna fjarvinnu",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "180-day remote work visa for high-earning non-EEA professionals employed abroad (ISK 1,000,000/month single threshold) and Schengen business visas.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IS-ISLAND-UTL",
+        "url": "https://island.is/en/o/directorate-of-immigration",
+        "title": "Directorate of Immigration Iceland (Ísland.is) — Iceland Long-Term Visa for Remote Workers & Business"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Icelandic Foreign Nationals Act No. 80/2016",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "is-family-reunification-permit",
+    "destinationCountryIso": "IS",
+    "programName": "Iceland Family Reunification Residence Permit",
+    "localLanguageName": "Dvalarleyfi fyrir nánustu aðstandendur",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence permit for spouses, cohabiting partners, and minor children of Icelandic citizens or qualifying foreign residence permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IS-ISLAND-UTL",
+        "url": "https://island.is/en/o/directorate-of-immigration",
+        "title": "Directorate of Immigration Iceland (Ísland.is) — Iceland Family Reunification Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Icelandic Foreign Nationals Act No. 80/2016",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "is-permanent-residence-permit",
+    "destinationCountryIso": "IS",
+    "programName": "Iceland Permanent Residence Permit (Ótímabundið dvalarleyfi)",
+    "localLanguageName": "Ótímabundið dvalarleyfi",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Indefinite permanent residence permit granted after 4 years of continuous qualifying residence in Iceland and completion of required Icelandic language coursework.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IS-ISLAND-UTL",
+        "url": "https://island.is/en/o/directorate-of-immigration",
+        "title": "Directorate of Immigration Iceland (Ísland.is) — Iceland Permanent Residence Permit (Ótímabundið dvalarleyfi)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Icelandic Foreign Nationals Act No. 80/2016",
+    "applyFrom": "Onshore"
+  }
+]

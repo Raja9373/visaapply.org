@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-IS-ISLAND-UTL",
+    "countryIso": "IS",
+    "issuingAuthority": "Directorate of Immigration Iceland (Ísland.is)",
+    "officialOrganizationName": "Directorate of Immigration of Iceland (Útlendingastofnun / Ísland.is)",
+    "officialHttpsUrl": "https://island.is/en/o/directorate-of-immigration",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Iceland covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-IS-UTL-PORTAL",
+    "countryIso": "IS",
+    "issuingAuthority": "Útlendingastofnun — Directorate of Immigration (utl.is)",
+    "officialOrganizationName": "Útlendingastofnun — Directorate of Immigration (utl.is)",
+    "officialHttpsUrl": "https://utl.is/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Iceland governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CI-DIPLOMATIE-MFA",
+    "countryIso": "CI",
+    "issuingAuthority": "Ministry of Foreign Affairs of Côte d'Ivoire (diplomatie.gouv.ci)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of Côte d'Ivoire & Official SNEDAI Biometric e-Visa Portal",
+    "officialHttpsUrl": "https://diplomatie.gouv.ci/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Ivory Coast covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CI-SNEDAI-EVISA",
+    "countryIso": "CI",
+    "issuingAuthority": "Official Côte d'Ivoire Biometric e-Visa Platform (snedai.com/e-visa)",
+    "officialOrganizationName": "Official Côte d'Ivoire Biometric e-Visa Platform (snedai.com/e-visa)",
+    "officialHttpsUrl": "https://snedai.com/e-visa/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Ivory Coast governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

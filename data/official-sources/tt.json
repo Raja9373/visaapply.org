@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TT-NATSEC-IMMIGRATION",
+    "countryIso": "TT",
+    "issuingAuthority": "Ministry of National Security — Immigration Division Trinidad & Tobago (nationalsecurity.gov.tt)",
+    "officialOrganizationName": "Ministry of National Security (Immigration Division) & Ministry of Foreign and CARICOM Affairs of Trinidad and Tobago",
+    "officialHttpsUrl": "https://nationalsecurity.gov.tt/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Trinidad & Tobago covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TT-FOREIGN-MFA",
+    "countryIso": "TT",
+    "issuingAuthority": "Ministry of Foreign and CARICOM Affairs Trinidad & Tobago (foreign.gov.tt)",
+    "officialOrganizationName": "Ministry of Foreign and CARICOM Affairs Trinidad & Tobago (foreign.gov.tt)",
+    "officialHttpsUrl": "https://foreign.gov.tt/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Trinidad & Tobago governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

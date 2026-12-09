@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BW-GOV-PORTAL",
+    "countryIso": "BW",
+    "issuingAuthority": "Official Portal of the Government of Botswana (gov.bw)",
+    "officialOrganizationName": "Government of Botswana (Ministry of Labour & Home Affairs) & Official e-Visa Portal",
+    "officialHttpsUrl": "https://www.gov.bw/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Botswana covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BW-EVISA-PORTAL",
+    "countryIso": "BW",
+    "issuingAuthority": "Republic of Botswana Official e-Visa System (evisa.gov.bw)",
+    "officialOrganizationName": "Republic of Botswana Official e-Visa System (evisa.gov.bw)",
+    "officialHttpsUrl": "https://evisa.gov.bw/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Botswana governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

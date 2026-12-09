@@ -1,0 +1,41 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "routeId": "in-to-ke",
+    "originCountryIso": "IN",
+    "destinationCountryIso": "KE",
+    "applicableVisaCategories": [
+      "business",
+      "family",
+      "pr",
+      "student",
+      "tourist",
+      "work"
+    ],
+    "ruleMatrixRef": "matrix:v2:compact-bilateral",
+    "verifiedOverrides": {
+      "visaFree": false,
+      "eVisaEligible": true,
+      "voaEligible": false,
+      "maxStayDays": 90,
+      "overrideProgramIds": [
+        "ke-electronic-travel-authorisation-eta",
+        "ke-class-d-work-class-n-nomad-permit",
+        "ke-class-g-investor-permit",
+        "ke-student-pass",
+        "ke-dependent-pass",
+        "ke-permanent-residence-certificate"
+      ],
+      "scopeNote": "Curated India-to-Kenya Electronic Travel Authorisation (eTA) and Class D Work, Class G Investor, and Student Pass pathways backed by etakenya.go.ke and immigration.go.ke."
+    },
+    "routePublicationEligible": true,
+    "verificationMetadata": {
+      "verificationStatus": "AVAILABLE_VERIFIED",
+      "lastVerifiedDate": "2026-12-09",
+      "officialSourceIds": [
+        "SRC-KE-ETA-PORTAL",
+        "SRC-KE-IMMIGRATION-SERVICES"
+      ]
+    }
+  }
+]

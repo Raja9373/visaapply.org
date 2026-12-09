@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-EC-CANCILLERIA-VISAS",
+    "countryIso": "EC",
+    "issuingAuthority": "Ministry of Foreign Affairs and Human Mobility Ecuador (cancilleria.gob.ec)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and Human Mobility (Cancillería) & Ministry of the Interior of Ecuador",
+    "officialHttpsUrl": "https://www.cancilleria.gob.ec/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Ecuador covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-EC-MININTERIOR",
+    "countryIso": "EC",
+    "issuingAuthority": "Ministry of the Interior of Ecuador — Migration Control (ministeriodelinterior.gob.ec)",
+    "officialOrganizationName": "Ministry of the Interior of Ecuador — Migration Control (ministeriodelinterior.gob.ec)",
+    "officialHttpsUrl": "https://www.ministeriodelinterior.gob.ec/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Ecuador governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TN-DIPLOMATIE-MFA",
+    "countryIso": "TN",
+    "issuingAuthority": "Ministry of Foreign Affairs Tunisia (diplomatie.gov.tn)",
+    "officialOrganizationName": "Ministry of Foreign Affairs, Migration and Tunisians Abroad & Government Portal of Tunisia",
+    "officialHttpsUrl": "https://www.diplomatie.gov.tn/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Tunisia covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TN-TUNISIE-GOV",
+    "countryIso": "TN",
+    "issuingAuthority": "Official Portal of the Government of Tunisia (tunisie.gov.tn)",
+    "officialOrganizationName": "Official Portal of the Government of Tunisia (tunisie.gov.tn)",
+    "officialHttpsUrl": "https://www.tunisie.gov.tn/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Tunisia governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "routeId": "in-to-is",
+    "originCountryIso": "IN",
+    "destinationCountryIso": "IS",
+    "applicableVisaCategories": [
+      "business",
+      "family",
+      "pr",
+      "student",
+      "tourist",
+      "work"
+    ],
+    "ruleMatrixRef": "matrix:v2:compact-bilateral",
+    "verifiedOverrides": {
+      "visaFree": false,
+      "eVisaEligible": false,
+      "voaEligible": false,
+      "maxStayDays": 90,
+      "overrideProgramIds": [
+        "is-schengen-type-c-visitor-visa",
+        "is-skilled-work-residence-permit",
+        "is-student-residence-permit",
+        "is-long-term-remote-work-business-visa",
+        "is-family-reunification-permit",
+        "is-permanent-residence-permit"
+      ],
+      "scopeNote": "Curated India-to-Iceland Schengen Type-C visitor visa and Qualified Professional, Student, and Remote-Work residence pathways backed by island.is and utl.is."
+    },
+    "routePublicationEligible": true,
+    "verificationMetadata": {
+      "verificationStatus": "AVAILABLE_VERIFIED",
+      "lastVerifiedDate": "2026-12-09",
+      "officialSourceIds": [
+        "SRC-IS-ISLAND-UTL",
+        "SRC-IS-UTL-PORTAL"
+      ]
+    }
+  }
+]

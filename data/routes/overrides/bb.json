@@ -1,0 +1,41 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "routeId": "gb-to-bb",
+    "originCountryIso": "GB",
+    "destinationCountryIso": "BB",
+    "applicableVisaCategories": [
+      "business",
+      "family",
+      "pr",
+      "student",
+      "tourist",
+      "work"
+    ],
+    "ruleMatrixRef": "matrix:v2:compact-bilateral",
+    "verifiedOverrides": {
+      "visaFree": true,
+      "eVisaEligible": false,
+      "voaEligible": false,
+      "maxStayDays": 180,
+      "overrideProgramIds": [
+        "bb-tourist-visitor-entry",
+        "bb-long-term-work-permit-welcome-stamp",
+        "bb-special-entry-reside-permit-serp",
+        "bb-student-visa-permit",
+        "bb-immigrant-status-family",
+        "bb-permanent-residence-immigrant-status"
+      ],
+      "scopeNote": "Curated UK-to-Barbados 6-month visa-free entry, 12-Month Welcome Stamp, SERP, and Immigrant Status pathways backed by immigration.gov.bb."
+    },
+    "routePublicationEligible": true,
+    "verificationMetadata": {
+      "verificationStatus": "AVAILABLE_VERIFIED",
+      "lastVerifiedDate": "2026-12-09",
+      "officialSourceIds": [
+        "SRC-BB-IMMIGRATION-DEPT",
+        "SRC-BB-FOREIGN-MFA"
+      ]
+    }
+  }
+]

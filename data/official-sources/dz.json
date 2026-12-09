@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-DZ-MAE-CONSULAR",
+    "countryIso": "DZ",
+    "issuingAuthority": "Ministry of Foreign Affairs Algeria (mae.gov.dz)",
+    "officialOrganizationName": "Ministry of Foreign Affairs (MAE) & Ministry of the Interior of Algeria",
+    "officialHttpsUrl": "https://www.mae.gov.dz/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Algeria covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-DZ-INTERIEUR-RESIDENCE",
+    "countryIso": "DZ",
+    "issuingAuthority": "Ministry of the Interior, Local Authorities and Spatial Planning Algeria (interieur.gov.dz)",
+    "officialOrganizationName": "Ministry of the Interior, Local Authorities and Spatial Planning Algeria (interieur.gov.dz)",
+    "officialHttpsUrl": "https://www.interieur.gov.dz/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Algeria governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

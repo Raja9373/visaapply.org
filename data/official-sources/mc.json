@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MC-MONSERVICEPUBLIC",
+    "countryIso": "MC",
+    "issuingAuthority": "MonServicePublic — Official Government Portal of Monaco",
+    "officialOrganizationName": "Government of the Principality of Monaco (MonServicePublic & Residents Section)",
+    "officialHttpsUrl": "https://monservicepublic.gouv.mc/en",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Monaco covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MC-GOUV-PORTAL",
+    "countryIso": "MC",
+    "issuingAuthority": "Prince's Government of Monaco (en.gouv.mc)",
+    "officialOrganizationName": "Prince's Government of Monaco (en.gouv.mc)",
+    "officialHttpsUrl": "https://en.gouv.mc/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Monaco governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

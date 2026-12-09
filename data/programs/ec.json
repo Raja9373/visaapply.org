@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ec-work-professional-temporary-visa",
+    "destinationCountryIso": "EC",
+    "programName": "Ecuador Work, Professional & Rentista Digital Nomad Temporary Visa",
+    "localLanguageName": "Visa de Residencia Temporal (Trabajo / Profesional / Nómada Digital)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "2-year temporary residence visa via Cancillería e-Visa platform for employer-sponsored workers, degree-holding professionals, or Remote Workers (3x SBU monthly income).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-EC-CANCILLERIA-VISAS",
+        "url": "https://www.cancilleria.gob.ec/",
+        "title": "Ministry of Foreign Affairs and Human Mobility Ecuador (cancilleria.gob.ec) — Ecuador Work, Professional & Rentista Digital Nomad Temporary Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Organic Law on Human Mobility (LOMH) of the Republic of Ecuador",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ec-student-temporary-visa",
+    "destinationCountryIso": "EC",
+    "programName": "Ecuador Student Temporary Residence Visa",
+    "localLanguageName": "Visa de Residencia Temporal — Estudiante",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Renewable temporary residence visa for international students enrolled full-time in SENESCYT-accredited Ecuadorian universities or language programs.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-EC-CANCILLERIA-VISAS",
+        "url": "https://www.cancilleria.gob.ec/",
+        "title": "Ministry of Foreign Affairs and Human Mobility Ecuador (cancilleria.gob.ec) — Ecuador Student Temporary Residence Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Organic Law on Human Mobility (LOMH) of the Republic of Ecuador",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ec-tourist-t3-visitor-entry",
+    "destinationCountryIso": "EC",
+    "programName": "Ecuador 90-Day Tourist Entry (T-3) & Tourist Visa",
+    "localLanguageName": "Turismo T-3 (90 días)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "90-day visa-free tourist stay for most nationalities (extendable once for 90 days) or consular tourist visa for visa-required nationalities via Cancillería.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-EC-MININTERIOR",
+        "url": "https://www.ministeriodelinterior.gob.ec/",
+        "title": "Ministry of the Interior of Ecuador — Migration Control (ministeriodelinterior.gob.ec) — Ecuador 90-Day Tourist Entry (T-3) & Tourist Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Organic Law on Human Mobility (LOMH) of the Republic of Ecuador",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ec-inversionista-investor-visa",
+    "destinationCountryIso": "EC",
+    "programName": "Ecuador Investor Temporary Residence Visa (Visa de Inversionista)",
+    "localLanguageName": "Visa de Residencia Temporal — Inversionista",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "2-year temporary residence visa for foreign nationals investing minimum 100 SBU (approx. USD 46,000+) in Ecuadorian real estate, bank CD, or productive equity.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-EC-CANCILLERIA-VISAS",
+        "url": "https://www.cancilleria.gob.ec/",
+        "title": "Ministry of Foreign Affairs and Human Mobility Ecuador (cancilleria.gob.ec) — Ecuador Investor Temporary Residence Visa (Visa de Inversionista)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Organic Law on Human Mobility (LOMH) of the Republic of Ecuador",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ec-amparo-family-reunification-visa",
+    "destinationCountryIso": "EC",
+    "programName": "Ecuador Family Reunification Visa (Visa de Amparo)",
+    "localLanguageName": "Visa de Residencia Temporal — Amparo Familiar",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary residence visa for spouses, domestic partners, and dependent children or parents of Ecuadorian citizens or lawful foreign residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-EC-CANCILLERIA-VISAS",
+        "url": "https://www.cancilleria.gob.ec/",
+        "title": "Ministry of Foreign Affairs and Human Mobility Ecuador (cancilleria.gob.ec) — Ecuador Family Reunification Visa (Visa de Amparo)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Organic Law on Human Mobility (LOMH) of the Republic of Ecuador",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ec-residencia-permanente-pr",
+    "destinationCountryIso": "EC",
+    "programName": "Ecuador Permanent Residence Visa (Residencia Permanente)",
+    "localLanguageName": "Visa de Residencia Permanente (LOMH)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent residence granted after 21 continuous months holding a valid Temporary Residence Visa (or direct eligibility for qualifying family ties to Ecuadorian citizens).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-EC-CANCILLERIA-VISAS",
+        "url": "https://www.cancilleria.gob.ec/",
+        "title": "Ministry of Foreign Affairs and Human Mobility Ecuador (cancilleria.gob.ec) — Ecuador Permanent Residence Visa (Residencia Permanente)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Organic Law on Human Mobility (LOMH) of the Republic of Ecuador",
+    "applyFrom": "Onshore"
+  }
+]

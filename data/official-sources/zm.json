@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-ZM-IMMIGRATION-DEPT",
+    "countryIso": "ZM",
+    "issuingAuthority": "Department of Immigration Zambia (zambiaimmigration.gov.zm)",
+    "officialOrganizationName": "Department of Immigration of the Republic of Zambia",
+    "officialHttpsUrl": "https://www.zambiaimmigration.gov.zm/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Zambia covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-ZM-ESERVICES-PORTAL",
+    "countryIso": "ZM",
+    "issuingAuthority": "Zambia Immigration e-Services Portal (eservices.zambiaimmigration.gov.zm)",
+    "officialOrganizationName": "Zambia Immigration e-Services Portal (eservices.zambiaimmigration.gov.zm)",
+    "officialHttpsUrl": "https://eservices.zambiaimmigration.gov.zm/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Zambia governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

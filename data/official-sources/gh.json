@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GH-GIS-IMMIGRATION",
+    "countryIso": "GH",
+    "issuingAuthority": "Ghana Immigration Service (gis.gov.gh)",
+    "officialOrganizationName": "Ghana Immigration Service (GIS) & Ministry of Foreign Affairs Ghana",
+    "officialHttpsUrl": "https://home.gis.gov.gh/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Ghana covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GH-MFA-CONSULAR",
+    "countryIso": "GH",
+    "issuingAuthority": "Ministry of Foreign Affairs and Regional Integration Ghana (mfa.gov.gh)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and Regional Integration Ghana (mfa.gov.gh)",
+    "officialHttpsUrl": "https://mfa.gov.gh/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Ghana governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

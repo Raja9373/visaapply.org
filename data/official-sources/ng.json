@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NG-NIS-IMMIGRATION",
+    "countryIso": "NG",
+    "issuingAuthority": "Nigeria Immigration Service Official Portal (immigration.gov.ng)",
+    "officialOrganizationName": "Nigeria Immigration Service (NIS)",
+    "officialHttpsUrl": "https://immigration.gov.ng/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Nigeria covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NG-NIS-PORTAL",
+    "countryIso": "NG",
+    "issuingAuthority": "Nigeria Immigration Service e-Services Portal (portal.immigration.gov.ng)",
+    "officialOrganizationName": "Nigeria Immigration Service e-Services Portal (portal.immigration.gov.ng)",
+    "officialHttpsUrl": "https://portal.immigration.gov.ng/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Nigeria governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

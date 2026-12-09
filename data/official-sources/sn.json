@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SN-DIPLOMATIE-MFA",
+    "countryIso": "SN",
+    "issuingAuthority": "Ministry of Foreign Affairs Senegal (diplomatie.gouv.sn)",
+    "officialOrganizationName": "Ministry of African Integration and Foreign Affairs & Ministry of the Interior of Senegal",
+    "officialHttpsUrl": "https://www.diplomatie.gouv.sn/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Senegal covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SN-INTERIEUR-DPF",
+    "countryIso": "SN",
+    "issuingAuthority": "Ministry of the Interior of Senegal — Foreigners Police (interieur.gouv.sn)",
+    "officialOrganizationName": "Ministry of the Interior of Senegal — Foreigners Police (interieur.gouv.sn)",
+    "officialHttpsUrl": "https://www.interieur.gouv.sn/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Senegal governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

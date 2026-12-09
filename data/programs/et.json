@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "et-work-visa-residence-permit",
+    "destinationCountryIso": "ET",
+    "programName": "Ethiopia Employment Visa (WV / GEV) & Residence Permit",
+    "localLanguageName": "የስራ ቪዛ (Work Visa & Residence ID)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employment visa backed by a Ministry of Labour & Skills work permit and ICS Foreign Resident ID card.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ET-ICS-IMMIGRATION",
+        "url": "https://www.ics.gov.et/",
+        "title": "Immigration and Citizenship Service of Ethiopia (ics.gov.et) — Ethiopia Employment Visa (WV / GEV) & Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Proclamation No. 354/2003 of the Federal Democratic Republic of Ethiopia",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "et-student-visa-residence",
+    "destinationCountryIso": "ET",
+    "programName": "Ethiopia Student Visa & Academic Residence Permit",
+    "localLanguageName": "የተማሪ ቪዛ (Student Visa)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Study visa and renewable ICS residence permit for international students admitted to recognized Ethiopian higher education institutions.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ET-ICS-IMMIGRATION",
+        "url": "https://www.ics.gov.et/",
+        "title": "Immigration and Citizenship Service of Ethiopia (ics.gov.et) — Ethiopia Student Visa & Academic Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Proclamation No. 354/2003 of the Federal Democratic Republic of Ethiopia",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "et-official-tourist-evisa",
+    "destinationCountryIso": "ET",
+    "programName": "Ethiopia Official Tourist e-Visa (30 / 90 Days)",
+    "localLanguageName": "Ethiopian Official e-Visa (evisa.gov.et)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Electronic single-entry tourist visa valid for 30 or 90 days issued online via evisa.gov.et for entry through Bole International Airport.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ET-EVISA-PORTAL",
+        "url": "https://www.evisa.gov.et/",
+        "title": "Official Ethiopian Electronic Visa Portal (evisa.gov.et) — Ethiopia Official Tourist e-Visa (30 / 90 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Proclamation No. 354/2003 of the Federal Democratic Republic of Ethiopia",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "et-business-investment-visa",
+    "destinationCountryIso": "ET",
+    "programName": "Ethiopia Business e-Visa & EIC Foreign Investor Permit",
+    "localLanguageName": "የንግድ / ኢንቨስትመንት ቪዛ (Investment Visa)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Online Business/Conference e-Visa (evisa.gov.et) and Ethiopian Investment Commission (EIC) backed investor residence permits.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ET-ICS-IMMIGRATION",
+        "url": "https://www.ics.gov.et/",
+        "title": "Immigration and Citizenship Service of Ethiopia (ics.gov.et) — Ethiopia Business e-Visa & EIC Foreign Investor Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Proclamation No. 354/2003 of the Federal Democratic Republic of Ethiopia",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "et-family-dependent-residence",
+    "destinationCountryIso": "ET",
+    "programName": "Ethiopia Dependent & Family Residence Permit",
+    "localLanguageName": "የቤተሰብ መኖሪያ ፈቃድ (Family Residence)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence authorization for spouses and minor children of Ethiopian citizens, Origin ID holders, or foreign work/investor permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ET-ICS-IMMIGRATION",
+        "url": "https://www.ics.gov.et/",
+        "title": "Immigration and Citizenship Service of Ethiopia (ics.gov.et) — Ethiopia Dependent & Family Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Proclamation No. 354/2003 of the Federal Democratic Republic of Ethiopia",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "et-permanent-residence-origin-id",
+    "destinationCountryIso": "ET",
+    "programName": "Ethiopia Permanent Residence & Ethiopian Origin ID Card",
+    "localLanguageName": "ቋሚ የመኖሪያ ፈቃድ / Yellow Card",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent residence authorization for qualifying long-term lawful residents, spouses of citizens, or Ethiopian Origin ID (Yellow Card) for diaspora members.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ET-ICS-IMMIGRATION",
+        "url": "https://www.ics.gov.et/",
+        "title": "Immigration and Citizenship Service of Ethiopia (ics.gov.et) — Ethiopia Permanent Residence & Ethiopian Origin ID Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Proclamation No. 354/2003 of the Federal Democratic Republic of Ethiopia",
+    "applyFrom": "Onshore"
+  }
+]

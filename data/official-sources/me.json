@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-ME-MUP-INTERIOR",
+    "countryIso": "ME",
+    "issuingAuthority": "Ministry of the Interior of Montenegro (gov.me/mup)",
+    "officialOrganizationName": "Ministry of the Interior (MUP) & Ministry of Foreign Affairs (MVP) of Montenegro",
+    "officialHttpsUrl": "https://www.gov.me/en/mup",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Montenegro covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-ME-MVP-CONSULAR",
+    "countryIso": "ME",
+    "issuingAuthority": "Ministry of Foreign Affairs of Montenegro (gov.me/mvp)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of Montenegro (gov.me/mvp)",
+    "officialHttpsUrl": "https://www.gov.me/en/mvp",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Montenegro governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

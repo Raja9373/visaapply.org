@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-UA-DMSU-MIGRATION",
+    "countryIso": "UA",
+    "issuingAuthority": "State Migration Service of Ukraine (dmsu.gov.ua)",
+    "officialOrganizationName": "State Migration Service of Ukraine (SMS / DMSU) & MFA Ukraine e-Visa Portal",
+    "officialHttpsUrl": "https://dmsu.gov.ua/en-home.html",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Ukraine covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-UA-EVISA-MFA",
+    "countryIso": "UA",
+    "issuingAuthority": "Ministry of Foreign Affairs of Ukraine — Official e-Visa Portal (evisa.mfa.gov.ua)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of Ukraine — Official e-Visa Portal (evisa.mfa.gov.ua)",
+    "officialHttpsUrl": "https://evisa.mfa.gov.ua/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Ukraine governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

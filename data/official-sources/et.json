@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-ET-ICS-IMMIGRATION",
+    "countryIso": "ET",
+    "issuingAuthority": "Immigration and Citizenship Service of Ethiopia (ics.gov.et)",
+    "officialOrganizationName": "Immigration and Citizenship Service of Ethiopia (ICS) & Official e-Visa Portal",
+    "officialHttpsUrl": "https://www.ics.gov.et/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Ethiopia covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-ET-EVISA-PORTAL",
+    "countryIso": "ET",
+    "issuingAuthority": "Official Ethiopian Electronic Visa Portal (evisa.gov.et)",
+    "officialOrganizationName": "Official Ethiopian Electronic Visa Portal (evisa.gov.et)",
+    "officialHttpsUrl": "https://www.evisa.gov.et/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Ethiopia governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

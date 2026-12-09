@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GT-IGM-MIGRACION",
+    "countryIso": "GT",
+    "issuingAuthority": "Instituto Guatemalteco de Migración (igm.gob.gt)",
+    "officialOrganizationName": "Instituto Guatemalteco de Migración (IGM) & Ministry of Foreign Affairs (MINEX) Guatemala",
+    "officialHttpsUrl": "https://igm.gob.gt/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Guatemala covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GT-MINEX-CONSULAR",
+    "countryIso": "GT",
+    "issuingAuthority": "Ministry of Foreign Affairs of Guatemala (minex.gob.gt)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of Guatemala (minex.gob.gt)",
+    "officialHttpsUrl": "https://www.minex.gob.gt/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Guatemala governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

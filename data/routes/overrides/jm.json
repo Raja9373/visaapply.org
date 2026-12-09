@@ -1,0 +1,41 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "routeId": "us-to-jm",
+    "originCountryIso": "US",
+    "destinationCountryIso": "JM",
+    "applicableVisaCategories": [
+      "business",
+      "family",
+      "pr",
+      "student",
+      "tourist",
+      "work"
+    ],
+    "ruleMatrixRef": "matrix:v2:compact-bilateral",
+    "verifiedOverrides": {
+      "visaFree": true,
+      "eVisaEligible": false,
+      "voaEligible": false,
+      "maxStayDays": 90,
+      "overrideProgramIds": [
+        "jm-tourist-visitor-c5-entry",
+        "jm-work-permit-extension-of-stay",
+        "jm-business-investor-residence",
+        "jm-student-visa-permit",
+        "jm-marriage-family-residence",
+        "jm-permanent-residence-pica"
+      ],
+      "scopeNote": "Curated US-to-Jamaica 90-day visa-free entry (C5 form) and PICA work, investor, family, and permanent residence pathways backed by pica.gov.jm."
+    },
+    "routePublicationEligible": true,
+    "verificationMetadata": {
+      "verificationStatus": "AVAILABLE_VERIFIED",
+      "lastVerifiedDate": "2026-12-09",
+      "officialSourceIds": [
+        "SRC-JM-PICA-IMMIGRATION",
+        "SRC-JM-MFAFT-CONSULAR"
+      ]
+    }
+  }
+]

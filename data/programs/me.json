@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "me-work-temporary-residence-permit",
+    "destinationCountryIso": "ME",
+    "programName": "Montenegro Temporary Residence & Work Permit",
+    "localLanguageName": "Dozvola za privremeni boravak i rad",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Combined residence and work permit issued by the Ministry of Interior for employed professionals, executive directors, and seasonal specialists.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ME-MUP-INTERIOR",
+        "url": "https://www.gov.me/en/mup",
+        "title": "Ministry of the Interior of Montenegro (gov.me/mup) — Montenegro Temporary Residence & Work Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Foreigners of Montenegro (Official Gazette No. 12/2018 & Amendments)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "me-student-residence-permit",
+    "destinationCountryIso": "ME",
+    "programName": "Montenegro Study Temporary Residence Permit",
+    "localLanguageName": "Dozvola za privremeni boravak radi školovanja",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable residence permit for foreign students enrolled in accredited Montenegrin universities or academic exchange programs.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ME-MUP-INTERIOR",
+        "url": "https://www.gov.me/en/mup",
+        "title": "Ministry of the Interior of Montenegro (gov.me/mup) — Montenegro Study Temporary Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Foreigners of Montenegro (Official Gazette No. 12/2018 & Amendments)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "me-short-stay-type-c-visa",
+    "destinationCountryIso": "ME",
+    "programName": "Montenegro Type C Short-Stay Tourist Visa (90 Days)",
+    "localLanguageName": "Viza za kratki boravak (Viza C)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay visitor visa permitting up to 90 days stay within 180 days (exemptions apply for holders of valid Schengen, US, UK, or Irish visas).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ME-MVP-CONSULAR",
+        "url": "https://www.gov.me/en/mvp",
+        "title": "Ministry of Foreign Affairs of Montenegro (gov.me/mvp) — Montenegro Type C Short-Stay Tourist Visa (90 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Foreigners of Montenegro (Official Gazette No. 12/2018 & Amendments)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "me-digital-nomad-property-business-permit",
+    "destinationCountryIso": "ME",
+    "programName": "Montenegro Digital Nomad & Company/Property Residence Permit",
+    "localLanguageName": "Dozvola boravka za digitalne nomade / osnivače",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "2-year renewable Digital Nomad residence permit for remote workers employed outside Montenegro, plus temporary residence for company founders and real estate owners.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ME-MUP-INTERIOR",
+        "url": "https://www.gov.me/en/mup",
+        "title": "Ministry of the Interior of Montenegro (gov.me/mup) — Montenegro Digital Nomad & Company/Property Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Foreigners of Montenegro (Official Gazette No. 12/2018 & Amendments)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "me-family-reunification-permit",
+    "destinationCountryIso": "ME",
+    "programName": "Montenegro Family Reunification Residence Permit",
+    "localLanguageName": "Dozvola za privremeni boravak radi spajanja porodice",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary residence authorization for immediate family members (spouse and minor children) of Montenegrin citizens or foreign residence holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ME-MUP-INTERIOR",
+        "url": "https://www.gov.me/en/mup",
+        "title": "Ministry of the Interior of Montenegro (gov.me/mup) — Montenegro Family Reunification Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Foreigners of Montenegro (Official Gazette No. 12/2018 & Amendments)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "me-permanent-residence-permit",
+    "destinationCountryIso": "ME",
+    "programName": "Montenegro Permanent Residence Permit (Stalni boravak)",
+    "localLanguageName": "Dozvola za stalni boravak",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Indefinite permanent residence granted after 5 years of continuous temporary residence in Montenegro with stable income and accommodation.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ME-MUP-INTERIOR",
+        "url": "https://www.gov.me/en/mup",
+        "title": "Ministry of the Interior of Montenegro (gov.me/mup) — Montenegro Permanent Residence Permit (Stalni boravak)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Foreigners of Montenegro (Official Gazette No. 12/2018 & Amendments)",
+    "applyFrom": "Onshore"
+  }
+]

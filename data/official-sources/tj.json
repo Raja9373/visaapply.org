@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TJ-MFA-CONSULAR",
+    "countryIso": "TJ",
+    "issuingAuthority": "Ministry of Foreign Affairs of Tajikistan (mfa.tj)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of the Republic of Tajikistan & Official e-Visa Portal",
+    "officialHttpsUrl": "https://mfa.tj/en",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Tajikistan covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TJ-EVISA-PORTAL",
+    "countryIso": "TJ",
+    "issuingAuthority": "Official Republic of Tajikistan e-Visa Portal (evisa.tj)",
+    "officialOrganizationName": "Official Republic of Tajikistan e-Visa Portal (evisa.tj)",
+    "officialHttpsUrl": "https://www.evisa.tj/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Tajikistan governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

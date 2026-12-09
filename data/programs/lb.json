@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "lb-work-permit-residency",
+    "destinationCountryIso": "LB",
+    "programName": "Lebanon Pre-Approved Work Visa & Annual Work Residency",
+    "localLanguageName": "إقامة عمل (Work Residency — GDGS)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Ministry of Labour Pre-Approval & Work Permit paired with General Security (GDGS) Annual Work Residency card.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LB-GDGS-SECURITY",
+        "url": "https://www.general-security.gov.lb/",
+        "title": "General Directorate of General Security Lebanon (general-security.gov.lb) — Lebanon Pre-Approved Work Visa & Annual Work Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law Regulating Entry, Stay and Exit of Foreigners in Lebanon (10 July 1962)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "lb-student-residency",
+    "destinationCountryIso": "LB",
+    "programName": "Lebanon Student Visa & Academic Residency Permit",
+    "localLanguageName": "إقامة دراسة (Student Residency)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable student residency issued by General Security for foreign students enrolled full-time at accredited Lebanese universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LB-GDGS-SECURITY",
+        "url": "https://www.general-security.gov.lb/",
+        "title": "General Directorate of General Security Lebanon (general-security.gov.lb) — Lebanon Student Visa & Academic Residency Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law Regulating Entry, Stay and Exit of Foreigners in Lebanon (10 July 1962)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "lb-tourist-entry-visa",
+    "destinationCountryIso": "LB",
+    "programName": "Lebanon Short-Stay Tourist Entry Visa (30–90 Days)",
+    "localLanguageName": "تأشيرة سياحة (Tourist Visa)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay tourist visa (up to 1 month, extendable to 3 months) issued at Beirut-Rafic Hariri International Airport for eligible nationalities or via Lebanese missions abroad.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LB-MFA-CONSULAR",
+        "url": "https://www.mfa.gov.lb/",
+        "title": "Ministry of Foreign Affairs and Emigrants Lebanon (mfa.gov.lb) — Lebanon Short-Stay Tourist Entry Visa (30–90 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law Regulating Entry, Stay and Exit of Foreigners in Lebanon (10 July 1962)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "lb-business-property-residency",
+    "destinationCountryIso": "LB",
+    "programName": "Lebanon Business Visa & Property Owner / Financial Residency",
+    "localLanguageName": "إقامة أعمال / مالك عقار (Investor Residency)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-entry business entry visa and renewable 1-to-3 year courtesy/property-owner residency for qualifying foreign investors and real estate owners.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LB-GDGS-SECURITY",
+        "url": "https://www.general-security.gov.lb/",
+        "title": "General Directorate of General Security Lebanon (general-security.gov.lb) — Lebanon Business Visa & Property Owner / Financial Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law Regulating Entry, Stay and Exit of Foreigners in Lebanon (10 July 1962)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "lb-family-courtesy-residency",
+    "destinationCountryIso": "LB",
+    "programName": "Lebanon Family & Spousal Courtesy Residency (إقامة مجاملة)",
+    "localLanguageName": "إقامة مجاملة / لم شمل عائلي",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Renewable 1-to-3 year courtesy residency granted by General Security to foreign spouses and minor children of Lebanese nationals or lawful residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LB-GDGS-SECURITY",
+        "url": "https://www.general-security.gov.lb/",
+        "title": "General Directorate of General Security Lebanon (general-security.gov.lb) — Lebanon Family & Spousal Courtesy Residency (إقامة مجاملة)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law Regulating Entry, Stay and Exit of Foreigners in Lebanon (10 July 1962)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "lb-permanent-3-year-residency",
+    "destinationCountryIso": "LB",
+    "programName": "Lebanon Permanent / 3-Year Long-Term Residency Permit",
+    "localLanguageName": "إقامة دائمة / ثلاث سنوات (GDGS)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "3-year renewable permanent residency status granted by General Security to qualifying spouses of Lebanese nationals (after 1+ year), long-term residents, and major property investors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LB-GDGS-SECURITY",
+        "url": "https://www.general-security.gov.lb/",
+        "title": "General Directorate of General Security Lebanon (general-security.gov.lb) — Lebanon Permanent / 3-Year Long-Term Residency Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law Regulating Entry, Stay and Exit of Foreigners in Lebanon (10 July 1962)",
+    "applyFrom": "Onshore"
+  }
+]

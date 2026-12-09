@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "md-work-immigration-permit",
+    "destinationCountryIso": "MD",
+    "programName": "Moldova Right of Temporary Residence for Employment & IT Park",
+    "localLanguageName": "Permis de ședere provizorie în scop de muncă",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary residence permit issued by IGM for employer-sponsored workers, IT Park residents, and seconded foreign specialists.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MD-BMA-MIGRATION",
+        "url": "https://bma.gov.md/en",
+        "title": "General Inspectorate for Migration Moldova (bma.gov.md) — Moldova Right of Temporary Residence for Employment & IT Park"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 200/2010 on the Regime of Foreigners in the Republic of Moldova",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "md-student-residence-permit",
+    "destinationCountryIso": "MD",
+    "programName": "Moldova Student Temporary Residence Permit",
+    "localLanguageName": "Permis de ședere provizorie pentru studii",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-stay Type D visa and renewable study residence permit for foreign nationals admitted to accredited Moldovan universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MD-BMA-MIGRATION",
+        "url": "https://bma.gov.md/en",
+        "title": "General Inspectorate for Migration Moldova (bma.gov.md) — Moldova Student Temporary Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 200/2010 on the Regime of Foreigners in the Republic of Moldova",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "md-official-evisa-type-c",
+    "destinationCountryIso": "MD",
+    "programName": "Moldova Official eVisa Type C (Short-Stay Tourism & Visit)",
+    "localLanguageName": "eVisa Tip C — Republica Moldova",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Electronic short-stay visa issued via evisa.gov.md permitting up to 90 days stay within any 180-day period.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MD-EVISA-PORTAL",
+        "url": "https://www.evisa.gov.md/",
+        "title": "Official Republic of Moldova eVisa Portal (evisa.gov.md) — Moldova Official eVisa Type C (Short-Stay Tourism & Visit)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 200/2010 on the Regime of Foreigners in the Republic of Moldova",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "md-investor-entrepreneur-permit",
+    "destinationCountryIso": "MD",
+    "programName": "Moldova Investor & IT/Business Entrepreneur Residence Permit",
+    "localLanguageName": "Permis de ședere pentru investitori și administratori",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "2-to-5 year temporary residence permit for foreign shareholders, corporate administrators, and qualifying capital investors in Moldova.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MD-BMA-MIGRATION",
+        "url": "https://bma.gov.md/en",
+        "title": "General Inspectorate for Migration Moldova (bma.gov.md) — Moldova Investor & IT/Business Entrepreneur Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 200/2010 on the Regime of Foreigners in the Republic of Moldova",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "md-family-reunification-permit",
+    "destinationCountryIso": "MD",
+    "programName": "Moldova Family Reunification Residence Permit",
+    "localLanguageName": "Permis de ședere pentru reîntregirea familiei",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary residence permit for spouses, minor children, and dependent parents of Moldovan citizens or legal foreign residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MD-BMA-MIGRATION",
+        "url": "https://bma.gov.md/en",
+        "title": "General Inspectorate for Migration Moldova (bma.gov.md) — Moldova Family Reunification Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 200/2010 on the Regime of Foreigners in the Republic of Moldova",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "md-permanent-residence-permit",
+    "destinationCountryIso": "MD",
+    "programName": "Moldova Permanent Residence Permit (Drept de ședere permanentă)",
+    "localLanguageName": "Permis de ședere permanentă",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent residence granted after 5 years of continuous lawful temporary residence (or 3 years if married to a Moldovan citizen) plus Romanian language proficiency.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MD-BMA-MIGRATION",
+        "url": "https://bma.gov.md/en",
+        "title": "General Inspectorate for Migration Moldova (bma.gov.md) — Moldova Permanent Residence Permit (Drept de ședere permanentă)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 200/2010 on the Regime of Foreigners in the Republic of Moldova",
+    "applyFrom": "Onshore"
+  }
+]

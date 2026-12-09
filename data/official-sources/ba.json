@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BA-SPS-FOREIGNERS",
+    "countryIso": "BA",
+    "issuingAuthority": "Service for Foreigners' Affairs Bosnia and Herzegovina (sps.gov.ba)",
+    "officialOrganizationName": "Service for Foreigners' Affairs (SPS) & Ministry of Foreign Affairs of Bosnia and Herzegovina",
+    "officialHttpsUrl": "https://sps.gov.ba/?lang=en",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Bosnia & Herzegovina covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BA-MVP-CONSULAR",
+    "countryIso": "BA",
+    "issuingAuthority": "Ministry of Foreign Affairs of Bosnia and Herzegovina (mvp.gov.ba)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of Bosnia and Herzegovina (mvp.gov.ba)",
+    "officialHttpsUrl": "https://www.mvp.gov.ba/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Bosnia & Herzegovina governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

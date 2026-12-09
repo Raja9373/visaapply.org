@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "jm-work-permit-extension-of-stay",
+    "destinationCountryIso": "JM",
+    "programName": "Jamaica Work Permit (MLSS) & PICA Employment Residence",
+    "localLanguageName": "Work Permit & Extension of Stay",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Ministry of Labour and Social Security Work Permit paired with PICA Extension of Stay for skilled foreign employees in Jamaica.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-JM-PICA-IMMIGRATION",
+        "url": "https://www.pica.gov.jm/",
+        "title": "Passport, Immigration and Citizenship Agency Jamaica (pica.gov.jm) — Jamaica Work Permit (MLSS) & PICA Employment Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Act & Foreign Nationals and Commonwealth Citizens (Employment) Act of Jamaica",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "jm-student-visa-permit",
+    "destinationCountryIso": "JM",
+    "programName": "Jamaica Student Visa & Academic Extension of Stay",
+    "localLanguageName": "Student Entry Visa / PICA Student Endorsement",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Renewable student authorization issued via Jamaican diplomatic missions and PICA for foreign students enrolled at recognized Jamaican universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-JM-PICA-IMMIGRATION",
+        "url": "https://www.pica.gov.jm/",
+        "title": "Passport, Immigration and Citizenship Agency Jamaica (pica.gov.jm) — Jamaica Student Visa & Academic Extension of Stay"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Act & Foreign Nationals and Commonwealth Citizens (Employment) Act of Jamaica",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "jm-tourist-visitor-c5-entry",
+    "destinationCountryIso": "JM",
+    "programName": "Jamaica Short-Stay Tourist Entry (C5 Form) & Visitor Visa",
+    "localLanguageName": "Visitor Entry / Tourist Visa (PICA)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 90-day tourist stay with mandatory digital C5 Immigration/Customs declaration (visa-free for US, UK, Canada, EU, Commonwealth; consular visa for others).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-JM-MFAFT-CONSULAR",
+        "url": "https://mfaft.gov.jm/",
+        "title": "Ministry of Foreign Affairs and Foreign Trade Jamaica (mfaft.gov.jm) — Jamaica Short-Stay Tourist Entry (C5 Form) & Visitor Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Act & Foreign Nationals and Commonwealth Citizens (Employment) Act of Jamaica",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "jm-business-investor-residence",
+    "destinationCountryIso": "JM",
+    "programName": "Jamaica Business Visitor & JAMPRO Investor Residency",
+    "localLanguageName": "Business / Investor Residence Endorsement",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-term business entry and multi-year residence authorization for foreign investors establishing JAMPRO-verified commercial ventures in Jamaica.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-JM-PICA-IMMIGRATION",
+        "url": "https://www.pica.gov.jm/",
+        "title": "Passport, Immigration and Citizenship Agency Jamaica (pica.gov.jm) — Jamaica Business Visitor & JAMPRO Investor Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Act & Foreign Nationals and Commonwealth Citizens (Employment) Act of Jamaica",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "jm-marriage-family-residence",
+    "destinationCountryIso": "JM",
+    "programName": "Jamaica Marriage & Family Unconditional Landing / Residence",
+    "localLanguageName": "Unconditional Landing / Family Residence",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Unconditional Landing or renewable family residence for spouses, minor children, and qualifying diaspora descendants of Jamaican citizens.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-JM-PICA-IMMIGRATION",
+        "url": "https://www.pica.gov.jm/",
+        "title": "Passport, Immigration and Citizenship Agency Jamaica (pica.gov.jm) — Jamaica Marriage & Family Unconditional Landing / Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Act & Foreign Nationals and Commonwealth Citizens (Employment) Act of Jamaica",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "jm-permanent-residence-pica",
+    "destinationCountryIso": "JM",
+    "programName": "Jamaica Permanent Residence (PICA)",
+    "localLanguageName": "Permanent Residence (PICA)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Indefinite Permanent Residence granted by PICA to foreign nationals with 5+ years continuous lawful residence, qualifying retirees, or substantial investors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-JM-PICA-IMMIGRATION",
+        "url": "https://www.pica.gov.jm/",
+        "title": "Passport, Immigration and Citizenship Agency Jamaica (pica.gov.jm) — Jamaica Permanent Residence (PICA)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Act & Foreign Nationals and Commonwealth Citizens (Employment) Act of Jamaica",
+    "applyFrom": "Onshore"
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ad-active-work-residence-permit",
+    "destinationCountryIso": "AD",
+    "programName": "Andorra Active Residence & Work Permit (Residència i Treball)",
+    "localLanguageName": "Autorització de residència i treball",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Quota-based active work and residence authorization sponsored by an Andorran employer or self-employed company director residing in Andorra.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AD-IMMIGRACIO",
+        "url": "https://www.immigracio.ad/",
+        "title": "Servei d'Immigració — Government of Andorra (immigracio.ad) — Andorra Active Residence & Work Permit (Residència i Treball)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Qualified Law 9/2012 on Immigration of the Principality of Andorra",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ad-student-residence-permit",
+    "destinationCountryIso": "AD",
+    "programName": "Andorra Study Residence Authorization",
+    "localLanguageName": "Autorització de residència per estudis",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Renewable residence permit for foreign nationals enrolled full-time in higher education or accredited academic studies in Andorra.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AD-IMMIGRACIO",
+        "url": "https://www.immigracio.ad/",
+        "title": "Servei d'Immigració — Government of Andorra (immigracio.ad) — Andorra Study Residence Authorization"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Qualified Law 9/2012 on Immigration of the Principality of Andorra",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ad-short-stay-visitor-entry",
+    "destinationCountryIso": "AD",
+    "programName": "Andorra Short-Stay Visitor Entry (via Spain/France Schengen)",
+    "localLanguageName": "Estada turística",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay tourist entry up to 90 days (requiring multi-entry Schengen visa for visa-required nationalities transiting via Spain or France).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AD-EXTERIORS-MFA",
+        "url": "https://www.exteriors.ad/en/",
+        "title": "Ministry of Foreign Affairs of the Principality of Andorra (exteriors.ad) — Andorra Short-Stay Visitor Entry (via Spain/France Schengen)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Qualified Law 9/2012 on Immigration of the Principality of Andorra",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ad-passive-investor-digital-nomad-residency",
+    "destinationCountryIso": "AD",
+    "programName": "Andorra Passive Residence (Investor) & Digital Nomad Permit",
+    "localLanguageName": "Residència sense activitat lucrativa / Nòmada digital",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Non-lucrative passive residency (qualifying EUR 600,000 investment + AFA deposit) or Digital Nomad / International Entrepreneur authorization under Law 42/2022.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AD-IMMIGRACIO",
+        "url": "https://www.immigracio.ad/",
+        "title": "Servei d'Immigració — Government of Andorra (immigracio.ad) — Andorra Passive Residence (Investor) & Digital Nomad Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Qualified Law 9/2012 on Immigration of the Principality of Andorra",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ad-family-reunification-permit",
+    "destinationCountryIso": "AD",
+    "programName": "Andorra Family Reunification Residence Authorization",
+    "localLanguageName": "Reagrupament familiar",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence permit for spouses, registered partners, and dependent children joining an Andorran national or active/passive resident.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AD-IMMIGRACIO",
+        "url": "https://www.immigracio.ad/",
+        "title": "Servei d'Immigració — Government of Andorra (immigracio.ad) — Andorra Family Reunification Residence Authorization"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Qualified Law 9/2012 on Immigration of the Principality of Andorra",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ad-long-term-10-year-residence",
+    "destinationCountryIso": "AD",
+    "programName": "Andorra Long-Term 10-Year Residence Permit",
+    "localLanguageName": "Autorització de residència de llarga durada (10 anys)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "10-year renewable residence permit granted upon successive renewals of active or passive residency (typically after 7 years of lawful residence in Andorra).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AD-IMMIGRACIO",
+        "url": "https://www.immigracio.ad/",
+        "title": "Servei d'Immigració — Government of Andorra (immigracio.ad) — Andorra Long-Term 10-Year Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Qualified Law 9/2012 on Immigration of the Principality of Andorra",
+    "applyFrom": "Onshore"
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mc-employment-carte-de-sejour",
+    "destinationCountryIso": "MC",
+    "programName": "Monaco Employment Residence Permit (Carte de Séjour Temporaire)",
+    "localLanguageName": "Carte de séjour temporaire — Salarié",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residency permit backed by a Monegasque Employment Office work contract, approved Monaco housing lease, and French Type D long-stay visa (for non-EEA nationals).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MC-MONSERVICEPUBLIC",
+        "url": "https://monservicepublic.gouv.mc/en",
+        "title": "MonServicePublic — Official Government Portal of Monaco — Monaco Employment Residence Permit (Carte de Séjour Temporaire)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Sovereign Ordinance No. 3.153 of 19 March 1964 on Entry and Residence of Foreigners in Monaco",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mc-student-residence-permit",
+    "destinationCountryIso": "MC",
+    "programName": "Monaco Student Residence Permit (Carte de Séjour Étudiant)",
+    "localLanguageName": "Carte de séjour — Étudiant",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual residence permit for international students admitted to an accredited institution in Monaco (such as IUM) with housing and financial means.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MC-MONSERVICEPUBLIC",
+        "url": "https://monservicepublic.gouv.mc/en",
+        "title": "MonServicePublic — Official Government Portal of Monaco — Monaco Student Residence Permit (Carte de Séjour Étudiant)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Sovereign Ordinance No. 3.153 of 19 March 1964 on Entry and Residence of Foreigners in Monaco",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mc-schengen-short-stay-entry",
+    "destinationCountryIso": "MC",
+    "programName": "Monaco Short-Stay Entry via Schengen Agreement",
+    "localLanguageName": "Court séjour (Espace Schengen)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay visitor entry governed under the Franco-Monegasque neighborhood and Schengen convention (up to 90 days in any 180-day period).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MC-GOUV-PORTAL",
+        "url": "https://en.gouv.mc/",
+        "title": "Prince's Government of Monaco (en.gouv.mc) — Monaco Short-Stay Entry via Schengen Agreement"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Sovereign Ordinance No. 3.153 of 19 March 1964 on Entry and Residence of Foreigners in Monaco",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mc-financial-sufficiency-business-residency",
+    "destinationCountryIso": "MC",
+    "programName": "Monaco Financially Independent & Business Founder Carte de Séjour",
+    "localLanguageName": "Carte de séjour — Ressources suffisantes / Dirigeant",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residency for entrepreneurs establishing a Monegasque company or financially self-sufficient applicants maintaining a Monaco bank attestation and local residence.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MC-MONSERVICEPUBLIC",
+        "url": "https://monservicepublic.gouv.mc/en",
+        "title": "MonServicePublic — Official Government Portal of Monaco — Monaco Financially Independent & Business Founder Carte de Séjour"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Sovereign Ordinance No. 3.153 of 19 March 1964 on Entry and Residence of Foreigners in Monaco",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mc-family-spouse-residence-permit",
+    "destinationCountryIso": "MC",
+    "programName": "Monaco Family & Spouse Residence Permit",
+    "localLanguageName": "Carte de séjour — Vie privée et familiale",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence permit for spouses and dependent minor children of Monegasque nationals or established Carte de Séjour residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MC-MONSERVICEPUBLIC",
+        "url": "https://monservicepublic.gouv.mc/en",
+        "title": "MonServicePublic — Official Government Portal of Monaco — Monaco Family & Spouse Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Sovereign Ordinance No. 3.153 of 19 March 1964 on Entry and Residence of Foreigners in Monaco",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mc-carte-de-sejour-privilegiee",
+    "destinationCountryIso": "MC",
+    "programName": "Monaco Privileged Long-Term Residence Card (Carte Privilégiée — 10 Years)",
+    "localLanguageName": "Carte de séjour privilégiée (10 ans)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "10-year renewable Privileged Residence Card granted after 10 continuous years of lawful residence in the Principality of Monaco.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MC-MONSERVICEPUBLIC",
+        "url": "https://monservicepublic.gouv.mc/en",
+        "title": "MonServicePublic — Official Government Portal of Monaco — Monaco Privileged Long-Term Residence Card (Carte Privilégiée — 10 Years)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Sovereign Ordinance No. 3.153 of 19 March 1964 on Entry and Residence of Foreigners in Monaco",
+    "applyFrom": "Onshore"
+  }
+]

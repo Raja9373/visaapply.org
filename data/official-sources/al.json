@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-AL-EALBANIA-PORTAL",
+    "countryIso": "AL",
+    "issuingAuthority": "e-Albania Official Digital Visa & Residence Permit Portal",
+    "officialOrganizationName": "e-Albania National Portal & Ministry for Europe and Foreign Affairs of Albania (MEFA)",
+    "officialHttpsUrl": "https://e-albania.al/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Albania covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-AL-MEFA-CONSULAR",
+    "countryIso": "AL",
+    "issuingAuthority": "Ministry for Europe and Foreign Affairs of Albania (punetejashtme.gov.al)",
+    "officialOrganizationName": "Ministry for Europe and Foreign Affairs of Albania (punetejashtme.gov.al)",
+    "officialHttpsUrl": "https://punetejashtme.gov.al/en/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Albania governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

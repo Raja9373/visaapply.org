@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-UG-DCIC-IMMIGRATION",
+    "countryIso": "UG",
+    "issuingAuthority": "Directorate of Citizenship and Immigration Control Uganda (immigration.go.ug)",
+    "officialOrganizationName": "Directorate of Citizenship and Immigration Control (DCIC) of Uganda",
+    "officialHttpsUrl": "https://immigration.go.ug/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Uganda covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-UG-EVISA-PORTAL",
+    "countryIso": "UG",
+    "issuingAuthority": "Uganda Official e-Immigration Portal (visas.immigration.go.ug)",
+    "officialOrganizationName": "Uganda Official e-Immigration Portal (visas.immigration.go.ug)",
+    "officialHttpsUrl": "https://visas.immigration.go.ug/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Uganda governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

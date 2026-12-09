@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1.0",
   "catalogSchemaVersion": "2.0.0",
-  "generatedAt": "2026-12-09T11:48:12.207Z",
+  "generatedAt": "2026-12-09T12:29:26.316Z",
   "reportIntegrity": {
     "noFabricatedCoveragePercentages": true,
     "strictMetricSeparationEnforced": true,
@@ -11,15 +11,15 @@
     "totalCountriesAndTerritoriesInRegistry": 249,
     "potentialBilateralRoutes": 61752,
     "trackedSevenCategoryCoverageSlots": 1743,
-    "activeVerifiedCountries": 80,
-    "awaitingVerificationCountries": 162,
+    "activeVerifiedCountries": 120,
+    "awaitingVerificationCountries": 122,
     "uninhabitedTerritories": 7
   },
   "verifiedCatalogMetrics": {
-    "verifiedAvailablePrograms": 424,
+    "verifiedAvailablePrograms": 664,
     "programsConfirmedUnavailableOrExpired": 1,
-    "verifiedOfficialSourcesRegistered": 225,
-    "verifiedRouteOverrides": 39,
+    "verifiedOfficialSourcesRegistered": 305,
+    "verifiedRouteOverrides": 48,
     "publishedEditorialArticles": 8,
     "excludedDraftEditorialArticles": 0
   },
@@ -28,17 +28,17 @@
     "sourcesReachable": 0,
     "sourcesUnavailable": 0,
     "sourcesChanged": 0,
-    "sourcesAwaitingInitialCheck": 225,
+    "sourcesAwaitingInitialCheck": 305,
     "claimsVerified": 1,
     "claimsAwaitingReview": 0,
-    "recordsQuarantinedTotal": 163,
-    "quarantinedCountriesCount": 162,
+    "recordsQuarantinedTotal": 123,
+    "quarantinedCountriesCount": 122,
     "quarantinedProgramsCount": 1,
     "recordLevelMonitoringQuarantinesCount": 0
   },
   "timestamps": {
     "lastSuccessfulMonitoringRun": null,
-    "latestCatalogBuildHash": "ba604fdccbd2140ffde2f1cfb0ea39c8b276aa8f23d1e0e2cc34420314a07224",
-    "latestCatalogGenerationTime": "2026-12-09T11:48:12.724Z"
+    "latestCatalogBuildHash": "3c3f56a3550485b4ae3fac2a19cb0b2f453df22783b380d1f28a9d9b1d3b66b5",
+    "latestCatalogGenerationTime": "2026-12-09T12:29:27.143Z"
   }
 }

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KG-MFA-CONSULAR",
+    "countryIso": "KG",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Kyrgyz Republic (mfa.gov.kg)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of the Kyrgyz Republic & Official e-Visa Portal",
+    "officialHttpsUrl": "https://mfa.gov.kg/en",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Kyrgyzstan covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KG-EVISA-PORTAL",
+    "countryIso": "KG",
+    "issuingAuthority": "Official Electronic Visa Portal of the Kyrgyz Republic (evisa.e-gov.kg)",
+    "officialOrganizationName": "Official Electronic Visa Portal of the Kyrgyz Republic (evisa.e-gov.kg)",
+    "officialHttpsUrl": "https://www.evisa.e-gov.kg/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Kyrgyzstan governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

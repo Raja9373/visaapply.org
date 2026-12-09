@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NA-MHA-IMMIGRATION",
+    "countryIso": "NA",
+    "issuingAuthority": "Ministry of Home Affairs, Immigration, Safety and Security Namibia (mha.gov.na)",
+    "officialOrganizationName": "Ministry of Home Affairs, Immigration, Safety and Security (MHAISS) & MIRCO Namibia",
+    "officialHttpsUrl": "https://mha.gov.na/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Namibia covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NA-MIRCO-CONSULAR",
+    "countryIso": "NA",
+    "issuingAuthority": "Ministry of International Relations and Cooperation Namibia (mirco.gov.na)",
+    "officialOrganizationName": "Ministry of International Relations and Cooperation Namibia (mirco.gov.na)",
+    "officialHttpsUrl": "https://mirco.gov.na/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Namibia governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

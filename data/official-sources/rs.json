@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-RS-WELCOMETOSERBIA",
+    "countryIso": "RS",
+    "issuingAuthority": "Government of Serbia — Welcome to Serbia Unified Visa & Permit Portal",
+    "officialOrganizationName": "Ministry of Interior of the Republic of Serbia (MUP) & Welcome to Serbia Portal",
+    "officialHttpsUrl": "https://welcometoserbia.gov.rs/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Serbia covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-RS-MUP-INTERIOR",
+    "countryIso": "RS",
+    "issuingAuthority": "Ministry of Interior of the Republic of Serbia (mup.gov.rs)",
+    "officialOrganizationName": "Ministry of Interior of the Republic of Serbia (mup.gov.rs)",
+    "officialHttpsUrl": "https://www.mup.gov.rs/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Serbia governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

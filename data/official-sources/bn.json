@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BN-INRD-IMMIGRATION",
+    "countryIso": "BN",
+    "issuingAuthority": "Department of Immigration and National Registration Brunei (immigration.gov.bn)",
+    "officialOrganizationName": "Department of Immigration and National Registration (INRD) & MFA Brunei Darussalam",
+    "officialHttpsUrl": "https://www.immigration.gov.bn/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Brunei covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BN-MFA-CONSULAR",
+    "countryIso": "BN",
+    "issuingAuthority": "Ministry of Foreign Affairs Brunei Darussalam (mfa.gov.bn)",
+    "officialOrganizationName": "Ministry of Foreign Affairs Brunei Darussalam (mfa.gov.bn)",
+    "officialHttpsUrl": "https://www.mfa.gov.bn/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Brunei governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

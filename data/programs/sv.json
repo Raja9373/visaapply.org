@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sv-temporary-work-residence",
+    "destinationCountryIso": "SV",
+    "programName": "El Salvador Temporary Residence with Work Authorization",
+    "localLanguageName": "Residencia Temporal con Autorización para Trabajar",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "1-to-2 year renewable temporary residence permit issued by DGME for foreign professionals sponsored by a Salvadoran employer.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SV-DGME-MIGRACION",
+        "url": "https://www.migracion.gob.sv/",
+        "title": "Dirección General de Migración y Extranjería El Salvador (migracion.gob.sv) — El Salvador Temporary Residence with Work Authorization"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Special Law on Migration and Foreigners (Decree No. 286/2019) of El Salvador",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sv-student-temporary-residence",
+    "destinationCountryIso": "SV",
+    "programName": "El Salvador Student Temporary Residence Permit",
+    "localLanguageName": "Residencia Temporal — Estudiante",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable DGME temporary residence permit for foreign students admitted to accredited Salvadoran universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SV-DGME-MIGRACION",
+        "url": "https://www.migracion.gob.sv/",
+        "title": "Dirección General de Migración y Extranjería El Salvador (migracion.gob.sv) — El Salvador Student Temporary Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Special Law on Migration and Foreigners (Decree No. 286/2019) of El Salvador",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sv-tourist-ca4-visitor-entry",
+    "destinationCountryIso": "SV",
+    "programName": "El Salvador Tourist Card (90–180 Days) & Consular Tourist Visa",
+    "localLanguageName": "Tarjeta de Turismo / Visa Consular (CA-4)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 90/180-day tourist stay for Category A nationals (with Tourist Card on arrival) or RREE consular/consulted visa for Category B/C nationals.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SV-RREE-CONSULAR",
+        "url": "https://rree.gob.sv/",
+        "title": "Ministry of Foreign Affairs of El Salvador (rree.gob.sv) — El Salvador Tourist Card (90–180 Days) & Consular Tourist Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Special Law on Migration and Foreigners (Decree No. 286/2019) of El Salvador",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sv-investor-entrepreneur-residency",
+    "destinationCountryIso": "SV",
+    "programName": "El Salvador Foreign Investor & Business Founder Residency",
+    "localLanguageName": "Residencia Temporal / Definitiva — Inversionista",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary or expedited definitive residency via DGME for foreign investors registering qualifying capital investment or commercial enterprises in El Salvador.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SV-DGME-MIGRACION",
+        "url": "https://www.migracion.gob.sv/",
+        "title": "Dirección General de Migración y Extranjería El Salvador (migracion.gob.sv) — El Salvador Foreign Investor & Business Founder Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Special Law on Migration and Foreigners (Decree No. 286/2019) of El Salvador",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sv-family-reunification-residence",
+    "destinationCountryIso": "SV",
+    "programName": "El Salvador Family Reunification & Spousal Residence",
+    "localLanguageName": "Residencia por Vínculo Familiar",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary and permanent residence pathway for spouses and minor children of Salvadoran citizens or lawful foreign residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SV-DGME-MIGRACION",
+        "url": "https://www.migracion.gob.sv/",
+        "title": "Dirección General de Migración y Extranjería El Salvador (migracion.gob.sv) — El Salvador Family Reunification & Spousal Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Special Law on Migration and Foreigners (Decree No. 286/2019) of El Salvador",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sv-residencia-definitiva-pr",
+    "destinationCountryIso": "SV",
+    "programName": "El Salvador Permanent Residence (Residencia Definitiva)",
+    "localLanguageName": "Residencia Definitiva (DGME)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent residence granted after 3 consecutive years of Temporary Residence (or 1 year for Central American/Ibero-American nationals and spouses of Salvadorans).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SV-DGME-MIGRACION",
+        "url": "https://www.migracion.gob.sv/",
+        "title": "Dirección General de Migración y Extranjería El Salvador (migracion.gob.sv) — El Salvador Permanent Residence (Residencia Definitiva)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Special Law on Migration and Foreigners (Decree No. 286/2019) of El Salvador",
+    "applyFrom": "Onshore"
+  }
+]

@@ -67,6 +67,28 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-az" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/gb-to-bb</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/gb-to-bb" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/gb-to-bb" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/gb-to-bb" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/gb-to-bb" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/gb-to-bb" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/gb-to-bb" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/gb-to-bb" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/gb-to-bb" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/gb-to-bb" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/gb-to-bb" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/gb-to-bb" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/gb-to-bb" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/gb-to-bb" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/gb-to-bb" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/gb-to-bb" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/gb-to-bb" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/in-to-be</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -221,6 +243,50 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-dk" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/us-to-do</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/us-to-do" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/us-to-do" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/us-to-do" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/us-to-do" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/us-to-do" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/us-to-do" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/us-to-do" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/us-to-do" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/us-to-do" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/us-to-do" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/us-to-do" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/us-to-do" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/us-to-do" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/us-to-do" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/us-to-do" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/us-to-do" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/us-to-ec</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/us-to-ec" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/us-to-ec" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/us-to-ec" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/us-to-ec" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/us-to-ec" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/us-to-ec" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/us-to-ec" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/us-to-ec" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/us-to-ec" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/us-to-ec" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/us-to-ec" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/us-to-ec" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/us-to-ec" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/us-to-ec" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/us-to-ec" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/us-to-ec" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/gb-to-es</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -241,6 +307,28 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/gb-to-es" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/gb-to-es" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/gb-to-es" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/in-to-et</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/in-to-et" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/in-to-et" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/in-to-et" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/in-to-et" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/in-to-et" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/in-to-et" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/in-to-et" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/in-to-et" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/in-to-et" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/in-to-et" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/in-to-et" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/in-to-et" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/in-to-et" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/in-to-et" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/in-to-et" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-et" />
   </url>
   <url>
     <loc>https://www.visaapply.org/in-to-ge</loc>
@@ -373,6 +461,72 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/us-to-in" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/us-to-in" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/us-to-in" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/in-to-is</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/in-to-is" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/in-to-is" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/in-to-is" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/in-to-is" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/in-to-is" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/in-to-is" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/in-to-is" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/in-to-is" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/in-to-is" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/in-to-is" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/in-to-is" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/in-to-is" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/in-to-is" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/in-to-is" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/in-to-is" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-is" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/us-to-jm</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/us-to-jm" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/us-to-jm" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/us-to-jm" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/us-to-jm" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/us-to-jm" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/us-to-jm" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/us-to-jm" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/us-to-jm" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/us-to-jm" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/us-to-jm" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/us-to-jm" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/us-to-jm" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/us-to-jm" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/us-to-jm" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/us-to-jm" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/us-to-jm" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/in-to-ke</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/in-to-ke" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/in-to-ke" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/in-to-ke" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/in-to-ke" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/in-to-ke" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/in-to-ke" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/in-to-ke" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/in-to-ke" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/in-to-ke" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/in-to-ke" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/in-to-ke" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/in-to-ke" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/in-to-ke" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/in-to-ke" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/in-to-ke" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-ke" />
   </url>
   <url>
     <loc>https://www.visaapply.org/in-to-kr</loc>
@@ -573,6 +727,28 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-my" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/in-to-ng</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/in-to-ng" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/in-to-ng" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/in-to-ng" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/in-to-ng" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/in-to-ng" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/in-to-ng" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/in-to-ng" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/in-to-ng" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/in-to-ng" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/in-to-ng" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/in-to-ng" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/in-to-ng" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/in-to-ng" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/in-to-ng" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/in-to-ng" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-ng" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/in-to-nl</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -681,6 +857,28 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/in-to-qa" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/in-to-qa" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-qa" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/in-to-rw</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/in-to-rw" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.visaapply.org/hi/in-to-rw" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.visaapply.org/de/in-to-rw" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.visaapply.org/es/in-to-rw" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.visaapply.org/pl/in-to-rw" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.visaapply.org/fr/in-to-rw" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.visaapply.org/ar/in-to-rw" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.visaapply.org/ru/in-to-rw" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://www.visaapply.org/zh/in-to-rw" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.visaapply.org/ja/in-to-rw" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.visaapply.org/pt/in-to-rw" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.visaapply.org/it/in-to-rw" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.visaapply.org/nl/in-to-rw" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.visaapply.org/tr/in-to-rw" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.visaapply.org/ko/in-to-rw" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/in-to-rw" />
   </url>
   <url>
     <loc>https://www.visaapply.org/in-to-sa</loc>

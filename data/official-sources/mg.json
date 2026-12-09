@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MG-DIPLOMATIE-MFA",
+    "countryIso": "MG",
+    "issuingAuthority": "Ministry of Foreign Affairs of Madagascar (diplomatie.gov.mg)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of Madagascar & Economic Development Board of Madagascar (EDBM)",
+    "officialHttpsUrl": "https://www.diplomatie.gov.mg/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Madagascar covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MG-EDBM-INVESTOR",
+    "countryIso": "MG",
+    "issuingAuthority": "Economic Development Board of Madagascar — One-Stop Visa Desk (edbm.mg)",
+    "officialOrganizationName": "Economic Development Board of Madagascar — One-Stop Visa Desk (edbm.mg)",
+    "officialHttpsUrl": "https://edbm.mg/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Madagascar governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bn-employment-pass-work-visa",
+    "destinationCountryIso": "BN",
+    "programName": "Brunei Employment Visa & Employment Pass (LPA)",
+    "localLanguageName": "Pas Pekerjaan (Employment Pass)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Employment Visa backed by Department of Labour Foreign Worker Licence (LPA) and INRD Employment Pass.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BN-INRD-IMMIGRATION",
+        "url": "https://www.immigration.gov.bn/",
+        "title": "Department of Immigration and National Registration Brunei (immigration.gov.bn) — Brunei Employment Visa & Employment Pass (LPA)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Chapter 17) of Brunei Darussalam",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bn-student-pass",
+    "destinationCountryIso": "BN",
+    "programName": "Brunei Student Visa & Student Pass",
+    "localLanguageName": "Pas Pelajar (Student Pass)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Renewable Student Pass approved by the Ministry of Education and INRD for foreign students enrolled at Universiti Brunei Darussalam or accredited colleges.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BN-INRD-IMMIGRATION",
+        "url": "https://www.immigration.gov.bn/",
+        "title": "Department of Immigration and National Registration Brunei (immigration.gov.bn) — Brunei Student Visa & Student Pass"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Chapter 17) of Brunei Darussalam",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bn-visit-tourist-visa",
+    "destinationCountryIso": "BN",
+    "programName": "Brunei Short-Stay Visit / Tourist Visa (14–90 Days)",
+    "localLanguageName": "Visa Lawatan / Pelancong",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Visa-free entry (14 to 90 days depending on nationality) or pre-approved Visit Visa via Brunei diplomatic missions under MFA schedules.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BN-MFA-CONSULAR",
+        "url": "https://www.mfa.gov.bn/",
+        "title": "Ministry of Foreign Affairs Brunei Darussalam (mfa.gov.bn) — Brunei Short-Stay Visit / Tourist Visa (14–90 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Chapter 17) of Brunei Darussalam",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bn-business-investor-pass",
+    "destinationCountryIso": "BN",
+    "programName": "Brunei Business Visa & Professional/Investor Pass",
+    "localLanguageName": "Visa Perniagaan / Pas Pelabur",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-term Business Visit Visa and multi-year Employment/Investor Pass for foreign directors establishing companies registered with ROCBN.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BN-INRD-IMMIGRATION",
+        "url": "https://www.immigration.gov.bn/",
+        "title": "Department of Immigration and National Registration Brunei (immigration.gov.bn) — Brunei Business Visa & Professional/Investor Pass"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Chapter 17) of Brunei Darussalam",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bn-dependant-pass-family",
+    "destinationCountryIso": "BN",
+    "programName": "Brunei Dependant Pass (Spouse & Minor Children)",
+    "localLanguageName": "Pas Tanggungan (Dependant Pass)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Dependant Pass issued by INRD for spouses and unmarried children under 18 of qualifying Employment Pass holders or Brunei citizens.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BN-INRD-IMMIGRATION",
+        "url": "https://www.immigration.gov.bn/",
+        "title": "Department of Immigration and National Registration Brunei (immigration.gov.bn) — Brunei Dependant Pass (Spouse & Minor Children)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Chapter 17) of Brunei Darussalam",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bn-permanent-residence-entry-permit",
+    "destinationCountryIso": "BN",
+    "programName": "Brunei Permanent Residence (Entry Permit — Purple IC)",
+    "localLanguageName": "Penduduk Tetap (Entry Permit)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Resident Entry Permit granted selectively by INRD to qualifying foreign spouses of Brunei citizens, high-skilled professionals, and major long-term investors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BN-INRD-IMMIGRATION",
+        "url": "https://www.immigration.gov.bn/",
+        "title": "Department of Immigration and National Registration Brunei (immigration.gov.bn) — Brunei Permanent Residence (Entry Permit — Purple IC)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Chapter 17) of Brunei Darussalam",
+    "applyFrom": "Onshore"
+  }
+]

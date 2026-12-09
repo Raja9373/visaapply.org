@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-JM-PICA-IMMIGRATION",
+    "countryIso": "JM",
+    "issuingAuthority": "Passport, Immigration and Citizenship Agency Jamaica (pica.gov.jm)",
+    "officialOrganizationName": "Passport, Immigration and Citizenship Agency (PICA) & MFAFT Jamaica",
+    "officialHttpsUrl": "https://www.pica.gov.jm/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Jamaica covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-JM-MFAFT-CONSULAR",
+    "countryIso": "JM",
+    "issuingAuthority": "Ministry of Foreign Affairs and Foreign Trade Jamaica (mfaft.gov.jm)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and Foreign Trade Jamaica (mfaft.gov.jm)",
+    "officialHttpsUrl": "https://mfaft.gov.jm/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Jamaica governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "zm-employment-permit",
+    "destinationCountryIso": "ZM",
+    "programName": "Zambia Employment Permit (Long-Term & Temporary)",
+    "localLanguageName": "Employment Permit (e-Services)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Employment Permit applied online via eservices.zambiaimmigration.gov.zm for foreign professionals working in Zambia.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ZM-IMMIGRATION-DEPT",
+        "url": "https://www.zambiaimmigration.gov.zm/",
+        "title": "Department of Immigration Zambia (zambiaimmigration.gov.zm) — Zambia Employment Permit (Long-Term & Temporary)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration and Deportation Act No. 18 of 2010 of Zambia",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "zm-study-permit",
+    "destinationCountryIso": "ZM",
+    "programName": "Zambia Study Permit",
+    "localLanguageName": "Study Permit (Zambia Immigration)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Renewable Study Permit for international students admitted to registered Zambian universities, colleges, or schools.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ZM-IMMIGRATION-DEPT",
+        "url": "https://www.zambiaimmigration.gov.zm/",
+        "title": "Department of Immigration Zambia (zambiaimmigration.gov.zm) — Zambia Study Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration and Deportation Act No. 18 of 2010 of Zambia",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "zm-tourist-evisa-kaza-univisa",
+    "destinationCountryIso": "ZM",
+    "programName": "Zambia Tourist e-Visa & KAZA UniVisa (Zambia-Zimbabwe)",
+    "localLanguageName": "Zambia e-Visa / KAZA UniVisa",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Online Tourist e-Visa (30/90 days) via eservices.zambiaimmigration.gov.zm or KAZA UniVisa covering Zambia and Zimbabwe (plus Botswana Chobe day trips).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ZM-ESERVICES-PORTAL",
+        "url": "https://eservices.zambiaimmigration.gov.zm/",
+        "title": "Zambia Immigration e-Services Portal (eservices.zambiaimmigration.gov.zm) — Zambia Tourist e-Visa & KAZA UniVisa (Zambia-Zimbabwe)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration and Deportation Act No. 18 of 2010 of Zambia",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "zm-investor-permit",
+    "destinationCountryIso": "ZM",
+    "programName": "Zambia Investor Permit (ZDA Registered Enterprise)",
+    "localLanguageName": "Investor Permit (Sec. 29)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-year Investor Permit for foreign nationals investing minimum USD 250,000 in a new enterprise (or USD 150,000 in an existing Zambian company).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ZM-IMMIGRATION-DEPT",
+        "url": "https://www.zambiaimmigration.gov.zm/",
+        "title": "Department of Immigration Zambia (zambiaimmigration.gov.zm) — Zambia Investor Permit (ZDA Registered Enterprise)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration and Deportation Act No. 18 of 2010 of Zambia",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "zm-spouse-dependent-permit",
+    "destinationCountryIso": "ZM",
+    "programName": "Zambia Spouse & Dependent Residence Permit",
+    "localLanguageName": "Spouse Permit / Endorsement",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spouse Permit for spouses of Zambian citizens or established residents, plus dependant endorsements on Employment and Investor permits.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ZM-IMMIGRATION-DEPT",
+        "url": "https://www.zambiaimmigration.gov.zm/",
+        "title": "Department of Immigration Zambia (zambiaimmigration.gov.zm) — Zambia Spouse & Dependent Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration and Deportation Act No. 18 of 2010 of Zambia",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "zm-residence-permit-pr",
+    "destinationCountryIso": "ZM",
+    "programName": "Zambia Residence Permit (Indefinite Permanent Residence)",
+    "localLanguageName": "Residence Permit (Indefinite)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Indefinite Residence Permit granted after 10 years on an Employment Permit, 3 years on an Investor Permit, or 5 years on a Spouse Permit.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ZM-IMMIGRATION-DEPT",
+        "url": "https://www.zambiaimmigration.gov.zm/",
+        "title": "Department of Immigration Zambia (zambiaimmigration.gov.zm) — Zambia Residence Permit (Indefinite Permanent Residence)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration and Deportation Act No. 18 of 2010 of Zambia",
+    "applyFrom": "Onshore"
+  }
+]

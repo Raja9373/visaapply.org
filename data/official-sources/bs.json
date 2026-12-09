@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BS-IMMIGRATION-DEPT",
+    "countryIso": "BS",
+    "issuingAuthority": "Department of Immigration of The Bahamas (immigration.gov.bs)",
+    "officialOrganizationName": "Department of Immigration & Ministry of Foreign Affairs of The Bahamas",
+    "officialHttpsUrl": "https://www.immigration.gov.bs/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Bahamas covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BS-MOFA-CONSULAR",
+    "countryIso": "BS",
+    "issuingAuthority": "Ministry of Foreign Affairs of The Bahamas (mofa.gov.bs)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of The Bahamas (mofa.gov.bs)",
+    "officialHttpsUrl": "https://mofa.gov.bs/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Bahamas governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

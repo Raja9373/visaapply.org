@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-AD-IMMIGRACIO",
+    "countryIso": "AD",
+    "issuingAuthority": "Servei d'Immigració — Government of Andorra (immigracio.ad)",
+    "officialOrganizationName": "Servei d'Immigració d'Andorra & Ministry of Foreign Affairs of Andorra",
+    "officialHttpsUrl": "https://www.immigracio.ad/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Andorra covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-AD-EXTERIORS-MFA",
+    "countryIso": "AD",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Principality of Andorra (exteriors.ad)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of the Principality of Andorra (exteriors.ad)",
+    "officialHttpsUrl": "https://www.exteriors.ad/en/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Andorra governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

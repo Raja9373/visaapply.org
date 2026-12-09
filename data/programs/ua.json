@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ua-work-permit-type-d-trp",
+    "destinationCountryIso": "UA",
+    "programName": "Ukraine Type D-04 Work Visa & Temporary Residence Permit",
+    "localLanguageName": "Посвідка на тимчасове проживання (працевлаштування)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Regional Employment Center work permit coupled with Type D-04 visa and DMSU Temporary Residence Permit for skilled professionals and IT specialists.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-UA-DMSU-MIGRATION",
+        "url": "https://dmsu.gov.ua/en-home.html",
+        "title": "State Migration Service of Ukraine (dmsu.gov.ua) — Ukraine Type D-04 Work Visa & Temporary Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of Ukraine on the Legal Status of Foreigners and Stateless Persons (No. 3773-VI)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ua-student-type-d-trp",
+    "destinationCountryIso": "UA",
+    "programName": "Ukraine Type D-13 Study Visa & Student Residence Permit",
+    "localLanguageName": "Посвідка на тимчасове проживання (навчання)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Type D-13 long-stay study visa and DMSU Temporary Residence Permit for foreign students holding an official Ministry of Education study invitation.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-UA-DMSU-MIGRATION",
+        "url": "https://dmsu.gov.ua/en-home.html",
+        "title": "State Migration Service of Ukraine (dmsu.gov.ua) — Ukraine Type D-13 Study Visa & Student Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of Ukraine on the Legal Status of Foreigners and Stateless Persons (No. 3773-VI)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ua-short-stay-c-evisa",
+    "destinationCountryIso": "UA",
+    "programName": "Ukraine Type C Short-Stay & Official e-Visa",
+    "localLanguageName": "Короткострокова віза типу C / е-Віза",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay consular Type C visa or official MFA e-Visa permitting up to 30/90 days for tourism, private visits, or humanitarian travel (check active travel advisories).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-UA-EVISA-MFA",
+        "url": "https://evisa.mfa.gov.ua/",
+        "title": "Ministry of Foreign Affairs of Ukraine — Official e-Visa Portal (evisa.mfa.gov.ua) — Ukraine Type C Short-Stay & Official e-Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of Ukraine on the Legal Status of Foreigners and Stateless Persons (No. 3773-VI)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ua-investor-immigration-permit",
+    "destinationCountryIso": "UA",
+    "programName": "Ukraine Foreign Investor & Business Founder Residency",
+    "localLanguageName": "Дозвіл на імміграцію (інвестиції від 100 000 USD)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Type D business/company founder Temporary Residence Permit or direct Immigration Permit for qualifying USD 100,000+ foreign capital investments into Ukraine's economy.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-UA-DMSU-MIGRATION",
+        "url": "https://dmsu.gov.ua/en-home.html",
+        "title": "State Migration Service of Ukraine (dmsu.gov.ua) — Ukraine Foreign Investor & Business Founder Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of Ukraine on the Legal Status of Foreigners and Stateless Persons (No. 3773-VI)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ua-family-reunification-trp",
+    "destinationCountryIso": "UA",
+    "programName": "Ukraine Family Reunification Residence Permit (D-14 / D-15)",
+    "localLanguageName": "Посвідка на проживання (возз’єднання сім’ї)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary residence permit for spouses and dependent children of Ukrainian citizens or foreign Temporary Residence Permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-UA-DMSU-MIGRATION",
+        "url": "https://dmsu.gov.ua/en-home.html",
+        "title": "State Migration Service of Ukraine (dmsu.gov.ua) — Ukraine Family Reunification Residence Permit (D-14 / D-15)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of Ukraine on the Legal Status of Foreigners and Stateless Persons (No. 3773-VI)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ua-permanent-residence-permit",
+    "destinationCountryIso": "UA",
+    "programName": "Ukraine Immigration Permit & Permanent Residence Card",
+    "localLanguageName": "Посвідка на постійне проживання",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Residence Permit issued by DMSU under quota or non-quota categories (2+ years marriage to Ukrainian citizen, Ukrainian territorial origin, or qualifying investor).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-UA-DMSU-MIGRATION",
+        "url": "https://dmsu.gov.ua/en-home.html",
+        "title": "State Migration Service of Ukraine (dmsu.gov.ua) — Ukraine Immigration Permit & Permanent Residence Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of Ukraine on the Legal Status of Foreigners and Stateless Persons (No. 3773-VI)",
+    "applyFrom": "Both"
+  }
+]

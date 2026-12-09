@@ -20,25 +20,6 @@
   },
   {
     "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-02B745785912",
-    "entityType": "country",
-    "entityId": "IS",
-    "countryIso": "IS",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Iceland (IS). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "IS",
-      "countryName": "Iceland",
-      "authorityName": "Consular Affairs & Immigration Authority of Iceland",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
     "quarantineId": "QRN-COUNTRY-0402E33CD191",
     "entityType": "country",
     "entityId": "KI",
@@ -77,25 +58,6 @@
   },
   {
     "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-0B7EF50F0885",
-    "entityType": "country",
-    "entityId": "ME",
-    "countryIso": "ME",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Montenegro (ME). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "ME",
-      "countryName": "Montenegro",
-      "authorityName": "Consular Affairs & Immigration Authority of Montenegro",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
     "quarantineId": "QRN-COUNTRY-0CB0FEA33A14",
     "entityType": "country",
     "entityId": "SD",
@@ -109,44 +71,6 @@
       "countryCode": "SD",
       "countryName": "Sudan",
       "authorityName": "Consular Affairs & Immigration Authority of Sudan",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-101A51EE9F7D",
-    "entityType": "country",
-    "entityId": "JM",
-    "countryIso": "JM",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Jamaica (JM). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "JM",
-      "countryName": "Jamaica",
-      "authorityName": "Consular Affairs & Immigration Authority of Jamaica",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-1070BA92B28F",
-    "entityType": "country",
-    "entityId": "GT",
-    "countryIso": "GT",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Guatemala (GT). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "GT",
-      "countryName": "Guatemala",
-      "authorityName": "Consular Affairs & Immigration Authority of Guatemala",
       "verificationTier": "Tier-2 Consular / Foreign Affairs",
       "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
     }
@@ -229,44 +153,6 @@
   },
   {
     "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-183A8F5FB6F0",
-    "entityType": "country",
-    "entityId": "GH",
-    "countryIso": "GH",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Ghana (GH). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "GH",
-      "countryName": "Ghana",
-      "authorityName": "Consular Affairs & Immigration Authority of Ghana",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-1BCC06C79534",
-    "entityType": "country",
-    "entityId": "MN",
-    "countryIso": "MN",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Mongolia (MN). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "MN",
-      "countryName": "Mongolia",
-      "authorityName": "Consular Affairs & Immigration Authority of Mongolia",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
     "quarantineId": "QRN-COUNTRY-1DE72E5E93BA",
     "entityType": "country",
     "entityId": "SR",
@@ -280,44 +166,6 @@
       "countryCode": "SR",
       "countryName": "Suriname",
       "authorityName": "Consular Affairs & Immigration Authority of Suriname",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-1F40A16C3E31",
-    "entityType": "country",
-    "entityId": "UG",
-    "countryIso": "UG",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Uganda (UG). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "UG",
-      "countryName": "Uganda",
-      "authorityName": "Consular Affairs & Immigration Authority of Uganda",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-1FD272E6CB09",
-    "entityType": "country",
-    "entityId": "MC",
-    "countryIso": "MC",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Monaco (MC). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "MC",
-      "countryName": "Monaco",
-      "authorityName": "Consular Affairs & Immigration Authority of Monaco",
       "verificationTier": "Tier-2 Consular / Foreign Affairs",
       "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
     }
@@ -495,25 +343,6 @@
   },
   {
     "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-30A04700E40F",
-    "entityType": "country",
-    "entityId": "TT",
-    "countryIso": "TT",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Trinidad & Tobago (TT). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "TT",
-      "countryName": "Trinidad & Tobago",
-      "authorityName": "Consular Affairs & Immigration Authority of Trinidad & Tobago",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
     "quarantineId": "QRN-COUNTRY-3259D7E6832A",
     "entityType": "country",
     "entityId": "MS",
@@ -552,25 +381,6 @@
   },
   {
     "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-3408414460E7",
-    "entityType": "country",
-    "entityId": "BS",
-    "countryIso": "BS",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Bahamas (BS). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "BS",
-      "countryName": "Bahamas",
-      "authorityName": "Consular Affairs & Immigration Authority of Bahamas",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
     "quarantineId": "QRN-COUNTRY-38E674FD9E3D",
     "entityType": "country",
     "entityId": "CV",
@@ -584,25 +394,6 @@
       "countryCode": "CV",
       "countryName": "Cape Verde",
       "authorityName": "Consular Affairs & Immigration Authority of Cape Verde",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-3A0400A6F6C1",
-    "entityType": "country",
-    "entityId": "AL",
-    "countryIso": "AL",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Albania (AL). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "AL",
-      "countryName": "Albania",
-      "authorityName": "Consular Affairs & Immigration Authority of Albania",
       "verificationTier": "Tier-2 Consular / Foreign Affairs",
       "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
     }
@@ -761,25 +552,6 @@
   },
   {
     "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-43993C990BD4",
-    "entityType": "country",
-    "entityId": "NG",
-    "countryIso": "NG",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Nigeria (NG). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "NG",
-      "countryName": "Nigeria",
-      "authorityName": "Consular Affairs & Immigration Authority of Nigeria",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
     "quarantineId": "QRN-COUNTRY-44284010DB2B",
     "entityType": "country",
     "entityId": "PK",
@@ -799,25 +571,6 @@
   },
   {
     "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-45CA68B2EA7B",
-    "entityType": "country",
-    "entityId": "BA",
-    "countryIso": "BA",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Bosnia & Herzegovina (BA). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "BA",
-      "countryName": "Bosnia & Herzegovina",
-      "authorityName": "Consular Affairs & Immigration Authority of Bosnia & Herzegovina",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
     "quarantineId": "QRN-COUNTRY-4A8371C1BAE2",
     "entityType": "country",
     "entityId": "MP",
@@ -831,44 +584,6 @@
       "countryCode": "MP",
       "countryName": "Northern Mariana",
       "authorityName": "Consular Affairs & Immigration Authority of Northern Mariana",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-4C706541E60C",
-    "entityType": "country",
-    "entityId": "ZM",
-    "countryIso": "ZM",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Zambia (ZM). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "ZM",
-      "countryName": "Zambia",
-      "authorityName": "Consular Affairs & Immigration Authority of Zambia",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-4C74A54B0E60",
-    "entityType": "country",
-    "entityId": "BO",
-    "countryIso": "BO",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Bolivia (BO). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "BO",
-      "countryName": "Bolivia",
-      "authorityName": "Consular Affairs & Immigration Authority of Bolivia",
       "verificationTier": "Tier-2 Consular / Foreign Affairs",
       "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
     }
@@ -926,25 +641,6 @@
       "countryCode": "WF",
       "countryName": "Wallis & Futuna",
       "authorityName": "Consular Affairs & Immigration Authority of Wallis & Futuna",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-552DC2DD6CC3",
-    "entityType": "country",
-    "entityId": "DZ",
-    "countryIso": "DZ",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Algeria (DZ). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "DZ",
-      "countryName": "Algeria",
-      "authorityName": "Consular Affairs & Immigration Authority of Algeria",
       "verificationTier": "Tier-2 Consular / Foreign Affairs",
       "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
     }
@@ -1040,25 +736,6 @@
       "countryCode": "TK",
       "countryName": "Tokelau",
       "authorityName": "Consular Affairs & Immigration Authority of Tokelau",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-5AF3DE47AE40",
-    "entityType": "country",
-    "entityId": "DO",
-    "countryIso": "DO",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Dominican Republic (DO). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "DO",
-      "countryName": "Dominican Republic",
-      "authorityName": "Consular Affairs & Immigration Authority of Dominican Republic",
       "verificationTier": "Tier-2 Consular / Foreign Affairs",
       "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
     }
@@ -1236,25 +913,6 @@
   },
   {
     "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-6811C792FC4E",
-    "entityType": "country",
-    "entityId": "TJ",
-    "countryIso": "TJ",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Tajikistan (TJ). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "TJ",
-      "countryName": "Tajikistan",
-      "authorityName": "Consular Affairs & Immigration Authority of Tajikistan",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
     "quarantineId": "QRN-COUNTRY-684C257C93BF",
     "entityType": "country",
     "entityId": "GQ",
@@ -1312,25 +970,6 @@
   },
   {
     "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-6DCFBD56D270",
-    "entityType": "country",
-    "entityId": "SN",
-    "countryIso": "SN",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Senegal (SN). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "SN",
-      "countryName": "Senegal",
-      "authorityName": "Consular Affairs & Immigration Authority of Senegal",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
     "quarantineId": "QRN-COUNTRY-700A2FCE9722",
     "entityType": "country",
     "entityId": "IL",
@@ -1344,25 +983,6 @@
       "countryCode": "IL",
       "countryName": "Israel",
       "authorityName": "Consular Affairs & Immigration Authority of Israel",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-701B9DD9820F",
-    "entityType": "country",
-    "entityId": "EC",
-    "countryIso": "EC",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Ecuador (EC). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "EC",
-      "countryName": "Ecuador",
-      "authorityName": "Consular Affairs & Immigration Authority of Ecuador",
       "verificationTier": "Tier-2 Consular / Foreign Affairs",
       "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
     }
@@ -1635,25 +1255,6 @@
   },
   {
     "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-88EF842B03CA",
-    "entityType": "country",
-    "entityId": "PG",
-    "countryIso": "PG",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Papua New Guinea (PG). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "PG",
-      "countryName": "Papua New Guinea",
-      "authorityName": "Consular Affairs & Immigration Authority of Papua New Guinea",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
     "quarantineId": "QRN-COUNTRY-8AB319AA5E8E",
     "entityType": "country",
     "entityId": "GN",
@@ -1692,25 +1293,6 @@
   },
   {
     "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-8B8F04585909",
-    "entityType": "country",
-    "entityId": "BN",
-    "countryIso": "BN",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Brunei (BN). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "BN",
-      "countryName": "Brunei",
-      "authorityName": "Consular Affairs & Immigration Authority of Brunei",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
     "quarantineId": "QRN-COUNTRY-8BD2C670AFF9",
     "entityType": "country",
     "entityId": "VU",
@@ -1743,25 +1325,6 @@
       "countryCode": "MF",
       "countryName": "St Martin",
       "authorityName": "Consular Affairs & Immigration Authority of St Martin",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-8D4833E30755",
-    "entityType": "country",
-    "entityId": "SV",
-    "countryIso": "SV",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for El Salvador (SV). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "SV",
-      "countryName": "El Salvador",
-      "authorityName": "Consular Affairs & Immigration Authority of El Salvador",
       "verificationTier": "Tier-2 Consular / Foreign Affairs",
       "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
     }
@@ -1939,25 +1502,6 @@
   },
   {
     "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-985201D8F578",
-    "entityType": "country",
-    "entityId": "BW",
-    "countryIso": "BW",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Botswana (BW). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "BW",
-      "countryName": "Botswana",
-      "authorityName": "Consular Affairs & Immigration Authority of Botswana",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
     "quarantineId": "QRN-COUNTRY-9B021B1BF079",
     "entityType": "country",
     "entityId": "AS",
@@ -1977,63 +1521,6 @@
   },
   {
     "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-9B5D47E57296",
-    "entityType": "country",
-    "entityId": "MD",
-    "countryIso": "MD",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Moldova (MD). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "MD",
-      "countryName": "Moldova",
-      "authorityName": "Consular Affairs & Immigration Authority of Moldova",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-9D65327B7221",
-    "entityType": "country",
-    "entityId": "TN",
-    "countryIso": "TN",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Tunisia (TN). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "TN",
-      "countryName": "Tunisia",
-      "authorityName": "Consular Affairs & Immigration Authority of Tunisia",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-9DC976E98C7C",
-    "entityType": "country",
-    "entityId": "LB",
-    "countryIso": "LB",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Lebanon (LB). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "LB",
-      "countryName": "Lebanon",
-      "authorityName": "Consular Affairs & Immigration Authority of Lebanon",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
     "quarantineId": "QRN-COUNTRY-A03D878DE32B",
     "entityType": "country",
     "entityId": "BY",
@@ -2047,25 +1534,6 @@
       "countryCode": "BY",
       "countryName": "Belarus",
       "authorityName": "Consular Affairs & Immigration Authority of Belarus",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-A6CFA8F97AFA",
-    "entityType": "country",
-    "entityId": "NA",
-    "countryIso": "NA",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Namibia (NA). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "NA",
-      "countryName": "Namibia",
-      "authorityName": "Consular Affairs & Immigration Authority of Namibia",
       "verificationTier": "Tier-2 Consular / Foreign Affairs",
       "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
     }
@@ -2262,25 +1730,6 @@
   },
   {
     "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-B8714016A3B1",
-    "entityType": "country",
-    "entityId": "CI",
-    "countryIso": "CI",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Ivory Coast (CI). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "CI",
-      "countryName": "Ivory Coast",
-      "authorityName": "Consular Affairs & Immigration Authority of Ivory Coast",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
     "quarantineId": "QRN-COUNTRY-B9782E367483",
     "entityType": "country",
     "entityId": "TD",
@@ -2319,63 +1768,6 @@
   },
   {
     "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-BADF3E768D7B",
-    "entityType": "country",
-    "entityId": "ZW",
-    "countryIso": "ZW",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Zimbabwe (ZW). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "ZW",
-      "countryName": "Zimbabwe",
-      "authorityName": "Consular Affairs & Immigration Authority of Zimbabwe",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-BF6BD17CE290",
-    "entityType": "country",
-    "entityId": "PY",
-    "countryIso": "PY",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Paraguay (PY). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "PY",
-      "countryName": "Paraguay",
-      "authorityName": "Consular Affairs & Immigration Authority of Paraguay",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-BFC04D2A94A7",
-    "entityType": "country",
-    "entityId": "AD",
-    "countryIso": "AD",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Andorra (AD). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "AD",
-      "countryName": "Andorra",
-      "authorityName": "Consular Affairs & Immigration Authority of Andorra",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
     "quarantineId": "QRN-COUNTRY-C12EF4BC3F87",
     "entityType": "country",
     "entityId": "BJ",
@@ -2408,25 +1800,6 @@
       "countryCode": "SB",
       "countryName": "Solomon Islands",
       "authorityName": "Consular Affairs & Immigration Authority of Solomon Islands",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-C6005074486F",
-    "entityType": "country",
-    "entityId": "RS",
-    "countryIso": "RS",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Serbia (RS). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "RS",
-      "countryName": "Serbia",
-      "authorityName": "Consular Affairs & Immigration Authority of Serbia",
       "verificationTier": "Tier-2 Consular / Foreign Affairs",
       "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
     }
@@ -2566,25 +1939,6 @@
   },
   {
     "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-D2E0DF2BF6C5",
-    "entityType": "country",
-    "entityId": "MK",
-    "countryIso": "MK",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for North Macedonia (MK). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "MK",
-      "countryName": "North Macedonia",
-      "authorityName": "Consular Affairs & Immigration Authority of North Macedonia",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
     "quarantineId": "QRN-COUNTRY-D62C1D79F807",
     "entityType": "country",
     "entityId": "TO",
@@ -2636,25 +1990,6 @@
       "countryCode": "HT",
       "countryName": "Haiti",
       "authorityName": "Consular Affairs & Immigration Authority of Haiti",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-E0A9790C6037",
-    "entityType": "country",
-    "entityId": "MG",
-    "countryIso": "MG",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Madagascar (MG). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "MG",
-      "countryName": "Madagascar",
-      "authorityName": "Consular Affairs & Immigration Authority of Madagascar",
       "verificationTier": "Tier-2 Consular / Foreign Affairs",
       "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
     }
@@ -2775,25 +2110,6 @@
   },
   {
     "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-EA3909C55CFC",
-    "entityType": "country",
-    "entityId": "KG",
-    "countryIso": "KG",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Kyrgyzstan (KG). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "KG",
-      "countryName": "Kyrgyzstan",
-      "authorityName": "Consular Affairs & Immigration Authority of Kyrgyzstan",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
     "quarantineId": "QRN-COUNTRY-EC4D68AFC7D7",
     "entityType": "country",
     "entityId": "NC",
@@ -2889,44 +2205,6 @@
   },
   {
     "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-F45D80F1C244",
-    "entityType": "country",
-    "entityId": "RW",
-    "countryIso": "RW",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Rwanda (RW). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "RW",
-      "countryName": "Rwanda",
-      "authorityName": "Consular Affairs & Immigration Authority of Rwanda",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-F51CD957F4AA",
-    "entityType": "country",
-    "entityId": "ET",
-    "countryIso": "ET",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Ethiopia (ET). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "ET",
-      "countryName": "Ethiopia",
-      "authorityName": "Consular Affairs & Immigration Authority of Ethiopia",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
     "quarantineId": "QRN-COUNTRY-F5237B361B91",
     "entityType": "country",
     "entityId": "YT",
@@ -2984,25 +2262,6 @@
   },
   {
     "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-FAC74568AC0A",
-    "entityType": "country",
-    "entityId": "UA",
-    "countryIso": "UA",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Ukraine (UA). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "UA",
-      "countryName": "Ukraine",
-      "authorityName": "Consular Affairs & Immigration Authority of Ukraine",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
     "quarantineId": "QRN-COUNTRY-FBA6E134FF61",
     "entityType": "country",
     "entityId": "GW",
@@ -3035,25 +2294,6 @@
       "countryCode": "AG",
       "countryName": "Antigua & Barbuda",
       "authorityName": "Consular Affairs & Immigration Authority of Antigua & Barbuda",
-      "verificationTier": "Tier-2 Consular / Foreign Affairs",
-      "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
-    }
-  },
-  {
-    "schemaVersion": "2.0.0",
-    "quarantineId": "QRN-COUNTRY-FD3946228B0D",
-    "entityType": "country",
-    "entityId": "BB",
-    "countryIso": "BB",
-    "verificationStatus": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonCode": "AWAITING_OFFICIAL_VERIFICATION",
-    "reasonSummary": "No verified primary government HTTPS URL in officialSourceRegistry for Barbados (BB). Preserved without fabrication.",
-    "quarantinedAt": "2026-11-10T00:00:00Z",
-    "recoverable": true,
-    "preservedPayload": {
-      "countryCode": "BB",
-      "countryName": "Barbados",
-      "authorityName": "Consular Affairs & Immigration Authority of Barbados",
       "verificationTier": "Tier-2 Consular / Foreign Affairs",
       "sourceAccessStatus": "AWAITING_OFFICIAL_SOURCE_VERIFICATION"
     }
