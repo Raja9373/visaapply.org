@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "dj-work-permit-carte-sejour",
+    "destinationCountryIso": "DJ",
+    "programName": "Djibouti Work Permit & Carte de Séjour",
+    "localLanguageName": "Permis de travail & Carte de séjour",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "ANEFIP/Ministry of Labour work permit paired with Ministry of Interior Carte de Séjour for foreign professionals working in Djibouti or Free Zones.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-DJ-EVISA-PORTAL",
+        "url": "https://www.evisa.gouv.dj/",
+        "title": "Official Republic of Djibouti Electronic Visa Portal (evisa.gouv.dj) — Djibouti Work Permit & Carte de Séjour"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 201/AN/07/5ème L on Entry and Stay of Foreigners in the Republic of Djibouti",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "dj-student-residence-card",
+    "destinationCountryIso": "DJ",
+    "programName": "Djibouti Student Residence Card",
+    "localLanguageName": "Carte de séjour — Étudiant",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable residence permit for foreign students admitted to the University of Djibouti or accredited institutions.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-DJ-EVISA-PORTAL",
+        "url": "https://www.evisa.gouv.dj/",
+        "title": "Official Republic of Djibouti Electronic Visa Portal (evisa.gouv.dj) — Djibouti Student Residence Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 201/AN/07/5ème L on Entry and Stay of Foreigners in the Republic of Djibouti",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "dj-official-tourist-evisa",
+    "destinationCountryIso": "DJ",
+    "programName": "Djibouti Official Tourist e-Visa (14 / 90 Days)",
+    "localLanguageName": "e-Visa Djibouti (evisa.gouv.dj)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Mandatory electronic transit (1–14 days) or short-stay tourist/business e-Visa (up to 90 days) applied online via evisa.gouv.dj.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-DJ-DIPLOMATIE-MFA",
+        "url": "https://www.diplomatie.gouv.dj/",
+        "title": "Ministry of Foreign Affairs and International Cooperation Djibouti (diplomatie.gouv.dj) — Djibouti Official Tourist e-Visa (14 / 90 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 201/AN/07/5ème L on Entry and Stay of Foreigners in the Republic of Djibouti",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "dj-business-evisa-free-zone-investor",
+    "destinationCountryIso": "DJ",
+    "programName": "Djibouti Business e-Visa & DPFZA Free Zone Investor Residency",
+    "localLanguageName": "e-Visa Affaires & Résidence Zone Franche",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Online Business e-Visa and renewable Free Zone / ANPI investor residence permit for foreign logistics, port, and commercial investors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-DJ-EVISA-PORTAL",
+        "url": "https://www.evisa.gouv.dj/",
+        "title": "Official Republic of Djibouti Electronic Visa Portal (evisa.gouv.dj) — Djibouti Business e-Visa & DPFZA Free Zone Investor Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 201/AN/07/5ème L on Entry and Stay of Foreigners in the Republic of Djibouti",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "dj-family-reunification-residence",
+    "destinationCountryIso": "DJ",
+    "programName": "Djibouti Family & Spousal Carte de Séjour",
+    "localLanguageName": "Carte de séjour — Famille",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence permit for foreign spouses and minor children of Djiboutian citizens or lawful foreign residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-DJ-EVISA-PORTAL",
+        "url": "https://www.evisa.gouv.dj/",
+        "title": "Official Republic of Djibouti Electronic Visa Portal (evisa.gouv.dj) — Djibouti Family & Spousal Carte de Séjour"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 201/AN/07/5ème L on Entry and Stay of Foreigners in the Republic of Djibouti",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "dj-long-term-resident-card",
+    "destinationCountryIso": "DJ",
+    "programName": "Djibouti Long-Term Resident Card",
+    "localLanguageName": "Carte de résident de longue durée",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-year renewable resident card granted by the Ministry of Interior to long-term foreign residents with continuous legal stay in Djibouti.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-DJ-EVISA-PORTAL",
+        "url": "https://www.evisa.gouv.dj/",
+        "title": "Official Republic of Djibouti Electronic Visa Portal (evisa.gouv.dj) — Djibouti Long-Term Resident Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 201/AN/07/5ème L on Entry and Stay of Foreigners in the Republic of Djibouti",
+    "applyFrom": "Onshore"
+  }
+]

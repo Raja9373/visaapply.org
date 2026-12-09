@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kn-work-permit",
+    "destinationCountryIso": "KN",
+    "programName": "St Kitts & Nevis Work Permit",
+    "localLanguageName": "Work Permit (Ministry of National Security)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Work Permit issued by the Ministry of National Security for foreign skilled professionals employed in the Federation.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KN-GOV-IMMIGRATION",
+        "url": "https://www.gov.kn/",
+        "title": "Government of Saint Kitts and Nevis — Immigration Department (gov.kn) — St Kitts & Nevis Work Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 6.02) & Saint Christopher and Nevis Citizenship Act",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kn-student-permit",
+    "destinationCountryIso": "KN",
+    "programName": "St Kitts & Nevis Student Residence Permit",
+    "localLanguageName": "Student Permit",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable student authorization for foreign nationals enrolled at Ross University, UMHS, or accredited tertiary institutions in St Kitts & Nevis.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KN-GOV-IMMIGRATION",
+        "url": "https://www.gov.kn/",
+        "title": "Government of Saint Kitts and Nevis — Immigration Department (gov.kn) — St Kitts & Nevis Student Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 6.02) & Saint Christopher and Nevis Citizenship Act",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kn-official-tourist-evisa",
+    "destinationCountryIso": "KN",
+    "programName": "St Kitts & Nevis Tourist Entry & Official e-Visa",
+    "localLanguageName": "Entry Visa / e-Visa (gov.kn)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 90-day visa-free stay for US, UK, Canada, EU, and Commonwealth citizens (with mandatory online eTA/arrival form) or e-Visa for visa-required nationals.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KN-FOREIGN-MFA",
+        "url": "https://www.foreign.gov.kn/",
+        "title": "Ministry of Foreign Affairs Saint Kitts and Nevis (foreign.gov.kn) — St Kitts & Nevis Tourist Entry & Official e-Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 6.02) & Saint Christopher and Nevis Citizenship Act",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kn-cbi-investor-program",
+    "destinationCountryIso": "KN",
+    "programName": "St Kitts & Nevis Citizenship by Investment (SISC / Real Estate / PBO)",
+    "localLanguageName": "Citizenship by Investment Unit (CIU)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Statutory Citizenship by Investment program (Sustainable Island State Contribution, Approved Real Estate, or Public Benefit Option).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KN-GOV-IMMIGRATION",
+        "url": "https://www.gov.kn/",
+        "title": "Government of Saint Kitts and Nevis — Immigration Department (gov.kn) — St Kitts & Nevis Citizenship by Investment (SISC / Real Estate / PBO)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 6.02) & Saint Christopher and Nevis Citizenship Act",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kn-family-spousal-residence",
+    "destinationCountryIso": "KN",
+    "programName": "St Kitts & Nevis Family & Spousal Residence Permit",
+    "localLanguageName": "Annual Residence Permit (Family)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence permit for foreign spouses and minor children of citizens or long-term permanent residents of St Kitts & Nevis.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KN-GOV-IMMIGRATION",
+        "url": "https://www.gov.kn/",
+        "title": "Government of Saint Kitts and Nevis — Immigration Department (gov.kn) — St Kitts & Nevis Family & Spousal Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 6.02) & Saint Christopher and Nevis Citizenship Act",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "kn-permanent-residence-permit",
+    "destinationCountryIso": "KN",
+    "programName": "St Kitts & Nevis Permanent Residence Certificate",
+    "localLanguageName": "Certificate of Permanent Residence",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Residence granted by the Minister of National Security to qualifying long-term lawful residents or substantial property/business investors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-KN-GOV-IMMIGRATION",
+        "url": "https://www.gov.kn/",
+        "title": "Government of Saint Kitts and Nevis — Immigration Department (gov.kn) — St Kitts & Nevis Permanent Residence Certificate"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 6.02) & Saint Christopher and Nevis Citizenship Act",
+    "applyFrom": "Onshore"
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SB-IMMIGRATION-MCILI",
+    "countryIso": "SB",
+    "issuingAuthority": "Solomon Islands Immigration Division — MCILI (commerce.gov.sb)",
+    "officialOrganizationName": "Ministry of Commerce, Industry, Labour & Immigration (Immigration Division) & MFAET Solomon Islands",
+    "officialHttpsUrl": "https://www.commerce.gov.sb/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Solomon Islands covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SB-MFAET-CONSULAR",
+    "countryIso": "SB",
+    "issuingAuthority": "Ministry of Foreign Affairs and External Trade Solomon Islands (mfaet.gov.sb)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and External Trade Solomon Islands (mfaet.gov.sb)",
+    "officialHttpsUrl": "https://mfaet.gov.sb/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Solomon Islands governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

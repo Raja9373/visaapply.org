@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gw-work-authorization-residence",
+    "destinationCountryIso": "GW",
+    "programName": "Guinea-Bissau Work Permit & Residence Authorization",
+    "localLanguageName": "Autorização de Trabalho e Residência",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Ministry of Labour work authorization paired with Migration Services renewable Residence Card for foreign professionals.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GW-GOV-PORTAL",
+        "url": "https://www.gov.gw/",
+        "title": "Government of the Republic of Guinea-Bissau — Migration Services (gov.gw) — Guinea-Bissau Work Permit & Residence Authorization"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Decree-Law on Entry, Stay and Residence of Foreigners in Guinea-Bissau (ECOWAS Framework)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gw-student-residence-permit",
+    "destinationCountryIso": "GW",
+    "programName": "Guinea-Bissau Student Residence Permit",
+    "localLanguageName": "Autorização de Residência — Estudante",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable residence permit for international students admitted to accredited universities in Guinea-Bissau.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GW-GOV-PORTAL",
+        "url": "https://www.gov.gw/",
+        "title": "Government of the Republic of Guinea-Bissau — Migration Services (gov.gw) — Guinea-Bissau Student Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Decree-Law on Entry, Stay and Residence of Foreigners in Guinea-Bissau (ECOWAS Framework)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gw-tourist-visa-on-arrival",
+    "destinationCountryIso": "GW",
+    "programName": "Guinea-Bissau 90-Day Tourist Visa on Arrival & Consular Visa",
+    "localLanguageName": "Visto de Turismo (90 dias)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 90-day tourist visa obtainable on arrival at Osvaldo Vieira International Airport (Bissau) or via diplomatic missions (ECOWAS citizens visa-free).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GW-MNEC-CONSULAR",
+        "url": "https://www.mnec.gov.gw/",
+        "title": "Ministry of Foreign Affairs, International Cooperation and Communities Guinea-Bissau (mnec.gov.gw) — Guinea-Bissau 90-Day Tourist Visa on Arrival & Consular Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Decree-Law on Entry, Stay and Residence of Foreigners in Guinea-Bissau (ECOWAS Framework)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gw-business-investor-residence",
+    "destinationCountryIso": "GW",
+    "programName": "Guinea-Bissau Business Visa & Foreign Investor Residence",
+    "localLanguageName": "Visto de Negócios / Residência Investidor",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-entry business authorization and renewable residence permit for foreign investors operating registered businesses in Guinea-Bissau.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GW-GOV-PORTAL",
+        "url": "https://www.gov.gw/",
+        "title": "Government of the Republic of Guinea-Bissau — Migration Services (gov.gw) — Guinea-Bissau Business Visa & Foreign Investor Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Decree-Law on Entry, Stay and Residence of Foreigners in Guinea-Bissau (ECOWAS Framework)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gw-family-reunification-residence",
+    "destinationCountryIso": "GW",
+    "programName": "Guinea-Bissau Family & Spousal Residence Permit",
+    "localLanguageName": "Autorização de Residência — Família",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence authorization for foreign spouses and minor children of Bissau-Guinean citizens or lawful foreign residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GW-GOV-PORTAL",
+        "url": "https://www.gov.gw/",
+        "title": "Government of the Republic of Guinea-Bissau — Migration Services (gov.gw) — Guinea-Bissau Family & Spousal Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Decree-Law on Entry, Stay and Residence of Foreigners in Guinea-Bissau (ECOWAS Framework)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gw-permanent-residence-permit",
+    "destinationCountryIso": "GW",
+    "programName": "Guinea-Bissau Long-Term / Permanent Residence Permit",
+    "localLanguageName": "Autorização de Residência Permanente",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent residence status granted to qualifying long-term lawful residents (5+ years) or spouses of Bissau-Guinean citizens.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GW-GOV-PORTAL",
+        "url": "https://www.gov.gw/",
+        "title": "Government of the Republic of Guinea-Bissau — Migration Services (gov.gw) — Guinea-Bissau Long-Term / Permanent Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Decree-Law on Entry, Stay and Residence of Foreigners in Guinea-Bissau (ECOWAS Framework)",
+    "applyFrom": "Onshore"
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sz-temporary-residence-work-permit",
+    "destinationCountryIso": "SZ",
+    "programName": "Eswatini Temporary Residence Permit (Employment)",
+    "localLanguageName": "Temporary Residence Permit — Employment",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Temporary Residence Permit (valid 2 years renewable) approved by the Chief Immigration Officer for specialized foreign professionals.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SZ-GOV-HOMEAFFAIRS",
+        "url": "https://www.gov.sz/",
+        "title": "Government of the Kingdom of Eswatini — Immigration Dept. (gov.sz) — Eswatini Temporary Residence Permit (Employment)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act No. 17 of 1982 of the Kingdom of Eswatini",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sz-study-permit",
+    "destinationCountryIso": "SZ",
+    "programName": "Eswatini Study Residence Permit",
+    "localLanguageName": "Study Permit (Ministry of Home Affairs)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable Study Permit for international students enrolled at the University of Eswatini (UNESWA) or accredited colleges.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SZ-GOV-HOMEAFFAIRS",
+        "url": "https://www.gov.sz/",
+        "title": "Government of the Kingdom of Eswatini — Immigration Dept. (gov.sz) — Eswatini Study Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act No. 17 of 1982 of the Kingdom of Eswatini",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sz-tourist-visitor-visa",
+    "destinationCountryIso": "SZ",
+    "programName": "Eswatini Visitor / Tourist Entry (30 Days) & Consular Visa",
+    "localLanguageName": "Visitor Entry / Tourist Visa",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "30-day visa-free entry for SADC, Commonwealth, US, UK, and EU citizens; consular or Immigration-approved visitor visa for visa-required nationalities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SZ-MFA-CONSULAR",
+        "url": "https://www.foreignaffairs.gov.sz/",
+        "title": "Ministry of Foreign Affairs and International Cooperation Eswatini (foreignaffairs.gov.sz) — Eswatini Visitor / Tourist Entry (30 Days) & Consular Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act No. 17 of 1982 of the Kingdom of Eswatini",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sz-investor-business-residence",
+    "destinationCountryIso": "SZ",
+    "programName": "Eswatini Business & EIPA Foreign Investor Residence Permit",
+    "localLanguageName": "Temporary Residence Permit — Investor / Director",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-year residence permit for foreign investors and company directors establishing enterprises certified by the Eswatini Investment Promotion Authority (EIPA).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SZ-GOV-HOMEAFFAIRS",
+        "url": "https://www.gov.sz/",
+        "title": "Government of the Kingdom of Eswatini — Immigration Dept. (gov.sz) — Eswatini Business & EIPA Foreign Investor Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act No. 17 of 1982 of the Kingdom of Eswatini",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sz-dependent-family-permit",
+    "destinationCountryIso": "SZ",
+    "programName": "Eswatini Dependant & Spousal Residence Permit",
+    "localLanguageName": "Dependant Residence Permit",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence permit for foreign spouses and minor children of Eswatini citizens or valid Temporary Residence Permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SZ-GOV-HOMEAFFAIRS",
+        "url": "https://www.gov.sz/",
+        "title": "Government of the Kingdom of Eswatini — Immigration Dept. (gov.sz) — Eswatini Dependant & Spousal Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act No. 17 of 1982 of the Kingdom of Eswatini",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sz-permanent-residence-permit",
+    "destinationCountryIso": "SZ",
+    "programName": "Eswatini Permanent Residence Permit (5 Years)",
+    "localLanguageName": "Permanent Residence Permit (Immigration Act 1982)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Residence granted after 5 continuous years of lawful residence in Eswatini with clean record and economic contribution.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SZ-GOV-HOMEAFFAIRS",
+        "url": "https://www.gov.sz/",
+        "title": "Government of the Kingdom of Eswatini — Immigration Dept. (gov.sz) — Eswatini Permanent Residence Permit (5 Years)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act No. 17 of 1982 of the Kingdom of Eswatini",
+    "applyFrom": "Onshore"
+  }
+]

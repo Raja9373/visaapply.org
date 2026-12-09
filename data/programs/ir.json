@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ir-type-f-work-visa",
+    "destinationCountryIso": "IR",
+    "programName": "Iran Work Entry Visa (Type F) & Foreign Work Permit",
+    "localLanguageName": "روادید کار (Type F)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Ministry of Cooperatives, Labour and Social Welfare work permit paired with MFA Type F entry visa and Police Immigration residence permit.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IR-EVISA-PORTAL",
+        "url": "https://evisa.mfa.ir/en/",
+        "title": "Official MFA Iran Electronic Visa Portal (evisa.mfa.ir) — Iran Work Entry Visa (Type F) & Foreign Work Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Entry and Residence of Foreign Nationals in Iran & MFA Electronic Visa Code",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ir-type-e-student-visa",
+    "destinationCountryIso": "IR",
+    "programName": "Iran Student Entry Visa (Type E) & Academic Residency",
+    "localLanguageName": "روادید تحصیلی (Type E)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable Type E study visa for international students admitted to Iranian universities approved by MSRT or MOHME.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IR-EVISA-PORTAL",
+        "url": "https://evisa.mfa.ir/en/",
+        "title": "Official MFA Iran Electronic Visa Portal (evisa.mfa.ir) — Iran Student Entry Visa (Type E) & Academic Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Entry and Residence of Foreign Nationals in Iran & MFA Electronic Visa Code",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ir-type-b-official-tourist-evisa",
+    "destinationCountryIso": "IR",
+    "programName": "Iran Official Tourist e-Visa (Type B — 30 Days) & Visa-Free List",
+    "localLanguageName": "روادید گردشگری الکترونیکی (Type B — evisa.mfa.ir)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Electronic Tourist Visa (30 days, extendable onshore) applied via evisa.mfa.ir, alongside bilateral visa-free tourist arrangements for selected nationalities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IR-MFA-CONSULAR",
+        "url": "https://en.mfa.ir/",
+        "title": "Ministry of Foreign Affairs of the Islamic Republic of Iran (mfa.gov.ir / en.mfa.ir) — Iran Official Tourist e-Visa (Type B — 30 Days) & Visa-Free List"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Entry and Residence of Foreign Nationals in Iran & MFA Electronic Visa Code",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ir-type-a-business-investor-5year",
+    "destinationCountryIso": "IR",
+    "programName": "Iran Entry/Business Visa (Type A) & 5-Year Foreign Investor Residency",
+    "localLanguageName": "روادید ورود (Type A) / اقامت ۵ ساله سرمایه‌گذاری",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Type A commercial entry visa or 5-year renewable Investor Residence Permit for qualifying EUR/USD 250,000+ bank deposits or OIETAI-approved investments.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IR-EVISA-PORTAL",
+        "url": "https://evisa.mfa.ir/en/",
+        "title": "Official MFA Iran Electronic Visa Portal (evisa.mfa.ir) — Iran Entry/Business Visa (Type A) & 5-Year Foreign Investor Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Entry and Residence of Foreign Nationals in Iran & MFA Electronic Visa Code",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ir-type-m-family-marital-visa",
+    "destinationCountryIso": "IR",
+    "programName": "Iran Marital / Family Residence Visa (Type M)",
+    "localLanguageName": "روادید ازدواج / خانواده (Type M)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence visa for foreign spouses and minor children of Iranian citizens or lawful foreign resident permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IR-EVISA-PORTAL",
+        "url": "https://evisa.mfa.ir/en/",
+        "title": "Official MFA Iran Electronic Visa Portal (evisa.mfa.ir) — Iran Marital / Family Residence Visa (Type M)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Entry and Residence of Foreign Nationals in Iran & MFA Electronic Visa Code",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ir-permanent-long-term-residency",
+    "destinationCountryIso": "IR",
+    "programName": "Iran Permanent / 5-Year Long-Term Foreign Residence Permit",
+    "localLanguageName": "اقامت دائم / بلندمدت (پلیس مهاجرت)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "5-year renewable long-term/permanent residence authorization granted by Immigration & Passport Police to qualifying long-term residents (5+ years) or investors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IR-EVISA-PORTAL",
+        "url": "https://evisa.mfa.ir/en/",
+        "title": "Official MFA Iran Electronic Visa Portal (evisa.mfa.ir) — Iran Permanent / 5-Year Long-Term Foreign Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law on Entry and Residence of Foreign Nationals in Iran & MFA Electronic Visa Code",
+    "applyFrom": "Onshore"
+  }
+]

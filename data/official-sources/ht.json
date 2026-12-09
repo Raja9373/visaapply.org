@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-HT-DIE-IMMIGRATION",
+    "countryIso": "HT",
+    "issuingAuthority": "Direction de l'Immigration et de l'Émigration Haiti (immigration.gouv.ht)",
+    "officialOrganizationName": "Direction de l'Immigration et de l'Émigration (DIE) & Ministry of Foreign Affairs of Haiti",
+    "officialHttpsUrl": "https://immigration.gouv.ht/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Haiti covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-HT-MAE-CONSULAR",
+    "countryIso": "HT",
+    "issuingAuthority": "Ministry of Foreign Affairs and Worship of Haiti (mae.gouv.ht)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and Worship of Haiti (mae.gouv.ht)",
+    "officialHttpsUrl": "https://mae.gouv.ht/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Haiti governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

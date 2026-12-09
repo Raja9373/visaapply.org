@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TD-DIPLOMATIE-MFA",
+    "countryIso": "TD",
+    "issuingAuthority": "Ministry of Foreign Affairs of Chad (diplomatie.gouv.td)",
+    "officialOrganizationName": "Ministry of Foreign Affairs & Government of the Republic of Chad",
+    "officialHttpsUrl": "https://www.diplomatie.gouv.td/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Chad covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TD-GOUVERNEMENT",
+    "countryIso": "TD",
+    "issuingAuthority": "Official Portal of the Government of Chad (gouvernement.td)",
+    "officialOrganizationName": "Official Portal of the Government of Chad (gouvernement.td)",
+    "officialHttpsUrl": "https://www.gouvernement.td/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Chad governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

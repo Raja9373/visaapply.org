@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CU-MININT-DIIE",
+    "countryIso": "CU",
+    "issuingAuthority": "Directorate of Identification, Immigration and Foreigners Cuba (minint.gob.cu)",
+    "officialOrganizationName": "Ministry of the Interior (DIIE — minint.gob.cu) & Ministry of Foreign Affairs of Cuba (MINREX)",
+    "officialHttpsUrl": "https://www.minint.gob.cu/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Cuba covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CU-MINREX-CONSULAR",
+    "countryIso": "CU",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Republic of Cuba (cubaminrex.cu)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of the Republic of Cuba (cubaminrex.cu)",
+    "officialHttpsUrl": "https://cubaminrex.cu/en",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Cuba governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

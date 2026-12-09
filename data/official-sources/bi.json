@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BI-CGM-MIGRATION",
+    "countryIso": "BI",
+    "issuingAuthority": "Commissariat Général des Migrations Burundi (migration.gov.bi)",
+    "officialOrganizationName": "General Commission for Migration (CGM) & Ministry of Foreign Affairs of Burundi",
+    "officialHttpsUrl": "https://www.migration.gov.bi/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Burundi covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BI-MAE-CONSULAR",
+    "countryIso": "BI",
+    "issuingAuthority": "Ministry of Foreign Affairs and Development Cooperation Burundi (mae.gov.bi)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and Development Cooperation Burundi (mae.gov.bi)",
+    "officialHttpsUrl": "https://www.mae.gov.bi/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Burundi governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

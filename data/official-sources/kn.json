@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KN-GOV-IMMIGRATION",
+    "countryIso": "KN",
+    "issuingAuthority": "Government of Saint Kitts and Nevis — Immigration Department (gov.kn)",
+    "officialOrganizationName": "Government of Saint Kitts and Nevis (Ministry of National Security) & MFA Saint Kitts & Nevis",
+    "officialHttpsUrl": "https://www.gov.kn/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for St Kitts & Nevis covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KN-FOREIGN-MFA",
+    "countryIso": "KN",
+    "issuingAuthority": "Ministry of Foreign Affairs Saint Kitts and Nevis (foreign.gov.kn)",
+    "officialOrganizationName": "Ministry of Foreign Affairs Saint Kitts and Nevis (foreign.gov.kn)",
+    "officialHttpsUrl": "https://www.foreign.gov.kn/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for St Kitts & Nevis governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

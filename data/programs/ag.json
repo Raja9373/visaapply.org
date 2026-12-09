@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ag-work-permit-ndr-nomad",
+    "destinationCountryIso": "AG",
+    "programName": "Antigua & Barbuda Work Permit & 2-Year Nomad Digital Residence (NDR)",
+    "localLanguageName": "Work Permit / Nomad Digital Residence",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Labour Department Work Permit for local employment or 2-year NDR visa for remote workers earning USD 50,000+/year from outside Antigua & Barbuda.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AG-IMMIGRATION-DEPT",
+        "url": "https://immigration.gov.ag/",
+        "title": "Department of Immigration Antigua and Barbuda (immigration.gov.ag) — Antigua & Barbuda Work Permit & 2-Year Nomad Digital Residence (NDR)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration and Passport Act (Cap. 208) & Citizenship by Investment Act 2013",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ag-student-visa-permit",
+    "destinationCountryIso": "AG",
+    "programName": "Antigua & Barbuda Student Permit",
+    "localLanguageName": "Student Permit (Immigration Dept.)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable Student Permit for international students enrolled at UWI Five Islands, American University of Antigua (AUA), or accredited colleges.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AG-IMMIGRATION-DEPT",
+        "url": "https://immigration.gov.ag/",
+        "title": "Department of Immigration Antigua and Barbuda (immigration.gov.ag) — Antigua & Barbuda Student Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration and Passport Act (Cap. 208) & Citizenship by Investment Act 2013",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ag-official-tourist-evisa",
+    "destinationCountryIso": "AG",
+    "programName": "Antigua & Barbuda Official e-Visa & Visa-Free Tourist Entry",
+    "localLanguageName": "Antigua & Barbuda e-Visa (immigration.gov.ag)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 180-day visa-free stay for US, UK, Canada, EU, and Commonwealth nationals, or online e-Visa via immigration.gov.ag for visa-required nationalities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AG-MFA-CONSULAR",
+        "url": "https://foreignaffairs.gov.ag/",
+        "title": "Ministry of Foreign Affairs, Trade and Barbuda Affairs (foreignaffairs.gov.ag) — Antigua & Barbuda Official e-Visa & Visa-Free Tourist Entry"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration and Passport Act (Cap. 208) & Citizenship by Investment Act 2013",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ag-cbi-investor-residency",
+    "destinationCountryIso": "AG",
+    "programName": "Antigua & Barbuda Citizenship by Investment (CIP) & Tax Residency",
+    "localLanguageName": "Citizenship by Investment Program (CIU)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Statutory Citizenship by Investment program (NDF contribution, real estate, business investment, or UWI Fund) regulated under the 2013 Act.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AG-IMMIGRATION-DEPT",
+        "url": "https://immigration.gov.ag/",
+        "title": "Department of Immigration Antigua and Barbuda (immigration.gov.ag) — Antigua & Barbuda Citizenship by Investment (CIP) & Tax Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration and Passport Act (Cap. 208) & Citizenship by Investment Act 2013",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ag-family-spousal-residence",
+    "destinationCountryIso": "AG",
+    "programName": "Antigua & Barbuda Family & Spousal Residence Permit",
+    "localLanguageName": "Spousal / Dependant Residence",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence permit and path to registration for spouses and minor children of Antiguan & Barbudan citizens or permanent residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AG-IMMIGRATION-DEPT",
+        "url": "https://immigration.gov.ag/",
+        "title": "Department of Immigration Antigua and Barbuda (immigration.gov.ag) — Antigua & Barbuda Family & Spousal Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration and Passport Act (Cap. 208) & Citizenship by Investment Act 2013",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ag-permanent-residence-permit",
+    "destinationCountryIso": "AG",
+    "programName": "Antigua & Barbuda Permanent Residence Permit",
+    "localLanguageName": "Permanent Residence Permit (Cap. 208)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent residence granted after 4+ continuous years of lawful residence (or via qualifying high-income permanent residency certificate).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AG-IMMIGRATION-DEPT",
+        "url": "https://immigration.gov.ag/",
+        "title": "Department of Immigration Antigua and Barbuda (immigration.gov.ag) — Antigua & Barbuda Permanent Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration and Passport Act (Cap. 208) & Citizenship by Investment Act 2013",
+    "applyFrom": "Onshore"
+  }
+]

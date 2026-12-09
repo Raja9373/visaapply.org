@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SY-MOFAEX-CONSULAR",
+    "countryIso": "SY",
+    "issuingAuthority": "Ministry of Foreign Affairs and Expatriates Syria (mofaex.gov.sy)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and Expatriates (mofaex.gov.sy) & Ministry of Interior of Syria",
+    "officialHttpsUrl": "https://www.mofaex.gov.sy/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Syria covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SY-MOI-IMMIGRATION",
+    "countryIso": "SY",
+    "issuingAuthority": "Ministry of Interior — Immigration and Passports Department Syria (moi.gov.sy)",
+    "officialOrganizationName": "Ministry of Interior — Immigration and Passports Department Syria (moi.gov.sy)",
+    "officialHttpsUrl": "https://www.moi.gov.sy/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Syria governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

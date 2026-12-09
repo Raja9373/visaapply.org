@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hn-special-stay-work-permit",
+    "destinationCountryIso": "HN",
+    "programName": "Honduras Special Stay Permit for Employment (Permiso Especial)",
+    "localLanguageName": "Permiso Especial de Permanencia (Trabajo)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "1-to-5 year INM Special Stay Permit for foreign professionals hired by Honduran enterprises with Ministry of Labour authorization.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HN-INM-MIGRACION",
+        "url": "https://inm.gob.hn/",
+        "title": "Instituto Nacional de Migración Honduras (inm.gob.hn) — Honduras Special Stay Permit for Employment (Permiso Especial)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration and Foreigners Law of Honduras (Decree No. 208-2003)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hn-student-special-stay-permit",
+    "destinationCountryIso": "HN",
+    "programName": "Honduras Student Special Stay Permit",
+    "localLanguageName": "Permiso Especial de Permanencia — Estudiante",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable INM stay authorization for international students admitted to accredited Honduran universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HN-INM-MIGRACION",
+        "url": "https://inm.gob.hn/",
+        "title": "Instituto Nacional de Migración Honduras (inm.gob.hn) — Honduras Student Special Stay Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration and Foreigners Law of Honduras (Decree No. 208-2003)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hn-tourist-ca4-visitor-visa",
+    "destinationCountryIso": "HN",
+    "programName": "Honduras Tourist Entry (CA-4 90 Days) & Consular Visa",
+    "localLanguageName": "Visa de Turista (CA-4)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "90-day CA-4 tourist stay (Category A visa-exempt; Category B consular / Category C consulted visa via SRE & INM).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HN-SRE-CONSULAR",
+        "url": "https://sre.gob.hn/",
+        "title": "Secretaría de Relaciones Exteriores y Cooperación Internacional Honduras (sre.gob.hn) — Honduras Tourist Entry (CA-4 90 Days) & Consular Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration and Foreigners Law of Honduras (Decree No. 208-2003)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hn-investor-pensionado-rentista-residency",
+    "destinationCountryIso": "HN",
+    "programName": "Honduras Investor (USD 50,000), Pensionado & Rentista Residency",
+    "localLanguageName": "Residencia por Inversión / Rentista / Pensionado",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residency for foreign investors investing USD 50,000+ in Honduras, Pensionados (USD 1,500/month), or Rentistas (USD 2,500/month passive income).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HN-INM-MIGRACION",
+        "url": "https://inm.gob.hn/",
+        "title": "Instituto Nacional de Migración Honduras (inm.gob.hn) — Honduras Investor (USD 50,000), Pensionado & Rentista Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration and Foreigners Law of Honduras (Decree No. 208-2003)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hn-family-reunification-residency",
+    "destinationCountryIso": "HN",
+    "programName": "Honduras Family Reunification Residence (Vínculo Familiar)",
+    "localLanguageName": "Residencia por Vínculo Familiar",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residency permit for spouses, parents, and minor children of Honduran citizens or legal residents processed via INM.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HN-INM-MIGRACION",
+        "url": "https://inm.gob.hn/",
+        "title": "Instituto Nacional de Migración Honduras (inm.gob.hn) — Honduras Family Reunification Residence (Vínculo Familiar)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration and Foreigners Law of Honduras (Decree No. 208-2003)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hn-permanent-residence-permit",
+    "destinationCountryIso": "HN",
+    "programName": "Honduras Permanent Residence Card (Residencia Permanente)",
+    "localLanguageName": "Carné de Residencia Permanente",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Residence granted after 5 years of Special Stay / Temporary Residency or qualifying investor/rentista/spousal status under Decree 208-2003.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HN-INM-MIGRACION",
+        "url": "https://inm.gob.hn/",
+        "title": "Instituto Nacional de Migración Honduras (inm.gob.hn) — Honduras Permanent Residence Card (Residencia Permanente)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration and Foreigners Law of Honduras (Decree No. 208-2003)",
+    "applyFrom": "Onshore"
+  }
+]

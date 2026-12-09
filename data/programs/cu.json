@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cu-d1-work-temporary-residence",
+    "destinationCountryIso": "CU",
+    "programName": "Cuba Type D-1 Technical/Work Visa & Temporary Residence",
+    "localLanguageName": "Visa D-1 / Residencia Temporal",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Consular D-1 employment visa sponsored by an authorized Cuban state enterprise, joint venture, or foreign branch registered with MINCEX.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CU-MININT-DIIE",
+        "url": "https://www.minint.gob.cu/",
+        "title": "Directorate of Identification, Immigration and Foreigners Cuba (minint.gob.cu) — Cuba Type D-1 Technical/Work Visa & Temporary Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration Law (Decree-Law No. 302 & Law No. 1312) of the Republic of Cuba",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cu-d2-student-visa",
+    "destinationCountryIso": "CU",
+    "programName": "Cuba Type D-2 Academic Student Visa",
+    "localLanguageName": "Visa D-2 (Estudiante)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-stay academic visa issued via Cuban consulates for foreign students admitted to Cuban universities (including ELAM and University of Havana).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CU-MININT-DIIE",
+        "url": "https://www.minint.gob.cu/",
+        "title": "Directorate of Identification, Immigration and Foreigners Cuba (minint.gob.cu) — Cuba Type D-2 Academic Student Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration Law (Decree-Law No. 302 & Law No. 1312) of the Republic of Cuba",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cu-official-tourist-evisa",
+    "destinationCountryIso": "CU",
+    "programName": "Cuba Official Electronic Tourist Visa (eVisa — 90 Days)",
+    "localLanguageName": "eVisa Cuba (90 días prorrogable)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "90-day single-entry electronic tourist visa (extendable once for 90 days) plus mandatory D'Viajeros digital travel declaration prior to boarding.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CU-MINREX-CONSULAR",
+        "url": "https://cubaminrex.cu/en",
+        "title": "Ministry of Foreign Affairs of the Republic of Cuba (cubaminrex.cu) — Cuba Official Electronic Tourist Visa (eVisa — 90 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration Law (Decree-Law No. 302 & Law No. 1312) of the Republic of Cuba",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cu-d7-business-investor-residence",
+    "destinationCountryIso": "CU",
+    "programName": "Cuba Business Visa (A-7 / D-7) & Foreign Real Estate Resident",
+    "localLanguageName": "Visa de Negocios / Residente Inmobiliario",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "MINCEX-sponsored business visa or renewable Residente de Inmobiliaria status for approved foreign investors and commercial branch directors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CU-MININT-DIIE",
+        "url": "https://www.minint.gob.cu/",
+        "title": "Directorate of Identification, Immigration and Foreigners Cuba (minint.gob.cu) — Cuba Business Visa (A-7 / D-7) & Foreign Real Estate Resident"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration Law (Decree-Law No. 302 & Law No. 1312) of the Republic of Cuba",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cu-family-a2-spousal-residence",
+    "destinationCountryIso": "CU",
+    "programName": "Cuba Family Visa (A-2) & Spousal Permanent Residence",
+    "localLanguageName": "Visa Familiar / Residencia por Matrimonio",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Consular family entry and permanent residence pathway for foreign spouses and minor children of Cuban citizens.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CU-MININT-DIIE",
+        "url": "https://www.minint.gob.cu/",
+        "title": "Directorate of Identification, Immigration and Foreigners Cuba (minint.gob.cu) — Cuba Family Visa (A-2) & Spousal Permanent Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration Law (Decree-Law No. 302 & Law No. 1312) of the Republic of Cuba",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cu-residencia-permanente",
+    "destinationCountryIso": "CU",
+    "programName": "Cuba Permanent Residence (Residente Permanente)",
+    "localLanguageName": "Residente Permanente (DIIE)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Residence granted by DIIE to foreign spouses/parents of Cuban citizens or qualifying long-term technical/real-estate residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CU-MININT-DIIE",
+        "url": "https://www.minint.gob.cu/",
+        "title": "Directorate of Identification, Immigration and Foreigners Cuba (minint.gob.cu) — Cuba Permanent Residence (Residente Permanente)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration Law (Decree-Law No. 302 & Law No. 1312) of the Republic of Cuba",
+    "applyFrom": "Both"
+  }
+]

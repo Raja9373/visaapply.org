@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ht-work-permit-permis-de-sejour",
+    "destinationCountryIso": "HT",
+    "programName": "Haiti Work Permit (MAST) & Permis de Séjour",
+    "localLanguageName": "Permis de travail & Permis de séjour",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Ministry of Social Affairs and Labour (MAST) work permit paired with annual DIE Permis de Séjour for foreign professionals and humanitarian staff.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HT-DIE-IMMIGRATION",
+        "url": "https://immigration.gouv.ht/",
+        "title": "Direction de l'Immigration et de l'Émigration Haiti (immigration.gouv.ht) — Haiti Work Permit (MAST) & Permis de Séjour"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Decree of 26 December 1978 on Immigration and Emigration of the Republic of Haiti",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ht-student-residence-permit",
+    "destinationCountryIso": "HT",
+    "programName": "Haiti Student Residence Authorization",
+    "localLanguageName": "Permis de séjour — Étudiant",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable DIE stay permit for foreign students admitted to accredited Haitian universities or academic programs.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HT-DIE-IMMIGRATION",
+        "url": "https://immigration.gouv.ht/",
+        "title": "Direction de l'Immigration et de l'Émigration Haiti (immigration.gouv.ht) — Haiti Student Residence Authorization"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Decree of 26 December 1978 on Immigration and Emigration of the Republic of Haiti",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ht-tourist-visitor-entry",
+    "destinationCountryIso": "HT",
+    "programName": "Haiti Short-Stay Tourist Entry (90 Days) & Consular Visa",
+    "localLanguageName": "Entrée touristique / Visa de séjour",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "90-day visa-free entry for most nationalities (with USD 10 tourist fee on arrival) or consular entry visa via Haitian missions (check official safety advisories).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HT-MAE-CONSULAR",
+        "url": "https://mae.gouv.ht/",
+        "title": "Ministry of Foreign Affairs and Worship of Haiti (mae.gouv.ht) — Haiti Short-Stay Tourist Entry (90 Days) & Consular Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Decree of 26 December 1978 on Immigration and Emigration of the Republic of Haiti",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ht-business-investor-residence",
+    "destinationCountryIso": "HT",
+    "programName": "Haiti Business Visa & CFI Foreign Investor Permit",
+    "localLanguageName": "Permis de séjour — Investisseur / Affaires",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-stay consular visa and renewable Permis de Séjour for foreign business owners and CFI-registered enterprise directors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HT-DIE-IMMIGRATION",
+        "url": "https://immigration.gouv.ht/",
+        "title": "Direction de l'Immigration et de l'Émigration Haiti (immigration.gouv.ht) — Haiti Business Visa & CFI Foreign Investor Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Decree of 26 December 1978 on Immigration and Emigration of the Republic of Haiti",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ht-family-spousal-residence",
+    "destinationCountryIso": "HT",
+    "programName": "Haiti Family & Spousal Permis de Séjour",
+    "localLanguageName": "Permis de séjour — Famille",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence permit for foreign spouses and minor children of Haitian citizens or lawful foreign residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HT-DIE-IMMIGRATION",
+        "url": "https://immigration.gouv.ht/",
+        "title": "Direction de l'Immigration et de l'Émigration Haiti (immigration.gouv.ht) — Haiti Family & Spousal Permis de Séjour"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Decree of 26 December 1978 on Immigration and Emigration of the Republic of Haiti",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ht-long-term-resident-card",
+    "destinationCountryIso": "HT",
+    "programName": "Haiti Long-Term Renewable Permis de Séjour",
+    "localLanguageName": "Permis de séjour renouvelable (DIE)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-term renewable residence authorization granted by DIE to qualifying foreign residents maintaining continuous legal stay and ties in Haiti.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HT-DIE-IMMIGRATION",
+        "url": "https://immigration.gouv.ht/",
+        "title": "Direction de l'Immigration et de l'Émigration Haiti (immigration.gouv.ht) — Haiti Long-Term Renewable Permis de Séjour"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Decree of 26 December 1978 on Immigration and Emigration of the Republic of Haiti",
+    "applyFrom": "Onshore"
+  }
+]

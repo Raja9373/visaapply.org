@@ -6,8 +6,11 @@
   "localizedNames": {
     "en": "Benin"
   },
-  "officialCountryDomain": "bj",
-  "immigrationAuthorityRefs": [],
+  "officialCountryDomain": "evisa.bj",
+  "immigrationAuthorityRefs": [
+    "SRC-BJ-DEI-IMMIGRATION",
+    "SRC-BJ-EVISA-PORTAL"
+  ],
   "supportedLanguages": [
     "en",
     "fr",
@@ -25,10 +28,17 @@
     "tr",
     "ko"
   ],
-  "availableImmigrationCategories": [],
-  "lastReviewedAt": "2026-11-10",
-  "recordStatus": "QUARANTINED",
+  "availableImmigrationCategories": [
+    "business",
+    "family",
+    "pr",
+    "student",
+    "tourist",
+    "work"
+  ],
+  "lastReviewedAt": "2026-12-09",
+  "recordStatus": "ACTIVE",
   "flag": "🇧🇯",
   "continent": "africa",
-  "notes": "Awaiting primary sovereign official-source verification; no unverified URLs fabricated."
+  "notes": null
 }

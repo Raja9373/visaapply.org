@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mz-work-visa-dire",
+    "destinationCountryIso": "MZ",
+    "programName": "Mozambique Work Visa (Visto de Trabalho) & DIRE Resident Card",
+    "localLanguageName": "Visto de Trabalho & DIRE (SENAMI)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Ministry of Labour quota/authorization work permit paired with consular Work Visa and renewable SENAMI DIRE identity card.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MZ-SENAMI-MIGRACAO",
+        "url": "https://www.senami.gov.mz/",
+        "title": "Serviço Nacional de Migração Mozambique (senami.gov.mz) — Mozambique Work Visa (Visto de Trabalho) & DIRE Resident Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 5/93 (Legal Regime of Foreign Citizens) & Decree No. 10/2023 of Mozambique",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mz-student-visa-dire",
+    "destinationCountryIso": "MZ",
+    "programName": "Mozambique Student Visa (Visto de Estudante) & DIRE",
+    "localLanguageName": "Visto de Estudante",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable study visa and DIRE card for international students enrolled in accredited Mozambican universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MZ-SENAMI-MIGRACAO",
+        "url": "https://www.senami.gov.mz/",
+        "title": "Serviço Nacional de Migração Mozambique (senami.gov.mz) — Mozambique Student Visa (Visto de Estudante) & DIRE"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 5/93 (Legal Regime of Foreign Citizens) & Decree No. 10/2023 of Mozambique",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mz-official-evisa-visa-waiver",
+    "destinationCountryIso": "MZ",
+    "programName": "Mozambique Official e-Visa (evisa.gov.mz) & 30-Day ETA Visa Waiver",
+    "localLanguageName": "e-Visa Moçambique / ETA",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Electronic Tourist/Business Visa via evisa.gov.mz (30–90 days) plus 30-day ETA visa waiver for 29 eligible nationalities under Decree 10/2023.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MZ-EVISA-PORTAL",
+        "url": "https://evisa.gov.mz/",
+        "title": "Official Republic of Mozambique e-Visa Portal (evisa.gov.mz) — Mozambique Official e-Visa (evisa.gov.mz) & 30-Day ETA Visa Waiver"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 5/93 (Legal Regime of Foreign Citizens) & Decree No. 10/2023 of Mozambique",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mz-investment-visa-apiex",
+    "destinationCountryIso": "MZ",
+    "programName": "Mozambique Investment Visa (Visto de Investimento — APIEX)",
+    "localLanguageName": "Visto de Investimento (USD 500,000+)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-year Investment Visa and DIRE residency for foreign investors executing APIEX-approved investments (typically USD 500,000+ threshold).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MZ-SENAMI-MIGRACAO",
+        "url": "https://www.senami.gov.mz/",
+        "title": "Serviço Nacional de Migração Mozambique (senami.gov.mz) — Mozambique Investment Visa (Visto de Investimento — APIEX)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 5/93 (Legal Regime of Foreign Citizens) & Decree No. 10/2023 of Mozambique",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mz-family-residence-dire",
+    "destinationCountryIso": "MZ",
+    "programName": "Mozambique Family Reunification Visa & DIRE",
+    "localLanguageName": "Visto de Residência — Reagrupamento Familiar",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence visa and DIRE card for foreign spouses and minor children of Mozambican citizens or valid DIRE holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MZ-SENAMI-MIGRACAO",
+        "url": "https://www.senami.gov.mz/",
+        "title": "Serviço Nacional de Migração Mozambique (senami.gov.mz) — Mozambique Family Reunification Visa & DIRE"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 5/93 (Legal Regime of Foreign Citizens) & Decree No. 10/2023 of Mozambique",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mz-permanent-dire-residence",
+    "destinationCountryIso": "MZ",
+    "programName": "Mozambique Permanent DIRE Residence Card (10 Years)",
+    "localLanguageName": "DIRE Permanente (SENAMI)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent DIRE identity card granted by SENAMI after 10 consecutive years of lawful temporary residence in Mozambique (or 5 years for spouses of citizens).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MZ-SENAMI-MIGRACAO",
+        "url": "https://www.senami.gov.mz/",
+        "title": "Serviço Nacional de Migração Mozambique (senami.gov.mz) — Mozambique Permanent DIRE Residence Card (10 Years)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 5/93 (Legal Regime of Foreign Citizens) & Decree No. 10/2023 of Mozambique",
+    "applyFrom": "Onshore"
+  }
+]

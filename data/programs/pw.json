@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pw-foreign-worker-permit",
+    "destinationCountryIso": "PW",
+    "programName": "Palau Foreign Worker Entry & Employment Permit",
+    "localLanguageName": "Foreign Worker Permit (Bureau of Labor)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Foreign Worker Permit issued by the Bureau of Labor & Immigration (US citizens enjoy visa-free work/residence under Compact of Free Association).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PW-BUREAU-IMMIGRATION",
+        "url": "https://www.palaugov.pw/executive-branch/ministries/justice/bureau-of-immigration/",
+        "title": "Bureau of Immigration and Labor — Republic of Palau (palaugov.pw) — Palau Foreign Worker Entry & Employment Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Palau National Code Title 13 (Citizenship and Immigration)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pw-student-visa-permit",
+    "destinationCountryIso": "PW",
+    "programName": "Palau Student Entry & Study Permit",
+    "localLanguageName": "Student Permit",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable student authorization for international students admitted to Palau Community College or accredited academic institutions.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PW-BUREAU-IMMIGRATION",
+        "url": "https://www.palaugov.pw/executive-branch/ministries/justice/bureau-of-immigration/",
+        "title": "Bureau of Immigration and Labor — Republic of Palau (palaugov.pw) — Palau Student Entry & Study Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Palau National Code Title 13 (Citizenship and Immigration)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pw-30-day-tourist-visa-pledge",
+    "destinationCountryIso": "PW",
+    "programName": "Palau 30-Day Tourist Visa on Arrival & Palau Pledge",
+    "localLanguageName": "Tourist Entry Permit (30 Days — Palau Pledge)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "30-day tourist visa issued on arrival (90 days for Schengen/Taiwan; 1 year for US COFA citizens) with mandatory Palau Pledge and Pristine Paradise Environmental Fee.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PW-GOV-PORTAL",
+        "url": "https://www.palaugov.pw/",
+        "title": "Official Portal of the Government of the Republic of Palau (palaugov.pw) — Palau 30-Day Tourist Visa on Arrival & Palau Pledge"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Palau National Code Title 13 (Citizenship and Immigration)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pw-fib-investor-business-permit",
+    "destinationCountryIso": "PW",
+    "programName": "Palau FIB Foreign Investor Entry & Business Permit",
+    "localLanguageName": "Foreign Investment Board (FIB) Investor Permit",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-year residence and business authorization for foreign investors holding a Foreign Investment Approval Certificate (FIAC) from the Palau FIB.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PW-BUREAU-IMMIGRATION",
+        "url": "https://www.palaugov.pw/executive-branch/ministries/justice/bureau-of-immigration/",
+        "title": "Bureau of Immigration and Labor — Republic of Palau (palaugov.pw) — Palau FIB Foreign Investor Entry & Business Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Palau National Code Title 13 (Citizenship and Immigration)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pw-dependent-spousal-permit",
+    "destinationCountryIso": "PW",
+    "programName": "Palau Dependent & Spousal Entry Permit",
+    "localLanguageName": "Spousal / Dependent Permit (Title 13 PNC)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence permit for foreign spouses and minor children of Palauan citizens or valid Foreign Worker / Investor permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PW-BUREAU-IMMIGRATION",
+        "url": "https://www.palaugov.pw/executive-branch/ministries/justice/bureau-of-immigration/",
+        "title": "Bureau of Immigration and Labor — Republic of Palau (palaugov.pw) — Palau Dependent & Spousal Entry Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Palau National Code Title 13 (Citizenship and Immigration)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pw-long-term-permanent-residency",
+    "destinationCountryIso": "PW",
+    "programName": "Palau Long-Term Resident & Compact / Investor Residency",
+    "localLanguageName": "Long-Term Residency (Title 13 PNC)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-term renewable residence status for qualifying spouses of Palauan citizens, major FIAC investors, and US COFA residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PW-BUREAU-IMMIGRATION",
+        "url": "https://www.palaugov.pw/executive-branch/ministries/justice/bureau-of-immigration/",
+        "title": "Bureau of Immigration and Labor — Republic of Palau (palaugov.pw) — Palau Long-Term Resident & Compact / Investor Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Palau National Code Title 13 (Citizenship and Immigration)",
+    "applyFrom": "Onshore"
+  }
+]

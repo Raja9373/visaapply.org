@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sb-employment-residence-permit",
+    "destinationCountryIso": "SB",
+    "programName": "Solomon Islands Work Permit & Employment Residence Permit",
+    "localLanguageName": "Work Permit & Residence Permit (MCILI)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Labour Division Work Permit paired with 2-year renewable Immigration Residence Permit for skilled foreign employees.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SB-IMMIGRATION-MCILI",
+        "url": "https://www.commerce.gov.sb/",
+        "title": "Solomon Islands Immigration Division — MCILI (commerce.gov.sb) — Solomon Islands Work Permit & Employment Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2012 (No. 3 of 2012) of Solomon Islands",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sb-student-permit",
+    "destinationCountryIso": "SB",
+    "programName": "Solomon Islands Student Residence Permit",
+    "localLanguageName": "Student Permit",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable Student Permit for foreign students enrolled at Solomon Islands National University (SINU) or USP Honiara.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SB-IMMIGRATION-MCILI",
+        "url": "https://www.commerce.gov.sb/",
+        "title": "Solomon Islands Immigration Division — MCILI (commerce.gov.sb) — Solomon Islands Student Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2012 (No. 3 of 2012) of Solomon Islands",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sb-visitor-permit-on-arrival",
+    "destinationCountryIso": "SB",
+    "programName": "Solomon Islands Visitor Permit (45–90 Days) & Pre-Approved Visa",
+    "localLanguageName": "Visitor Permit (Immigration Act 2012)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "45-to-90 day Visitor Permit granted on arrival to Australia, NZ, UK, US, EU, and Pacific Forum nationals; pre-approved entry permit for other nationalities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SB-MFAET-CONSULAR",
+        "url": "https://mfaet.gov.sb/",
+        "title": "Ministry of Foreign Affairs and External Trade Solomon Islands (mfaet.gov.sb) — Solomon Islands Visitor Permit (45–90 Days) & Pre-Approved Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2012 (No. 3 of 2012) of Solomon Islands",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sb-foreign-investor-residence-permit",
+    "destinationCountryIso": "SB",
+    "programName": "Solomon Islands Foreign Investor Residence Permit (InvestSolomons)",
+    "localLanguageName": "Investor Residence Permit",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-year Residence Permit for foreign investors holding a Certificate of Registration under the Foreign Investment Act.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SB-IMMIGRATION-MCILI",
+        "url": "https://www.commerce.gov.sb/",
+        "title": "Solomon Islands Immigration Division — MCILI (commerce.gov.sb) — Solomon Islands Foreign Investor Residence Permit (InvestSolomons)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2012 (No. 3 of 2012) of Solomon Islands",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sb-dependent-spousal-permit",
+    "destinationCountryIso": "SB",
+    "programName": "Solomon Islands Dependant & Spousal Residence Permit",
+    "localLanguageName": "Dependant Residence Permit",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence Permit for foreign spouses and minor children of Solomon Islands citizens or valid Employment/Investor permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SB-IMMIGRATION-MCILI",
+        "url": "https://www.commerce.gov.sb/",
+        "title": "Solomon Islands Immigration Division — MCILI (commerce.gov.sb) — Solomon Islands Dependant & Spousal Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2012 (No. 3 of 2012) of Solomon Islands",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sb-long-term-residence-permit",
+    "destinationCountryIso": "SB",
+    "programName": "Solomon Islands Long-Term Residence Permit (5 Years)",
+    "localLanguageName": "Long-Term Residence Permit (Immigration Act 2012)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "5-year renewable Long-Term Residence Permit granted to qualifying long-term lawful residents, major investors, or spouses of citizens.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SB-IMMIGRATION-MCILI",
+        "url": "https://www.commerce.gov.sb/",
+        "title": "Solomon Islands Immigration Division — MCILI (commerce.gov.sb) — Solomon Islands Long-Term Residence Permit (5 Years)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2012 (No. 3 of 2012) of Solomon Islands",
+    "applyFrom": "Onshore"
+  }
+]

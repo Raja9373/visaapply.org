@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-IQ-MOI-RESIDENCY",
+    "countryIso": "IQ",
+    "issuingAuthority": "Ministry of Interior of Iraq — Residency Directorate (moi.gov.iq)",
+    "officialOrganizationName": "Ministry of Interior (Directorate of Residency Affairs) & Ministry of Foreign Affairs of Iraq",
+    "officialHttpsUrl": "https://moi.gov.iq/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Iraq covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-IQ-MOFA-CONSULAR",
+    "countryIso": "IQ",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Republic of Iraq (mofa.gov.iq)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of the Republic of Iraq (mofa.gov.iq)",
+    "officialHttpsUrl": "https://mofa.gov.iq/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Iraq governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

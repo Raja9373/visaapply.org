@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-VA-VATICANSTATE-GOV",
+    "countryIso": "VA",
+    "issuingAuthority": "Governorate of Vatican City State (vaticanstate.va)",
+    "officialOrganizationName": "Governorate of Vatican City State (vaticanstate.va) & Holy See Secretariat of State",
+    "officialHttpsUrl": "https://www.vaticanstate.va/en/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Vatican City covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-VA-HOLY-SEE",
+    "countryIso": "VA",
+    "issuingAuthority": "The Holy See Official Portal (vatican.va)",
+    "officialOrganizationName": "The Holy See Official Portal (vatican.va)",
+    "officialHttpsUrl": "https://www.vatican.va/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Vatican City governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

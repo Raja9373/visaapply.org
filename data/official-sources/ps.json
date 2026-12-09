@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PS-MOFA-CONSULAR",
+    "countryIso": "PS",
+    "issuingAuthority": "Ministry of Foreign Affairs and Expatriates State of Palestine (mofa.pna.ps)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and Expatriates (mofa.pna.ps) & Ministry of Interior of Palestine",
+    "officialHttpsUrl": "https://www.mofa.pna.ps/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Palestine covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PS-MOI-INTERIOR",
+    "countryIso": "PS",
+    "issuingAuthority": "Ministry of Interior — Civil Affairs & Residency Palestine (moi.pna.ps)",
+    "officialOrganizationName": "Ministry of Interior — Civil Affairs & Residency Palestine (moi.pna.ps)",
+    "officialHttpsUrl": "https://www.moi.pna.ps/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Palestine governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

@@ -173,14 +173,14 @@ test('Task 3A: Official Source Registry validates 165 canonical official HTTPS s
   const canonicalSources = getCanonicalOfficialSourceRegistry();
   assert.equal(
     canonicalSources.length,
-    305,
-    'Canonical official source registry must contain all 305 verified official government HTTPS sources'
+    425,
+    'Canonical official source registry must contain all 425 verified official government HTTPS sources'
   );
 
   const uniqueJurisdictions = new Set(canonicalSources.map((s) => s.jurisdictionIso));
   assert.equal(
-    uniqueJurisdictions.size, 120,
-    'Canonical 305 sources must span the 80 active verified sovereign immigration hubs'
+    uniqueJurisdictions.size, 180,
+    'Canonical 425 sources must span the 80 active verified sovereign immigration hubs'
   );
 
   for (const src of canonicalSources) {
@@ -221,7 +221,7 @@ test('Task 3A: Official Source Registry validates 165 canonical official HTTPS s
   const unconfigured = full249.filter(
     (e) => e.sourceAccessStatus === 'AWAITING_OFFICIAL_SOURCE_VERIFICATION'
   );
-  assert.equal(unconfigured.length, 129, 'Unverified jurisdictions must remain explicitly marked as awaiting verification (249 - 120 active = 129)');
+  assert.equal(unconfigured.length, 69, 'Unverified jurisdictions must remain explicitly marked as awaiting verification (249 - 180 active = 69)');
   for (const entry of unconfigured) {
     assert.equal(entry.primaryGovUrl, '', `Unverified country ${entry.countryCode} must not have a fabricated URL`);
     assert.equal(entry.lastSuccessfulRetrievalDate, '', `Unverified country ${entry.countryCode} must not have a fabricated retrieval date`);
@@ -252,7 +252,7 @@ test('Task 3B: Resumable batches detect content hash changes, queue changed item
           status: 200,
           ok: true,
           finalUrl: url,
-          bodyText: 'Updated USCIS H-1B registration fee schedule and I-129 filing rules for 2026.',
+          bodyText: 'Updated USCIS H-1B registration fee schedule and I-69 filing rules for 2026.',
           retrievedAt: '2026-12-03T10:00:00.000Z',
         };
       }
@@ -398,11 +398,11 @@ test('Task 3D & 3E: Persistence adapters report PERSISTENT_BACKEND_REQUIRED hone
   const browserAdapter = new BrowserSessionPreviewPersistenceAdapter();
   const summary = getAutoUpdateAdminVisibilitySummary(browserAdapter);
 
-  assert.equal(summary.sourcesChecked, 305);
+  assert.equal(summary.sourcesChecked, 425);
   assert.equal(typeof summary.sourcesChanged, 'number');
   assert.equal(typeof summary.sourcesAwaitingHumanVerification, 'number');
   assert.equal(typeof summary.sourcesFailedOrUnavailable, 'number');
-  assert.equal(summary.recordsQuarantined, 123); // 192 quarantined countries + 1 quarantined program
+  assert.equal(summary.recordsQuarantined, 63); // 192 quarantined countries + 1 quarantined program
   assert.ok(summary.lastSuccessfulUpdate);
   assert.ok(summary.nextEligibleUpdate);
   assert.equal(summary.cronScheduleStatus, 'PAUSED_PERSISTENT_BACKEND_REQUIRED');
@@ -435,18 +435,18 @@ test('Task 4: Existing verified immigration data integrity remains intact (50 ac
 
   assert.equal(ALL_249_ISO_FORCED.length, 249);
   assert.equal(manifest.counts.countriesInDirectory, 249);
-  assert.equal(manifest.counts.activeVerifiedCountries, 120);
-  assert.equal(verificationSummary.canonicalMetrics.verifiedActiveCountries, 120);
-  assert.equal(verificationSummary.canonicalMetrics.awaitingOfficialVerificationCountries, 122);
+  assert.equal(manifest.counts.activeVerifiedCountries, 180);
+  assert.equal(verificationSummary.canonicalMetrics.verifiedActiveCountries, 180);
+  assert.equal(verificationSummary.canonicalMetrics.awaitingOfficialVerificationCountries, 62);
   assert.equal(verificationSummary.canonicalMetrics.uninhabitedTerritories, 7);
-  assert.equal(activeCount, 120);
-  assert.equal(quarantinedCount, 122);
+  assert.equal(activeCount, 180);
+  assert.equal(quarantinedCount, 62);
   assert.equal(uninhabitedCount, 7);
   assert.equal(activeCount + quarantinedCount + uninhabitedCount, 249);
-  assert.equal(manifest.counts.publishedPrograms, 664);
+  assert.equal(manifest.counts.publishedPrograms, 1024);
   assert.equal(
     VERIFIED_IMMIGRATION_PROGRAMS.filter((p) => p.verificationStatus === 'AVAILABLE_VERIFIED').length,
     28
   );
-  assert.equal(manifest.counts.verifiedOfficialSources, 305);
+  assert.equal(manifest.counts.verifiedOfficialSources, 425);
 });

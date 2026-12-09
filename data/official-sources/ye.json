@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-YE-MOI-IMMIGRATION",
+    "countryIso": "YE",
+    "issuingAuthority": "Ministry of Interior — Immigration, Passports and Nationality Authority Yemen (moi.gov.ye)",
+    "officialOrganizationName": "Ministry of Interior (Immigration, Passports & Nationality Authority) & MOFA Yemen",
+    "officialHttpsUrl": "https://www.moi.gov.ye/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Yemen covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-YE-MOFA-CONSULAR",
+    "countryIso": "YE",
+    "issuingAuthority": "Ministry of Foreign Affairs and Expatriates of Yemen (mofa-ye.org)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and Expatriates of Yemen (mofa-ye.org)",
+    "officialHttpsUrl": "https://www.mofa-ye.org/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Yemen governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

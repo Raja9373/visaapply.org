@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GY-MOHA-IMMIGRATION",
+    "countryIso": "GY",
+    "issuingAuthority": "Ministry of Home Affairs Guyana — Immigration Support Services (moha.gov.gy)",
+    "officialOrganizationName": "Ministry of Home Affairs (Immigration Support Services) & Ministry of Foreign Affairs Guyana",
+    "officialHttpsUrl": "https://moha.gov.gy/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Guyana covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GY-MINFOR-CONSULAR",
+    "countryIso": "GY",
+    "issuingAuthority": "Ministry of Foreign Affairs and International Cooperation Guyana (minfor.gov.gy)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and International Cooperation Guyana (minfor.gov.gy)",
+    "officialHttpsUrl": "https://minfor.gov.gy/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Guyana governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

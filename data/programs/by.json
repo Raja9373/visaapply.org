@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "by-special-work-permit-trp",
+    "destinationCountryIso": "BY",
+    "programName": "Belarus Special Work Permit & Temporary Residence Permit",
+    "localLanguageName": "Разрешение на временное проживание (трудовая деятельность)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-obtained Special Work Permit (with streamlined Hi-Tech Park exemptions) paired with MVD Temporary Residence Permit.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BY-MVD-MIGRATION",
+        "url": "https://www.mvd.gov.by/",
+        "title": "Ministry of Internal Affairs of Belarus — Department of Citizenship and Migration (mvd.gov.by) — Belarus Special Work Permit & Temporary Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of the Republic of Belarus on the Legal Status of Foreign Citizens (No. 105-Z of 4 January 2010)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "by-student-visa-trp",
+    "destinationCountryIso": "BY",
+    "programName": "Belarus Study Visa & Temporary Student Residence",
+    "localLanguageName": "Учебная виза и временное проживание",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Consular study visa backed by an official Belarusian university invitation and annual MVD temporary residence registration.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BY-MVD-MIGRATION",
+        "url": "https://www.mvd.gov.by/",
+        "title": "Ministry of Internal Affairs of Belarus — Department of Citizenship and Migration (mvd.gov.by) — Belarus Study Visa & Temporary Student Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of the Republic of Belarus on the Legal Status of Foreign Citizens (No. 105-Z of 4 January 2010)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "by-short-stay-type-c-visa-free",
+    "destinationCountryIso": "BY",
+    "programName": "Belarus Short-Stay Type C Tourist Visa & Visa-Free Regime",
+    "localLanguageName": "Краткосрочная виза типа C / Безвизовый въезд",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Consular short-stay tourist visa (up to 90 days/year) or statutory 30-day visa-free entry via Minsk National Airport for eligible nationalities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BY-MFA-CONSULAR",
+        "url": "https://mfa.gov.by/en/",
+        "title": "Ministry of Foreign Affairs of the Republic of Belarus (mfa.gov.by) — Belarus Short-Stay Type C Tourist Visa & Visa-Free Regime"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of the Republic of Belarus on the Legal Status of Foreign Citizens (No. 105-Z of 4 January 2010)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "by-business-investor-residence",
+    "destinationCountryIso": "BY",
+    "programName": "Belarus Business Visa (Type C/D) & Investor Residence Permit",
+    "localLanguageName": "Деловая виза / Вид на жительство инвестора",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-entry business visa or direct Permanent Residence eligibility for foreign investors contributing EUR 150,000+ into priority Belarus projects.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BY-MVD-MIGRATION",
+        "url": "https://www.mvd.gov.by/",
+        "title": "Ministry of Internal Affairs of Belarus — Department of Citizenship and Migration (mvd.gov.by) — Belarus Business Visa (Type C/D) & Investor Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of the Republic of Belarus on the Legal Status of Foreign Citizens (No. 105-Z of 4 January 2010)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "by-family-reunification-trp",
+    "destinationCountryIso": "BY",
+    "programName": "Belarus Family Reunification Temporary Residence",
+    "localLanguageName": "Временное проживание по воссоединению семьи",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary residence authorization for foreign spouses and minor children of Belarusian citizens or permanent residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BY-MVD-MIGRATION",
+        "url": "https://www.mvd.gov.by/",
+        "title": "Ministry of Internal Affairs of Belarus — Department of Citizenship and Migration (mvd.gov.by) — Belarus Family Reunification Temporary Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of the Republic of Belarus on the Legal Status of Foreign Citizens (No. 105-Z of 4 January 2010)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "by-permanent-residence-permit",
+    "destinationCountryIso": "BY",
+    "programName": "Belarus Permanent Residence Permit (Вид на жительство)",
+    "localLanguageName": "Разрешение на постоянное проживание",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Residence Permit granted after 5 consecutive years of lawful temporary residence, 3 years of marriage to a Belarusian citizen, or qualifying investor status.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BY-MVD-MIGRATION",
+        "url": "https://www.mvd.gov.by/",
+        "title": "Ministry of Internal Affairs of Belarus — Department of Citizenship and Migration (mvd.gov.by) — Belarus Permanent Residence Permit (Вид на жительство)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law of the Republic of Belarus on the Legal Status of Foreign Citizens (No. 105-Z of 4 January 2010)",
+    "applyFrom": "Onshore"
+  }
+]

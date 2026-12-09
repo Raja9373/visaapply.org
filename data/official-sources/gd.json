@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GD-GOV-IMMIGRATION",
+    "countryIso": "GD",
+    "issuingAuthority": "Government of Grenada — Immigration Department (gov.gd)",
+    "officialOrganizationName": "Government of Grenada (Immigration & Passport Dept.) & Ministry of Foreign Affairs Grenada",
+    "officialHttpsUrl": "https://www.gov.gd/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Grenada covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GD-MFA-CONSULAR",
+    "countryIso": "GD",
+    "issuingAuthority": "Ministry of Foreign Affairs, Trade and Export Development Grenada (foreignaffairs.gov.gd)",
+    "officialOrganizationName": "Ministry of Foreign Affairs, Trade and Export Development Grenada (foreignaffairs.gov.gd)",
+    "officialHttpsUrl": "https://foreignaffairs.gov.gd/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Grenada governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

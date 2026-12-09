@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gd-work-permit-remote-work",
+    "destinationCountryIso": "GD",
+    "programName": "Grenada Work Permit & 1-Year Remote Work Visa",
+    "localLanguageName": "Work Permit / Remote Employment Visa",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Ministry of Labour Work Permit for local roles or 1-year renewable Remote Work Visa for foreign remote professionals.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GD-GOV-IMMIGRATION",
+        "url": "https://www.gov.gd/",
+        "title": "Government of Grenada — Immigration Department (gov.gd) — Grenada Work Permit & 1-Year Remote Work Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 145) & Grenada Citizenship by Investment Act 2013",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gd-student-permit",
+    "destinationCountryIso": "GD",
+    "programName": "Grenada Student Visa & Residence Permit (SGU / Universities)",
+    "localLanguageName": "Student Permit",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Renewable Student Permit for international medical and university students enrolled at St. George's University (SGU) or accredited colleges.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GD-GOV-IMMIGRATION",
+        "url": "https://www.gov.gd/",
+        "title": "Government of Grenada — Immigration Department (gov.gd) — Grenada Student Visa & Residence Permit (SGU / Universities)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 145) & Grenada Citizenship by Investment Act 2013",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gd-tourist-visitor-entry",
+    "destinationCountryIso": "GD",
+    "programName": "Grenada Tourist Entry (Up to 90 Days) & Visitor Visa",
+    "localLanguageName": "Visitor Entry / Tourist Visa",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 90-day visa-free entry for US, UK, Canada, EU, Commonwealth, and CARICOM nationals; pre-approved visa via Immigration for others.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GD-MFA-CONSULAR",
+        "url": "https://foreignaffairs.gov.gd/",
+        "title": "Ministry of Foreign Affairs, Trade and Export Development Grenada (foreignaffairs.gov.gd) — Grenada Tourist Entry (Up to 90 Days) & Visitor Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 145) & Grenada Citizenship by Investment Act 2013",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gd-cbi-investor-program",
+    "destinationCountryIso": "GD",
+    "programName": "Grenada Citizenship by Investment (IMA Grenada — NTF / Real Estate)",
+    "localLanguageName": "Investment Migration Agency (IMA Grenada)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Statutory Citizenship by Investment program via National Transformation Fund (NTF) or approved real estate projects (with US E-2 treaty access).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GD-GOV-IMMIGRATION",
+        "url": "https://www.gov.gd/",
+        "title": "Government of Grenada — Immigration Department (gov.gd) — Grenada Citizenship by Investment (IMA Grenada — NTF / Real Estate)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 145) & Grenada Citizenship by Investment Act 2013",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gd-family-spousal-residence",
+    "destinationCountryIso": "GD",
+    "programName": "Grenada Family & Spousal Residence Permit",
+    "localLanguageName": "Family / Spousal Residence Permit",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence authorization for foreign spouses and minor children of Grenadian citizens or lawful permanent residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GD-GOV-IMMIGRATION",
+        "url": "https://www.gov.gd/",
+        "title": "Government of Grenada — Immigration Department (gov.gd) — Grenada Family & Spousal Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 145) & Grenada Citizenship by Investment Act 2013",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gd-permanent-residence-permit",
+    "destinationCountryIso": "GD",
+    "programName": "Grenada Permanent Residence Permit",
+    "localLanguageName": "Permanent Residence Permit (Cap. 145)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Residence granted after 2+ years of continuous lawful residence in Grenada with good character and stable financial support.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GD-GOV-IMMIGRATION",
+        "url": "https://www.gov.gd/",
+        "title": "Government of Grenada — Immigration Department (gov.gd) — Grenada Permanent Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 145) & Grenada Citizenship by Investment Act 2013",
+    "applyFrom": "Onshore"
+  }
+]

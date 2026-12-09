@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-LR-LIS-IMMIGRATION",
+    "countryIso": "LR",
+    "issuingAuthority": "Liberia Immigration Service (lis.gov.lr)",
+    "officialOrganizationName": "Liberia Immigration Service (LIS) & Ministry of Foreign Affairs of Liberia",
+    "officialHttpsUrl": "https://www.lis.gov.lr/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Liberia covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-LR-MOFA-CONSULAR",
+    "countryIso": "LR",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Republic of Liberia (mofa.gov.lr)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of the Republic of Liberia (mofa.gov.lr)",
+    "officialHttpsUrl": "https://www.mofa.gov.lr/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Liberia governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

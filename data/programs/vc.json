@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vc-work-permit",
+    "destinationCountryIso": "VC",
+    "programName": "St Vincent & Grenadines Work Permit",
+    "localLanguageName": "Work Permit (Prime Minister's Office / Labour)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Work Permit approved by the Ministry of National Security and Labour Department for foreign specialists.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VC-GOV-IMMIGRATION",
+        "url": "https://www.gov.vc/",
+        "title": "Government of Saint Vincent and the Grenadines — Immigration Dept. (gov.vc) — St Vincent & Grenadines Work Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration (Restriction) Act (Cap. 107) of Saint Vincent and the Grenadines",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vc-student-permit",
+    "destinationCountryIso": "VC",
+    "programName": "St Vincent & Grenadines Student Permit",
+    "localLanguageName": "Student Permit",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable Student Permit for international students enrolled at Trinity School of Medicine, All Saints University, or accredited colleges.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VC-GOV-IMMIGRATION",
+        "url": "https://www.gov.vc/",
+        "title": "Government of Saint Vincent and the Grenadines — Immigration Dept. (gov.vc) — St Vincent & Grenadines Student Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration (Restriction) Act (Cap. 107) of Saint Vincent and the Grenadines",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vc-tourist-visitor-entry",
+    "destinationCountryIso": "VC",
+    "programName": "St Vincent & Grenadines Tourist Entry (90 Days) & Visitor Visa",
+    "localLanguageName": "Visitor Stay / Entry Visa",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 90-day visa-free tourist stay for most nationalities (US, UK, EU, Canada, Commonwealth, India); pre-approved entry visa for listed nationalities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VC-FOREIGN-MFA",
+        "url": "https://www.foreign.gov.vc/",
+        "title": "Ministry of Foreign Affairs and Foreign Trade SVG (foreign.gov.vc) — St Vincent & Grenadines Tourist Entry (90 Days) & Visitor Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration (Restriction) Act (Cap. 107) of Saint Vincent and the Grenadines",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vc-business-investor-residence",
+    "destinationCountryIso": "VC",
+    "programName": "St Vincent & Grenadines Business Entry & Invest SVG Investor Residency",
+    "localLanguageName": "Investor / Alien Landholding Residence",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary and long-term residence authorization for foreign investors establishing approved tourism, maritime, or commercial ventures via Invest SVG.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VC-GOV-IMMIGRATION",
+        "url": "https://www.gov.vc/",
+        "title": "Government of Saint Vincent and the Grenadines — Immigration Dept. (gov.vc) — St Vincent & Grenadines Business Entry & Invest SVG Investor Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration (Restriction) Act (Cap. 107) of Saint Vincent and the Grenadines",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vc-family-spousal-residence",
+    "destinationCountryIso": "VC",
+    "programName": "St Vincent & Grenadines Family & Spousal Residence",
+    "localLanguageName": "Residence Permit (Spouse / Family)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence permit for foreign spouses and minor children of SVG citizens or permanent residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VC-GOV-IMMIGRATION",
+        "url": "https://www.gov.vc/",
+        "title": "Government of Saint Vincent and the Grenadines — Immigration Dept. (gov.vc) — St Vincent & Grenadines Family & Spousal Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration (Restriction) Act (Cap. 107) of Saint Vincent and the Grenadines",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vc-permanent-residence-permit",
+    "destinationCountryIso": "VC",
+    "programName": "St Vincent & Grenadines Permanent Residence Permit",
+    "localLanguageName": "Permanent Residence Permit",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Residence granted after 5+ continuous years of lawful residence in Saint Vincent and the Grenadines.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VC-GOV-IMMIGRATION",
+        "url": "https://www.gov.vc/",
+        "title": "Government of Saint Vincent and the Grenadines — Immigration Dept. (gov.vc) — St Vincent & Grenadines Permanent Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration (Restriction) Act (Cap. 107) of Saint Vincent and the Grenadines",
+    "applyFrom": "Onshore"
+  }
+]

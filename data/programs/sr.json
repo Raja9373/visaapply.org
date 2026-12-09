@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sr-mkv-work-residence-permit",
+    "destinationCountryIso": "SR",
+    "programName": "Suriname MKV Long-Stay Authorization & Work Residence Permit",
+    "localLanguageName": "Machtiging tot Kort Verblijf (MKV) & Werkvergunning",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Pre-entry MKV authorization coupled with Ministry of Labour work permit and Vreemdelingenzaken temporary residence permit.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SR-GOV-PORTAL",
+        "url": "https://gov.sr/",
+        "title": "Government of the Republic of Suriname — Immigration & Residence (gov.sr) — Suriname MKV Long-Stay Authorization & Work Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Act 1991 (Vreemdelingenwet 1991) of the Republic of Suriname",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sr-student-mkv-residence",
+    "destinationCountryIso": "SR",
+    "programName": "Suriname Student MKV & Study Residence Permit",
+    "localLanguageName": "Verblijfsvergunning voor studie",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "MKV and renewable residence authorization for foreign students enrolled at Anton de Kom University of Suriname or accredited institutes.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SR-GOV-PORTAL",
+        "url": "https://gov.sr/",
+        "title": "Government of the Republic of Suriname — Immigration & Residence (gov.sr) — Suriname Student MKV & Study Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Act 1991 (Vreemdelingenwet 1991) of the Republic of Suriname",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sr-entry-fee-evisa-tourist",
+    "destinationCountryIso": "SR",
+    "programName": "Suriname Official Entry Fee Voucher & Tourist e-Visa",
+    "localLanguageName": "Entry Fee / Suriname e-Visa",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "90-day tourist entry via official online Entry Fee Voucher (visa-exempt for most tourists) or e-Visa for visa-required nationalities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SR-MFA-CONSULAR",
+        "url": "https://foreignaffairs.gov.sr/",
+        "title": "Ministry of Foreign Affairs, International Business and International Cooperation Suriname (foreignaffairs.gov.sr) — Suriname Official Entry Fee Voucher & Tourist e-Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Act 1991 (Vreemdelingenwet 1991) of the Republic of Suriname",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sr-business-investor-residence",
+    "destinationCountryIso": "SR",
+    "programName": "Suriname Business Visa & Foreign Investor MKV Residence",
+    "localLanguageName": "MKV Ondernemer / Investeerder",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-entry business authorization and MKV residence permits for foreign founders and investors registering enterprises in Suriname.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SR-GOV-PORTAL",
+        "url": "https://gov.sr/",
+        "title": "Government of the Republic of Suriname — Immigration & Residence (gov.sr) — Suriname Business Visa & Foreign Investor MKV Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Act 1991 (Vreemdelingenwet 1991) of the Republic of Suriname",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sr-family-reunification-mkv",
+    "destinationCountryIso": "SR",
+    "programName": "Suriname Family Reunification & Spousal MKV Residence",
+    "localLanguageName": "MKV Gezinshereniging",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "MKV and residence permit for spouses, partners, and minor children of Surinamese nationals, PSA holders, or legal residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SR-GOV-PORTAL",
+        "url": "https://gov.sr/",
+        "title": "Government of the Republic of Suriname — Immigration & Residence (gov.sr) — Suriname Family Reunification & Spousal MKV Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Act 1991 (Vreemdelingenwet 1991) of the Republic of Suriname",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sr-permanent-residence-psa",
+    "destinationCountryIso": "SR",
+    "programName": "Suriname Permanent Residence & PSA (Persons of Surinamese Origin) Status",
+    "localLanguageName": "Vestigingsvergunning / PSA-status",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent residence (Vestigingsvergunning) granted after 5 years of lawful temporary residence, plus dedicated 5-year PSA residence status for Surinamese diaspora.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SR-GOV-PORTAL",
+        "url": "https://gov.sr/",
+        "title": "Government of the Republic of Suriname — Immigration & Residence (gov.sr) — Suriname Permanent Residence & PSA (Persons of Surinamese Origin) Status"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Act 1991 (Vreemdelingenwet 1991) of the Republic of Suriname",
+    "applyFrom": "Onshore"
+  }
+]

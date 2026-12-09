@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-WS-MCIL-IMMIGRATION",
+    "countryIso": "WS",
+    "issuingAuthority": "Ministry of Commerce, Industry and Labour — Samoa Immigration (mcil.gov.ws)",
+    "officialOrganizationName": "Ministry of Commerce, Industry and Labour (Samoa Immigration) & MFAT Samoa",
+    "officialHttpsUrl": "https://www.mcil.gov.ws/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Samoa covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-WS-MFAT-CONSULAR",
+    "countryIso": "WS",
+    "issuingAuthority": "Ministry of Foreign Affairs and Trade Samoa (mfat.gov.ws)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and Trade Samoa (mfat.gov.ws)",
+    "officialHttpsUrl": "https://www.mfat.gov.ws/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Samoa governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ao-work-visa-visto-trabalho",
+    "destinationCountryIso": "AO",
+    "programName": "Angola Work Visa (Visto de Trabalho)",
+    "localLanguageName": "Visto de Trabalho (SME)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Work Visa valid up to 3 years (renewable) issued via Angolan consulates after Ministry of Public Administration & Labour clearance.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AO-SME-MIGRACAO",
+        "url": "https://www.sme.gov.ao/",
+        "title": "Serviço de Migração e Estrangeiros Angola (sme.gov.ao) — Angola Work Visa (Visto de Trabalho)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 13/19 of 23 May 2019 (Legal Regime of Foreign Citizens in Angola) & Presidential Decree 189/23",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ao-study-visa",
+    "destinationCountryIso": "AO",
+    "programName": "Angola Study Visa (Visto de Estudo)",
+    "localLanguageName": "Visto de Estudo",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable study visa for foreign students admitted to accredited Angolan universities or research programs.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AO-SME-MIGRACAO",
+        "url": "https://www.sme.gov.ao/",
+        "title": "Serviço de Migração e Estrangeiros Angola (sme.gov.ao) — Angola Study Visa (Visto de Estudo)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 13/19 of 23 May 2019 (Legal Regime of Foreign Citizens in Angola) & Presidential Decree 189/23",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ao-tourist-visa-free-evisa",
+    "destinationCountryIso": "AO",
+    "programName": "Angola 30-Day Visa-Free Tourism (98 Countries) & Official SME e-Visa",
+    "localLanguageName": "Isenção de Visto / Visto de Turismo (SME)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "30-day visa-free tourist entry (up to 90 days/year) for 98 nationalities under Presidential Decree 189/23, or SME online pre-approved Tourist Visa.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AO-MIREX-CONSULAR",
+        "url": "https://mirex.gov.ao/",
+        "title": "Ministry of External Relations of Angola (mirex.gov.ao) — Angola 30-Day Visa-Free Tourism (98 Countries) & Official SME e-Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 13/19 of 23 May 2019 (Legal Regime of Foreign Citizens in Angola) & Presidential Decree 189/23",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ao-privileged-investor-visa",
+    "destinationCountryIso": "AO",
+    "programName": "Angola Privileged Investor Visa (Visto Privilegiado — AIPEX)",
+    "localLanguageName": "Visto Privilegiado (AIPEX)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-year residence-eligible Privileged Visa for foreign investors executing AIPEX-approved private investment projects in Angola.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AO-SME-MIGRACAO",
+        "url": "https://www.sme.gov.ao/",
+        "title": "Serviço de Migração e Estrangeiros Angola (sme.gov.ao) — Angola Privileged Investor Visa (Visto Privilegiado — AIPEX)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 13/19 of 23 May 2019 (Legal Regime of Foreign Citizens in Angola) & Presidential Decree 189/23",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ao-temporary-stay-family-visa",
+    "destinationCountryIso": "AO",
+    "programName": "Angola Temporary Stay Visa for Family Reunification",
+    "localLanguageName": "Visto de Permanência Temporária (Família)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "1-to-3 year temporary stay visa for spouses and minor children of Angolan citizens or foreign work/privileged visa holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AO-SME-MIGRACAO",
+        "url": "https://www.sme.gov.ao/",
+        "title": "Serviço de Migração e Estrangeiros Angola (sme.gov.ao) — Angola Temporary Stay Visa for Family Reunification"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 13/19 of 23 May 2019 (Legal Regime of Foreign Citizens in Angola) & Presidential Decree 189/23",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ao-permanent-residence-permit",
+    "destinationCountryIso": "AO",
+    "programName": "Angola Permanent Residence Card (Autorização de Residência Permanente)",
+    "localLanguageName": "Cartão de Residência Permanente",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Residence Authorization granted by SME after 5 consecutive years of lawful temporary residence in the Republic of Angola.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AO-SME-MIGRACAO",
+        "url": "https://www.sme.gov.ao/",
+        "title": "Serviço de Migração e Estrangeiros Angola (sme.gov.ao) — Angola Permanent Residence Card (Autorização de Residência Permanente)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 13/19 of 23 May 2019 (Legal Regime of Foreign Citizens in Angola) & Presidential Decree 189/23",
+    "applyFrom": "Onshore"
+  }
+]

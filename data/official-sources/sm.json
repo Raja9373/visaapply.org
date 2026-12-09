@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SM-ESTERI-MFA",
+    "countryIso": "SM",
+    "issuingAuthority": "Secretariat of State for Foreign Affairs San Marino (esteri.sm)",
+    "officialOrganizationName": "Department of Foreign Affairs (esteri.sm) & Government Portal of the Republic of San Marino",
+    "officialHttpsUrl": "https://www.esteri.sm/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for San Marino covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SM-GOV-PORTAL",
+    "countryIso": "SM",
+    "issuingAuthority": "Official Portal of the Republic of San Marino (gov.sm)",
+    "officialOrganizationName": "Official Portal of the Republic of San Marino (gov.sm)",
+    "officialHttpsUrl": "https://www.gov.sm/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for San Marino governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

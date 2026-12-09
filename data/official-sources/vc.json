@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-VC-GOV-IMMIGRATION",
+    "countryIso": "VC",
+    "issuingAuthority": "Government of Saint Vincent and the Grenadines — Immigration Dept. (gov.vc)",
+    "officialOrganizationName": "Government of Saint Vincent and the Grenadines (Immigration Dept.) & MFA SVG",
+    "officialHttpsUrl": "https://www.gov.vc/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for St Vincent & Grenadines covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-VC-FOREIGN-MFA",
+    "countryIso": "VC",
+    "issuingAuthority": "Ministry of Foreign Affairs and Foreign Trade SVG (foreign.gov.vc)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and Foreign Trade SVG (foreign.gov.vc)",
+    "officialHttpsUrl": "https://www.foreign.gov.vc/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for St Vincent & Grenadines governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

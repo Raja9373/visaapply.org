@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "iq-work-entry-visa-residency",
+    "destinationCountryIso": "IQ",
+    "programName": "Iraq Employment Visa & Multi-Entry Work Residency",
+    "localLanguageName": "سمة دخول عمل وإقامة (Work Residency)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Ministry of Labour & Social Affairs work clearance paired with MOI entry visa and 1-year renewable Foreigners Residency Card.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IQ-MOI-RESIDENCY",
+        "url": "https://moi.gov.iq/",
+        "title": "Ministry of Interior of Iraq — Residency Directorate (moi.gov.iq) — Iraq Employment Visa & Multi-Entry Work Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 76 of 2017 (Foreigners' Residence Law of the Republic of Iraq)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "iq-student-residency-visa",
+    "destinationCountryIso": "IQ",
+    "programName": "Iraq Academic Study Visa & Student Residency",
+    "localLanguageName": "سمة دخول دراسية (Study Visa)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable study visa and MOI residency permit for international students admitted to accredited Iraqi universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IQ-MOI-RESIDENCY",
+        "url": "https://moi.gov.iq/",
+        "title": "Ministry of Interior of Iraq — Residency Directorate (moi.gov.iq) — Iraq Academic Study Visa & Student Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 76 of 2017 (Foreigners' Residence Law of the Republic of Iraq)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "iq-tourist-evisa-voa",
+    "destinationCountryIso": "IQ",
+    "programName": "Iraq Official e-Visa / Visa on Arrival (Eligible Nationalities) & Consular Visa",
+    "localLanguageName": "سمة دخول سياحية / e-Visa Iraq",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "30-to-60 day tourist entry via MOI electronic visa / airport VoA (for 37+ eligible nationalities, plus separate KRG e-Visa for Kurdistan Region) or Iraqi embassies.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IQ-MOFA-CONSULAR",
+        "url": "https://mofa.gov.iq/",
+        "title": "Ministry of Foreign Affairs of the Republic of Iraq (mofa.gov.iq) — Iraq Official e-Visa / Visa on Arrival (Eligible Nationalities) & Consular Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 76 of 2017 (Foreigners' Residence Law of the Republic of Iraq)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "iq-business-investor-residency",
+    "destinationCountryIso": "IQ",
+    "programName": "Iraq Business Entry Visa & NIC Foreign Investor Residency",
+    "localLanguageName": "سمة دخول استثمارية (Investor Visa)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-entry business authorization and renewable residency for foreign investors licensed by the National Investment Commission (NIC).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IQ-MOI-RESIDENCY",
+        "url": "https://moi.gov.iq/",
+        "title": "Ministry of Interior of Iraq — Residency Directorate (moi.gov.iq) — Iraq Business Entry Visa & NIC Foreign Investor Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 76 of 2017 (Foreigners' Residence Law of the Republic of Iraq)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "iq-family-joining-residency",
+    "destinationCountryIso": "IQ",
+    "programName": "Iraq Family Joining Visa & Residency",
+    "localLanguageName": "إقامة عائلية (Family Residency)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residency authorization for foreign spouses and minor children of Iraqi citizens or valid expatriate residency card holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IQ-MOI-RESIDENCY",
+        "url": "https://moi.gov.iq/",
+        "title": "Ministry of Interior of Iraq — Residency Directorate (moi.gov.iq) — Iraq Family Joining Visa & Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 76 of 2017 (Foreigners' Residence Law of the Republic of Iraq)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "iq-long-term-residency-law-76",
+    "destinationCountryIso": "IQ",
+    "programName": "Iraq Long-Term Renewable Residency (Law No. 76/2017)",
+    "localLanguageName": "إقامة طويلة الأمد (قانون 76 لسنة 2017)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-year renewable residency status granted by MOI under Law No. 76/2017 to qualifying spouses of Iraqi citizens and long-term lawful residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IQ-MOI-RESIDENCY",
+        "url": "https://moi.gov.iq/",
+        "title": "Ministry of Interior of Iraq — Residency Directorate (moi.gov.iq) — Iraq Long-Term Renewable Residency (Law No. 76/2017)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 76 of 2017 (Foreigners' Residence Law of the Republic of Iraq)",
+    "applyFrom": "Onshore"
+  }
+]

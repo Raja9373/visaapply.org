@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PW-BUREAU-IMMIGRATION",
+    "countryIso": "PW",
+    "issuingAuthority": "Bureau of Immigration and Labor — Republic of Palau (palaugov.pw)",
+    "officialOrganizationName": "Bureau of Immigration & Labor — Ministry of Justice of the Republic of Palau (palaugov.pw)",
+    "officialHttpsUrl": "https://www.palaugov.pw/executive-branch/ministries/justice/bureau-of-immigration/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Palau covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PW-GOV-PORTAL",
+    "countryIso": "PW",
+    "issuingAuthority": "Official Portal of the Government of the Republic of Palau (palaugov.pw)",
+    "officialOrganizationName": "Official Portal of the Government of the Republic of Palau (palaugov.pw)",
+    "officialHttpsUrl": "https://www.palaugov.pw/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Palau governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

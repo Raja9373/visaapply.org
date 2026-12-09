@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MR-ANRPTS-EVISA",
+    "countryIso": "MR",
+    "issuingAuthority": "ANRPTS Mauritania — Official Biometric e-Visa & Resident Card Portal (anrpts.mr)",
+    "officialOrganizationName": "ANRPTS (National Agency for Population Register & Secure Documents) & MFA Mauritania",
+    "officialHttpsUrl": "https://anrpts.mr/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Mauritania covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MR-DIPLOMATIE-MFA",
+    "countryIso": "MR",
+    "issuingAuthority": "Ministry of Foreign Affairs, Cooperation and Mauritanians Abroad (diplomatie.gov.mr)",
+    "officialOrganizationName": "Ministry of Foreign Affairs, Cooperation and Mauritanians Abroad (diplomatie.gov.mr)",
+    "officialHttpsUrl": "https://www.diplomatie.gov.mr/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Mauritania governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

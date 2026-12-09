@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BY-MVD-MIGRATION",
+    "countryIso": "BY",
+    "issuingAuthority": "Ministry of Internal Affairs of Belarus — Department of Citizenship and Migration (mvd.gov.by)",
+    "officialOrganizationName": "Ministry of Internal Affairs (MVD — Citizenship & Migration) & MFA Belarus",
+    "officialHttpsUrl": "https://www.mvd.gov.by/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Belarus covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BY-MFA-CONSULAR",
+    "countryIso": "BY",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Republic of Belarus (mfa.gov.by)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of the Republic of Belarus (mfa.gov.by)",
+    "officialHttpsUrl": "https://mfa.gov.by/en/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Belarus governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

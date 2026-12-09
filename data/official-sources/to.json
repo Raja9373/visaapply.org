@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TO-MFA-IMMIGRATION",
+    "countryIso": "TO",
+    "issuingAuthority": "Ministry of Foreign Affairs of Tonga — Immigration Division (mfa.gov.to)",
+    "officialOrganizationName": "Ministry of Foreign Affairs (Immigration Division — mfa.gov.to) & Government of Tonga",
+    "officialHttpsUrl": "https://www.mfa.gov.to/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Tonga covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TO-GOV-PORTAL",
+    "countryIso": "TO",
+    "issuingAuthority": "Official Portal of the Government of the Kingdom of Tonga (gov.to)",
+    "officialOrganizationName": "Official Portal of the Government of the Kingdom of Tonga (gov.to)",
+    "officialHttpsUrl": "https://www.gov.to/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Tonga governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

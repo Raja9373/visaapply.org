@@ -1,0 +1,41 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "routeId": "in-to-mz",
+    "originCountryIso": "IN",
+    "destinationCountryIso": "MZ",
+    "applicableVisaCategories": [
+      "business",
+      "family",
+      "pr",
+      "student",
+      "tourist",
+      "work"
+    ],
+    "ruleMatrixRef": "matrix:v2:compact-bilateral",
+    "verifiedOverrides": {
+      "visaFree": false,
+      "eVisaEligible": true,
+      "voaEligible": false,
+      "maxStayDays": 30,
+      "overrideProgramIds": [
+        "mz-official-evisa-visa-waiver",
+        "mz-work-visa-dire",
+        "mz-investment-visa-apiex",
+        "mz-student-visa-dire",
+        "mz-family-residence-dire",
+        "mz-permanent-dire-residence"
+      ],
+      "scopeNote": "Curated India-to-Mozambique official e-Visa and DIRE work, investment, and residence pathways backed by evisa.gov.mz and senami.gov.mz."
+    },
+    "routePublicationEligible": true,
+    "verificationMetadata": {
+      "verificationStatus": "AVAILABLE_VERIFIED",
+      "lastVerifiedDate": "2026-12-09",
+      "officialSourceIds": [
+        "SRC-MZ-SENAMI-MIGRACAO",
+        "SRC-MZ-EVISA-PORTAL"
+      ]
+    }
+  }
+]

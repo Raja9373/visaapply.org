@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "er-work-visa-residence-permit",
+    "destinationCountryIso": "ER",
+    "programName": "Eritrea Employment Visa & Foreign Residence Permit",
+    "localLanguageName": "Work Visa & Residence Permit (Dept. of Immigration)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Pre-approved employer/ministry-sponsored work visa paired with Department of Immigration and Nationality annual residence permit.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ER-MFA-CONSULAR",
+        "url": "https://www.mfa.gov.er/",
+        "title": "Ministry of Foreign Affairs of the State of Eritrea (mfa.gov.er) — Eritrea Employment Visa & Foreign Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Proclamation No. 24/1992 (Immigration Proclamation of the State of Eritrea)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "er-student-residence-permit",
+    "destinationCountryIso": "ER",
+    "programName": "Eritrea Academic / Student Entry & Residence Permit",
+    "localLanguageName": "Student Residence Permit",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Consular study entry visa and renewable residence permit for foreign students officially admitted to Eritrean higher education colleges.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ER-MFA-CONSULAR",
+        "url": "https://www.mfa.gov.er/",
+        "title": "Ministry of Foreign Affairs of the State of Eritrea (mfa.gov.er) — Eritrea Academic / Student Entry & Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Proclamation No. 24/1992 (Immigration Proclamation of the State of Eritrea)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "er-tourist-entry-visa",
+    "destinationCountryIso": "ER",
+    "programName": "Eritrea Consular Tourist Entry Visa (30 Days)",
+    "localLanguageName": "Tourist Entry Visa (Proclamation 24/1992)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Pre-arranged consular tourist visa (typically 30 days, extendable in Asmara) issued via Eritrean diplomatic missions; regional travel permits required outside Asmara.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ER-SHABAIT-GOV",
+        "url": "https://shabait.com/",
+        "title": "Ministry of Information of Eritrea — Official Government Portal (shabait.com) — Eritrea Consular Tourist Entry Visa (30 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Proclamation No. 24/1992 (Immigration Proclamation of the State of Eritrea)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "er-business-investor-visa",
+    "destinationCountryIso": "ER",
+    "programName": "Eritrea Business Entry Visa & Foreign Investor Residence",
+    "localLanguageName": "Business Visa / Investor Residence",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Consular business visa sponsored by an Eritrean ministry or licensed company, plus residence permits for approved mining and infrastructure investors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ER-MFA-CONSULAR",
+        "url": "https://www.mfa.gov.er/",
+        "title": "Ministry of Foreign Affairs of the State of Eritrea (mfa.gov.er) — Eritrea Business Entry Visa & Foreign Investor Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Proclamation No. 24/1992 (Immigration Proclamation of the State of Eritrea)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "er-family-visit-residence-visa",
+    "destinationCountryIso": "ER",
+    "programName": "Eritrea Family Visit Visa & Eritrean-Origin Residence",
+    "localLanguageName": "Family Residence Permit",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Entry and residence authorization for foreign spouses and minor children of Eritrean nationals or lawful foreign residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ER-MFA-CONSULAR",
+        "url": "https://www.mfa.gov.er/",
+        "title": "Ministry of Foreign Affairs of the State of Eritrea (mfa.gov.er) — Eritrea Family Visit Visa & Eritrean-Origin Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Proclamation No. 24/1992 (Immigration Proclamation of the State of Eritrea)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "er-long-term-renewable-residence",
+    "destinationCountryIso": "ER",
+    "programName": "Eritrea Long-Term Renewable Foreign Residence Permit",
+    "localLanguageName": "Renewable Residence Permit (Dept. of Immigration)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Renewable multi-year foreign residence authorization issued by the Department of Immigration and Nationality for long-term lawful residents and Eritrean diaspora.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ER-MFA-CONSULAR",
+        "url": "https://www.mfa.gov.er/",
+        "title": "Ministry of Foreign Affairs of the State of Eritrea (mfa.gov.er) — Eritrea Long-Term Renewable Foreign Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Proclamation No. 24/1992 (Immigration Proclamation of the State of Eritrea)",
+    "applyFrom": "Onshore"
+  }
+]

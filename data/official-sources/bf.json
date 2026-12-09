@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BF-DIPLOMATIE-MFA",
+    "countryIso": "BF",
+    "issuingAuthority": "Ministry of Foreign Affairs Burkina Faso (diplomatie.gov.bf)",
+    "officialOrganizationName": "Ministry of Foreign Affairs & National Identification Office (ONI) of Burkina Faso",
+    "officialHttpsUrl": "https://www.diplomatie.gov.bf/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Burkina Faso covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BF-ONI-IDENTIFICATION",
+    "countryIso": "BF",
+    "issuingAuthority": "Office National d'Identification Burkina Faso (onib.bf)",
+    "officialOrganizationName": "Office National d'Identification Burkina Faso (onib.bf)",
+    "officialHttpsUrl": "https://www.onib.bf/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Burkina Faso governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

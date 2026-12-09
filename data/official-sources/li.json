@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-LI-LLV-APA",
+    "countryIso": "LI",
+    "issuingAuthority": "Liechtenstein State Administration — Migration and Passport Office (llv.li)",
+    "officialOrganizationName": "Migration and Passport Office of Liechtenstein (APA — llv.li) & Government of Liechtenstein",
+    "officialHttpsUrl": "https://www.llv.li/en",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Liechtenstein covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-LI-REGIERUNG",
+    "countryIso": "LI",
+    "issuingAuthority": "Government of the Principality of Liechtenstein (regierung.li)",
+    "officialOrganizationName": "Government of the Principality of Liechtenstein (regierung.li)",
+    "officialHttpsUrl": "https://www.regierung.li/en/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Liechtenstein governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

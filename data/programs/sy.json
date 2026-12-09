@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sy-work-entry-residency",
+    "destinationCountryIso": "SY",
+    "programName": "Syria Employment Entry Visa & Annual Work Residency",
+    "localLanguageName": "تأشيرة وإقامة عمل (Work Residency)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Ministry of Social Affairs and Labour work permit paired with MOI Immigration and Passports Department annual work residency.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SY-MOFAEX-CONSULAR",
+        "url": "https://www.mofaex.gov.sy/",
+        "title": "Ministry of Foreign Affairs and Expatriates Syria (mofaex.gov.sy) — Syria Employment Entry Visa & Annual Work Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Legislative Decree No. 29 of 1970 (Entry and Residence of Foreigners in Syria)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sy-student-study-residency",
+    "destinationCountryIso": "SY",
+    "programName": "Syria Academic Study Visa & Student Residency",
+    "localLanguageName": "إقامة دراسية (Student Residency)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable study residency for foreign nationals enrolled at Damascus University or accredited Syrian higher education institutions.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SY-MOFAEX-CONSULAR",
+        "url": "https://www.mofaex.gov.sy/",
+        "title": "Ministry of Foreign Affairs and Expatriates Syria (mofaex.gov.sy) — Syria Academic Study Visa & Student Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Legislative Decree No. 29 of 1970 (Entry and Residence of Foreigners in Syria)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sy-official-tourist-evisa",
+    "destinationCountryIso": "SY",
+    "programName": "Syria Electronic Tourist Visa & Consular Entry Visa",
+    "localLanguageName": "تأشيرة سياحة إلكترونية / قنصلية",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Pre-approved electronic or consular entry visa processed through MOI/MOFAEX authorization (verify active travel advisories before travel).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SY-MOI-IMMIGRATION",
+        "url": "https://www.moi.gov.sy/",
+        "title": "Ministry of Interior — Immigration and Passports Department Syria (moi.gov.sy) — Syria Electronic Tourist Visa & Consular Entry Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Legislative Decree No. 29 of 1970 (Entry and Residence of Foreigners in Syria)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sy-business-investor-residency",
+    "destinationCountryIso": "SY",
+    "programName": "Syria Business Entry Visa & Investment Law 18 Residency",
+    "localLanguageName": "إقامة استثمارية / أعمال (Investment Residency)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-entry business entry authorization and renewable investor residency under Syrian Investment Law No. 18.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SY-MOFAEX-CONSULAR",
+        "url": "https://www.mofaex.gov.sy/",
+        "title": "Ministry of Foreign Affairs and Expatriates Syria (mofaex.gov.sy) — Syria Business Entry Visa & Investment Law 18 Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Legislative Decree No. 29 of 1970 (Entry and Residence of Foreigners in Syria)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sy-family-spousal-residency",
+    "destinationCountryIso": "SY",
+    "programName": "Syria Family & Spousal Residency Permit",
+    "localLanguageName": "إقامة عائلية (Family Residency)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residency permit for foreign spouses and minor children of Syrian citizens or lawful foreign residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SY-MOFAEX-CONSULAR",
+        "url": "https://www.mofaex.gov.sy/",
+        "title": "Ministry of Foreign Affairs and Expatriates Syria (mofaex.gov.sy) — Syria Family & Spousal Residency Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Legislative Decree No. 29 of 1970 (Entry and Residence of Foreigners in Syria)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sy-special-10-year-residency",
+    "destinationCountryIso": "SY",
+    "programName": "Syria Special Long-Term Residency (Decree No. 29/1970)",
+    "localLanguageName": "إقامة خاصة (10 سنوات)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-year Special Residency (5–10 years) granted under Decree No. 29/1970 to qualifying long-term lawful residents and spouses of Syrian nationals.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SY-MOFAEX-CONSULAR",
+        "url": "https://www.mofaex.gov.sy/",
+        "title": "Ministry of Foreign Affairs and Expatriates Syria (mofaex.gov.sy) — Syria Special Long-Term Residency (Decree No. 29/1970)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Legislative Decree No. 29 of 1970 (Entry and Residence of Foreigners in Syria)",
+    "applyFrom": "Onshore"
+  }
+]

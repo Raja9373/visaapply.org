@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KP-MFA-CONSULAR",
+    "countryIso": "KP",
+    "issuingAuthority": "Ministry of Foreign Affairs of the DPRK — Consular Portal (mfa.gov.kp/en)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of the Democratic People's Republic of Korea (mfa.gov.kp)",
+    "officialHttpsUrl": "https://www.mfa.gov.kp/en/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for North Korea covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KP-MFA-MAIN",
+    "countryIso": "KP",
+    "issuingAuthority": "Ministry of Foreign Affairs of the DPRK — Official Portal (mfa.gov.kp)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of the DPRK — Official Portal (mfa.gov.kp)",
+    "officialHttpsUrl": "https://www.mfa.gov.kp/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for North Korea governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tl-class-iv-work-visa",
+    "destinationCountryIso": "TL",
+    "programName": "Timor-Leste Class IV Work Visa",
+    "localLanguageName": "Visto de Trabalho (Classe IV)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Class IV Work Visa valid up to 1 year (renewable) approved by SMTL and SEFOPE for foreign professionals.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TL-SMTL-MIGRACAO",
+        "url": "https://www.migracao.gov.tl/",
+        "title": "Immigration Service of Timor-Leste (migracao.gov.tl) — Timor-Leste Class IV Work Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration and Asylum Law (Law No. 11/2017) of the Democratic Republic of Timor-Leste",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tl-student-stay-authorization",
+    "destinationCountryIso": "TL",
+    "programName": "Timor-Leste Study Visa & Special Stay Authorization",
+    "localLanguageName": "Autorização de Permanência — Estudo",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable study authorization issued by SMTL for foreign nationals enrolled in accredited Timor-Leste universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TL-SMTL-MIGRACAO",
+        "url": "https://www.migracao.gov.tl/",
+        "title": "Immigration Service of Timor-Leste (migracao.gov.tl) — Timor-Leste Study Visa & Special Stay Authorization"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration and Asylum Law (Law No. 11/2017) of the Democratic Republic of Timor-Leste",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tl-class-i-tourist-visa-on-arrival",
+    "destinationCountryIso": "TL",
+    "programName": "Timor-Leste Class I Tourist Visa on Arrival (30 Days)",
+    "localLanguageName": "Visto de Turismo (Classe I — 30 dias)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "30-day Class I Tourist Visa issued on arrival at Presidente Nicolau Lobato International Airport (Dili) for USD 30 (Schengen/CPLP/ASEAN exemptions apply).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TL-MNEC-CONSULAR",
+        "url": "https://www.mnec.gov.tl/",
+        "title": "Ministry of Foreign Affairs and Cooperation Timor-Leste (mnec.gov.tl) — Timor-Leste Class I Tourist Visa on Arrival (30 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration and Asylum Law (Law No. 11/2017) of the Democratic Republic of Timor-Leste",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tl-class-iii-business-investor-visa",
+    "destinationCountryIso": "TL",
+    "programName": "Timor-Leste Class III Establishment / Investor Visa (TradeInvest)",
+    "localLanguageName": "Visto de Estabelecimento (Classe III)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-year Class III Establishment Visa for foreign investors executing TradeInvest-certified commercial projects in Timor-Leste.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TL-SMTL-MIGRACAO",
+        "url": "https://www.migracao.gov.tl/",
+        "title": "Immigration Service of Timor-Leste (migracao.gov.tl) — Timor-Leste Class III Establishment / Investor Visa (TradeInvest)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration and Asylum Law (Law No. 11/2017) of the Democratic Republic of Timor-Leste",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tl-family-residence-authorization",
+    "destinationCountryIso": "TL",
+    "programName": "Timor-Leste Family Reunification Residence Authorization",
+    "localLanguageName": "Autorização de Residência — Família",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence permit for foreign spouses and minor children of Timorese citizens or valid work/establishment visa holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TL-SMTL-MIGRACAO",
+        "url": "https://www.migracao.gov.tl/",
+        "title": "Immigration Service of Timor-Leste (migracao.gov.tl) — Timor-Leste Family Reunification Residence Authorization"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration and Asylum Law (Law No. 11/2017) of the Democratic Republic of Timor-Leste",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tl-permanent-residence-permit",
+    "destinationCountryIso": "TL",
+    "programName": "Timor-Leste Permanent Residence Permit (Law No. 11/2017)",
+    "localLanguageName": "Autorização de Residência Permanente",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Residence granted by SMTL after 12 consecutive years of lawful temporary residence (or 5 years for qualifying spouses of Timorese citizens).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TL-SMTL-MIGRACAO",
+        "url": "https://www.migracao.gov.tl/",
+        "title": "Immigration Service of Timor-Leste (migracao.gov.tl) — Timor-Leste Permanent Residence Permit (Law No. 11/2017)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration and Asylum Law (Law No. 11/2017) of the Democratic Republic of Timor-Leste",
+    "applyFrom": "Onshore"
+  }
+]

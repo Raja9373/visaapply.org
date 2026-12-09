@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MW-IMMIGRATION-DEPT",
+    "countryIso": "MW",
+    "issuingAuthority": "Department of Immigration and Citizenship Services Malawi (immigration.gov.mw)",
+    "officialOrganizationName": "Department of Immigration and Citizenship Services of Malawi & Official e-Visa Portal",
+    "officialHttpsUrl": "https://www.immigration.gov.mw/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Malawi covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MW-EVISA-PORTAL",
+    "countryIso": "MW",
+    "issuingAuthority": "Official Republic of Malawi Electronic Visa Portal (evisa.gov.mw)",
+    "officialOrganizationName": "Official Republic of Malawi Electronic Visa Portal (evisa.gov.mw)",
+    "officialHttpsUrl": "https://evisa.gov.mw/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Malawi governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

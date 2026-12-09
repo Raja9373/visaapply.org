@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ls-work-residence-permit",
+    "destinationCountryIso": "LS",
+    "programName": "Lesotho Employment Work Permit & Temporary Residence",
+    "localLanguageName": "Work Permit & Residence Permit",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Ministry of Labour Work Permit paired with Ministry of Home Affairs 2-year renewable Residence Permit for skilled foreign employees.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LS-GOV-HOMEAFFAIRS",
+        "url": "https://www.gov.ls/",
+        "title": "Government of Lesotho — Department of Immigration (gov.ls) — Lesotho Employment Work Permit & Temporary Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Control Act No. 16 of 1966 of the Kingdom of Lesotho",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ls-student-study-permit",
+    "destinationCountryIso": "LS",
+    "programName": "Lesotho Student Study Permit",
+    "localLanguageName": "Study Permit",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable Study Permit for international students admitted to the National University of Lesotho (NUL) or accredited institutions.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LS-GOV-HOMEAFFAIRS",
+        "url": "https://www.gov.ls/",
+        "title": "Government of Lesotho — Department of Immigration (gov.ls) — Lesotho Student Study Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Control Act No. 16 of 1966 of the Kingdom of Lesotho",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ls-tourist-visitor-evisa",
+    "destinationCountryIso": "LS",
+    "programName": "Lesotho Tourist Visitor Entry & Official e-Visa",
+    "localLanguageName": "Tourist Entry / e-Visa (Lesotho)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "14–90 day visa-free tourist entry for SADC, Commonwealth, US, UK, and EU nationals; electronic/consular visitor visa for visa-required nationalities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LS-FOREIGN-MFA",
+        "url": "https://www.foreign.gov.ls/",
+        "title": "Ministry of Foreign Affairs and International Relations Lesotho (foreign.gov.ls) — Lesotho Tourist Visitor Entry & Official e-Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Control Act No. 16 of 1966 of the Kingdom of Lesotho",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ls-investor-business-residence",
+    "destinationCountryIso": "LS",
+    "programName": "Lesotho LNDC Foreign Investor & Business Residence Permit",
+    "localLanguageName": "Investor Residence Permit",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-year residence permit for foreign business owners and investors establishing enterprises supported by the Lesotho National Development Corporation (LNDC).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LS-GOV-HOMEAFFAIRS",
+        "url": "https://www.gov.ls/",
+        "title": "Government of Lesotho — Department of Immigration (gov.ls) — Lesotho LNDC Foreign Investor & Business Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Control Act No. 16 of 1966 of the Kingdom of Lesotho",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ls-family-dependent-permit",
+    "destinationCountryIso": "LS",
+    "programName": "Lesotho Dependant & Spousal Residence Permit",
+    "localLanguageName": "Dependant Residence Permit",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence authorization for foreign spouses and minor children of Basotho citizens or valid Work/Investor permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LS-GOV-HOMEAFFAIRS",
+        "url": "https://www.gov.ls/",
+        "title": "Government of Lesotho — Department of Immigration (gov.ls) — Lesotho Dependant & Spousal Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Control Act No. 16 of 1966 of the Kingdom of Lesotho",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ls-indefinite-permanent-residence",
+    "destinationCountryIso": "LS",
+    "programName": "Lesotho Indefinite Residence Permit (5 Years)",
+    "localLanguageName": "Indefinite Residence Permit (Aliens Control Act)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Indefinite Residence Permit granted after 5 consecutive years of lawful residence in Lesotho with clean record and stable livelihood.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LS-GOV-HOMEAFFAIRS",
+        "url": "https://www.gov.ls/",
+        "title": "Government of Lesotho — Department of Immigration (gov.ls) — Lesotho Indefinite Residence Permit (5 Years)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Control Act No. 16 of 1966 of the Kingdom of Lesotho",
+    "applyFrom": "Onshore"
+  }
+]

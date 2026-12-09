@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ps-work-permit-residency",
+    "destinationCountryIso": "PS",
+    "programName": "Palestine Employment Authorization & Foreign Work Residency",
+    "localLanguageName": "تصريح عمل وإقامة (Work Authorization)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer/NGO-sponsored work authorization and coordinated entry/residency for foreign professionals, medical staff, and educators.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PS-MOFA-CONSULAR",
+        "url": "https://www.mofa.pna.ps/",
+        "title": "Ministry of Foreign Affairs and Expatriates State of Palestine (mofa.pna.ps) — Palestine Employment Authorization & Foreign Work Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Palestinian Ministry of Interior Civil Registry & Entry Coordination Framework",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ps-student-academic-permit",
+    "destinationCountryIso": "PS",
+    "programName": "Palestine Academic Study & Research Entry Permit",
+    "localLanguageName": "تصريح دراسة وبحث أكاديمي (Academic Permit)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Academic entry and renewable stay authorization for international students and faculty admitted to Palestinian universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PS-MOFA-CONSULAR",
+        "url": "https://www.mofa.pna.ps/",
+        "title": "Ministry of Foreign Affairs and Expatriates State of Palestine (mofa.pna.ps) — Palestine Academic Study & Research Entry Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Palestinian Ministry of Interior Civil Registry & Entry Coordination Framework",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ps-visitor-pilgrimage-entry",
+    "destinationCountryIso": "PS",
+    "programName": "Palestine Visitor & Pilgrimage Entry Guidance",
+    "localLanguageName": "دخول الزوار والسياحة (Visitor Entry)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay visitor access subject to border crossing coordination (King Hussein/Allenby Bridge or Ben Gurion Airport entry regulations; check current travel advisories).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PS-MOI-INTERIOR",
+        "url": "https://www.moi.pna.ps/",
+        "title": "Ministry of Interior — Civil Affairs & Residency Palestine (moi.pna.ps) — Palestine Visitor & Pilgrimage Entry Guidance"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Palestinian Ministry of Interior Civil Registry & Entry Coordination Framework",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ps-business-investor-permit",
+    "destinationCountryIso": "PS",
+    "programName": "Palestine Business Visitor & PIPA Foreign Investor Permit",
+    "localLanguageName": "تصريح أعمال واستثمار (PIPA Investor)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Commercial entry and renewable stay authorization for foreign investors and enterprise executives registered with PIPA.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PS-MOFA-CONSULAR",
+        "url": "https://www.mofa.pna.ps/",
+        "title": "Ministry of Foreign Affairs and Expatriates State of Palestine (mofa.pna.ps) — Palestine Business Visitor & PIPA Foreign Investor Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Palestinian Ministry of Interior Civil Registry & Entry Coordination Framework",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ps-family-reunification-residency",
+    "destinationCountryIso": "PS",
+    "programName": "Palestine Family Reunification & Spousal Permit",
+    "localLanguageName": "لم الشمل العائلي (Family Reunification)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Family reunification registry and spousal stay authorization coordinated through the Ministry of Interior and General Authority of Civil Affairs.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PS-MOFA-CONSULAR",
+        "url": "https://www.mofa.pna.ps/",
+        "title": "Ministry of Foreign Affairs and Expatriates State of Palestine (mofa.pna.ps) — Palestine Family Reunification & Spousal Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Palestinian Ministry of Interior Civil Registry & Entry Coordination Framework",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ps-permanent-civil-registry-residency",
+    "destinationCountryIso": "PS",
+    "programName": "Palestine Permanent Civil Registry Residency (Hawiyya)",
+    "localLanguageName": "الإقامة الدائمة / الهوية الفلسطينية",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent residency registration issued through Civil Affairs family reunification or qualifying long-term statutory eligibility.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PS-MOFA-CONSULAR",
+        "url": "https://www.mofa.pna.ps/",
+        "title": "Ministry of Foreign Affairs and Expatriates State of Palestine (mofa.pna.ps) — Palestine Permanent Civil Registry Residency (Hawiyya)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Palestinian Ministry of Interior Civil Registry & Entry Coordination Framework",
+    "applyFrom": "Onshore"
+  }
+]

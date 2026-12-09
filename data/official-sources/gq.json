@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GQ-EXTERIORES-MFA",
+    "countryIso": "GQ",
+    "issuingAuthority": "Ministry of Foreign Affairs, International Cooperation and Diaspora Equatorial Guinea (exteriores.gob.gq)",
+    "officialOrganizationName": "Ministry of Foreign Affairs (exteriores.gob.gq) & Official Government Portal of Equatorial Guinea",
+    "officialHttpsUrl": "https://www.exteriores.gob.gq/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Equatorial Guinea covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GQ-GOV-PORTAL",
+    "countryIso": "GQ",
+    "issuingAuthority": "Official Information Portal of the Government of Equatorial Guinea (guineaecuatorialpress.com)",
+    "officialOrganizationName": "Official Information Portal of the Government of Equatorial Guinea (guineaecuatorialpress.com)",
+    "officialHttpsUrl": "https://www.guineaecuatorialpress.com/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Equatorial Guinea governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

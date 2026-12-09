@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CM-DGSN-SECURITY",
+    "countryIso": "CM",
+    "issuingAuthority": "General Delegation for National Security Cameroon (dgsn.cm)",
+    "officialOrganizationName": "General Delegation for National Security (DGSN) & Official Cameroon e-Visa Portal",
+    "officialHttpsUrl": "https://www.dgsn.cm/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Cameroon covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CM-EVISACAM-PORTAL",
+    "countryIso": "CM",
+    "issuingAuthority": "Official Republic of Cameroon Electronic Visa Portal (evisacam.cm)",
+    "officialOrganizationName": "Official Republic of Cameroon Electronic Visa Portal (evisacam.cm)",
+    "officialHttpsUrl": "https://www.evisacam.cm/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Cameroon governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

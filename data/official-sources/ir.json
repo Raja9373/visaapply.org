@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-IR-EVISA-PORTAL",
+    "countryIso": "IR",
+    "issuingAuthority": "Official MFA Iran Electronic Visa Portal (evisa.mfa.ir)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of Iran & Official Electronic Visa Portal (evisa.mfa.ir)",
+    "officialHttpsUrl": "https://evisa.mfa.ir/en/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Iran covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-IR-MFA-CONSULAR",
+    "countryIso": "IR",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Islamic Republic of Iran (mfa.gov.ir / en.mfa.ir)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of the Islamic Republic of Iran (mfa.gov.ir / en.mfa.ir)",
+    "officialHttpsUrl": "https://en.mfa.ir/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Iran governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

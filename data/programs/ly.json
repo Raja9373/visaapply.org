@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ly-employment-work-visa",
+    "destinationCountryIso": "LY",
+    "programName": "Libya Work Visa & Employment Residency (Passports & Foreigners Dept.)",
+    "localLanguageName": "تأشيرة عمل وإقامة (Work Visa & Residency)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Pre-approved Ministry of Labour work contract paired with consular/e-Visa entry and Passports Department annual work residency.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LY-FOREIGN-MFA",
+        "url": "https://www.foreign.gov.ly/",
+        "title": "Ministry of Foreign Affairs and International Cooperation Libya (foreign.gov.ly) — Libya Work Visa & Employment Residency (Passports & Foreigners Dept.)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 6 of 1987 on Organizing Entry, Residence and Exit of Foreigners in Libya",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ly-student-study-visa",
+    "destinationCountryIso": "LY",
+    "programName": "Libya Study Visa & Academic Residence",
+    "localLanguageName": "تأشيرة دراسة (Student Visa)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Consular study entry visa and annual residence authorization for foreign students admitted to accredited Libyan universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LY-FOREIGN-MFA",
+        "url": "https://www.foreign.gov.ly/",
+        "title": "Ministry of Foreign Affairs and International Cooperation Libya (foreign.gov.ly) — Libya Study Visa & Academic Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 6 of 1987 on Organizing Entry, Residence and Exit of Foreigners in Libya",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ly-official-tourist-evisa",
+    "destinationCountryIso": "LY",
+    "programName": "Libya Official Tourist e-Visa & Consular Visitor Visa",
+    "localLanguageName": "تأشيرة سياحة / e-Visa Libya",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Pre-approved electronic or consular tourist/visitor visa sponsored by an accredited Libyan tour operator or host (verify current travel advisories).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LY-MOI-INTERIOR",
+        "url": "https://www.moi.gov.ly/",
+        "title": "Ministry of Interior — Passports, Nationality and Foreigners Affairs Libya (moi.gov.ly) — Libya Official Tourist e-Visa & Consular Visitor Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 6 of 1987 on Organizing Entry, Residence and Exit of Foreigners in Libya",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ly-business-investor-visa",
+    "destinationCountryIso": "LY",
+    "programName": "Libya Business Entry Visa & Investment Residency",
+    "localLanguageName": "تأشيرة أعمال / مستثمر (Business Visa)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Sponsor-backed consular/electronic Business Visa for energy, engineering, and commercial executives visiting or investing in Libya.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LY-FOREIGN-MFA",
+        "url": "https://www.foreign.gov.ly/",
+        "title": "Ministry of Foreign Affairs and International Cooperation Libya (foreign.gov.ly) — Libya Business Entry Visa & Investment Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 6 of 1987 on Organizing Entry, Residence and Exit of Foreigners in Libya",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ly-family-joining-residence",
+    "destinationCountryIso": "LY",
+    "programName": "Libya Family Joining Visa & Residence Permit",
+    "localLanguageName": "تأشيرة التحاق عائلي (Family Residence)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Joining visa and renewable residency for foreign spouses and minor children of Libyan citizens or lawfully resident expatriates.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LY-FOREIGN-MFA",
+        "url": "https://www.foreign.gov.ly/",
+        "title": "Ministry of Foreign Affairs and International Cooperation Libya (foreign.gov.ly) — Libya Family Joining Visa & Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 6 of 1987 on Organizing Entry, Residence and Exit of Foreigners in Libya",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ly-long-term-renewable-residence",
+    "destinationCountryIso": "LY",
+    "programName": "Libya Long-Term Renewable Foreign Residency (Law No. 6/1987)",
+    "localLanguageName": "إقامة طويلة الأمد (Law 6/1987)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-year renewable residency authorization granted under Law No. 6/1987 to qualifying long-term foreign residents and spouses of Libyan citizens.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LY-FOREIGN-MFA",
+        "url": "https://www.foreign.gov.ly/",
+        "title": "Ministry of Foreign Affairs and International Cooperation Libya (foreign.gov.ly) — Libya Long-Term Renewable Foreign Residency (Law No. 6/1987)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 6 of 1987 on Organizing Entry, Residence and Exit of Foreigners in Libya",
+    "applyFrom": "Onshore"
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NI-MIGOB-DGME",
+    "countryIso": "NI",
+    "issuingAuthority": "Ministry of the Interior — Migration Directorate Nicaragua (migob.gob.ni)",
+    "officialOrganizationName": "Dirección General de Migración y Extranjería (DGME / MIGOB) & Cancillería Nicaragua",
+    "officialHttpsUrl": "https://www.migob.gob.ni/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Nicaragua covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NI-CANCILLERIA",
+    "countryIso": "NI",
+    "issuingAuthority": "Ministry of Foreign Affairs of Nicaragua (cancilleria.gob.ni)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of Nicaragua (cancilleria.gob.ni)",
+    "officialHttpsUrl": "https://cancilleria.gob.ni/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Nicaragua governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

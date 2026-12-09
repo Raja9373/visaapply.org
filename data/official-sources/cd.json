@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CD-DGM-MIGRATION",
+    "countryIso": "CD",
+    "issuingAuthority": "Direction Générale de Migration DR Congo (dgm.cd)",
+    "officialOrganizationName": "Direction Générale de Migration (DGM) & Ministry of Foreign Affairs of the DR Congo",
+    "officialHttpsUrl": "https://www.dgm.cd/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for DR Congo covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CD-DIPLOMATIE-MFA",
+    "countryIso": "CD",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Democratic Republic of the Congo (diplomatie.gouv.cd)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of the Democratic Republic of the Congo (diplomatie.gouv.cd)",
+    "officialHttpsUrl": "https://diplomatie.gouv.cd/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for DR Congo governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

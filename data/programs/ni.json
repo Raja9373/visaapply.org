@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ni-temporary-work-residence",
+    "destinationCountryIso": "NI",
+    "programName": "Nicaragua Temporary Residence for Employment",
+    "localLanguageName": "Residencia Temporal — Trabajo",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "1-year renewable DGME temporary residence card for foreign workers sponsored by registered Nicaraguan employers.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NI-MIGOB-DGME",
+        "url": "https://www.migob.gob.ni/",
+        "title": "Ministry of the Interior — Migration Directorate Nicaragua (migob.gob.ni) — Nicaragua Temporary Residence for Employment"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "General Law of Migration and Foreigners (Law No. 761) of Nicaragua",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ni-student-temporary-residence",
+    "destinationCountryIso": "NI",
+    "programName": "Nicaragua Student Temporary Residence",
+    "localLanguageName": "Residencia Temporal — Estudiante",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable DGME temporary residence permit for foreign students enrolled in accredited Nicaraguan universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NI-MIGOB-DGME",
+        "url": "https://www.migob.gob.ni/",
+        "title": "Ministry of the Interior — Migration Directorate Nicaragua (migob.gob.ni) — Nicaragua Student Temporary Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "General Law of Migration and Foreigners (Law No. 761) of Nicaragua",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ni-tourist-ca4-visitor-entry",
+    "destinationCountryIso": "NI",
+    "programName": "Nicaragua Tourist Entry (CA-4 90 Days) & Consular Visa",
+    "localLanguageName": "Visa de Turista (Categoría A / B / C)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "90-day tourist entry with Tourist Card on arrival for Category A nationals, or consular/consulted visa via Cancillería for Category B/C nationals.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NI-CANCILLERIA",
+        "url": "https://cancilleria.gob.ni/",
+        "title": "Ministry of Foreign Affairs of Nicaragua (cancilleria.gob.ni) — Nicaragua Tourist Entry (CA-4 90 Days) & Consular Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "General Law of Migration and Foreigners (Law No. 761) of Nicaragua",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ni-investor-pensionado-rentista-residency",
+    "destinationCountryIso": "NI",
+    "programName": "Nicaragua Investor (USD 30,000), Pensionado & Rentista Residency (Law 694)",
+    "localLanguageName": "Residencia Permanente — Inversionista / Rentista",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Direct 5-year permanent residence under Law 694 for investors (USD 30,000+ MIFIC-approved), Pensionados (USD 600/mo), or Rentistas (USD 750/mo).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NI-MIGOB-DGME",
+        "url": "https://www.migob.gob.ni/",
+        "title": "Ministry of the Interior — Migration Directorate Nicaragua (migob.gob.ni) — Nicaragua Investor (USD 30,000), Pensionado & Rentista Residency (Law 694)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "General Law of Migration and Foreigners (Law No. 761) of Nicaragua",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ni-family-reunification-residency",
+    "destinationCountryIso": "NI",
+    "programName": "Nicaragua Family Reunification Residence",
+    "localLanguageName": "Residencia por Vínculo Familiar",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary or permanent residence authorization for spouses and minor children of Nicaraguan citizens or permanent residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NI-MIGOB-DGME",
+        "url": "https://www.migob.gob.ni/",
+        "title": "Ministry of the Interior — Migration Directorate Nicaragua (migob.gob.ni) — Nicaragua Family Reunification Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "General Law of Migration and Foreigners (Law No. 761) of Nicaragua",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ni-permanent-residence-permit",
+    "destinationCountryIso": "NI",
+    "programName": "Nicaragua Permanent Residence Card (Cédula de Residencia)",
+    "localLanguageName": "Residencia Permanente (Ley 761)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "5-year renewable Permanent Residence granted after 3 years of Temporary Residency, 2 years of marriage to a Nicaraguan citizen, or directly via Law 694.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NI-MIGOB-DGME",
+        "url": "https://www.migob.gob.ni/",
+        "title": "Ministry of the Interior — Migration Directorate Nicaragua (migob.gob.ni) — Nicaragua Permanent Residence Card (Cédula de Residencia)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "General Law of Migration and Foreigners (Law No. 761) of Nicaragua",
+    "applyFrom": "Onshore"
+  }
+]

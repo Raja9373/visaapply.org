@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BZ-IMMIGRATION-DEPT",
+    "countryIso": "BZ",
+    "issuingAuthority": "Belize Immigration Department (immigration.gov.bz)",
+    "officialOrganizationName": "Belize Immigration Department & Ministry of Foreign Affairs of Belize",
+    "officialHttpsUrl": "https://immigration.gov.bz/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Belize covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BZ-MFA-CONSULAR",
+    "countryIso": "BZ",
+    "issuingAuthority": "Ministry of Foreign Affairs, Foreign Trade and Immigration Belize (mfa.gov.bz)",
+    "officialOrganizationName": "Ministry of Foreign Affairs, Foreign Trade and Immigration Belize (mfa.gov.bz)",
+    "officialHttpsUrl": "https://mfa.gov.bz/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Belize governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

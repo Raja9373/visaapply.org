@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GN-PAF-BORDERS",
+    "countryIso": "GN",
+    "issuingAuthority": "Border Police & e-Visa Authority of Guinea (paf.gov.gn)",
+    "officialOrganizationName": "Direction Centrale de la Police de l'Air et des Frontières (PAF) & MAE Guinea",
+    "officialHttpsUrl": "https://www.paf.gov.gn/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Guinea covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GN-MAE-CONSULAR",
+    "countryIso": "GN",
+    "issuingAuthority": "Ministry of Foreign Affairs, African Integration and Guineans Abroad (mae.gov.gn)",
+    "officialOrganizationName": "Ministry of Foreign Affairs, African Integration and Guineans Abroad (mae.gov.gn)",
+    "officialHttpsUrl": "https://www.mae.gov.gn/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Guinea governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

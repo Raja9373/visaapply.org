@@ -77,7 +77,7 @@ test('Phase 9.27 (1): /immigration/us (active verified country) → HTTP 200, in
 });
 
 test('Phase 9.27 (2): /immigration/ca and all 50 canonical ACTIVE countries → HTTP 200, index, follow', () => {
-  assert.equal(CANONICAL_ACTIVE_COUNTRY_CODES_14.length, 120);
+  assert.equal(CANONICAL_ACTIVE_COUNTRY_CODES_14.length, 180);
   for (const code of CANONICAL_ACTIVE_COUNTRY_CODES_14) {
     const route = `/immigration/${code}`;
     const res = invokeRenderApi(route);
@@ -89,8 +89,8 @@ test('Phase 9.27 (2): /immigration/ca and all 50 canonical ACTIVE countries → 
   }
 });
 
-test('Phase 9.27 (3): /immigration/ly (quarantined country) → noindex, follow, honest quarantined status', () => {
-  const res = invokeRenderApi('/immigration/ly');
+test('Phase 9.27 (3): /immigration/so (quarantined country) → noindex, follow, honest quarantined status', () => {
+  const res = invokeRenderApi('/immigration/so');
   assert.equal(res.statusCode, 200);
   assert.equal(res.headers['x-robots-tag'], 'noindex, follow');
   assert.ok(res.body.includes('<meta name="robots" content="noindex, follow" />'));
@@ -102,8 +102,8 @@ test('Phase 9.27 (3): /immigration/ly (quarantined country) → noindex, follow,
   assert.equal(/hreflang=/i.test(res.body), false);
 });
 
-test('Phase 9.27 (4): /immigration/af and all 212 quarantined countries in data/countries/ → noindex, follow', () => {
-  const afRes = invokeRenderApi('/immigration/af');
+test('Phase 9.27 (4): /immigration/bd and all 212 quarantined countries in data/countries/ → noindex, follow', () => {
+  const afRes = invokeRenderApi('/immigration/bd');
   assert.equal(afRes.statusCode, 200);
   assert.equal(afRes.headers['x-robots-tag'], 'noindex, follow');
   assert.ok(afRes.body.includes('<meta name="robots" content="noindex, follow" />'));
@@ -121,7 +121,7 @@ test('Phase 9.27 (4): /immigration/af and all 212 quarantined countries in data/
       assert.ok(payload.ssrBodyHtml.includes('data-quarantined-country="true"'));
     }
   }
-  assert.equal(quarantinedChecked, 122);
+  assert.equal(quarantinedChecked, 62);
 });
 
 test('Phase 9.27 (5): /immigration/aq and all 7 uninhabited territories → noindex, follow, honest uninhabited territory status', () => {
@@ -220,7 +220,7 @@ test('Phase 9.27 (12): /jp-to-ae-business (graduated Phase 9.41 published editor
   }
 });
 
-test('Phase 9.27 (13): Strictly 48 canonical verified bilateral overrides → HTTP 200, index, follow', () => {
+test('Phase 9.27 (13): Strictly 55 canonical verified bilateral overrides → HTTP 200, index, follow', () => {
   const overrideKeys = Object.keys(CANONICAL_BILATERAL_ROUTE_OVERRIDES).sort();
   assert.deepEqual(overrideKeys, [
     'ae-to-us',
@@ -228,6 +228,7 @@ test('Phase 9.27 (13): Strictly 48 canonical verified bilateral overrides → HT
     'gb-to-cy',
     'gb-to-es',
     'gb-to-gr',
+    'gb-to-ky',
     'gb-to-mt',
     'gb-to-se',
     'in-to-at',
@@ -236,6 +237,7 @@ test('Phase 9.27 (13): Strictly 48 canonical verified bilateral overrides → HT
     'in-to-ch',
     'in-to-dk',
     'in-to-et',
+    'in-to-ga',
     'in-to-ge',
     'in-to-id',
     'in-to-ie',
@@ -246,7 +248,9 @@ test('Phase 9.27 (13): Strictly 48 canonical verified bilateral overrides → HT
     'in-to-lk',
     'in-to-mu',
     'in-to-mv',
+    'in-to-mw',
     'in-to-my',
+    'in-to-mz',
     'in-to-ng',
     'in-to-nl',
     'in-to-no',
@@ -261,7 +265,9 @@ test('Phase 9.27 (13): Strictly 48 canonical verified bilateral overrides → HT
     'in-to-vn',
     'in-to-za',
     'us-to-ae',
+    'us-to-bm',
     'us-to-br',
+    'us-to-bz',
     'us-to-co',
     'us-to-cr',
     'us-to-do',
@@ -270,6 +276,7 @@ test('Phase 9.27 (13): Strictly 48 canonical verified bilateral overrides → HT
     'us-to-in',
     'us-to-jm',
     'us-to-kr',
+    'us-to-ky',
     'us-to-mx',
   ]);
 
@@ -377,7 +384,7 @@ test('Phase 9.27 (17 / P1-1): SSR internal directory links never point to quaran
 
 test('Phase 9.27 (18 / 9.28.2-A): Program indexing parity — strictly 244 canonical programs indexable; legacy quarantined-country & duplicate aliases return 404 + noindex, nofollow', () => {
   const programUrls = Object.keys(CANONICAL_VERIFIED_SSR_PROGRAMS);
-  assert.equal(programUrls.length, 664, 'CANONICAL_VERIFIED_SSR_PROGRAMS must contain strictly 664 canonical program URLs');
+  assert.equal(programUrls.length, 1024, 'CANONICAL_VERIFIED_SSR_PROGRAMS must contain strictly 1024 canonical program URLs');
 
   // Verify all 124 canonical programs resolve with HTTP 200 and index, follow
   for (const url of programUrls) {
@@ -408,7 +415,7 @@ test('Phase 9.27 (18 / 9.28.2-A): Program indexing parity — strictly 244 canon
 
 test('Phase 9.27 (19 / 9.28.2-C): Country metadata parity — 50 active portals match canonical categories, program counts sum to 244, official source counts sum to 165', () => {
   const portalCodes = Object.keys(CANONICAL_ACTIVE_COUNTRY_PORTALS).sort();
-  assert.equal(portalCodes.length, 120);
+  assert.equal(portalCodes.length, 180);
   assert.deepEqual(portalCodes, [...CANONICAL_ACTIVE_COUNTRY_CODES_14].sort());
 
   const manifest = JSON.parse(
@@ -466,8 +473,8 @@ test('Phase 9.27 (19 / 9.28.2-C): Country metadata parity — 50 active portals 
     assert.equal(CANONICAL_ACTIVE_COUNTRY_PORTALS[zeroProgCountry].verifiedProgramCount, 0);
   }
 
-  assert.equal(totalPrograms, 664, 'Verified program counts across 120 active countries must sum to 664');
-  assert.equal(totalSources, 305, 'Official source counts across 120 active countries must sum to 305');
+  assert.equal(totalPrograms, 1024, 'Verified program counts across 180 active countries must sum to 1024');
+  assert.equal(totalSources, 425, 'Official source counts across 180 active countries must sum to 425');
 });
 
 test('Phase 9.31.2 (20 / A-C): Canonical bilateral route verification helper & light/matrix parity', () => {

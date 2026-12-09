@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gn-work-permit-carte-sejour",
+    "destinationCountryIso": "GN",
+    "programName": "Guinea Work Permit (AGUIPE) & Carte de Séjour",
+    "localLanguageName": "Permis de travail & Carte de séjour",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "AGUIPE/Ministry of Labour work permit paired with PAF Long-Stay Visa and biometric Carte de Séjour for foreign professionals.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GN-PAF-BORDERS",
+        "url": "https://www.paf.gov.gn/",
+        "title": "Border Police & e-Visa Authority of Guinea (paf.gov.gn) — Guinea Work Permit (AGUIPE) & Carte de Séjour"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law L/94/019/CTRN on Entry and Stay of Foreigners in the Republic of Guinea",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gn-student-long-stay-visa",
+    "destinationCountryIso": "GN",
+    "programName": "Guinea Student Visa & Study Residence Card",
+    "localLanguageName": "Visa long séjour — Étudiant",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-stay study visa and renewable Carte de Séjour for international students enrolled in accredited Guinean universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GN-PAF-BORDERS",
+        "url": "https://www.paf.gov.gn/",
+        "title": "Border Police & e-Visa Authority of Guinea (paf.gov.gn) — Guinea Student Visa & Study Residence Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law L/94/019/CTRN on Entry and Stay of Foreigners in the Republic of Guinea",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gn-official-tourist-evisa",
+    "destinationCountryIso": "GN",
+    "programName": "Guinea Official Tourist e-Visa (90 Days)",
+    "localLanguageName": "e-Visa Guinée (paf.gov.gn)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Electronic single-entry tourist visa (up to 90 days) applied online via the official Guinean PAF e-Visa system (ECOWAS citizens visa-free).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GN-MAE-CONSULAR",
+        "url": "https://www.mae.gov.gn/",
+        "title": "Ministry of Foreign Affairs, African Integration and Guineans Abroad (mae.gov.gn) — Guinea Official Tourist e-Visa (90 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law L/94/019/CTRN on Entry and Stay of Foreigners in the Republic of Guinea",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gn-business-evisa-apip-investor",
+    "destinationCountryIso": "GN",
+    "programName": "Guinea Business e-Visa & APIP Foreign Investor Residency",
+    "localLanguageName": "e-Visa Affaires & Carte de séjour Investisseur",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Electronic business visa and renewable Carte de Séjour for foreign mining, infrastructure, and APIP-registered commercial investors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GN-PAF-BORDERS",
+        "url": "https://www.paf.gov.gn/",
+        "title": "Border Police & e-Visa Authority of Guinea (paf.gov.gn) — Guinea Business e-Visa & APIP Foreign Investor Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law L/94/019/CTRN on Entry and Stay of Foreigners in the Republic of Guinea",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gn-family-reunification-residence",
+    "destinationCountryIso": "GN",
+    "programName": "Guinea Family & Spousal Carte de Séjour",
+    "localLanguageName": "Carte de séjour — Famille",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence permit for foreign spouses and minor children of Guinean nationals or lawful foreign residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GN-PAF-BORDERS",
+        "url": "https://www.paf.gov.gn/",
+        "title": "Border Police & e-Visa Authority of Guinea (paf.gov.gn) — Guinea Family & Spousal Carte de Séjour"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law L/94/019/CTRN on Entry and Stay of Foreigners in the Republic of Guinea",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gn-long-term-carte-de-resident",
+    "destinationCountryIso": "GN",
+    "programName": "Guinea Long-Term Carte de Résident",
+    "localLanguageName": "Carte de résident de longue durée",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-year renewable resident authorization granted to long-term foreign residents maintaining continuous legal stay in Guinea.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GN-PAF-BORDERS",
+        "url": "https://www.paf.gov.gn/",
+        "title": "Border Police & e-Visa Authority of Guinea (paf.gov.gn) — Guinea Long-Term Carte de Résident"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law L/94/019/CTRN on Entry and Stay of Foreigners in the Republic of Guinea",
+    "applyFrom": "Onshore"
+  }
+]

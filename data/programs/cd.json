@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cd-visa-etablissement-travail",
+    "destinationCountryIso": "CD",
+    "programName": "DR Congo Work Establishment Visa (Visa d'Établissement de Travail)",
+    "localLanguageName": "Visa d'établissement de travail (DGM)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Ministry of Employment Carte de Travail pour Étranger paired with DGM Visa d'Établissement de Travail (1–2 years renewable).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CD-DGM-MIGRATION",
+        "url": "https://www.dgm.cd/",
+        "title": "Direction Générale de Migration DR Congo (dgm.cd) — DR Congo Work Establishment Visa (Visa d'Établissement de Travail)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance-Law No. 83-033 of 12 September 1983 on Immigration Police of DR Congo",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cd-student-establishment-visa",
+    "destinationCountryIso": "CD",
+    "programName": "DR Congo Student Establishment Visa (Visa d'Études)",
+    "localLanguageName": "Visa d'établissement — Études",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable DGM study visa for international students admitted to accredited universities in the Democratic Republic of the Congo.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CD-DGM-MIGRATION",
+        "url": "https://www.dgm.cd/",
+        "title": "Direction Générale de Migration DR Congo (dgm.cd) — DR Congo Student Establishment Visa (Visa d'Études)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance-Law No. 83-033 of 12 September 1983 on Immigration Police of DR Congo",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cd-visa-volant-tourist-visa",
+    "destinationCountryIso": "CD",
+    "programName": "DR Congo Tourist Visa & Pre-Approved Visa Volant (DGM)",
+    "localLanguageName": "Visa de voyage / Visa volant (DGM)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Consular travel visa or DGM pre-approved airport Visa Volant valid up to 30–90 days (EAC nationals follow regional protocols).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CD-DIPLOMATIE-MFA",
+        "url": "https://diplomatie.gouv.cd/",
+        "title": "Ministry of Foreign Affairs of the Democratic Republic of the Congo (diplomatie.gouv.cd) — DR Congo Tourist Visa & Pre-Approved Visa Volant (DGM)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance-Law No. 83-033 of 12 September 1983 on Immigration Police of DR Congo",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cd-visa-etablissement-affaires-anapi",
+    "destinationCountryIso": "CD",
+    "programName": "DR Congo Ordinary/Investor Establishment Visa (ANAPI)",
+    "localLanguageName": "Visa d'établissement ordinaire / Investisseur",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-year Establishment Visa issued by DGM for foreign business founders and ANAPI-accredited investors operating in DR Congo.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CD-DGM-MIGRATION",
+        "url": "https://www.dgm.cd/",
+        "title": "Direction Générale de Migration DR Congo (dgm.cd) — DR Congo Ordinary/Investor Establishment Visa (ANAPI)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance-Law No. 83-033 of 12 September 1983 on Immigration Police of DR Congo",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cd-family-reunification-visa",
+    "destinationCountryIso": "CD",
+    "programName": "DR Congo Family & Spousal Establishment Visa",
+    "localLanguageName": "Visa d'établissement — Famille / Conjoint",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Establishment Visa for foreign spouses and dependent minor children of Congolese citizens or valid Establishment Visa holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CD-DGM-MIGRATION",
+        "url": "https://www.dgm.cd/",
+        "title": "Direction Générale de Migration DR Congo (dgm.cd) — DR Congo Family & Spousal Establishment Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance-Law No. 83-033 of 12 September 1983 on Immigration Police of DR Congo",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cd-visa-etablissement-permanent",
+    "destinationCountryIso": "CD",
+    "programName": "DR Congo Permanent Establishment Visa (Visa d'Établissement Permanent)",
+    "localLanguageName": "Visa d'établissement permanent (DGM)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Indefinite Permanent Establishment Visa granted by DGM to qualifying long-term investors and residents with 15+ years continuous lawful stay or major economic ties.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CD-DGM-MIGRATION",
+        "url": "https://www.dgm.cd/",
+        "title": "Direction Générale de Migration DR Congo (dgm.cd) — DR Congo Permanent Establishment Visa (Visa d'Établissement Permanent)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance-Law No. 83-033 of 12 September 1983 on Immigration Police of DR Congo",
+    "applyFrom": "Onshore"
+  }
+]

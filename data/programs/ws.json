@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ws-employment-permit",
+    "destinationCountryIso": "WS",
+    "programName": "Samoa Foreign Employee Work & Residence Permit",
+    "localLanguageName": "Employment Permit (MCIL)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Employment Permit valid up to 2 years (renewable) approved by Samoa Immigration (MCIL) for skilled foreign professionals.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-WS-MCIL-IMMIGRATION",
+        "url": "https://www.mcil.gov.ws/",
+        "title": "Ministry of Commerce, Industry and Labour — Samoa Immigration (mcil.gov.ws) — Samoa Foreign Employee Work & Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2004 of the Independent State of Samoa",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ws-student-permit",
+    "destinationCountryIso": "WS",
+    "programName": "Samoa Student Residence Permit",
+    "localLanguageName": "Student Permit (MCIL)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable Student Permit for international students admitted to the National University of Samoa (NUS) or USP Alafua.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-WS-MCIL-IMMIGRATION",
+        "url": "https://www.mcil.gov.ws/",
+        "title": "Ministry of Commerce, Industry and Labour — Samoa Immigration (mcil.gov.ws) — Samoa Student Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2004 of the Independent State of Samoa",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ws-60-day-visitor-permit",
+    "destinationCountryIso": "WS",
+    "programName": "Samoa 60-Day Visitor Permit on Arrival",
+    "localLanguageName": "Visitor Permit (60 Days)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Complimentary 60-day Visitor Permit granted on arrival to most nationalities holding valid passport, return ticket, and confirmed accommodation.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-WS-MFAT-CONSULAR",
+        "url": "https://www.mfat.gov.ws/",
+        "title": "Ministry of Foreign Affairs and Trade Samoa (mfat.gov.ws) — Samoa 60-Day Visitor Permit on Arrival"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2004 of the Independent State of Samoa",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ws-business-investor-permit",
+    "destinationCountryIso": "WS",
+    "programName": "Samoa Business & Foreign Investor Residence Permit",
+    "localLanguageName": "Foreign Investor Permit (MCIL)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-year residence permit for foreign investors holding a Foreign Investment Certificate (FIC) and establishing approved enterprises in Samoa.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-WS-MCIL-IMMIGRATION",
+        "url": "https://www.mcil.gov.ws/",
+        "title": "Ministry of Commerce, Industry and Labour — Samoa Immigration (mcil.gov.ws) — Samoa Business & Foreign Investor Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2004 of the Independent State of Samoa",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ws-family-spousal-permit",
+    "destinationCountryIso": "WS",
+    "programName": "Samoa Family & Spousal Temporary Residence Permit",
+    "localLanguageName": "Family / Spousal Permit",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary residence permit for foreign spouses and dependent children of Samoan citizens or permanent residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-WS-MCIL-IMMIGRATION",
+        "url": "https://www.mcil.gov.ws/",
+        "title": "Ministry of Commerce, Industry and Labour — Samoa Immigration (mcil.gov.ws) — Samoa Family & Spousal Temporary Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2004 of the Independent State of Samoa",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ws-permanent-residence-permit",
+    "destinationCountryIso": "WS",
+    "programName": "Samoa Permanent Residence Permit (5 Years)",
+    "localLanguageName": "Permanent Residence Permit (Immigration Act 2004)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Residence granted after 5 consecutive years of lawful residence in Samoa (or via qualifying Samoan heritage / spousal eligibility).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-WS-MCIL-IMMIGRATION",
+        "url": "https://www.mcil.gov.ws/",
+        "title": "Ministry of Commerce, Industry and Labour — Samoa Immigration (mcil.gov.ws) — Samoa Permanent Residence Permit (5 Years)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2004 of the Independent State of Samoa",
+    "applyFrom": "Onshore"
+  }
+]

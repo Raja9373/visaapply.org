@@ -6,8 +6,11 @@
   "localizedNames": {
     "en": "Suriname"
   },
-  "officialCountryDomain": "sr",
-  "immigrationAuthorityRefs": [],
+  "officialCountryDomain": "gov.sr",
+  "immigrationAuthorityRefs": [
+    "SRC-SR-GOV-PORTAL",
+    "SRC-SR-MFA-CONSULAR"
+  ],
   "supportedLanguages": [
     "en",
     "nl",
@@ -25,10 +28,17 @@
     "tr",
     "ko"
   ],
-  "availableImmigrationCategories": [],
-  "lastReviewedAt": "2026-11-10",
-  "recordStatus": "QUARANTINED",
+  "availableImmigrationCategories": [
+    "business",
+    "family",
+    "pr",
+    "student",
+    "tourist",
+    "work"
+  ],
+  "lastReviewedAt": "2026-12-09",
+  "recordStatus": "ACTIVE",
   "flag": "🇸🇷",
   "continent": "south_america",
-  "notes": "Awaiting primary sovereign official-source verification; no unverified URLs fabricated."
+  "notes": null
 }

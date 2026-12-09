@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gm-residential-permit-b-work",
+    "destinationCountryIso": "GM",
+    "programName": "Gambia Residential Permit Type B (Skilled Employment & ECOWAS)",
+    "localLanguageName": "Residential Permit Type B (GID)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable Type B Residential Permit and Expatriate Quota / Work Permit for foreign employees working in The Gambia.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GM-GID-IMMIGRATION",
+        "url": "https://www.gid.gov.gm/",
+        "title": "Gambia Immigration Department (gid.gov.gm) — Gambia Residential Permit Type B (Skilled Employment & ECOWAS)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 16:02) of the Republic of The Gambia",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gm-residential-permit-a-student",
+    "destinationCountryIso": "GM",
+    "programName": "Gambia Residential Permit Type A (Student / Retiree)",
+    "localLanguageName": "Residential Permit Type A (Student)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable Type A Residential Permit issued by GID for foreign students enrolled at the University of The Gambia or accredited schools.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GM-GID-IMMIGRATION",
+        "url": "https://www.gid.gov.gm/",
+        "title": "Gambia Immigration Department (gid.gov.gm) — Gambia Residential Permit Type A (Student / Retiree)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 16:02) of the Republic of The Gambia",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gm-tourist-visitor-entry",
+    "destinationCountryIso": "GM",
+    "programName": "Gambia 28-Day Visitor Entry & Tourist Visa",
+    "localLanguageName": "Visitor Entry / Tourist Visa",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "28-day visa-free stay (extendable at GID) for ECOWAS, Commonwealth, and EU nationals; consular or pre-approved entry clearance for others.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GM-MOFA-CONSULAR",
+        "url": "https://www.mofa.gov.gm/",
+        "title": "Ministry of Foreign Affairs, International Cooperation and Gambians Abroad (mofa.gov.gm) — Gambia 28-Day Visitor Entry & Tourist Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 16:02) of the Republic of The Gambia",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gm-residential-permit-c-investor",
+    "destinationCountryIso": "GM",
+    "programName": "Gambia Residential Permit Type C (Foreign Investor / Business Owner)",
+    "localLanguageName": "Residential Permit Type C (GIEPA Investor)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Business and investment Residential Permit Type C for foreign entrepreneurs establishing registered enterprises via GIEPA.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GM-GID-IMMIGRATION",
+        "url": "https://www.gid.gov.gm/",
+        "title": "Gambia Immigration Department (gid.gov.gm) — Gambia Residential Permit Type C (Foreign Investor / Business Owner)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 16:02) of the Republic of The Gambia",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gm-family-dependent-residence",
+    "destinationCountryIso": "GM",
+    "programName": "Gambia Family & Spousal Residential Permit",
+    "localLanguageName": "Residential Permit (Spouse / Dependant)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residential Permit for foreign spouses and minor children of Gambian citizens or valid Type B/C permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GM-GID-IMMIGRATION",
+        "url": "https://www.gid.gov.gm/",
+        "title": "Gambia Immigration Department (gid.gov.gm) — Gambia Family & Spousal Residential Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 16:02) of the Republic of The Gambia",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gm-permanent-residence-permit",
+    "destinationCountryIso": "GM",
+    "programName": "Gambia Long-Term / Permanent Residence Status",
+    "localLanguageName": "Permanent Residence (GID)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-term residence authorization granted by GID to qualifying foreign nationals with 5+ years continuous lawful residence or marriage to a Gambian citizen.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GM-GID-IMMIGRATION",
+        "url": "https://www.gid.gov.gm/",
+        "title": "Gambia Immigration Department (gid.gov.gm) — Gambia Long-Term / Permanent Residence Status"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 16:02) of the Republic of The Gambia",
+    "applyFrom": "Onshore"
+  }
+]

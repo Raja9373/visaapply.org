@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cm-long-stay-work-evisa-carte-sejour",
+    "destinationCountryIso": "CM",
+    "programName": "Cameroon Long-Stay Employment e-Visa & Carte de Séjour",
+    "localLanguageName": "Visa long séjour (Travail) & Carte de séjour",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Ministry of Employment (MINEFOP) endorsed employment contract paired with evisacam.cm long-stay visa and 2-year DGSN Carte de Séjour.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CM-DGSN-SECURITY",
+        "url": "https://www.dgsn.cm/",
+        "title": "General Delegation for National Security Cameroon (dgsn.cm) — Cameroon Long-Stay Employment e-Visa & Carte de Séjour"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 97/012 of 10 January 1997 on Entry, Stay and Exit of Foreigners in Cameroon",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cm-student-evisa-residence",
+    "destinationCountryIso": "CM",
+    "programName": "Cameroon Student e-Visa & Study Residence Card",
+    "localLanguageName": "Visa long séjour (Études) & Carte de séjour",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-stay electronic visa via evisacam.cm and renewable DGSN Carte de Séjour for international students enrolled in Cameroonian universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CM-DGSN-SECURITY",
+        "url": "https://www.dgsn.cm/",
+        "title": "General Delegation for National Security Cameroon (dgsn.cm) — Cameroon Student e-Visa & Study Residence Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 97/012 of 10 January 1997 on Entry, Stay and Exit of Foreigners in Cameroon",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cm-official-short-stay-evisa",
+    "destinationCountryIso": "CM",
+    "programName": "Cameroon Official Short-Stay Tourist e-Visa (6 Months)",
+    "localLanguageName": "e-Visa Court Séjour (evisacam.cm)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Mandatory online short-stay e-Visa (up to 6 months, single or multiple entry) processed through evisacam.cm with biometric pickup on arrival.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CM-EVISACAM-PORTAL",
+        "url": "https://www.evisacam.cm/",
+        "title": "Official Republic of Cameroon Electronic Visa Portal (evisacam.cm) — Cameroon Official Short-Stay Tourist e-Visa (6 Months)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 97/012 of 10 January 1997 on Entry, Stay and Exit of Foreigners in Cameroon",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cm-business-evisa-investor-card",
+    "destinationCountryIso": "CM",
+    "programName": "Cameroon Business e-Visa & API Foreign Investor Residence",
+    "localLanguageName": "e-Visa Affaires & Carte de séjour Investisseur",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short- or long-stay Business e-Visa via evisacam.cm and renewable DGSN Carte de Séjour for foreign shareholders and corporate directors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CM-DGSN-SECURITY",
+        "url": "https://www.dgsn.cm/",
+        "title": "General Delegation for National Security Cameroon (dgsn.cm) — Cameroon Business e-Visa & API Foreign Investor Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 97/012 of 10 January 1997 on Entry, Stay and Exit of Foreigners in Cameroon",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cm-family-reunification-residence",
+    "destinationCountryIso": "CM",
+    "programName": "Cameroon Family Reunification e-Visa & Carte de Séjour",
+    "localLanguageName": "Visa & Carte de séjour — Regroupement familial",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-stay visa and Carte de Séjour for spouses and minor children of Cameroonian nationals or lawful foreign residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CM-DGSN-SECURITY",
+        "url": "https://www.dgsn.cm/",
+        "title": "General Delegation for National Security Cameroon (dgsn.cm) — Cameroon Family Reunification e-Visa & Carte de Séjour"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 97/012 of 10 January 1997 on Entry, Stay and Exit of Foreigners in Cameroon",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cm-10-year-carte-de-resident",
+    "destinationCountryIso": "CM",
+    "programName": "Cameroon 10-Year Carte de Résident (Permanent Residence)",
+    "localLanguageName": "Carte de résident (10 ans — DGSN)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "10-year renewable Carte de Résident granted by DGSN after 6 consecutive years of lawful stay under Carte de Séjour (or to qualifying spouses of citizens).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CM-DGSN-SECURITY",
+        "url": "https://www.dgsn.cm/",
+        "title": "General Delegation for National Security Cameroon (dgsn.cm) — Cameroon 10-Year Carte de Résident (Permanent Residence)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 97/012 of 10 January 1997 on Entry, Stay and Exit of Foreigners in Cameroon",
+    "applyFrom": "Onshore"
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-ER-MFA-CONSULAR",
+    "countryIso": "ER",
+    "issuingAuthority": "Ministry of Foreign Affairs of the State of Eritrea (mfa.gov.er)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of Eritrea (mfa.gov.er) & Ministry of Information Official Portal",
+    "officialHttpsUrl": "https://www.mfa.gov.er/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Eritrea covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-ER-SHABAIT-GOV",
+    "countryIso": "ER",
+    "issuingAuthority": "Ministry of Information of Eritrea — Official Government Portal (shabait.com)",
+    "officialOrganizationName": "Ministry of Information of Eritrea — Official Government Portal (shabait.com)",
+    "officialHttpsUrl": "https://shabait.com/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Eritrea governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

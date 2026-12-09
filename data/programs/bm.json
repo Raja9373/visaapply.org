@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bm-standard-work-permit-nomad",
+    "destinationCountryIso": "BM",
+    "programName": "Bermuda Standard Work Permit & Work from Bermuda 1-Year Certificate",
+    "localLanguageName": "Standard Work Permit / Work from Bermuda Certificate",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Standard Work Permit (1–5 years) or 1-year Work from Bermuda residential certificate for remote professionals and post-secondary students.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BM-IMMIGRATION-DEPT",
+        "url": "https://www.gov.bm/department/immigration",
+        "title": "Department of Immigration — Government of Bermuda (gov.bm/department/immigration) — Bermuda Standard Work Permit & Work from Bermuda 1-Year Certificate"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Bermuda Immigration and Protection Act 1956 & Economic Investment Residential Certificate Policy",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bm-student-residential-certificate",
+    "destinationCountryIso": "BM",
+    "programName": "Bermuda Study & Remote Student Residential Certificate",
+    "localLanguageName": "Work from Bermuda / Study Permission",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Authorization for foreign students studying at Bermuda College or pursuing accredited remote higher-education degrees while residing in Bermuda.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BM-IMMIGRATION-DEPT",
+        "url": "https://www.gov.bm/department/immigration",
+        "title": "Department of Immigration — Government of Bermuda (gov.bm/department/immigration) — Bermuda Study & Remote Student Residential Certificate"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Bermuda Immigration and Protection Act 1956 & Economic Investment Residential Certificate Policy",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bm-tourist-visitor-entry",
+    "destinationCountryIso": "BM",
+    "programName": "Bermuda Short-Stay Visitor Entry (Up to 180 Days)",
+    "localLanguageName": "Visitor Entry (gov.bm)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 180 days visa-free entry for US, UK, and Canadian citizens (and visa-required nationals holding valid multi-entry US/UK/CA visas).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BM-GOV-PORTAL",
+        "url": "https://www.gov.bm/",
+        "title": "Official Portal of the Government of Bermuda (gov.bm) — Bermuda Short-Stay Visitor Entry (Up to 180 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Bermuda Immigration and Protection Act 1956 & Economic Investment Residential Certificate Policy",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bm-economic-investment-residential-certificate",
+    "destinationCountryIso": "BM",
+    "programName": "Bermuda Economic Investment Residential Certificate (EIRC — BMD 2.5M)",
+    "localLanguageName": "Economic Investment Residential Certificate (EIRC)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Indefinite right to reside in Bermuda for qualifying foreign investors committing BMD/USD 2.5 million into Bermuda real estate, bonds, or approved businesses.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BM-IMMIGRATION-DEPT",
+        "url": "https://www.gov.bm/department/immigration",
+        "title": "Department of Immigration — Government of Bermuda (gov.bm/department/immigration) — Bermuda Economic Investment Residential Certificate (EIRC — BMD 2.5M)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Bermuda Immigration and Protection Act 1956 & Economic Investment Residential Certificate Policy",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bm-spousal-dependent-permission",
+    "destinationCountryIso": "BM",
+    "programName": "Bermuda Spousal Letter & Dependant Residence Permission",
+    "localLanguageName": "Spousal Permission / Dependant Entry",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permission to reside and work for spouses of Bermudians, plus residence permission for spouses and minor children of Work Permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BM-IMMIGRATION-DEPT",
+        "url": "https://www.gov.bm/department/immigration",
+        "title": "Department of Immigration — Government of Bermuda (gov.bm/department/immigration) — Bermuda Spousal Letter & Dependant Residence Permission"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Bermuda Immigration and Protection Act 1956 & Economic Investment Residential Certificate Policy",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bm-permanent-resident-certificate-prc",
+    "destinationCountryIso": "BM",
+    "programName": "Bermuda Permanent Resident's Certificate (PRC)",
+    "localLanguageName": "Permanent Resident's Certificate (PRC)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Resident's Certificate granted under statutory eligibility (such as 20+ years ordinary residence, qualifying parents/spouses, or EIRC conversion).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BM-IMMIGRATION-DEPT",
+        "url": "https://www.gov.bm/department/immigration",
+        "title": "Department of Immigration — Government of Bermuda (gov.bm/department/immigration) — Bermuda Permanent Resident's Certificate (PRC)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Bermuda Immigration and Protection Act 1956 & Economic Investment Residential Certificate Policy",
+    "applyFrom": "Onshore"
+  }
+]

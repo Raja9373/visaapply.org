@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ga-autorisation-emploi-carte-sejour",
+    "destinationCountryIso": "GA",
+    "programName": "Gabon Employment Authorization & Carte de Séjour (DGDI)",
+    "localLanguageName": "Autorisation d'emploi & Carte de séjour",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Ministry of Labour employment authorization paired with DGDI biometric Carte de Séjour for foreign workers employed in Gabon.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GA-DGDI-IMMIGRATION",
+        "url": "https://www.dgdi.ga/",
+        "title": "Direction Générale de la Documentation et de l'Immigration Gabon (dgdi.ga) — Gabon Employment Authorization & Carte de Séjour (DGDI)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 5/86 on Admission and Stay of Foreigners in the Gabonese Republic",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ga-student-residence-card",
+    "destinationCountryIso": "GA",
+    "programName": "Gabon Student Visa & Study Residence Card",
+    "localLanguageName": "Carte de séjour — Étudiant",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-stay visa and renewable DGDI Carte de Séjour for international students enrolled at Omar Bongo University or accredited institutions.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GA-DGDI-IMMIGRATION",
+        "url": "https://www.dgdi.ga/",
+        "title": "Direction Générale de la Documentation et de l'Immigration Gabon (dgdi.ga) — Gabon Student Visa & Study Residence Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 5/86 on Admission and Stay of Foreigners in the Gabonese Republic",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ga-official-tourist-evisa",
+    "destinationCountryIso": "GA",
+    "programName": "Gabon Official Electronic Visa (e-Visa — 30 / 90 Days)",
+    "localLanguageName": "e-Visa Gabon (evisa.dgdi.ga)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Online electronic visa (1–3 months single entry or 6 months multiple entry) issued via evisa.dgdi.ga for entry at Léon-Mba International Airport (Libreville).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GA-EVISA-PORTAL",
+        "url": "https://evisa.dgdi.ga/",
+        "title": "Official Republic of Gabon Electronic Visa Portal (evisa.dgdi.ga) — Gabon Official Electronic Visa (e-Visa — 30 / 90 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 5/86 on Admission and Stay of Foreigners in the Gabonese Republic",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ga-business-evisa-anpi-investor",
+    "destinationCountryIso": "GA",
+    "programName": "Gabon Business e-Visa & ANPI-Gabon Investor Residency",
+    "localLanguageName": "e-Visa Affaires & Carte de séjour Investisseur",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-entry Business e-Visa and renewable DGDI Carte de Séjour for foreign investors establishing enterprises in Gabon or Nkok Special Economic Zone.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GA-DGDI-IMMIGRATION",
+        "url": "https://www.dgdi.ga/",
+        "title": "Direction Générale de la Documentation et de l'Immigration Gabon (dgdi.ga) — Gabon Business e-Visa & ANPI-Gabon Investor Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 5/86 on Admission and Stay of Foreigners in the Gabonese Republic",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ga-family-reunification-residence",
+    "destinationCountryIso": "GA",
+    "programName": "Gabon Family & Spousal Carte de Séjour",
+    "localLanguageName": "Carte de séjour — Regroupement familial",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence permit for foreign spouses and minor children of Gabonese citizens or lawful Carte de Séjour holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GA-DGDI-IMMIGRATION",
+        "url": "https://www.dgdi.ga/",
+        "title": "Direction Générale de la Documentation et de l'Immigration Gabon (dgdi.ga) — Gabon Family & Spousal Carte de Séjour"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 5/86 on Admission and Stay of Foreigners in the Gabonese Republic",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ga-long-term-carte-de-sejour",
+    "destinationCountryIso": "GA",
+    "programName": "Gabon Multi-Year Renewable Carte de Séjour (Long-Term Resident)",
+    "localLanguageName": "Carte de séjour longue durée (DGDI)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Renewable multi-year resident status granted by DGDI to qualifying long-term foreign residents and established investors in Gabon.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GA-DGDI-IMMIGRATION",
+        "url": "https://www.dgdi.ga/",
+        "title": "Direction Générale de la Documentation et de l'Immigration Gabon (dgdi.ga) — Gabon Multi-Year Renewable Carte de Séjour (Long-Term Resident)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 5/86 on Admission and Stay of Foreigners in the Gabonese Republic",
+    "applyFrom": "Onshore"
+  }
+]

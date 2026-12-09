@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "li-b-work-residence-permit",
+    "destinationCountryIso": "LI",
+    "programName": "Liechtenstein B Residence & Work Permit (Ballot / Quota)",
+    "localLanguageName": "Aufenthaltsbewilligung B (Erwerbstätigkeit)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Strict annual quota-based B Residence Permit for EEA/Swiss professionals (via statutory ballot/employer allocation) and highly qualified third-country executives.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LI-LLV-APA",
+        "url": "https://www.llv.li/en",
+        "title": "Liechtenstein State Administration — Migration and Passport Office (llv.li) — Liechtenstein B Residence & Work Permit (Ballot / Quota)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Foreigners Act (AuG) & EEA Free Movement Act (PFZG) of Liechtenstein",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "li-student-residence-permit",
+    "destinationCountryIso": "LI",
+    "programName": "Liechtenstein Study Residence Permit",
+    "localLanguageName": "Aufenthaltsbewilligung zum Studium",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable residence authorization for foreign students enrolled full-time at the University of Liechtenstein or accredited institutions.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LI-LLV-APA",
+        "url": "https://www.llv.li/en",
+        "title": "Liechtenstein State Administration — Migration and Passport Office (llv.li) — Liechtenstein Study Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Foreigners Act (AuG) & EEA Free Movement Act (PFZG) of Liechtenstein",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "li-schengen-type-c-visitor-entry",
+    "destinationCountryIso": "LI",
+    "programName": "Liechtenstein Schengen Short-Stay Visitor Entry (90/180)",
+    "localLanguageName": "Schengen Kurzaufenthalt (90/180 Tage)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay tourist access governed by Schengen Association rules (Swiss-Liechtenstein customs & Schengen area; up to 90 days in 180 days).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LI-REGIERUNG",
+        "url": "https://www.regierung.li/en/",
+        "title": "Government of the Principality of Liechtenstein (regierung.li) — Liechtenstein Schengen Short-Stay Visitor Entry (90/180)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Foreigners Act (AuG) & EEA Free Movement Act (PFZG) of Liechtenstein",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "li-non-gainful-entrepreneur-residence",
+    "destinationCountryIso": "LI",
+    "programName": "Liechtenstein Entrepreneur & Non-Gainful Residence Permit",
+    "localLanguageName": "Aufenthaltsbewilligung ohne Erwerbstätigkeit / Unternehmer",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Quota-restricted residency for qualifying managing directors of Liechtenstein enterprises or financially self-sufficient EEA/Swiss applicants.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LI-LLV-APA",
+        "url": "https://www.llv.li/en",
+        "title": "Liechtenstein State Administration — Migration and Passport Office (llv.li) — Liechtenstein Entrepreneur & Non-Gainful Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Foreigners Act (AuG) & EEA Free Movement Act (PFZG) of Liechtenstein",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "li-family-reunification-permit",
+    "destinationCountryIso": "LI",
+    "programName": "Liechtenstein Family Reunification Residence Permit",
+    "localLanguageName": "Familiennachzug (AuG / PFZG)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence permit for spouses and dependent minor children of Liechtenstein citizens or qualifying B/C residence permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LI-LLV-APA",
+        "url": "https://www.llv.li/en",
+        "title": "Liechtenstein State Administration — Migration and Passport Office (llv.li) — Liechtenstein Family Reunification Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Foreigners Act (AuG) & EEA Free Movement Act (PFZG) of Liechtenstein",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "li-c-settlement-permanent-permit",
+    "destinationCountryIso": "LI",
+    "programName": "Liechtenstein C Settlement Permanent Residence Permit",
+    "localLanguageName": "Niederlassungsbewilligung C",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Indefinite C Settlement Permit granted after 5–10 years of uninterrupted lawful residence in the Principality of Liechtenstein with verified integration.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-LI-LLV-APA",
+        "url": "https://www.llv.li/en",
+        "title": "Liechtenstein State Administration — Migration and Passport Office (llv.li) — Liechtenstein C Settlement Permanent Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Foreigners Act (AuG) & EEA Free Movement Act (PFZG) of Liechtenstein",
+    "applyFrom": "Onshore"
+  }
+]

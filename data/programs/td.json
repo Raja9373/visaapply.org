@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "td-work-authorization-carte-sejour",
+    "destinationCountryIso": "TD",
+    "programName": "Chad Work Permit & Carte de Séjour",
+    "localLanguageName": "Autorisation de travail & Carte de séjour",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "ONAPE/Ministry of Public Service work permit coupled with Police Immigration Carte de Séjour for foreign workers employed in Chad.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TD-DIPLOMATIE-MFA",
+        "url": "https://www.diplomatie.gouv.td/",
+        "title": "Ministry of Foreign Affairs of Chad (diplomatie.gouv.td) — Chad Work Permit & Carte de Séjour"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance on Entry, Stay and Residence of Foreigners in the Republic of Chad",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "td-student-residence-card",
+    "destinationCountryIso": "TD",
+    "programName": "Chad Student Visa & Study Residence Card",
+    "localLanguageName": "Visa d'études & Carte de séjour",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable study residence card for foreign students admitted to accredited Chadian universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TD-DIPLOMATIE-MFA",
+        "url": "https://www.diplomatie.gouv.td/",
+        "title": "Ministry of Foreign Affairs of Chad (diplomatie.gouv.td) — Chad Student Visa & Study Residence Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance on Entry, Stay and Residence of Foreigners in the Republic of Chad",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "td-short-stay-tourist-visa",
+    "destinationCountryIso": "TD",
+    "programName": "Chad Consular Short-Stay Tourist Visa (30–90 Days)",
+    "localLanguageName": "Visa de tourisme",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Consular entry visa (1 to 3 months) issued through Chadian embassies with mandatory police registration within 72 hours of arrival (CEMAC visa-exempt).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TD-GOUVERNEMENT",
+        "url": "https://www.gouvernement.td/",
+        "title": "Official Portal of the Government of Chad (gouvernement.td) — Chad Consular Short-Stay Tourist Visa (30–90 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance on Entry, Stay and Residence of Foreigners in the Republic of Chad",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "td-business-investor-visa",
+    "destinationCountryIso": "TD",
+    "programName": "Chad Business Visa & ANIE Foreign Investor Residence",
+    "localLanguageName": "Visa d'affaires / Carte de séjour Investisseur",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Consular business entry visa and renewable Carte de Séjour for foreign investors operating ANIE-registered enterprises in Chad.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TD-DIPLOMATIE-MFA",
+        "url": "https://www.diplomatie.gouv.td/",
+        "title": "Ministry of Foreign Affairs of Chad (diplomatie.gouv.td) — Chad Business Visa & ANIE Foreign Investor Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance on Entry, Stay and Residence of Foreigners in the Republic of Chad",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "td-family-reunification-residence",
+    "destinationCountryIso": "TD",
+    "programName": "Chad Family & Spousal Residence Authorization",
+    "localLanguageName": "Carte de séjour — Famille",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence authorization for foreign spouses and minor children of Chadian citizens or lawful foreign residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TD-DIPLOMATIE-MFA",
+        "url": "https://www.diplomatie.gouv.td/",
+        "title": "Ministry of Foreign Affairs of Chad (diplomatie.gouv.td) — Chad Family & Spousal Residence Authorization"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance on Entry, Stay and Residence of Foreigners in the Republic of Chad",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "td-long-term-resident-card",
+    "destinationCountryIso": "TD",
+    "programName": "Chad Long-Term Carte de Résident",
+    "localLanguageName": "Carte de résident",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-year renewable resident authorization granted to long-term foreign residents maintaining continuous lawful residence in Chad.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TD-DIPLOMATIE-MFA",
+        "url": "https://www.diplomatie.gouv.td/",
+        "title": "Ministry of Foreign Affairs of Chad (diplomatie.gouv.td) — Chad Long-Term Carte de Résident"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance on Entry, Stay and Residence of Foreigners in the Republic of Chad",
+    "applyFrom": "Onshore"
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-LC-GOVT-IMMIGRATION",
+    "countryIso": "LC",
+    "issuingAuthority": "Government of Saint Lucia — Immigration Department (govt.lc)",
+    "officialOrganizationName": "Government of Saint Lucia (Immigration Dept.) & Department of External Affairs Saint Lucia",
+    "officialHttpsUrl": "https://www.govt.lc/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for St Lucia covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-LC-EXTAFFAIRS",
+    "countryIso": "LC",
+    "issuingAuthority": "Department of External Affairs Saint Lucia (externalaffairs.govt.lc)",
+    "officialOrganizationName": "Department of External Affairs Saint Lucia (externalaffairs.govt.lc)",
+    "officialHttpsUrl": "https://externalaffairs.govt.lc/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for St Lucia governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

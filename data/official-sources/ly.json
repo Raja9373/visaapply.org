@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-LY-FOREIGN-MFA",
+    "countryIso": "LY",
+    "issuingAuthority": "Ministry of Foreign Affairs and International Cooperation Libya (foreign.gov.ly)",
+    "officialOrganizationName": "Ministry of Foreign Affairs (foreign.gov.ly) & Ministry of Interior of Libya",
+    "officialHttpsUrl": "https://www.foreign.gov.ly/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Libya covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-LY-MOI-INTERIOR",
+    "countryIso": "LY",
+    "issuingAuthority": "Ministry of Interior — Passports, Nationality and Foreigners Affairs Libya (moi.gov.ly)",
+    "officialOrganizationName": "Ministry of Interior — Passports, Nationality and Foreigners Affairs Libya (moi.gov.ly)",
+    "officialHttpsUrl": "https://www.moi.gov.ly/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Libya governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

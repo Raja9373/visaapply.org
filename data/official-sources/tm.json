@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TM-SMS-MIGRATION",
+    "countryIso": "TM",
+    "issuingAuthority": "State Migration Service of Turkmenistan (migration.gov.tm)",
+    "officialOrganizationName": "State Migration Service of Turkmenistan & Ministry of Foreign Affairs of Turkmenistan",
+    "officialHttpsUrl": "https://migration.gov.tm/en/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Turkmenistan covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TM-MFA-CONSULAR",
+    "countryIso": "TM",
+    "issuingAuthority": "Ministry of Foreign Affairs of Turkmenistan (mfa.gov.tm)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of Turkmenistan (mfa.gov.tm)",
+    "officialHttpsUrl": "https://www.mfa.gov.tm/en",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Turkmenistan governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

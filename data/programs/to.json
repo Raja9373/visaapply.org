@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "to-employment-visa",
+    "destinationCountryIso": "TO",
+    "programName": "Tonga Employment Visa & Work Permit",
+    "localLanguageName": "Employment Visa (Immigration Division)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Employment Visa valid up to 2 years (renewable) issued by the Tonga Immigration Division for specialized foreign personnel.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TO-MFA-IMMIGRATION",
+        "url": "https://www.mfa.gov.to/",
+        "title": "Ministry of Foreign Affairs of Tonga — Immigration Division (mfa.gov.to) — Tonga Employment Visa & Work Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 62) of the Kingdom of Tonga",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "to-student-visa",
+    "destinationCountryIso": "TO",
+    "programName": "Tonga Student Visa",
+    "localLanguageName": "Student Visa",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable Student Visa for international students admitted to accredited tertiary institutions or schools in Tonga.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TO-MFA-IMMIGRATION",
+        "url": "https://www.mfa.gov.to/",
+        "title": "Ministry of Foreign Affairs of Tonga — Immigration Division (mfa.gov.to) — Tonga Student Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 62) of the Kingdom of Tonga",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "to-31-day-visitor-visa",
+    "destinationCountryIso": "TO",
+    "programName": "Tonga 31-Day Visitor Visa (On Arrival / Visa-Free)",
+    "localLanguageName": "Visitor Visa (31 Days)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "31-day visitor visa granted on arrival or visa-free for US, UK, EU, Australia, NZ, and Pacific partners (extendable up to 6 months); pre-approved visa for others.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TO-GOV-PORTAL",
+        "url": "https://www.gov.to/",
+        "title": "Official Portal of the Government of the Kingdom of Tonga (gov.to) — Tonga 31-Day Visitor Visa (On Arrival / Visa-Free)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 62) of the Kingdom of Tonga",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "to-business-investor-visa",
+    "destinationCountryIso": "TO",
+    "programName": "Tonga Business Visa & Foreign Investor Residence",
+    "localLanguageName": "Business Visa (MTED / Immigration)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-year Business Visa for foreign investors holding a Ministry of Trade and Economic Development (MTED) Business License in Tonga.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TO-MFA-IMMIGRATION",
+        "url": "https://www.mfa.gov.to/",
+        "title": "Ministry of Foreign Affairs of Tonga — Immigration Division (mfa.gov.to) — Tonga Business Visa & Foreign Investor Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 62) of the Kingdom of Tonga",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "to-family-spousal-visa",
+    "destinationCountryIso": "TO",
+    "programName": "Tonga Family & Spousal Residence Visa",
+    "localLanguageName": "Family / Spousal Visa",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence authorization for foreign spouses and dependent children of Tongan citizens or valid Employment/Business visa holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TO-MFA-IMMIGRATION",
+        "url": "https://www.mfa.gov.to/",
+        "title": "Ministry of Foreign Affairs of Tonga — Immigration Division (mfa.gov.to) — Tonga Family & Spousal Residence Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 62) of the Kingdom of Tonga",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "to-assured-income-permanent-residence",
+    "destinationCountryIso": "TO",
+    "programName": "Tonga Assured Income & Long-Term Residence Permit",
+    "localLanguageName": "Assured Income / Long-Term Residence",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Renewable multi-year Assured Income / Permanent Residence authorization for qualifying retirees, long-term lawful residents, and spouses of Tongan citizens.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TO-MFA-IMMIGRATION",
+        "url": "https://www.mfa.gov.to/",
+        "title": "Ministry of Foreign Affairs of Tonga — Immigration Division (mfa.gov.to) — Tonga Assured Income & Long-Term Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 62) of the Kingdom of Tonga",
+    "applyFrom": "Onshore"
+  }
+]

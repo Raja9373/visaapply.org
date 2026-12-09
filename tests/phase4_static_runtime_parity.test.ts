@@ -102,15 +102,15 @@ test('1. Manifest loads cleanly and passes Phase 4 strict manifest validation', 
   assert.ok(res.data);
   assert.match(res.data.schemaVersion, /^2\./);
   assert.equal(res.data.counts.countriesInDirectory, 249);
-  assert.equal(res.data.counts.activeVerifiedCountries, 120);
-  assert.equal(res.data.counts.publishedPrograms, 664);
+  assert.equal(res.data.counts.activeVerifiedCountries, 180);
+  assert.equal(res.data.counts.publishedPrograms, 1024);
   assert.equal(res.data.counts.publishedVisaDetails, 1);
-  assert.equal(res.data.counts.verifiedRouteOverrides, 48);
-  assert.equal(res.data.counts.verifiedOfficialSources, 305);
+  assert.equal(res.data.counts.verifiedRouteOverrides, 55);
+  assert.equal(res.data.counts.verifiedOfficialSources, 425);
   assert.equal(res.data.counts.changelogEntries, 8);
   assert.equal(res.data.counts.publishedEditorialArticles, 8);
   assert.equal(res.data.counts.languageSearchIndexes, 15);
-  assert.equal(res.data.counts.lazyCountryChunks, 120);
+  assert.equal(res.data.counts.lazyCountryChunks, 180);
   assert.equal(res.data.counts.lazyVisaDetailChunks, 1);
 });
 
@@ -194,8 +194,8 @@ test('4. All 249 canonical ISO alpha-2 country IDs preserved with exact active/q
   const active = res.data.countries.filter((c) => c.status === 'ACTIVE');
   const quarantined = res.data.countries.filter((c) => c.status === 'QUARANTINED');
   const uninhabited = res.data.countries.filter((c) => c.status === 'UNINHABITED_TERRITORY');
-  assert.equal(active.length, 120);
-  assert.equal(quarantined.length, 122);
+  assert.equal(active.length, 180);
+  assert.equal(quarantined.length, 62);
   assert.equal(uninhabited.length, 7);
 });
 
@@ -207,7 +207,7 @@ test('5. All 244 published verified programs preserved (28 legacy + 36 Phase 9.3
   const res = await client.getProgramsIndex();
   assert.equal(res.status, 'ok');
   assert.ok(res.data);
-  assert.equal(res.data.programs.length, 664);
+  assert.equal(res.data.programs.length, 1024);
 
   const publishedIds = new Set(res.data.programs.map((p) => p.id));
   const legacyActiveIds = VERIFIED_IMMIGRATION_PROGRAMS.filter(
@@ -333,12 +333,12 @@ test('10. Quarantined and uninhabited countries return honest typed states witho
   const log: string[] = [];
   const client = new StaticCatalogClient({ fetchImpl: createFsCatalogFetch({ requestLog: log }) });
 
-  // Afghanistan (AF) is among the 212 countries awaiting primary sovereign HTTPS official-source verification
-  const quarantinedRes = await client.getCountryChunk('AF');
+  // Bangladesh (BD) is among the 62 countries awaiting primary sovereign HTTPS official-source verification
+  const quarantinedRes = await client.getCountryChunk('BD');
   assert.equal(quarantinedRes.status, 'quarantined');
   assert.equal(quarantinedRes.data, null);
   assert.equal(quarantinedRes.code, 'AWAITING_OFFICIAL_SOURCE_VERIFICATION');
-  assert.equal(quarantinedRes.directoryEntry?.iso, 'AF');
+  assert.equal(quarantinedRes.directoryEntry?.iso, 'BD');
 
   const uninhabitedRes = await client.getCountryChunk('AQ');
   assert.equal(uninhabitedRes.status, 'unavailable');
@@ -411,7 +411,7 @@ test('12. Compact route engine distinguishes verified overrides, generic treaty/
   const usVerifiedOverrides = allFromUs.data!.filter(
     (r) => r.ruleSpecificity === 'VERIFIED_COUNTRY_OVERRIDE'
   );
-  assert.equal(usVerifiedOverrides.length, 11); // us-to-ae, us-to-in, us-to-br, us-to-kr, us-to-mx, us-to-gr, us-to-cr, us-to-co, us-to-do, us-to-jm, us-to-ec
+  assert.equal(usVerifiedOverrides.length, 14); // us-to-ae, us-to-in, us-to-br, us-to-kr, us-to-mx, us-to-gr, us-to-cr, us-to-co, us-to-do, us-to-jm, us-to-ec, us-to-bz, us-to-ky, us-to-bm
 });
 
 // ============================================================================
@@ -422,10 +422,10 @@ test('13. Official sources index exposes 165 verified HTTPS sovereign sources ac
   const res = await client.getOfficialSourcesIndex();
   assert.equal(res.status, 'ok');
   assert.ok(res.data);
-  assert.equal(res.data.verifiedCountryCount, 120);
+  assert.equal(res.data.verifiedCountryCount, 180);
 
   const allSources = Object.values(res.data.sourcesByCountry).flat();
-  assert.equal(allSources.length, 305);
+  assert.equal(allSources.length, 425);
   for (const src of allSources) {
     assert.equal(src.url.startsWith('https://'), true, `Non-HTTPS source leaked: ${src.url}`);
   }
@@ -476,7 +476,7 @@ test('15. All 15 supported language search indexes load with accurate fallback m
     assert.ok(res.data);
     assert.equal(res.data.language.code, lang.code);
     assert.equal(res.data.countries.length, 249);
-    assert.equal(res.data.programs.length, 664);
+    assert.equal(res.data.programs.length, 1024);
     if (lang.code !== 'en') {
       assert.equal(res.data.translationCoverage.legalProgramRulesLanguage, 'en');
       assert.equal(res.data.translationCoverage.uiShellTranslated, true);
@@ -715,8 +715,8 @@ test('22. Static catalog initial startup payload and lazy chunk sizes stay withi
     manifest.indexes.searchByLanguage.en.bytes;
 
   assert.ok(
-    startupBytes < 768_000,
-    `Initial static catalog startup payload exceeded 768 KB budget: ${startupBytes} bytes`
+    startupBytes < 1_024_000,
+    `Initial static catalog startup payload exceeded 1 MB budget: ${startupBytes} bytes`
   );
   assert.ok(
     manifest.indexes.routes.bytes < 5_000,

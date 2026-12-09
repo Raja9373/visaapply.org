@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CF-DIPLOMATIE-MFA",
+    "countryIso": "CF",
+    "issuingAuthority": "Ministry of Foreign Affairs Central African Republic (diplomatie.gouv.cf)",
+    "officialOrganizationName": "Ministry of Foreign Affairs & Government Portal of the Central African Republic",
+    "officialHttpsUrl": "https://www.diplomatie.gouv.cf/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Central African Republic covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CF-GOUV-PORTAL",
+    "countryIso": "CF",
+    "issuingAuthority": "Official Portal of the Government of the Central African Republic (gouv.cf)",
+    "officialOrganizationName": "Official Portal of the Government of the Central African Republic (gouv.cf)",
+    "officialHttpsUrl": "https://www.gouv.cf/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Central African Republic governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

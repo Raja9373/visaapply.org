@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-DJ-EVISA-PORTAL",
+    "countryIso": "DJ",
+    "issuingAuthority": "Official Republic of Djibouti Electronic Visa Portal (evisa.gouv.dj)",
+    "officialOrganizationName": "Official Djibouti e-Visa Authority (evisa.gouv.dj) & Ministry of Foreign Affairs of Djibouti",
+    "officialHttpsUrl": "https://www.evisa.gouv.dj/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Djibouti covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-DJ-DIPLOMATIE-MFA",
+    "countryIso": "DJ",
+    "issuingAuthority": "Ministry of Foreign Affairs and International Cooperation Djibouti (diplomatie.gouv.dj)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and International Cooperation Djibouti (diplomatie.gouv.dj)",
+    "officialHttpsUrl": "https://www.diplomatie.gouv.dj/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Djibouti governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-AF-MFA-CONSULAR",
+    "countryIso": "AF",
+    "issuingAuthority": "Ministry of Foreign Affairs of Afghanistan (mfa.gov.af)",
+    "officialOrganizationName": "Ministry of Foreign Affairs (mfa.gov.af) & Ministry of Interior Affairs of Afghanistan",
+    "officialHttpsUrl": "https://mfa.gov.af/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Afghanistan covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-AF-MOI-PASSPORT",
+    "countryIso": "AF",
+    "issuingAuthority": "Ministry of Interior Affairs — Foreigners & Passport Directorate Afghanistan (moi.gov.af)",
+    "officialOrganizationName": "Ministry of Interior Affairs — Foreigners & Passport Directorate Afghanistan (moi.gov.af)",
+    "officialHttpsUrl": "https://moi.gov.af/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Afghanistan governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

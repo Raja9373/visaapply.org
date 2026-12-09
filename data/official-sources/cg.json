@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CG-DIPLOMATIE-MFA",
+    "countryIso": "CG",
+    "issuingAuthority": "Ministry of Foreign Affairs Republic of the Congo (diplomatie.gouv.cg)",
+    "officialOrganizationName": "Ministry of Foreign Affairs & Government of the Republic of the Congo (Brazzaville)",
+    "officialHttpsUrl": "https://www.diplomatie.gouv.cg/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Congo covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CG-GOUV-PORTAL",
+    "countryIso": "CG",
+    "issuingAuthority": "Official Portal of the Government of the Republic of the Congo (gouv.cg)",
+    "officialOrganizationName": "Official Portal of the Government of the Republic of the Congo (gouv.cg)",
+    "officialHttpsUrl": "https://www.gouv.cg/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Congo governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

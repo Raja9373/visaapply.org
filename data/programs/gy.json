@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gy-employment-work-permit",
+    "destinationCountryIso": "GY",
+    "programName": "Guyana Employment Visa & Work Permit (MOHA)",
+    "localLanguageName": "Employment Visa & Work Permit",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Employment Visa and up to 3-year Work Permit approved by the Ministry of Home Affairs (or CSME Skills Certificate for CARICOM nationals).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GY-MOHA-IMMIGRATION",
+        "url": "https://moha.gov.gy/",
+        "title": "Ministry of Home Affairs Guyana — Immigration Support Services (moha.gov.gy) — Guyana Employment Visa & Work Permit (MOHA)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Chapter 14:02) of the Co-operative Republic of Guyana",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gy-student-visa",
+    "destinationCountryIso": "GY",
+    "programName": "Guyana Student Visa & Academic Permit",
+    "localLanguageName": "Student Visa (MOHA)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable Student Visa for foreign students enrolled at the University of Guyana or recognized tertiary colleges.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GY-MOHA-IMMIGRATION",
+        "url": "https://moha.gov.gy/",
+        "title": "Ministry of Home Affairs Guyana — Immigration Support Services (moha.gov.gy) — Guyana Student Visa & Academic Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Chapter 14:02) of the Co-operative Republic of Guyana",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gy-visitor-tourist-visa",
+    "destinationCountryIso": "GY",
+    "programName": "Guyana Visitor / Tourist Visa & Visa-Free Entry",
+    "localLanguageName": "Visitor Visa (up to 90 days)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 90-day visa-free stay for US, UK, EU, Canada, CARICOM, and bilateral partners; consular or pre-approved arrival visitor visa for visa-required nationalities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GY-MINFOR-CONSULAR",
+        "url": "https://minfor.gov.gy/",
+        "title": "Ministry of Foreign Affairs and International Cooperation Guyana (minfor.gov.gy) — Guyana Visitor / Tourist Visa & Visa-Free Entry"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Chapter 14:02) of the Co-operative Republic of Guyana",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gy-business-investor-visa",
+    "destinationCountryIso": "GY",
+    "programName": "Guyana Business Visa (5-Year Multiple) & Go-Invest Investor Permit",
+    "localLanguageName": "Business Visa / Investor Residence",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-year Business Visa and Go-Invest endorsed Work/Residence permits for foreign energy, infrastructure, and commercial investors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GY-MOHA-IMMIGRATION",
+        "url": "https://moha.gov.gy/",
+        "title": "Ministry of Home Affairs Guyana — Immigration Support Services (moha.gov.gy) — Guyana Business Visa (5-Year Multiple) & Go-Invest Investor Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Chapter 14:02) of the Co-operative Republic of Guyana",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gy-family-dependent-residence",
+    "destinationCountryIso": "GY",
+    "programName": "Guyana Family & Spousal Residence Authorization",
+    "localLanguageName": "Spousal / Dependant Residence",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence permit for spouses and dependent minor children of Guyanese citizens or valid Work/Business permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GY-MOHA-IMMIGRATION",
+        "url": "https://moha.gov.gy/",
+        "title": "Ministry of Home Affairs Guyana — Immigration Support Services (moha.gov.gy) — Guyana Family & Spousal Residence Authorization"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Chapter 14:02) of the Co-operative Republic of Guyana",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gy-permanent-residence-permit",
+    "destinationCountryIso": "GY",
+    "programName": "Guyana Permanent Residence & Naturalization Pathway",
+    "localLanguageName": "Permanent Residence (MOHA)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Residence authorization granted to qualifying long-term lawful residents (5+ years) or spouses of Guyanese nationals.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GY-MOHA-IMMIGRATION",
+        "url": "https://moha.gov.gy/",
+        "title": "Ministry of Home Affairs Guyana — Immigration Support Services (moha.gov.gy) — Guyana Permanent Residence & Naturalization Pathway"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Chapter 14:02) of the Co-operative Republic of Guyana",
+    "applyFrom": "Onshore"
+  }
+]

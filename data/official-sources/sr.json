@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SR-GOV-PORTAL",
+    "countryIso": "SR",
+    "issuingAuthority": "Government of the Republic of Suriname — Immigration & Residence (gov.sr)",
+    "officialOrganizationName": "Government of Suriname (Ministry of Justice & Police — Foreigners Affairs) & MFA Suriname",
+    "officialHttpsUrl": "https://gov.sr/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Suriname covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SR-MFA-CONSULAR",
+    "countryIso": "SR",
+    "issuingAuthority": "Ministry of Foreign Affairs, International Business and International Cooperation Suriname (foreignaffairs.gov.sr)",
+    "officialOrganizationName": "Ministry of Foreign Affairs, International Business and International Cooperation Suriname (foreignaffairs.gov.sr)",
+    "officialHttpsUrl": "https://foreignaffairs.gov.sr/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Suriname governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

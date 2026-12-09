@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-VU-VIPS-IMMIGRATION",
+    "countryIso": "VU",
+    "issuingAuthority": "Vanuatu Immigration and Passport Services (immigration.gov.vu)",
+    "officialOrganizationName": "Vanuatu Immigration and Passport Services (VIPS) & MFAICET Vanuatu",
+    "officialHttpsUrl": "https://immigration.gov.vu/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Vanuatu covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-VU-MFAICET-CONSULAR",
+    "countryIso": "VU",
+    "issuingAuthority": "Ministry of Foreign Affairs, International Cooperation and External Trade Vanuatu (mfaicet.gov.vu)",
+    "officialOrganizationName": "Ministry of Foreign Affairs, International Cooperation and External Trade Vanuatu (mfaicet.gov.vu)",
+    "officialHttpsUrl": "https://mfaicet.gov.vu/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Vanuatu governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

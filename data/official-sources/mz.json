@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MZ-SENAMI-MIGRACAO",
+    "countryIso": "MZ",
+    "issuingAuthority": "Serviço Nacional de Migração Mozambique (senami.gov.mz)",
+    "officialOrganizationName": "Serviço Nacional de Migração (SENAMI) & Official Mozambique e-Visa Portal",
+    "officialHttpsUrl": "https://www.senami.gov.mz/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Mozambique covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MZ-EVISA-PORTAL",
+    "countryIso": "MZ",
+    "issuingAuthority": "Official Republic of Mozambique e-Visa Portal (evisa.gov.mz)",
+    "officialOrganizationName": "Official Republic of Mozambique e-Visa Portal (evisa.gov.mz)",
+    "officialHttpsUrl": "https://evisa.gov.mz/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Mozambique governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

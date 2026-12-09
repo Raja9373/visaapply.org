@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TL-SMTL-MIGRACAO",
+    "countryIso": "TL",
+    "issuingAuthority": "Immigration Service of Timor-Leste (migracao.gov.tl)",
+    "officialOrganizationName": "Immigration Service of Timor-Leste (SMTL) & Ministry of Foreign Affairs (MNEC)",
+    "officialHttpsUrl": "https://www.migracao.gov.tl/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Timor-Leste covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TL-MNEC-CONSULAR",
+    "countryIso": "TL",
+    "issuingAuthority": "Ministry of Foreign Affairs and Cooperation Timor-Leste (mnec.gov.tl)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and Cooperation Timor-Leste (mnec.gov.tl)",
+    "officialHttpsUrl": "https://www.mnec.gov.tl/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Timor-Leste governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

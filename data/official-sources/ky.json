@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KY-CBC-IMMIGRATION",
+    "countryIso": "KY",
+    "issuingAuthority": "Cayman Islands Customs and Border Control Service (immigration.gov.ky)",
+    "officialOrganizationName": "Cayman Islands Customs & Border Control (CBC) & WORC (Workforce Opportunities & Residency Cayman)",
+    "officialHttpsUrl": "https://www.immigration.gov.ky/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Cayman Islands covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KY-WORC-RESIDENCY",
+    "countryIso": "KY",
+    "issuingAuthority": "Workforce Opportunities and Residency Cayman — WORC (worc.ky)",
+    "officialOrganizationName": "Workforce Opportunities and Residency Cayman — WORC (worc.ky)",
+    "officialHttpsUrl": "https://www.worc.ky/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Cayman Islands governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

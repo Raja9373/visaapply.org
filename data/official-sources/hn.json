@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-HN-INM-MIGRACION",
+    "countryIso": "HN",
+    "issuingAuthority": "Instituto Nacional de Migración Honduras (inm.gob.hn)",
+    "officialOrganizationName": "Instituto Nacional de Migración (INM) & Secretaría de Relaciones Exteriores (SRE) Honduras",
+    "officialHttpsUrl": "https://inm.gob.hn/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Honduras covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-HN-SRE-CONSULAR",
+    "countryIso": "HN",
+    "issuingAuthority": "Secretaría de Relaciones Exteriores y Cooperación Internacional Honduras (sre.gob.hn)",
+    "officialOrganizationName": "Secretaría de Relaciones Exteriores y Cooperación Internacional Honduras (sre.gob.hn)",
+    "officialHttpsUrl": "https://sre.gob.hn/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Honduras governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

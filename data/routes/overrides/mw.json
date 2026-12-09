@@ -1,0 +1,41 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "routeId": "in-to-mw",
+    "originCountryIso": "IN",
+    "destinationCountryIso": "MW",
+    "applicableVisaCategories": [
+      "business",
+      "family",
+      "pr",
+      "student",
+      "tourist",
+      "work"
+    ],
+    "ruleMatrixRef": "matrix:v2:compact-bilateral",
+    "verifiedOverrides": {
+      "visaFree": false,
+      "eVisaEligible": true,
+      "voaEligible": false,
+      "maxStayDays": 90,
+      "overrideProgramIds": [
+        "mw-official-tourist-evisa-waiver",
+        "mw-temporary-employment-permit-tep",
+        "mw-business-residence-permit-brp",
+        "mw-student-permit",
+        "mw-dependent-family-permit",
+        "mw-permanent-residence-permit-prp"
+      ],
+      "scopeNote": "Curated India-to-Malawi official e-Visa, TEP employment, and Business Residence Permit pathways backed by evisa.gov.mw and immigration.gov.mw."
+    },
+    "routePublicationEligible": true,
+    "verificationMetadata": {
+      "verificationStatus": "AVAILABLE_VERIFIED",
+      "lastVerifiedDate": "2026-12-09",
+      "officialSourceIds": [
+        "SRC-MW-IMMIGRATION-DEPT",
+        "SRC-MW-EVISA-PORTAL"
+      ]
+    }
+  }
+]

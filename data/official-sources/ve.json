@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-VE-SAIME-MIGRACION",
+    "countryIso": "VE",
+    "issuingAuthority": "SAIME — Migration and Foreigners Authority Venezuela (saime.gob.ve)",
+    "officialOrganizationName": "Servicio Administrativo de Identificación, Migración y Extranjería (SAIME) & MPPRE Venezuela",
+    "officialHttpsUrl": "https://www.saime.gob.ve/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Venezuela covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-VE-MPPRE-CONSULAR",
+    "countryIso": "VE",
+    "issuingAuthority": "Ministry of People's Power for Foreign Affairs Venezuela (mppre.gob.ve)",
+    "officialOrganizationName": "Ministry of People's Power for Foreign Affairs Venezuela (mppre.gob.ve)",
+    "officialHttpsUrl": "https://mppre.gob.ve/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Venezuela governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

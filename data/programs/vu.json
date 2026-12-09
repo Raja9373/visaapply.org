@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vu-work-residence-visa",
+    "destinationCountryIso": "VU",
+    "programName": "Vanuatu Employment Residence Visa & Work Permit",
+    "localLanguageName": "Residence Visa — Employment (VIPS)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Department of Labour Work Permit paired with VIPS Residence Visa valid 1–5 years for foreign skilled professionals.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VU-VIPS-IMMIGRATION",
+        "url": "https://immigration.gov.vu/",
+        "title": "Vanuatu Immigration and Passport Services (immigration.gov.vu) — Vanuatu Employment Residence Visa & Work Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act No. 17 of 2010 of the Republic of Vanuatu",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vu-student-visa",
+    "destinationCountryIso": "VU",
+    "programName": "Vanuatu Student Visa",
+    "localLanguageName": "Student Visa (VIPS)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable Student Visa for foreign students admitted to USP Emalus Campus or accredited institutions in Vanuatu.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VU-VIPS-IMMIGRATION",
+        "url": "https://immigration.gov.vu/",
+        "title": "Vanuatu Immigration and Passport Services (immigration.gov.vu) — Vanuatu Student Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act No. 17 of 2010 of the Republic of Vanuatu",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vu-visitor-visa-120-days",
+    "destinationCountryIso": "VU",
+    "programName": "Vanuatu Visitor Visa (30–120 Days Visa-Exempt / Pre-Approved)",
+    "localLanguageName": "Visitor Visa (immigration.gov.vu)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 120-day visa-exempt visitor stay for EU, UK, US, Australia, NZ, Canada, and Commonwealth citizens; pre-approved Visitor Visa via VIPS for others.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VU-MFAICET-CONSULAR",
+        "url": "https://mfaicet.gov.vu/",
+        "title": "Ministry of Foreign Affairs, International Cooperation and External Trade Vanuatu (mfaicet.gov.vu) — Vanuatu Visitor Visa (30–120 Days Visa-Exempt / Pre-Approved)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act No. 17 of 2010 of the Republic of Vanuatu",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vu-investor-self-funded-dsp-residency",
+    "destinationCountryIso": "VU",
+    "programName": "Vanuatu Investor Residence Visa (VIPA), Self-Funded Retiree & DSP Citizenship",
+    "localLanguageName": "Investor Residence Visa / Self-Funded Resident",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "1-to-10 year Investor Residence Visa (VIPA certified) or Self-Funded Resident Visa (VUV 250,000/month passive income) under Immigration Act 2010.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VU-VIPS-IMMIGRATION",
+        "url": "https://immigration.gov.vu/",
+        "title": "Vanuatu Immigration and Passport Services (immigration.gov.vu) — Vanuatu Investor Residence Visa (VIPA), Self-Funded Retiree & DSP Citizenship"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act No. 17 of 2010 of the Republic of Vanuatu",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vu-family-partner-residence",
+    "destinationCountryIso": "VU",
+    "programName": "Vanuatu Partner & Dependent Residence Visa",
+    "localLanguageName": "Residence Visa (Partner / Dependant)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence Visa for foreign spouses, de facto partners, and minor children of Ni-Vanuatu citizens or valid Residence Visa holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VU-VIPS-IMMIGRATION",
+        "url": "https://immigration.gov.vu/",
+        "title": "Vanuatu Immigration and Passport Services (immigration.gov.vu) — Vanuatu Partner & Dependent Residence Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act No. 17 of 2010 of the Republic of Vanuatu",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vu-long-term-10-year-residence",
+    "destinationCountryIso": "VU",
+    "programName": "Vanuatu 10-Year Long-Term Residence Visa",
+    "localLanguageName": "Long-Term Residence Visa (Up to 10 Years)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Multi-year (up to 10-year renewable) Residence Visa granted to qualifying major investors, landowners, and long-term lawful residents of Vanuatu.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VU-VIPS-IMMIGRATION",
+        "url": "https://immigration.gov.vu/",
+        "title": "Vanuatu Immigration and Passport Services (immigration.gov.vu) — Vanuatu 10-Year Long-Term Residence Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act No. 17 of 2010 of the Republic of Vanuatu",
+    "applyFrom": "Onshore"
+  }
+]

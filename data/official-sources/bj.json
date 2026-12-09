@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BJ-DEI-IMMIGRATION",
+    "countryIso": "BJ",
+    "issuingAuthority": "Direction de l'Émigration et de l'Immigration Benin (dei.gouv.bj)",
+    "officialOrganizationName": "Direction de l'Émigration et de l'Immigration (DEI) & Official Benin e-Visa Portal",
+    "officialHttpsUrl": "https://dei.gouv.bj/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Primary verified sovereign immigration authority portal for Benin covering work, study, investor, family, and long-term residency pathways."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BJ-EVISA-PORTAL",
+    "countryIso": "BJ",
+    "issuingAuthority": "Official Republic of Benin e-Visa Portal (evisa.bj)",
+    "officialOrganizationName": "Official Republic of Benin e-Visa Portal (evisa.bj)",
+    "officialHttpsUrl": "https://evisa.bj/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified consular / electronic visa portal for Benin governing short-stay visitor entry, bilateral visa rules, and consular authorizations."
+  }
+]

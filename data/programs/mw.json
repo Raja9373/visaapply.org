@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mw-temporary-employment-permit-tep",
+    "destinationCountryIso": "MW",
+    "programName": "Malawi Temporary Employment Permit (TEP)",
+    "localLanguageName": "Temporary Employment Permit (TEP)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Temporary Employment Permit (valid 6 months to 2 years, renewable) issued by the Department of Immigration.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MW-IMMIGRATION-DEPT",
+        "url": "https://www.immigration.gov.mw/",
+        "title": "Department of Immigration and Citizenship Services Malawi (immigration.gov.mw) — Malawi Temporary Employment Permit (TEP)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Chapter 15:03) of the Republic of Malawi",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mw-student-permit",
+    "destinationCountryIso": "MW",
+    "programName": "Malawi Student Permit",
+    "localLanguageName": "Student Permit",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual renewable Student Permit issued to international students admitted to accredited Malawian universities or colleges.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MW-IMMIGRATION-DEPT",
+        "url": "https://www.immigration.gov.mw/",
+        "title": "Department of Immigration and Citizenship Services Malawi (immigration.gov.mw) — Malawi Student Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Chapter 15:03) of the Republic of Malawi",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mw-official-tourist-evisa-waiver",
+    "destinationCountryIso": "MW",
+    "programName": "Malawi Official Tourist e-Visa & Visa-Exempt Entry (30–90 Days)",
+    "localLanguageName": "Malawi e-Visa (evisa.gov.mw) / Visa Waiver",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Online Tourist e-Visa via evisa.gov.mw (plus expanded 2024 visa-waiver exemptions for UK, US, EU, SADC, and selected partners).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MW-EVISA-PORTAL",
+        "url": "https://evisa.gov.mw/",
+        "title": "Official Republic of Malawi Electronic Visa Portal (evisa.gov.mw) — Malawi Official Tourist e-Visa & Visa-Exempt Entry (30–90 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Chapter 15:03) of the Republic of Malawi",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mw-business-residence-permit-brp",
+    "destinationCountryIso": "MW",
+    "programName": "Malawi Business Residence Permit (BRP — 5 Years)",
+    "localLanguageName": "Business Residence Permit (BRP)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "5-year Business Residence Permit for foreign investors investing minimum USD 50,000 into a MITC-approved enterprise in Malawi.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MW-IMMIGRATION-DEPT",
+        "url": "https://www.immigration.gov.mw/",
+        "title": "Department of Immigration and Citizenship Services Malawi (immigration.gov.mw) — Malawi Business Residence Permit (BRP — 5 Years)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Chapter 15:03) of the Republic of Malawi",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mw-dependent-family-permit",
+    "destinationCountryIso": "MW",
+    "programName": "Malawi Dependant & Spousal Residence Permit",
+    "localLanguageName": "Dependant Permit",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence permit for spouses and minor children of Malawian citizens, Permanent Residents, or valid TEP/BRP holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MW-IMMIGRATION-DEPT",
+        "url": "https://www.immigration.gov.mw/",
+        "title": "Department of Immigration and Citizenship Services Malawi (immigration.gov.mw) — Malawi Dependant & Spousal Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Chapter 15:03) of the Republic of Malawi",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mw-permanent-residence-permit-prp",
+    "destinationCountryIso": "MW",
+    "programName": "Malawi Permanent Residence Permit (PRP)",
+    "localLanguageName": "Permanent Residence Permit (Sec. 24)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Residence granted after 5 consecutive years of lawful residence under a TEP or BRP, or to qualifying spouses of Malawian citizens.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MW-IMMIGRATION-DEPT",
+        "url": "https://www.immigration.gov.mw/",
+        "title": "Department of Immigration and Citizenship Services Malawi (immigration.gov.mw) — Malawi Permanent Residence Permit (PRP)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Chapter 15:03) of the Republic of Malawi",
+    "applyFrom": "Onshore"
+  }
+]
