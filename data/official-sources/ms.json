@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MS-GOV-IMMIGRATION",
+    "countryIso": "MS",
+    "issuingAuthority": "Government of Montserrat — Immigration Department (gov.ms)",
+    "officialOrganizationName": "Government of Montserrat — Immigration Department (gov.ms)",
+    "officialHttpsUrl": "https://www.gov.ms/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Montserrat (MS)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MS-EVISA-PORTAL",
+    "countryIso": "MS",
+    "issuingAuthority": "Official Montserrat Online Visa Portal (immigration.ms)",
+    "officialOrganizationName": "Official Montserrat Online Visa Portal (immigration.ms)",
+    "officialHttpsUrl": "https://www.immigration.ms/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Montserrat (MS)."
+  }
+]

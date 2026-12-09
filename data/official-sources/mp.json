@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MP-USCIS-CNMI-CW1",
+    "countryIso": "MP",
+    "issuingAuthority": "U.S. Citizenship and Immigration Services — CNMI CW-1 Worker Programs (uscis.gov)",
+    "officialOrganizationName": "U.S. Citizenship and Immigration Services — CNMI CW-1 Worker Programs (uscis.gov)",
+    "officialHttpsUrl": "https://www.uscis.gov/working-in-the-united-states/temporary-workers/cw-1-cnmi-only-transitional-worker",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Northern Mariana (MP)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MP-CBP-GUAM-VWP",
+    "countryIso": "MP",
+    "issuingAuthority": "U.S. Customs and Border Protection — CNMI Visa Waiver Program (cbp.gov)",
+    "officialOrganizationName": "U.S. Customs and Border Protection — CNMI Visa Waiver Program (cbp.gov)",
+    "officialHttpsUrl": "https://www.cbp.gov/travel/international-visitors/i-94/guam-cnmi-vwp",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Northern Mariana (MP)."
+  }
+]

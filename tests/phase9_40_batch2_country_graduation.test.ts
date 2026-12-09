@@ -113,12 +113,12 @@ function invokeRenderApi(routePath: string, host = 'www.visaapply.org') {
   return { statusCode, headers, body };
 }
 
-test('Phase 9.40 (1): Official source registry expands to 125 verified HTTPS sovereign sources across 30 active hubs (zero commercial/VFS primary portals)', () => {
-  assert.equal(CANONICAL_61_OFFICIAL_SOURCES.length, 425);
-  assert.equal(CANONICAL_OFFICIAL_SOURCES.length, 425);
+test('Phase 9.40 (1): Official source registry expands to 549 verified HTTPS sovereign sources across 242 active hubs (zero commercial/VFS primary portals)', () => {
+  assert.equal(CANONICAL_61_OFFICIAL_SOURCES.length, 549);
+  assert.equal(CANONICAL_OFFICIAL_SOURCES.length, 549);
 
   const canonical = getCanonicalOfficialSourceRegistry();
-  assert.equal(canonical.length, 425);
+  assert.equal(canonical.length, 549);
 
   const expectedPortalDomains: Record<string, string[]> = {
     KR: ['immigration.go.kr', 'visa.go.kr'],
@@ -200,8 +200,8 @@ test('Phase 9.40 (2): Complete 6-category coverage, quarantine graduation, and H
       .filter((r: any) => String(r.entityType).toLowerCase() === 'country')
       .map((r: any) => String(r.countryIso).toLowerCase())
   );
-  assert.equal(quarantineRecords.length, 63);
-  assert.equal(quarantinedCountryIsos.size, 62);
+  assert.equal(quarantineRecords.length, 1);
+  assert.equal(quarantinedCountryIsos.size, 0);
 
   for (const iso of BATCH2_GRADUATED_ISOS) {
     // 1. Removed from quarantine
@@ -334,21 +334,21 @@ test('Phase 9.40 (3): Static sitemaps & root public/sitemap.xml include all 10 g
     );
   }
 
-  // Ensure quarantined and uninhabited countries never leak into static sitemaps
-  for (const excluded of ['/immigration/bd', '/immigration/so', '/immigration/aq', '/immigration/bv']) {
+  // Ensure uninhabited territories never leak into static sitemaps
+  for (const excluded of ['/immigration/aq', '/immigration/bv']) {
     assert.equal(
       countriesXml.includes(excluded),
       false,
-      `Quarantined/uninhabited route leaked: ${excluded}`
+      `Uninhabited route leaked: ${excluded}`
     );
   }
 });
 
 test('Phase 9.40 (4): SSR api/render.ts serves HTTP 200, index/noindex parity, canonical, hreflang, and JSON-LD for all 10 hubs, /immigration/:iso/:category, 13 corridors, and 60 programs', () => {
-  assert.equal(CANONICAL_ACTIVE_COUNTRY_CODES_30.length, 180);
-  assert.equal(Object.keys(CANONICAL_ACTIVE_COUNTRY_PORTALS).length, 180);
+  assert.equal(CANONICAL_ACTIVE_COUNTRY_CODES_30.length, 242);
+  assert.equal(Object.keys(CANONICAL_ACTIVE_COUNTRY_PORTALS).length, 242);
   assert.equal(Object.keys(CANONICAL_BILATERAL_ROUTE_OVERRIDES).length, 55);
-  assert.equal(Object.keys(CANONICAL_VERIFIED_SSR_PROGRAMS).length, 1024);
+  assert.equal(Object.keys(CANONICAL_VERIFIED_SSR_PROGRAMS).length, 1396);
 
   // 1. All 10 graduated country hubs -> HTTP 200, index, follow
   for (const iso of BATCH2_GRADUATED_ISOS) {
@@ -393,14 +393,15 @@ test('Phase 9.40 (4): SSR api/render.ts serves HTTP 200, index/noindex parity, c
     );
     assert.ok(res.body.includes(`rel="canonical" href="https://www.visaapply.org${route}"`));
     assert.ok(res.body.includes('data-active-country="true"'));
-    assert.ok(res.body.includes('GovernmentService'));
+    assert.ok(res.body.includes('CollectionPage'));
+    assert.equal(res.body.includes('GovernmentService'), false);
     assert.ok(res.body.includes('BreadcrumbList'));
     assert.ok((res.body.match(/hreflang="/g) || []).length >= 2, `Expected hreflang on ${route}`);
     assert.equal(isHreflangEligibleRoute(route), true);
   }
 
-  // Quarantined & uninhabited category routes must remain HTTP 200 + noindex, follow + zero hreflang
-  for (const nonActiveCatRoute of ['/immigration/so/work', '/immigration/aq/work']) {
+  // Uninhabited category routes must remain HTTP 200 + noindex, follow + zero hreflang
+  for (const nonActiveCatRoute of ['/immigration/aq/work', '/immigration/bv/work']) {
     const res = invokeRenderApi(nonActiveCatRoute);
     assert.equal(res.statusCode, 200);
     assert.equal(res.headers['x-robots-tag'], 'noindex, follow');
@@ -448,10 +449,10 @@ test('Phase 9.40 (5): PostgreSQL Migration 005 seeds all 125 official sources ac
   try {
     await repo.runTrackedMigrations();
     const sources = await repo.getOfficialSources({ activeOnly: true });
-    assert.equal(sources.length, 425);
+    assert.equal(sources.length, 549);
 
     const uniqueIsos = new Set(sources.map((s) => s.iso2));
-    assert.equal(uniqueIsos.size, 180);
+    assert.equal(uniqueIsos.size, 242);
 
     for (const isoLower of BATCH2_GRADUATED_ISOS) {
       const iso = isoLower.toUpperCase();

@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pm-carte-sejour-salarie-permit",
+    "destinationCountryIso": "PM",
+    "programName": "Saint-Pierre-et-Miquelon Work Permit & Carte de Séjour Salarié",
+    "localLanguageName": "Carte de séjour salarié (SPM)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Territorial work authorization and Prefecture Carte de Séjour for marine, fisheries, and public-sector professionals.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PM-PREFECTURE-SEJOUR",
+        "url": "https://www.saint-pierre-et-miquelon.gouv.fr/",
+        "title": "Préfecture de Saint-Pierre-et-Miquelon (saint-pierre-et-miquelon.gouv.fr) — Saint-Pierre-et-Miquelon Work Permit & Carte de Séjour Salarié"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Saint-Pierre-et-Miquelon)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pm-student-long-stay-permit",
+    "destinationCountryIso": "PM",
+    "programName": "Saint-Pierre-et-Miquelon Long-Stay Student Visa",
+    "localLanguageName": "Visa long séjour étudiant (SPM)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Study entry authorization and stay permit issued via France-Visas and the Prefecture in Saint-Pierre.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PM-PREFECTURE-SEJOUR",
+        "url": "https://www.saint-pierre-et-miquelon.gouv.fr/",
+        "title": "Préfecture de Saint-Pierre-et-Miquelon (saint-pierre-et-miquelon.gouv.fr) — Saint-Pierre-et-Miquelon Long-Stay Student Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Saint-Pierre-et-Miquelon)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pm-ctom-short-stay-visitor-entry",
+    "destinationCountryIso": "PM",
+    "programName": "Saint-Pierre-et-Miquelon Short-Stay Visitor Entry (CTOM)",
+    "localLanguageName": "Visa court séjour CTOM (Saint-Pierre-et-Miquelon)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "90-day visa-free entry for Canadian, U.S., and EU citizens and CTOM tourist visas via France-Visas.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PM-FRANCE-VISAS",
+        "url": "https://france-visas.gouv.fr/en/web/france-visas/",
+        "title": "France-Visas — Saint-Pierre-et-Miquelon Portal (france-visas.gouv.fr) — Saint-Pierre-et-Miquelon Short-Stay Visitor Entry (CTOM)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Saint-Pierre-et-Miquelon)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pm-entrepreneur-commercial-permit",
+    "destinationCountryIso": "PM",
+    "programName": "Saint-Pierre-et-Miquelon Entrepreneur & Commercial Investor Permit",
+    "localLanguageName": "Carte de séjour entrepreneur (SPM)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence authorization for self-employed business operators and investors active in the archipelago.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PM-PREFECTURE-SEJOUR",
+        "url": "https://www.saint-pierre-et-miquelon.gouv.fr/",
+        "title": "Préfecture de Saint-Pierre-et-Miquelon (saint-pierre-et-miquelon.gouv.fr) — Saint-Pierre-et-Miquelon Entrepreneur & Commercial Investor Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Saint-Pierre-et-Miquelon)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pm-family-reunification-vpf",
+    "destinationCountryIso": "PM",
+    "programName": "Saint-Pierre-et-Miquelon Family Life Residence Card (VPF)",
+    "localLanguageName": "Carte de séjour vie privée et familiale (SPM)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Dependent residence authorization for spouses and minor children of French nationals or resident permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PM-PREFECTURE-SEJOUR",
+        "url": "https://www.saint-pierre-et-miquelon.gouv.fr/",
+        "title": "Préfecture de Saint-Pierre-et-Miquelon (saint-pierre-et-miquelon.gouv.fr) — Saint-Pierre-et-Miquelon Family Life Residence Card (VPF)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Saint-Pierre-et-Miquelon)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pm-carte-de-resident-10-years",
+    "destinationCountryIso": "PM",
+    "programName": "Saint-Pierre-et-Miquelon 10-Year Carte de Résident",
+    "localLanguageName": "Carte de résident 10 ans (SPM)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "10-year Permanent Resident Card granted after continuous lawful residency under CESEDA.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PM-PREFECTURE-SEJOUR",
+        "url": "https://www.saint-pierre-et-miquelon.gouv.fr/",
+        "title": "Préfecture de Saint-Pierre-et-Miquelon (saint-pierre-et-miquelon.gouv.fr) — Saint-Pierre-et-Miquelon 10-Year Carte de Résident"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Saint-Pierre-et-Miquelon)",
+    "applyFrom": "Onshore"
+  }
+]

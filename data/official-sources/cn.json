@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CN-NIA-IMMIGRATION",
+    "countryIso": "CN",
+    "issuingAuthority": "National Immigration Administration of the People's Republic of China (en.nia.gov.cn)",
+    "officialOrganizationName": "National Immigration Administration of the People's Republic of China (en.nia.gov.cn)",
+    "officialHttpsUrl": "https://en.nia.gov.cn/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for China (CN)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CN-FMPRC-CONSULAR",
+    "countryIso": "CN",
+    "issuingAuthority": "Ministry of Foreign Affairs of the People's Republic of China (fmprc.gov.cn)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of the People's Republic of China (fmprc.gov.cn)",
+    "officialHttpsUrl": "https://www.fmprc.gov.cn/eng/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for China (CN)."
+  }
+]

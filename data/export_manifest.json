@@ -11,31 +11,31 @@
   },
   "summary": {
     "countriesExported": 249,
-    "activeCountries": 14,
-    "quarantinedCountries": 228,
+    "activeCountries": 242,
+    "quarantinedCountries": 0,
     "uninhabitedTerritories": 7,
-    "officialSourcesExported": 61,
-    "programsExportedPublished": 28,
+    "officialSourcesExported": 549,
+    "programsExportedPublished": 1396,
     "programsQuarantined": 1,
     "visaDetailsExported": 1,
     "claimsExported": 1,
     "evidenceExported": 1,
-    "routeOverridesExported": 3,
+    "routeOverridesExported": 55,
     "changelogEntriesExported": 8,
-    "editorialPublishedExported": 2,
-    "editorialDraftsExported": 3,
-    "quarantineRecordsTotal": 229,
+    "editorialPublishedExported": 8,
+    "editorialDraftsExported": 0,
+    "quarantineRecordsTotal": 1,
     "duplicatesDetected": 29,
     "conflictsDetected": 0,
     "rejectedTotal": 0
   },
   "coverageMetrics": {
     "coverageSlotsCount": 1743,
-    "discoveredProgramsCount": 29,
-    "verifiedAvailableProgramsCount": 28,
+    "discoveredProgramsCount": 1397,
+    "verifiedAvailableProgramsCount": 1396,
     "confirmedNotAvailableCount": 7,
-    "quarantinedOrPendingCount": 229,
-    "asOfDate": "2026-11-11"
+    "quarantinedOrPendingCount": 1,
+    "asOfDate": "2026-12-09"
   },
   "sources": [
     {

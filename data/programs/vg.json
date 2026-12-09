@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vg-work-permit-labour",
+    "destinationCountryIso": "VG",
+    "programName": "British Virgin Islands Work Permit (Full / Temporary / Periodic)",
+    "localLanguageName": "BVI Work Permit",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Department of Labour and Immigration Work Permit required for salaried employment across Tortola, Virgin Gorda, and outer islands.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VG-GOV-IMMIGRATION",
+        "url": "https://bvi.gov.vg/departments/immigration-department-0",
+        "title": "Government of the Virgin Islands — Department of Immigration (bvi.gov.vg) — British Virgin Islands Work Permit (Full / Temporary / Periodic)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration and Passport Act (Cap. 130) & Labour Code of the British Virgin Islands",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vg-student-entry-permit",
+    "destinationCountryIso": "VG",
+    "programName": "British Virgin Islands Student Permit",
+    "localLanguageName": "BVI Student Permit",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Study stay permit issued by the Department of Immigration for international students enrolled at H. Lavity Stoutt Community College or local academies.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VG-GOV-IMMIGRATION",
+        "url": "https://bvi.gov.vg/departments/immigration-department-0",
+        "title": "Government of the Virgin Islands — Department of Immigration (bvi.gov.vg) — British Virgin Islands Student Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration and Passport Act (Cap. 130) & Labour Code of the British Virgin Islands",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vg-visitor-entry-visa-regime",
+    "destinationCountryIso": "VG",
+    "programName": "British Virgin Islands Visitor Entry (Up to 6 Months)",
+    "localLanguageName": "BVI Visitor Entry",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Visitor entry permission up to 6 months on arrival for visa-exempt nationals or pre-approved BVI consular visas.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VG-GOV-IMMIGRATION",
+        "url": "https://bvi.gov.vg/departments/immigration-department-0",
+        "title": "Government of the Virgin Islands — Department of Immigration (bvi.gov.vg) — British Virgin Islands Visitor Entry (Up to 6 Months)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration and Passport Act (Cap. 130) & Labour Code of the British Virgin Islands",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vg-business-investor-permit",
+    "destinationCountryIso": "VG",
+    "programName": "British Virgin Islands Business Trade Licence & Investor Residency",
+    "localLanguageName": "BVI Business & Investor Permit",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Trade Licence combined with Work/Residence Permit authorization for corporate founders and BVI financial/marine investors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VG-GOV-IMMIGRATION",
+        "url": "https://bvi.gov.vg/departments/immigration-department-0",
+        "title": "Government of the Virgin Islands — Department of Immigration (bvi.gov.vg) — British Virgin Islands Business Trade Licence & Investor Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration and Passport Act (Cap. 130) & Labour Code of the British Virgin Islands",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vg-dependent-spousal-permit",
+    "destinationCountryIso": "VG",
+    "programName": "British Virgin Islands Spousal & Dependent Residence Permit",
+    "localLanguageName": "BVI Dependent Permit",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Dependent residency permission for spouses and children of BVIslanders or lawful Work/Residence Certificate holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VG-GOV-IMMIGRATION",
+        "url": "https://bvi.gov.vg/departments/immigration-department-0",
+        "title": "Government of the Virgin Islands — Department of Immigration (bvi.gov.vg) — British Virgin Islands Spousal & Dependent Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration and Passport Act (Cap. 130) & Labour Code of the British Virgin Islands",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "vg-certificate-of-residence-belonger",
+    "destinationCountryIso": "VG",
+    "programName": "British Virgin Islands Certificate of Residence & Belonger Status",
+    "localLanguageName": "BVI Certificate of Residence",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Certificate of Residence granted after 20 years continuous legal residence under the Immigration and Passport Act.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-VG-GOV-IMMIGRATION",
+        "url": "https://bvi.gov.vg/departments/immigration-department-0",
+        "title": "Government of the Virgin Islands — Department of Immigration (bvi.gov.vg) — British Virgin Islands Certificate of Residence & Belonger Status"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration and Passport Act (Cap. 130) & Labour Code of the British Virgin Islands",
+    "applyFrom": "Onshore"
+  }
+]

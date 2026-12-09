@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-YT-PREFECTURE-SEJOUR",
+    "countryIso": "YT",
+    "issuingAuthority": "Préfecture de Mayotte — Immigration & Titres de Séjour (mayotte.gouv.fr)",
+    "officialOrganizationName": "Préfecture de Mayotte — Immigration & Titres de Séjour (mayotte.gouv.fr)",
+    "officialHttpsUrl": "https://www.mayotte.gouv.fr/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Mayotte (YT)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-YT-FRANCE-VISAS",
+    "countryIso": "YT",
+    "issuingAuthority": "France-Visas — Mayotte DROM Portal (france-visas.gouv.fr)",
+    "officialOrganizationName": "France-Visas — Mayotte DROM Portal (france-visas.gouv.fr)",
+    "officialHttpsUrl": "https://france-visas.gouv.fr/en/web/france-visas/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Mayotte (YT)."
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BD-DIP-IMMIGRATION",
+    "countryIso": "BD",
+    "issuingAuthority": "Department of Immigration and Passports of Bangladesh (dip.gov.bd)",
+    "officialOrganizationName": "Department of Immigration and Passports of Bangladesh (dip.gov.bd)",
+    "officialHttpsUrl": "https://www.dip.gov.bd/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Bangladesh (BD)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-BD-VISA-PORTAL",
+    "countryIso": "BD",
+    "issuingAuthority": "Official Bangladesh Online Visa Portal (visa.gov.bd)",
+    "officialOrganizationName": "Official Bangladesh Online Visa Portal (visa.gov.bd)",
+    "officialHttpsUrl": "https://www.visa.gov.bd/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Bangladesh (BD)."
+  }
+]

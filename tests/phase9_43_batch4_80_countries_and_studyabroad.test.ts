@@ -99,15 +99,15 @@ function runMockSsr(reqPath: string) {
   return { statusCode, headers, body };
 }
 
-test('Phase 9.43 (1): Official source registry expands to 425 verified HTTPS sovereign sources across 180 active hubs (zero commercial/VFS primary portals)', () => {
+test('Phase 9.43 (1): Official source registry expands to 549 verified HTTPS sovereign sources across 242 active hubs (zero commercial/VFS primary portals)', () => {
   assert.equal(
     CANONICAL_61_OFFICIAL_SOURCES.length,
-    425,
-    'Expected 425 canonical verified official government sources across 180 active hubs'
+    549,
+    'Expected 549 canonical verified official government sources across 242 active hubs'
   );
 
   const uniqueHubs = new Set(CANONICAL_61_OFFICIAL_SOURCES.map((s) => s.iso2));
-  assert.equal(uniqueHubs.size, 180, 'Expected exactly 180 active sovereign hubs in official source registry');
+  assert.equal(uniqueHubs.size, 242, 'Expected exactly 242 active sovereign hubs in official source registry');
 
   for (const iso of BATCH4_COUNTRIES) {
     const isoUpper = iso.toUpperCase();
@@ -140,12 +140,12 @@ test('Phase 9.43 (2): All 30 Batch-4 countries graduate from quarantine with 6 c
   const quarantine = JSON.parse(
     fs.readFileSync(path.join(ROOT_DIR, 'data', 'verification', 'quarantine.json'), 'utf8')
   ) as Array<{ entityType: string; countryIso: string }>;
-  assert.equal(quarantine.length, 63, 'Expected 63 quarantine records (62 countries + 1 expired PT program)');
+  assert.equal(quarantine.length, 1, 'Expected 1 quarantine record (0 countries + 1 expired PT program)');
 
   const quarantinedIsos = new Set(
     quarantine.filter((q) => q.entityType === 'country').map((q) => q.countryIso.toUpperCase())
   );
-  assert.equal(quarantinedIsos.size, 62);
+  assert.equal(quarantinedIsos.size, 0);
 
   for (const iso of BATCH4_COUNTRIES) {
     const isoUpper = iso.toUpperCase();
@@ -182,7 +182,7 @@ test('Phase 9.43 (2): All 30 Batch-4 countries graduate from quarantine with 6 c
     }
   }
 
-  assert.equal(Object.keys(CANONICAL_VERIFIED_SSR_PROGRAMS).length, 1024);
+  assert.equal(Object.keys(CANONICAL_VERIFIED_SSR_PROGRAMS).length, 1396);
   assert.equal(Object.keys(CANONICAL_BILATERAL_ROUTE_OVERRIDES).length, 55);
   for (const corridor of BATCH4_NEW_CORRIDORS) {
     assert.ok(
@@ -226,7 +226,7 @@ test('Phase 9.43 (3): Static sitemaps & root public/sitemap.xml include all 80 a
     );
   }
 
-  for (const excluded of ['bd', 'so', 'ne', 'aq']) {
+  for (const excluded of ['aq', 'bv']) {
     assert.equal(countriesXml.includes(`/immigration/${excluded}</loc>`), false);
     assert.equal(rootSitemapXml.includes(`/immigration/${excluded}</loc>`), false);
   }
@@ -259,8 +259,8 @@ test('Phase 9.43 (3): Static sitemaps & root public/sitemap.xml include all 80 a
 });
 
 test('Phase 9.43 (4): SSR api/render.ts serves HTTP 200, index/noindex parity, canonical, hreflang, and JSON-LD for all 30 new hubs, 9 corridors, and sample programs', () => {
-  assert.equal(CANONICAL_ACTIVE_COUNTRY_CODES_80.length, 180);
-  assert.equal(Object.keys(CANONICAL_ACTIVE_COUNTRY_PORTALS).length, 180);
+  assert.equal(CANONICAL_ACTIVE_COUNTRY_CODES_80.length, 242);
+  assert.equal(Object.keys(CANONICAL_ACTIVE_COUNTRY_PORTALS).length, 242);
 
   for (const iso of BATCH4_COUNTRIES) {
     const res = runMockSsr(`/immigration/${iso}`);
@@ -280,8 +280,8 @@ test('Phase 9.43 (4): SSR api/render.ts serves HTTP 200, index/noindex parity, c
     assert.ok(res.body.includes(`rel="canonical" href="https://www.visaapply.org/${corridor}"`));
   }
 
-  const quarantinedRes = runMockSsr('/immigration/bd');
-  assert.ok(quarantinedRes.body.includes('noindex'), 'Quarantined country /immigration/bd must stay noindex');
+  const uninhabitedRes = runMockSsr('/immigration/aq');
+  assert.ok(uninhabitedRes.body.includes('noindex'), 'Uninhabited territory /immigration/aq must stay noindex');
 });
 
 test('Phase 9.43 (5): Contextual StudyAbroadFinder.com companion links appear strictly on student/study routes with rel="noopener" and never clutter non-study immigration pages', () => {
@@ -353,9 +353,9 @@ test('Phase 9.43 (6): PostgreSQL Migration 005 seeds all 425 official sources ac
   try {
     await repo.runTrackedMigrations();
     const sources = await repo.getOfficialSources({ activeOnly: true });
-    assert.equal(sources.length, 425, `Expected 425 seeded official sources in Migration 005, got ${sources.length}`);
+    assert.equal(sources.length, 549, `Expected 549 seeded official sources in Migration 005, got ${sources.length}`);
     const uniqueIsos = new Set(sources.map((s) => s.iso2));
-    assert.equal(uniqueIsos.size, 180, `Expected 180 unique sovereign ISO codes, got ${uniqueIsos.size}`);
+    assert.equal(uniqueIsos.size, 242, `Expected 242 unique sovereign ISO codes, got ${uniqueIsos.size}`);
     for (const iso of BATCH4_COUNTRIES) {
       assert.ok(uniqueIsos.has(iso.toUpperCase()), `Missing seeded DB sources for ${iso.toUpperCase()}`);
     }

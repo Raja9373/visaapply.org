@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cw-ltu-work-residence-permit",
+    "destinationCountryIso": "CW",
+    "programName": "Curaçao Work & Temporary Residence Permit (Vergunning tot Verblijf)",
+    "localLanguageName": "Verblijfsvergunning met Arbeid (Curaçao)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "SOAW labour clearance and Toelatingsorganisatie Curaçao temporary residence permit for skilled foreign employees.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CW-GOBIERNU-IMMIGRATION",
+        "url": "https://www.gobiernu.cw/",
+        "title": "Government of Curaçao — Toelatingsorganisatie Curaçao (gobiernu.cw) — Curaçao Work & Temporary Residence Permit (Vergunning tot Verblijf)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Landsverordening Toelating en Uitzetting (LTU — Toelatingsorganisatie Curaçao)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cw-student-residence-permit",
+    "destinationCountryIso": "CW",
+    "programName": "Curaçao Study Residence Permit",
+    "localLanguageName": "Studievergunning (Curaçao)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual study permit for international students attending the University of Curaçao or accredited medical universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CW-GOBIERNU-IMMIGRATION",
+        "url": "https://www.gobiernu.cw/",
+        "title": "Government of Curaçao — Toelatingsorganisatie Curaçao (gobiernu.cw) — Curaçao Study Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Landsverordening Toelating en Uitzetting (LTU — Toelatingsorganisatie Curaçao)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cw-caribbean-visa-di-card",
+    "destinationCountryIso": "CW",
+    "programName": "Curaçao Visitor Entry (90 Days) & Caribbean Short-Stay Visa",
+    "localLanguageName": "Caribisch Visum & DI-Card (Curaçao)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 90 days visitor entry with mandatory Digital Immigration (DI) card and Kingdom Caribbean Visas via Netherlandsworldwide.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CW-NL-CARIBBEAN-VISA",
+        "url": "https://www.netherlandsworldwide.nl/caribbean-visa",
+        "title": "NetherlandsWorldwide — Caribbean Visa Portal for Curaçao (netherlandsworldwide.nl) — Curaçao Visitor Entry (90 Days) & Caribbean Short-Stay Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Landsverordening Toelating en Uitzetting (LTU — Toelatingsorganisatie Curaçao)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cw-investors-permit-3-5-indefinite",
+    "destinationCountryIso": "CW",
+    "programName": "Curaçao Investors Permit (ANG 500k–1.5M) & Pensionado Scheme",
+    "localLanguageName": "Investeerdersvergunning & Penshonado (Curaçao)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Fast-track 3-year, 5-year, and indefinite Curaçao Investor Permit (ANG 500k–1.5M+) alongside the Curaçao @HOME Remote Worker & Pensionado permits.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CW-GOBIERNU-IMMIGRATION",
+        "url": "https://www.gobiernu.cw/",
+        "title": "Government of Curaçao — Toelatingsorganisatie Curaçao (gobiernu.cw) — Curaçao Investors Permit (ANG 500k–1.5M) & Pensionado Scheme"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Landsverordening Toelating en Uitzetting (LTU — Toelatingsorganisatie Curaçao)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cw-family-reunification-permit",
+    "destinationCountryIso": "CW",
+    "programName": "Curaçao Family Reunification & Spousal Residence Permit",
+    "localLanguageName": "Gezinshereniging Vergunning (Curaçao)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Dependent residence permit for spouses, registered partners, and minor children of Curaçao residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CW-GOBIERNU-IMMIGRATION",
+        "url": "https://www.gobiernu.cw/",
+        "title": "Government of Curaçao — Toelatingsorganisatie Curaçao (gobiernu.cw) — Curaçao Family Reunification & Spousal Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Landsverordening Toelating en Uitzetting (LTU — Toelatingsorganisatie Curaçao)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "cw-permanent-residence-onbepaalde-tijd",
+    "destinationCountryIso": "CW",
+    "programName": "Curaçao Indefinite Permanent Residence & Naturalization",
+    "localLanguageName": "Verblijfsvergunning voor Onbepaalde Tijd (Curaçao)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Indefinite residence authorization granted after 5 years continuous temporary residency or immediately via ANG 1.5M+ Investor tier.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-CW-GOBIERNU-IMMIGRATION",
+        "url": "https://www.gobiernu.cw/",
+        "title": "Government of Curaçao — Toelatingsorganisatie Curaçao (gobiernu.cw) — Curaçao Indefinite Permanent Residence & Naturalization"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Landsverordening Toelating en Uitzetting (LTU — Toelatingsorganisatie Curaçao)",
+    "applyFrom": "Onshore"
+  }
+]

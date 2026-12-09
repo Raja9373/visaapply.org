@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NR-DOJ-BORDER",
+    "countryIso": "NR",
+    "issuingAuthority": "Department of Justice and Border Control — Republic of Nauru (naurugov.nr)",
+    "officialOrganizationName": "Department of Justice and Border Control — Republic of Nauru (naurugov.nr)",
+    "officialHttpsUrl": "https://www.naurugov.nr/government/departments/department-of-justice-and-border-control.aspx",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Nauru (NR)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NR-GOV-PORTAL",
+    "countryIso": "NR",
+    "issuingAuthority": "Official Portal of the Government of the Republic of Nauru (naurugov.nr)",
+    "officialOrganizationName": "Official Portal of the Government of the Republic of Nauru (naurugov.nr)",
+    "officialHttpsUrl": "https://www.naurugov.nr/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Nauru (NR)."
+  }
+]

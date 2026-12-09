@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gg-employment-permit-work-visa",
+    "destinationCountryIso": "GG",
+    "programName": "Guernsey Employment Permit & Skilled Worker Immigration Route",
+    "localLanguageName": "Guernsey Employment Permit",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Combined Immigration Entry Clearance and Long/Medium-Term Employment Permit issued by the Guernsey Border Agency and Population Management.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GG-BORDER-IMMIGRATION",
+        "url": "https://www.gov.gg/immigration",
+        "title": "States of Guernsey — Guernsey Border Agency & Immigration (gov.gg) — Guernsey Employment Permit & Skilled Worker Immigration Route"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration (Bailiwick of Guernsey) Rules & Population Management Law 2016",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gg-student-visa-route",
+    "destinationCountryIso": "GG",
+    "programName": "Guernsey Student Immigration Route",
+    "localLanguageName": "Guernsey Student Visa",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Study entry clearance for international students accepted into licensed educational sponsors within the Bailiwick of Guernsey.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GG-BORDER-IMMIGRATION",
+        "url": "https://www.gov.gg/immigration",
+        "title": "States of Guernsey — Guernsey Border Agency & Immigration (gov.gg) — Guernsey Student Immigration Route"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration (Bailiwick of Guernsey) Rules & Population Management Law 2016",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gg-standard-visitor-cta-entry",
+    "destinationCountryIso": "GG",
+    "programName": "Guernsey Visitor Entry & Common Travel Area (CTA) Access",
+    "localLanguageName": "Guernsey Visitor Visa",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 6-month Visitor entry under Common Travel Area immigration rules aligned with Crown Dependency border controls.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GG-BORDER-IMMIGRATION",
+        "url": "https://www.gov.gg/immigration",
+        "title": "States of Guernsey — Guernsey Border Agency & Immigration (gov.gg) — Guernsey Visitor Entry & Common Travel Area (CTA) Access"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration (Bailiwick of Guernsey) Rules & Population Management Law 2016",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gg-entrepreneur-investor-open-market",
+    "destinationCountryIso": "GG",
+    "programName": "Guernsey Investor / Entrepreneur Visa & Open Market Part A Residency",
+    "localLanguageName": "Guernsey Investor & Open Market Permit",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Investor/Entrepreneur entry clearance paired with Open Market Housing Register Part A residency entitlement.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GG-BORDER-IMMIGRATION",
+        "url": "https://www.gov.gg/immigration",
+        "title": "States of Guernsey — Guernsey Border Agency & Immigration (gov.gg) — Guernsey Investor / Entrepreneur Visa & Open Market Part A Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration (Bailiwick of Guernsey) Rules & Population Management Law 2016",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gg-family-member-resident-permit",
+    "destinationCountryIso": "GG",
+    "programName": "Guernsey Partner & Family Member Resident Permit",
+    "localLanguageName": "Guernsey Family Permit",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Family immigration clearance and Population Management Family Member Permit for spouses and children of Guernsey residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GG-BORDER-IMMIGRATION",
+        "url": "https://www.gov.gg/immigration",
+        "title": "States of Guernsey — Guernsey Border Agency & Immigration (gov.gg) — Guernsey Partner & Family Member Resident Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration (Bailiwick of Guernsey) Rules & Population Management Law 2016",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gg-indefinite-leave-permanent-resident",
+    "destinationCountryIso": "GG",
+    "programName": "Guernsey Indefinite Leave to Remain (ILR — 5 Years) & Permanent Resident",
+    "localLanguageName": "Guernsey Indefinite Leave to Remain",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Indefinite Leave to Remain after 5 years continuous lawful employment or family residence, qualifying toward Established Resident status.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GG-BORDER-IMMIGRATION",
+        "url": "https://www.gov.gg/immigration",
+        "title": "States of Guernsey — Guernsey Border Agency & Immigration (gov.gg) — Guernsey Indefinite Leave to Remain (ILR — 5 Years) & Permanent Resident"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration (Bailiwick of Guernsey) Rules & Population Management Law 2016",
+    "applyFrom": "Onshore"
+  }
+]

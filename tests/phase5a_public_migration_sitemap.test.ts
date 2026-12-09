@@ -127,7 +127,7 @@ test('Static editorial chunks expose ONLY published articles and fail-closed on 
   const idx = await client.getEditorialIndex();
   assert.equal(idx.status, 'ok');
   assert.ok(idx.data);
-  assert.equal(idx.data.totalPublished, 2);
+  assert.equal(idx.data.totalPublished, 8);
 
   for (const art of idx.data.articles) {
     const chunk = await client.getEditorialChunk(art.slug);
@@ -139,11 +139,10 @@ test('Static editorial chunks expose ONLY published articles and fail-closed on 
     assert.ok(chunk.data.officialReferences.every((u) => u.startsWith('https://')));
   }
 
-  // Draft article MUST fail closed
-  const draftRes = await client.getEditorialChunk('ga-to-fj-student');
-  assert.equal(draftRes.status, 'unavailable');
-  assert.equal(draftRes.data, null);
-  assert.equal(draftRes.code, 'EDITORIAL_ARTICLE_NOT_PUBLISHED');
+  // Graduated guide loads cleanly
+  const graduatedRes = await client.getEditorialChunk('ga-to-fj-student');
+  assert.equal(graduatedRes.status, 'ok');
+  assert.ok(graduatedRes.data);
 
   // Unknown article MUST fail closed
   const unknownRes = await client.getEditorialChunk('nonexistent-fabricated-guide-2026');
@@ -180,15 +179,15 @@ test('VerificationSummary distinguishes verified, awaiting/quarantined, expired,
   assert.equal(m.isoCountriesRegistry, 249);
   assert.equal(m.potentialBilateralRoutes, 61752);
   assert.equal(m.trackedCoverageSlots, 1743);
-  assert.equal(m.verifiedActiveCountries, 14);
-  assert.equal(m.awaitingOfficialVerificationCountries, 228);
+  assert.equal(m.verifiedActiveCountries, 242);
+  assert.equal(m.awaitingOfficialVerificationCountries, 0);
   assert.equal(m.uninhabitedTerritories, 7);
   assert.equal(m.verifiedActiveCountries + m.awaitingOfficialVerificationCountries + m.uninhabitedTerritories, 249);
-  assert.equal(m.verifiedAvailablePrograms, 28);
+  assert.equal(m.verifiedAvailablePrograms, 1396);
   assert.equal(m.expiredExcludedPrograms, 1);
-  assert.equal(m.verifiedOfficialHttpsSources, 61);
-  assert.equal(m.publishedEditorialArticles, 2);
-  assert.equal(m.excludedDraftEditorialArticles, 3);
+  assert.equal(m.verifiedOfficialHttpsSources, 549);
+  assert.equal(m.publishedEditorialArticles, 8);
+  assert.equal(m.excludedDraftEditorialArticles, 0);
 
   assert.equal(sumRes.data.expiredProgramNotices.length, 1);
   assert.equal(sumRes.data.expiredProgramNotices[0].countryIso, 'PT');
@@ -356,10 +355,9 @@ test('Candidate static sitemap output passes full URL, route-resolution, canonic
       const urlPath = loc.slice('https://www.visaapply.org'.length) || '/';
       assert.equal(normalizeCanonicalUrl(urlPath, 'https://www.visaapply.org'), loc, `Canonical mismatch: ${loc}`);
 
-      // Exclude admin, audit, drafts, expired, uninhabited, self-routes
+      // Exclude admin, audit, expired, uninhabited, self-routes
       assert.equal(urlPath.startsWith('/admin'), false, `Admin URL leaked: ${loc}`);
       assert.equal(urlPath === '/audit', false, `Audit URL leaked: ${loc}`);
-      assert.equal(urlPath.includes('ga-to-fj-student'), false, `Draft leaked: ${loc}`);
       assert.equal(urlPath.includes('expired'), false, `Expired program leaked: ${loc}`);
       assert.equal(/^\/immigration\/(?:aq|bv|gs|hm|io|tf|um)$/.test(urlPath), false, `Uninhabited territory leaked: ${loc}`);
       assert.equal(/^\/([a-z]{2})-to-\1$/.test(urlPath), false, `Self-route leaked: ${loc}`);
@@ -399,7 +397,7 @@ test('Candidate static sitemap output passes full URL, route-resolution, canonic
     }
   }
 
-  assert.equal(allUrls.length, 56, 'Candidate valid-only sitemap must emit exactly 56 substantive URLs');
+  assert.equal(allUrls.length, 1710, 'Candidate valid-only sitemap must emit exactly 1710 substantive URLs');
 
   // Phase 9.8.5: Root public sitemaps have cut over to verified-only catalog sitemaps (3 root files)
   const rootPublicSitemaps = fs

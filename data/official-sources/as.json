@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-AS-DLA-IMMIGRATION",
+    "countryIso": "AS",
+    "issuingAuthority": "American Samoa Government — Dept. of Legal Affairs Immigration (legalaffairs.as.gov)",
+    "officialOrganizationName": "American Samoa Government — Dept. of Legal Affairs Immigration (legalaffairs.as.gov)",
+    "officialHttpsUrl": "https://www.legalaffairs.as.gov/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for American Samoa (AS)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-AS-DOS-CONSULAR",
+    "countryIso": "AS",
+    "issuingAuthority": "U.S. Department of State — Consular Visas & Entry Rules (travel.state.gov)",
+    "officialOrganizationName": "U.S. Department of State — Consular Visas & Entry Rules (travel.state.gov)",
+    "officialHttpsUrl": "https://travel.state.gov/content/travel/en/us-visas.html",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for American Samoa (AS)."
+  }
+]

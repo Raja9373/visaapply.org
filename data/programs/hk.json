@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hk-gep-asmtp-ttps-work-visa",
+    "destinationCountryIso": "HK",
+    "programName": "Hong Kong Top Talent Pass (TTPS), GEP & ASMTP Work Visas",
+    "localLanguageName": "高端人才通行證計劃 / 一般就業政策簽證",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Points-based Top Talent Pass Scheme (TTPS), General Employment Policy (GEP), and Quality Migrant Admission Scheme administered by ImmD.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HK-IMMD-IMMIGRATION",
+        "url": "https://www.immd.gov.hk/eng/",
+        "title": "Immigration Department — Government of the Hong Kong SAR (immd.gov.hk) — Hong Kong Top Talent Pass (TTPS), GEP & ASMTP Work Visas"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Ordinance (Cap. 115) & Hong Kong SAR Talent Admission Schemes",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hk-student-iang-visa",
+    "destinationCountryIso": "HK",
+    "programName": "Hong Kong Student Visa & IANG Graduate Work Stay",
+    "localLanguageName": "學生簽證及非本地畢業生留港/回港就業安排",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Study entry visa for accredited Hong Kong institutions followed by automatic 24-month IANG post-study work authorization.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HK-IMMD-IMMIGRATION",
+        "url": "https://www.immd.gov.hk/eng/",
+        "title": "Immigration Department — Government of the Hong Kong SAR (immd.gov.hk) — Hong Kong Student Visa & IANG Graduate Work Stay"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Ordinance (Cap. 115) & Hong Kong SAR Talent Admission Schemes",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hk-visit-visa-par-entry",
+    "destinationCountryIso": "HK",
+    "programName": "Hong Kong Visit Visa, Visa-Free Entry & Pre-Arrival Registration",
+    "localLanguageName": "旅遊簽證及免簽證入境",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Visa-free visitor entry (7–180 days depending on passport), Pre-Arrival Registration, and consular Visit Visas via immd.gov.hk.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HK-IMMD-IMMIGRATION",
+        "url": "https://www.immd.gov.hk/eng/",
+        "title": "Immigration Department — Government of the Hong Kong SAR (immd.gov.hk) — Hong Kong Visit Visa, Visa-Free Entry & Pre-Arrival Registration"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Ordinance (Cap. 115) & Hong Kong SAR Talent Admission Schemes",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hk-cies-investment-entrepreneur-visa",
+    "destinationCountryIso": "HK",
+    "programName": "Hong Kong New CIES (HKD 30M) & Investment as Entrepreneurs Visa",
+    "localLanguageName": "新資本投資者入境計劃及企業家投資簽證",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Capital Investment Entrant Scheme (New CIES HKD 30M) and GEP Investment as Entrepreneurs residency for startup founders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HK-IMMD-IMMIGRATION",
+        "url": "https://www.immd.gov.hk/eng/",
+        "title": "Immigration Department — Government of the Hong Kong SAR (immd.gov.hk) — Hong Kong New CIES (HKD 30M) & Investment as Entrepreneurs Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Ordinance (Cap. 115) & Hong Kong SAR Talent Admission Schemes",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hk-dependant-family-visa",
+    "destinationCountryIso": "HK",
+    "programName": "Hong Kong Dependant Residence Visa (Spouse & Children)",
+    "localLanguageName": "受養人來港居留簽證",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Full work-and-study authorized Dependant Visa for spouses and unmarried dependent children under 18 of Hong Kong residents or visa holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HK-IMMD-IMMIGRATION",
+        "url": "https://www.immd.gov.hk/eng/",
+        "title": "Immigration Department — Government of the Hong Kong SAR (immd.gov.hk) — Hong Kong Dependant Residence Visa (Spouse & Children)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Ordinance (Cap. 115) & Hong Kong SAR Talent Admission Schemes",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "hk-right-of-abode-permanent-id",
+    "destinationCountryIso": "HK",
+    "programName": "Hong Kong Permanent Identity Card (Right of Abode — 7 Years)",
+    "localLanguageName": "香港永久性居民身份證（居留權）",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Statutory Right of Abode and Hong Kong Permanent Identity Card after 7 continuous years of ordinary residence under Immigration Ordinance Cap. 115.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-HK-IMMD-IMMIGRATION",
+        "url": "https://www.immd.gov.hk/eng/",
+        "title": "Immigration Department — Government of the Hong Kong SAR (immd.gov.hk) — Hong Kong Permanent Identity Card (Right of Abode — 7 Years)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Ordinance (Cap. 115) & Hong Kong SAR Talent Admission Schemes",
+    "applyFrom": "Onshore"
+  }
+]

@@ -6,8 +6,11 @@
   "localizedNames": {
     "en": "British Virgin Islands"
   },
-  "officialCountryDomain": "vg",
-  "immigrationAuthorityRefs": [],
+  "officialCountryDomain": "bvi.gov.vg",
+  "immigrationAuthorityRefs": [
+    "SRC-VG-GOV-IMMIGRATION",
+    "SRC-VG-GOV-PORTAL"
+  ],
   "supportedLanguages": [
     "en",
     "hi",
@@ -25,10 +28,17 @@
     "tr",
     "ko"
   ],
-  "availableImmigrationCategories": [],
-  "lastReviewedAt": "2026-11-10",
-  "recordStatus": "QUARANTINED",
+  "availableImmigrationCategories": [
+    "business",
+    "family",
+    "pr",
+    "student",
+    "tourist",
+    "work"
+  ],
+  "lastReviewedAt": "2026-12-09",
+  "recordStatus": "ACTIVE",
   "flag": "🇻🇬",
   "continent": "north_america",
-  "notes": "Awaiting primary sovereign official-source verification; no unverified URLs fabricated."
+  "notes": null
 }

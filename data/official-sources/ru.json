@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-RU-EVISA-KDMID",
+    "countryIso": "RU",
+    "issuingAuthority": "Consular Department of MFA Russia — Official Unified e-Visa Portal (evisa.kdmid.ru)",
+    "officialOrganizationName": "Consular Department of MFA Russia — Official Unified e-Visa Portal (evisa.kdmid.ru)",
+    "officialHttpsUrl": "https://evisa.kdmid.ru/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Russia (RU)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-RU-KDMID-CONSULAR",
+    "countryIso": "RU",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Russian Federation — Consular Portal (kdmid.ru)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of the Russian Federation — Consular Portal (kdmid.ru)",
+    "officialHttpsUrl": "https://www.kdmid.ru/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Russia (RU)."
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SH-GOV-IMMIGRATION",
+    "countryIso": "SH",
+    "issuingAuthority": "St Helena Government — Immigration Control (sainthelena.gov.sh)",
+    "officialOrganizationName": "St Helena Government — Immigration Control (sainthelena.gov.sh)",
+    "officialHttpsUrl": "https://www.sainthelena.gov.sh/public-services/immigration/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for St Helena (SH)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SH-GOV-PORTAL",
+    "countryIso": "SH",
+    "issuingAuthority": "St Helena Government Official Portal (sainthelena.gov.sh)",
+    "officialOrganizationName": "St Helena Government Official Portal (sainthelena.gov.sh)",
+    "officialHttpsUrl": "https://www.sainthelena.gov.sh/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for St Helena (SH)."
+  }
+]

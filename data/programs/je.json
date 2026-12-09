@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "je-skilled-worker-work-permit",
+    "destinationCountryIso": "JE",
+    "programName": "Jersey Skilled Worker Permit & Licensed Employment Route",
+    "localLanguageName": "Jersey Skilled Worker Visa",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "JCIS Work Permit and Licensed housing/work permission sponsored by approved Jersey employers.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-JE-JCIS-IMMIGRATION",
+        "url": "https://www.gov.je/Travel/InformationAdvice/Visitors/Pages/Visas.aspx",
+        "title": "Government of Jersey — Jersey Customs and Immigration Service (gov.je) — Jersey Skilled Worker Permit & Licensed Employment Route"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration (Jersey) Order 1993 & Control of Housing and Work (Jersey) Law 2012",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "je-student-immigration-route",
+    "destinationCountryIso": "JE",
+    "programName": "Jersey Student Entry Clearance",
+    "localLanguageName": "Jersey Student Visa",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Student entry authorization administered by Jersey Customs and Immigration Service for licensed educational institutions.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-JE-JCIS-IMMIGRATION",
+        "url": "https://www.gov.je/Travel/InformationAdvice/Visitors/Pages/Visas.aspx",
+        "title": "Government of Jersey — Jersey Customs and Immigration Service (gov.je) — Jersey Student Entry Clearance"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration (Jersey) Order 1993 & Control of Housing and Work (Jersey) Law 2012",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "je-visitor-entry-cta-visa",
+    "destinationCountryIso": "JE",
+    "programName": "Jersey Visitor Entry & Common Travel Area Access",
+    "localLanguageName": "Jersey Visitor Entry",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 6-month Visitor entry managed by JCIS within Common Travel Area immigration arrangements.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-JE-JCIS-IMMIGRATION",
+        "url": "https://www.gov.je/Travel/InformationAdvice/Visitors/Pages/Visas.aspx",
+        "title": "Government of Jersey — Jersey Customs and Immigration Service (gov.je) — Jersey Visitor Entry & Common Travel Area Access"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration (Jersey) Order 1993 & Control of Housing and Work (Jersey) Law 2012",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "je-high-value-residency-2e",
+    "destinationCountryIso": "JE",
+    "programName": "Jersey High Value Residency (Regulation 2(1)(e) — Locate Jersey)",
+    "localLanguageName": "Jersey High Value Residency",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Licensed High Value Residency for ultra-high-net-worth principals establishing primary residence in Jersey via Locate Jersey.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-JE-JCIS-IMMIGRATION",
+        "url": "https://www.gov.je/Travel/InformationAdvice/Visitors/Pages/Visas.aspx",
+        "title": "Government of Jersey — Jersey Customs and Immigration Service (gov.je) — Jersey High Value Residency (Regulation 2(1)(e) — Locate Jersey)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration (Jersey) Order 1993 & Control of Housing and Work (Jersey) Law 2012",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "je-family-member-visa",
+    "destinationCountryIso": "JE",
+    "programName": "Jersey Partner & Dependant Family Visa",
+    "localLanguageName": "Jersey Family Visa",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Family settlement clearance for spouses, civil partners, and dependent children of Jersey residents or work permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-JE-JCIS-IMMIGRATION",
+        "url": "https://www.gov.je/Travel/InformationAdvice/Visitors/Pages/Visas.aspx",
+        "title": "Government of Jersey — Jersey Customs and Immigration Service (gov.je) — Jersey Partner & Dependant Family Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration (Jersey) Order 1993 & Control of Housing and Work (Jersey) Law 2012",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "je-indefinite-leave-entitled-status",
+    "destinationCountryIso": "JE",
+    "programName": "Jersey Indefinite Leave to Remain (ILR) & Entitled Housing Status",
+    "localLanguageName": "Jersey Permanent Settlement (ILR / Entitled)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Indefinite Leave to Remain after 5 years lawful residence (and Entitled residential status after 10 years continuous residence).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-JE-JCIS-IMMIGRATION",
+        "url": "https://www.gov.je/Travel/InformationAdvice/Visitors/Pages/Visas.aspx",
+        "title": "Government of Jersey — Jersey Customs and Immigration Service (gov.je) — Jersey Indefinite Leave to Remain (ILR) & Entitled Housing Status"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration (Jersey) Order 1993 & Control of Housing and Work (Jersey) Law 2012",
+    "applyFrom": "Onshore"
+  }
+]

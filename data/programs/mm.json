@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mm-employment-stay-permit",
+    "destinationCountryIso": "MM",
+    "programName": "Myanmar Employment Visa & Stay Permit (FRC)",
+    "localLanguageName": "အလုပ်ဗီဇာနှင့် နေထိုင်ခွင့်လက်မှတ်",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Employment Visa and Foreigner Registration Certificate (FRC) administered by the Ministry of Immigration and Population.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MM-MOIP-IMMIGRATION",
+        "url": "https://www.mip.gov.mm/",
+        "title": "Ministry of Immigration and Population Myanmar (mip.gov.mm) — Myanmar Employment Visa & Stay Permit (FRC)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Myanmar Immigration (Emergency Provisions) Act & Permanent Residence Rules",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mm-education-stay-visa",
+    "destinationCountryIso": "MM",
+    "programName": "Myanmar Education Visa & Academic Stay Permit",
+    "localLanguageName": "ပညာရေးဗီဇာ",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Study authorization for foreign students and researchers attending recognized educational institutions in Myanmar.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MM-MOIP-IMMIGRATION",
+        "url": "https://www.mip.gov.mm/",
+        "title": "Ministry of Immigration and Population Myanmar (mip.gov.mm) — Myanmar Education Visa & Academic Stay Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Myanmar Immigration (Emergency Provisions) Act & Permanent Residence Rules",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mm-official-tourist-evisa",
+    "destinationCountryIso": "MM",
+    "programName": "Myanmar Official Tourist e-Visa (28 Days)",
+    "localLanguageName": "ကမ္ဘာလှည့်ခရီးသွား အွန်လိုင်းဗီဇာ",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Official MOIP online tourist e-Visa issued via evisa.moip.gov.mm valid for 28 days of entry through international airports and checkpoints.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MM-EVISA-PORTAL",
+        "url": "https://evisa.moip.gov.mm/",
+        "title": "Official Myanmar e-Visa Portal — MOIP (evisa.moip.gov.mm) — Myanmar Official Tourist e-Visa (28 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Myanmar Immigration (Emergency Provisions) Act & Permanent Residence Rules",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mm-official-business-evisa",
+    "destinationCountryIso": "MM",
+    "programName": "Myanmar Business e-Visa (70 Days) & Multiple-Entry Stay Permit",
+    "localLanguageName": "စီးပွားရေး အွန်လိုင်းဗီဇာ",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Online Business e-Visa via evisa.moip.gov.mm convertible to multiple-entry MIC investor stay permits.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MM-EVISA-PORTAL",
+        "url": "https://evisa.moip.gov.mm/",
+        "title": "Official Myanmar e-Visa Portal — MOIP (evisa.moip.gov.mm) — Myanmar Business e-Visa (70 Days) & Multiple-Entry Stay Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Myanmar Immigration (Emergency Provisions) Act & Permanent Residence Rules",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mm-social-family-stay-permit",
+    "destinationCountryIso": "MM",
+    "programName": "Myanmar Social & Family Dependent Stay Visa",
+    "localLanguageName": "မိသားစု နေထိုင်ခွင့်ဗီဇာ",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Social and family stay authorization for spouses and dependents of Myanmar citizens or lawful long-term permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MM-MOIP-IMMIGRATION",
+        "url": "https://www.mip.gov.mm/",
+        "title": "Ministry of Immigration and Population Myanmar (mip.gov.mm) — Myanmar Social & Family Dependent Stay Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Myanmar Immigration (Emergency Provisions) Act & Permanent Residence Rules",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mm-permanent-residence-pr-permit",
+    "destinationCountryIso": "MM",
+    "programName": "Myanmar Permanent Residence System (PR Permit)",
+    "localLanguageName": "မြန်မာနိုင်ငံ အမြဲတမ်းနေထိုင်ခွင့်စနစ်",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "5-year renewable Permanent Residence status for qualifying investors, foreign experts, and former Myanmar citizens under MOIP PR Rules.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MM-MOIP-IMMIGRATION",
+        "url": "https://www.mip.gov.mm/",
+        "title": "Ministry of Immigration and Population Myanmar (mip.gov.mm) — Myanmar Permanent Residence System (PR Permit)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Myanmar Immigration (Emergency Provisions) Act & Permanent Residence Rules",
+    "applyFrom": "Both"
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-JE-JCIS-IMMIGRATION",
+    "countryIso": "JE",
+    "issuingAuthority": "Government of Jersey — Jersey Customs and Immigration Service (gov.je)",
+    "officialOrganizationName": "Government of Jersey — Jersey Customs and Immigration Service (gov.je)",
+    "officialHttpsUrl": "https://www.gov.je/Travel/InformationAdvice/Visitors/Pages/Visas.aspx",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Jersey (JE)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-JE-GOV-PORTAL",
+    "countryIso": "JE",
+    "issuingAuthority": "Government of Jersey Official Portal (gov.je)",
+    "officialOrganizationName": "Government of Jersey Official Portal (gov.je)",
+    "officialHttpsUrl": "https://www.gov.je/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Jersey (JE)."
+  }
+]

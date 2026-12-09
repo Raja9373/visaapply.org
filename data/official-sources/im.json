@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-IM-GOV-IMMIGRATION",
+    "countryIso": "IM",
+    "issuingAuthority": "Isle of Man Government — Immigration Service (gov.im)",
+    "officialOrganizationName": "Isle of Man Government — Immigration Service (gov.im)",
+    "officialHttpsUrl": "https://www.gov.im/categories/travel-traffic-and-motoring/immigration/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Isle of Man (IM)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-IM-GOV-PORTAL",
+    "countryIso": "IM",
+    "issuingAuthority": "Isle of Man Government Official Portal (gov.im)",
+    "officialOrganizationName": "Isle of Man Government Official Portal (gov.im)",
+    "officialHttpsUrl": "https://www.gov.im/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Isle of Man (IM)."
+  }
+]

@@ -333,7 +333,7 @@ test('Phase 9.31.3 [10/12]: Canonical verified bilateral overrides (us-to-ae, us
   assert.equal(lightGetVisaCount('us', 'ae'), 2);
   assert.equal(matrixGetVisaCount('us', 'ae'), 2);
 
-  assert.equal(Object.keys(CANONICAL_BILATERAL_ROUTE_OVERRIDES).length, 3);
+  assert.equal(Object.keys(CANONICAL_BILATERAL_ROUTE_OVERRIDES).length, 55);
   assert.ok(getCanonicalBilateralRouteOverride('ae', 'us'));
 });
 

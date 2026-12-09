@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-HK-IMMD-IMMIGRATION",
+    "countryIso": "HK",
+    "issuingAuthority": "Immigration Department — Government of the Hong Kong SAR (immd.gov.hk)",
+    "officialOrganizationName": "Immigration Department — Government of the Hong Kong SAR (immd.gov.hk)",
+    "officialHttpsUrl": "https://www.immd.gov.hk/eng/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Hong Kong (HK)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-HK-GOVHK-VISAS",
+    "countryIso": "HK",
+    "issuingAuthority": "GovHK — Official Immigration & Visas Information Portal (gov.hk)",
+    "officialOrganizationName": "GovHK — Official Immigration & Visas Information Portal (gov.hk)",
+    "officialHttpsUrl": "https://www.gov.hk/en/residents/immigration/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Hong Kong (HK)."
+  }
+]

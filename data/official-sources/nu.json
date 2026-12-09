@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NU-GOV-IMMIGRATION",
+    "countryIso": "NU",
+    "issuingAuthority": "Immigration Office — Government of Niue (gov.nu)",
+    "officialOrganizationName": "Immigration Office — Government of Niue (gov.nu)",
+    "officialHttpsUrl": "https://www.gov.nu/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Niue (NU)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NU-MFAT-CONSULAR",
+    "countryIso": "NU",
+    "issuingAuthority": "New Zealand MFAT & Realm Administration for Niue (mfat.govt.nz)",
+    "officialOrganizationName": "New Zealand MFAT & Realm Administration for Niue (mfat.govt.nz)",
+    "officialHttpsUrl": "https://www.mfat.govt.nz/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Niue (NU)."
+  }
+]

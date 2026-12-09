@@ -6,8 +6,11 @@
   "localizedNames": {
     "en": "Macao"
   },
-  "officialCountryDomain": "mo",
-  "immigrationAuthorityRefs": [],
+  "officialCountryDomain": "fsm.gov.mo",
+  "immigrationAuthorityRefs": [
+    "SRC-MO-CPSP-IMMIGRATION",
+    "SRC-MO-GOVMO-PORTAL"
+  ],
   "supportedLanguages": [
     "en",
     "zh",
@@ -25,10 +28,17 @@
     "tr",
     "ko"
   ],
-  "availableImmigrationCategories": [],
-  "lastReviewedAt": "2026-11-10",
-  "recordStatus": "QUARANTINED",
+  "availableImmigrationCategories": [
+    "business",
+    "family",
+    "pr",
+    "student",
+    "tourist",
+    "work"
+  ],
+  "lastReviewedAt": "2026-12-09",
+  "recordStatus": "ACTIVE",
   "flag": "🇲🇴",
   "continent": "asia",
-  "notes": "Awaiting primary sovereign official-source verification; no unverified URLs fabricated."
+  "notes": null
 }

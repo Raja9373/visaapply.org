@@ -82,7 +82,7 @@ const EXPECTED_SIX_CARDS = [
     catalogId: 'pr',
     slug: 'permanent-residency',
     url: '/immigration?category=permanent-residency',
-    expectedVerifiedCount: 5,
+    expectedVerifiedCount: 233,
   },
   {
     name: 'Citizenship & Naturalization',
@@ -96,21 +96,21 @@ const EXPECTED_SIX_CARDS = [
     catalogId: 'work',
     slug: 'work',
     url: '/immigration?category=work',
-    expectedVerifiedCount: 7,
+    expectedVerifiedCount: 235,
   },
   {
     name: 'Family Immigration',
     catalogId: 'family',
     slug: 'family',
     url: '/immigration?category=family',
-    expectedVerifiedCount: 7,
+    expectedVerifiedCount: 235,
   },
   {
     name: 'Business & Investor Immigration',
     catalogId: 'business',
     slug: 'business-investor',
     url: '/immigration?category=business-investor',
-    expectedVerifiedCount: 3,
+    expectedVerifiedCount: 231,
   },
   {
     name: 'Digital Nomad & Retirement Residency',

@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ss-employment-evisa-work-permit",
+    "destinationCountryIso": "SS",
+    "programName": "South Sudan Employment e-Visa & Alien Work Permit",
+    "localLanguageName": "South Sudan Work & Residence Permit",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Online entry authorization via evisa.gov.ss paired with Ministry of Labour Alien Work Permit and DNPI Alien Registration.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SS-EVISA-PORTAL",
+        "url": "https://www.evisa.gov.ss/",
+        "title": "Official Republic of South Sudan e-Visa Portal — DNPI (evisa.gov.ss) — South Sudan Employment e-Visa & Alien Work Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Passports and Immigration Act 2011 of the Republic of South Sudan (DNPI)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ss-student-study-evisa",
+    "destinationCountryIso": "SS",
+    "programName": "South Sudan Student e-Visa & Academic Permit",
+    "localLanguageName": "South Sudan Student Visa",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Electronic student entry visa and renewable study permit issued via DNPI for accredited South Sudanese institutions.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SS-EVISA-PORTAL",
+        "url": "https://www.evisa.gov.ss/",
+        "title": "Official Republic of South Sudan e-Visa Portal — DNPI (evisa.gov.ss) — South Sudan Student e-Visa & Academic Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Passports and Immigration Act 2011 of the Republic of South Sudan (DNPI)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ss-official-tourist-evisa",
+    "destinationCountryIso": "SS",
+    "programName": "South Sudan Official Tourist e-Visa (Single / Multiple Entry)",
+    "localLanguageName": "South Sudan Tourist e-Visa",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Official electronic tourist visa issued via evisa.gov.ss (plus EAC reciprocity waivers where applicable).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SS-EVISA-PORTAL",
+        "url": "https://www.evisa.gov.ss/",
+        "title": "Official Republic of South Sudan e-Visa Portal — DNPI (evisa.gov.ss) — South Sudan Official Tourist e-Visa (Single / Multiple Entry)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Passports and Immigration Act 2011 of the Republic of South Sudan (DNPI)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ss-business-investor-evisa",
+    "destinationCountryIso": "SS",
+    "programName": "South Sudan Business e-Visa & Investor Residency",
+    "localLanguageName": "South Sudan Business & Investor e-Visa",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Online business entry authorization and multi-year investment residency permits for corporate executives in South Sudan.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SS-EVISA-PORTAL",
+        "url": "https://www.evisa.gov.ss/",
+        "title": "Official Republic of South Sudan e-Visa Portal — DNPI (evisa.gov.ss) — South Sudan Business e-Visa & Investor Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Passports and Immigration Act 2011 of the Republic of South Sudan (DNPI)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ss-family-dependent-permit",
+    "destinationCountryIso": "SS",
+    "programName": "South Sudan Dependent & Spousal Residence Permit",
+    "localLanguageName": "South Sudan Dependent Permit",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Family stay permit and Alien Registration for spouses and dependents of South Sudanese citizens or lawful residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SS-EVISA-PORTAL",
+        "url": "https://www.evisa.gov.ss/",
+        "title": "Official Republic of South Sudan e-Visa Portal — DNPI (evisa.gov.ss) — South Sudan Dependent & Spousal Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Passports and Immigration Act 2011 of the Republic of South Sudan (DNPI)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ss-permanent-residency-naturalization",
+    "destinationCountryIso": "SS",
+    "programName": "South Sudan Long-Term Residence & Naturalization",
+    "localLanguageName": "South Sudan Permanent Residency",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-term residence authorization and statutory naturalization eligibility after sustained lawful residence under the Nationality Act.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SS-EVISA-PORTAL",
+        "url": "https://www.evisa.gov.ss/",
+        "title": "Official Republic of South Sudan e-Visa Portal — DNPI (evisa.gov.ss) — South Sudan Long-Term Residence & Naturalization"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Passports and Immigration Act 2011 of the Republic of South Sudan (DNPI)",
+    "applyFrom": "Onshore"
+  }
+]

@@ -941,6 +941,11 @@ export function isRouteRegisteredInSeoManager(rawPath: string): {
   const { strippedPath } = getLangFromUrlPath(rawPath || '/');
   const clean = strippedPath.split('?')[0].split('#')[0].replace(/\/+$/, '').toLowerCase() || '/';
 
+  const editorialSlug = clean.replace(/^\/(?:blog\/|blogs\/)?/, '');
+  if (editorialSlug && Object.prototype.hasOwnProperty.call(CANONICAL_PUBLISHED_EDITORIAL_GUIDES, editorialSlug)) {
+    return { registered: true, matchedSource: 'CANONICAL_PUBLISHED_EDITORIAL_GUIDES' };
+  }
+
   for (const pattern of KNOWN_DYNAMIC_ROUTE_PATTERNS) {
     if (pattern.regex.test(clean)) {
       return { registered: true, matchedSource: pattern.name };

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PF-HAUSSARIAT-SEJOUR",
+    "countryIso": "PF",
+    "issuingAuthority": "Haut-Commissariat de la République en Polynésie française (polynesie-francaise.pref.gouv.fr)",
+    "officialOrganizationName": "Haut-Commissariat de la République en Polynésie française (polynesie-francaise.pref.gouv.fr)",
+    "officialHttpsUrl": "https://www.polynesie-francaise.pref.gouv.fr/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for French Polynesia (PF)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PF-FRANCE-VISAS",
+    "countryIso": "PF",
+    "issuingAuthority": "France-Visas — French Polynesia Portal (france-visas.gouv.fr)",
+    "officialOrganizationName": "France-Visas — French Polynesia Portal (france-visas.gouv.fr)",
+    "officialHttpsUrl": "https://france-visas.gouv.fr/en/web/france-visas/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for French Polynesia (PF)."
+  }
+]

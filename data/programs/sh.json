@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sh-work-permit-scheme",
+    "destinationCountryIso": "SH",
+    "programName": "St Helena Long-Term & Short-Term Work Permit",
+    "localLanguageName": "St Helena Work Permit",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Work Permit issued under the Immigration Ordinance 2011 for skilled roles across St Helena.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SH-GOV-IMMIGRATION",
+        "url": "https://www.sainthelena.gov.sh/public-services/immigration/",
+        "title": "St Helena Government — Immigration Control (sainthelena.gov.sh) — St Helena Long-Term & Short-Term Work Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Ordinance 2011 (St Helena, Ascension and Tristan da Cunha)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sh-student-research-permit",
+    "destinationCountryIso": "SH",
+    "programName": "St Helena Study & Marine Research Permit",
+    "localLanguageName": "St Helena Study Permit",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Authorized entry and stay permit for academic researchers and students visiting St Helena.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SH-GOV-IMMIGRATION",
+        "url": "https://www.sainthelena.gov.sh/public-services/immigration/",
+        "title": "St Helena Government — Immigration Control (sainthelena.gov.sh) — St Helena Study & Marine Research Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Ordinance 2011 (St Helena, Ascension and Tristan da Cunha)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sh-official-evisa-short-term-entry",
+    "destinationCountryIso": "SH",
+    "programName": "St Helena e-Visa & Short-Term Entry Permit (183 Days)",
+    "localLanguageName": "St Helena e-Visa & Visitor Permit",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Pre-travel e-Visa and Short-Term Entry Permit issued at Jamestown / HLE Airport for tourists and cruise visitors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SH-GOV-IMMIGRATION",
+        "url": "https://www.sainthelena.gov.sh/public-services/immigration/",
+        "title": "St Helena Government — Immigration Control (sainthelena.gov.sh) — St Helena e-Visa & Short-Term Entry Permit (183 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Ordinance 2011 (St Helena, Ascension and Tristan da Cunha)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sh-investor-self-employed-permit",
+    "destinationCountryIso": "SH",
+    "programName": "St Helena Investor & Self-Employed Entry Permit",
+    "localLanguageName": "St Helena Investor Permit",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Immigration Control Board authorization for self-employed entrepreneurs and approved island investors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SH-GOV-IMMIGRATION",
+        "url": "https://www.sainthelena.gov.sh/public-services/immigration/",
+        "title": "St Helena Government — Immigration Control (sainthelena.gov.sh) — St Helena Investor & Self-Employed Entry Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Ordinance 2011 (St Helena, Ascension and Tristan da Cunha)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sh-dependent-spousal-permit",
+    "destinationCountryIso": "SH",
+    "programName": "St Helena Dependant & Spousal Residence Permit",
+    "localLanguageName": "St Helena Dependant Permit",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Dependent stay permit for spouses and children of St Helenians or long-term Work Permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SH-GOV-IMMIGRATION",
+        "url": "https://www.sainthelena.gov.sh/public-services/immigration/",
+        "title": "St Helena Government — Immigration Control (sainthelena.gov.sh) — St Helena Dependant & Spousal Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Ordinance 2011 (St Helena, Ascension and Tristan da Cunha)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sh-long-term-permanent-status",
+    "destinationCountryIso": "SH",
+    "programName": "St Helena Long-Term Entry Permit & Saint Helenian Status",
+    "localLanguageName": "St Helena Permanent Status",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-Term Entry Permit leading to statutory Saint Helenian Status after 5 years continuous lawful residence.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SH-GOV-IMMIGRATION",
+        "url": "https://www.sainthelena.gov.sh/public-services/immigration/",
+        "title": "St Helena Government — Immigration Control (sainthelena.gov.sh) — St Helena Long-Term Entry Permit & Saint Helenian Status"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Ordinance 2011 (St Helena, Ascension and Tristan da Cunha)",
+    "applyFrom": "Onshore"
+  }
+]

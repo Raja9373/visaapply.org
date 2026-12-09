@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PK-NADRA-VISA",
+    "countryIso": "PK",
+    "issuingAuthority": "Pakistan Online Visa System — Ministry of Interior & NADRA (visa.nadra.gov.pk)",
+    "officialOrganizationName": "Pakistan Online Visa System — Ministry of Interior & NADRA (visa.nadra.gov.pk)",
+    "officialHttpsUrl": "https://visa.nadra.gov.pk/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Pakistan (PK)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PK-DGIP-IMMIGRATION",
+    "countryIso": "PK",
+    "issuingAuthority": "Directorate General of Immigration and Passports Pakistan (dgip.gov.pk)",
+    "officialOrganizationName": "Directorate General of Immigration and Passports Pakistan (dgip.gov.pk)",
+    "officialHttpsUrl": "https://dgip.gov.pk/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Pakistan (PK)."
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NF-HOMEAFFAIRS-BORDER",
+    "countryIso": "NF",
+    "issuingAuthority": "Australian Department of Home Affairs — Norfolk Island Visas (immi.homeaffairs.gov.au)",
+    "officialOrganizationName": "Australian Department of Home Affairs — Norfolk Island Visas (immi.homeaffairs.gov.au)",
+    "officialHttpsUrl": "https://immi.homeaffairs.gov.au/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Norfolk Island (NF)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NF-INFRASTRUCTURE-NI",
+    "countryIso": "NF",
+    "issuingAuthority": "Australian Government Dept. of Infrastructure — Norfolk Island Administration (infrastructure.gov.au)",
+    "officialOrganizationName": "Australian Government Dept. of Infrastructure — Norfolk Island Administration (infrastructure.gov.au)",
+    "officialHttpsUrl": "https://www.infrastructure.gov.au/territories-regions-cities/territories/norfolk-island",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Norfolk Island (NF)."
+  }
+]

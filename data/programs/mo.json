@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mo-non-resident-worker-blue-card",
+    "destinationCountryIso": "MO",
+    "programName": "Macao Non-Resident Worker Authorization (Blue Card)",
+    "localLanguageName": "外地僱員逗留許可（藍卡）",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-quota Non-Resident Worker Permit administered jointly by DSAL and Public Security Police Force (CPSP).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MO-CPSP-IMMIGRATION",
+        "url": "https://www.fsm.gov.mo/psp/eng/main.html",
+        "title": "Public Security Police Force — Residence & Stay Affairs Dept. Macao SAR (fsm.gov.mo) — Macao Non-Resident Worker Authorization (Blue Card)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 16/2021 — Legal Regime of Immigration Control, Stay and Residence Authorization of Macao SAR",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mo-student-special-stay-permit",
+    "destinationCountryIso": "MO",
+    "programName": "Macao Special Authorization to Stay for Students",
+    "localLanguageName": "學生特別逗留許可",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Special stay authorization issued by CPSP for non-resident students enrolled full-time at higher education institutions in Macao SAR.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MO-CPSP-IMMIGRATION",
+        "url": "https://www.fsm.gov.mo/psp/eng/main.html",
+        "title": "Public Security Police Force — Residence & Stay Affairs Dept. Macao SAR (fsm.gov.mo) — Macao Special Authorization to Stay for Students"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 16/2021 — Legal Regime of Immigration Control, Stay and Residence Authorization of Macao SAR",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mo-visitor-visa-on-arrival-entry",
+    "destinationCountryIso": "MO",
+    "programName": "Macao Visitor Entry, Visa-Free Stay & Entry Permit (VOA)",
+    "localLanguageName": "旅客入境及口岸簽證",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Visa-free visitor entry (14–180 days) and border Authorization to Enter issued by CPSP upon arrival in Macao SAR.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MO-CPSP-IMMIGRATION",
+        "url": "https://www.fsm.gov.mo/psp/eng/main.html",
+        "title": "Public Security Police Force — Residence & Stay Affairs Dept. Macao SAR (fsm.gov.mo) — Macao Visitor Entry, Visa-Free Stay & Entry Permit (VOA)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 16/2021 — Legal Regime of Immigration Control, Stay and Residence Authorization of Macao SAR",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mo-talent-management-investment-residency",
+    "destinationCountryIso": "MO",
+    "programName": "Macao Talent & Management / Technical Residency (Law 7/2023)",
+    "localLanguageName": "澳門人才引進及管理人員居留許可",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "High-end Talent, Outstanding Talent, and Management/Technical Temporary Residency pathways managed via Talent Development Committee and IPIM.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MO-CPSP-IMMIGRATION",
+        "url": "https://www.fsm.gov.mo/psp/eng/main.html",
+        "title": "Public Security Police Force — Residence & Stay Affairs Dept. Macao SAR (fsm.gov.mo) — Macao Talent & Management / Technical Residency (Law 7/2023)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 16/2021 — Legal Regime of Immigration Control, Stay and Residence Authorization of Macao SAR",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mo-family-reunification-residency",
+    "destinationCountryIso": "MO",
+    "programName": "Macao Family Reunification Residence Authorization",
+    "localLanguageName": "家團聚居留許可",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Temporary residence authorization for spouses and minor children of Macao SAR permanent residents or qualified talent residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MO-CPSP-IMMIGRATION",
+        "url": "https://www.fsm.gov.mo/psp/eng/main.html",
+        "title": "Public Security Police Force — Residence & Stay Affairs Dept. Macao SAR (fsm.gov.mo) — Macao Family Reunification Residence Authorization"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 16/2021 — Legal Regime of Immigration Control, Stay and Residence Authorization of Macao SAR",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mo-permanent-resident-id-7-years",
+    "destinationCountryIso": "MO",
+    "programName": "Macao SAR Permanent Resident Identity Card (BIRP — 7 Years)",
+    "localLanguageName": "澳門永久性居民身份證",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Resident status and Macao BIRP Identity Card granted after 7 consecutive years of habitual residence in Macao SAR.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MO-CPSP-IMMIGRATION",
+        "url": "https://www.fsm.gov.mo/psp/eng/main.html",
+        "title": "Public Security Police Force — Residence & Stay Affairs Dept. Macao SAR (fsm.gov.mo) — Macao SAR Permanent Resident Identity Card (BIRP — 7 Years)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 16/2021 — Legal Regime of Immigration Control, Stay and Residence Authorization of Macao SAR",
+    "applyFrom": "Onshore"
+  }
+]

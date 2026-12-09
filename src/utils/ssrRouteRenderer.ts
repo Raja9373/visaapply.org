@@ -1004,16 +1004,13 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
             ],
           },
           {
-            '@type': 'GovernmentService',
+            '@type': 'CollectionPage',
+            '@id': `${canonicalCatUrl}#collection`,
             name: `${countryName} ${catMeta.label}`,
-            serviceType: catMeta.label,
-            areaServed: { '@type': 'Country', name: countryName },
-            serviceOperator: {
-              '@type': 'GovernmentOrganization',
-              name: activePortal?.authorityName || `${countryName} Immigration Authority`,
-              url: activePortal?.primaryPortalUrl || canonicalCatUrl,
-            },
+            about: `${countryName} ${catMeta.label}`,
             url: canonicalCatUrl,
+            publisher: { '@id': 'https://www.visaapply.org/#organization' },
+            ...(activePortal?.primaryPortalUrl ? { citation: activePortal.primaryPortalUrl } : {}),
           },
         ],
       };

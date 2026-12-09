@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-VG-GOV-IMMIGRATION",
+    "countryIso": "VG",
+    "issuingAuthority": "Government of the Virgin Islands — Department of Immigration (bvi.gov.vg)",
+    "officialOrganizationName": "Government of the Virgin Islands — Department of Immigration (bvi.gov.vg)",
+    "officialHttpsUrl": "https://bvi.gov.vg/departments/immigration-department-0",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for British Virgin Islands (VG)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-VG-GOV-PORTAL",
+    "countryIso": "VG",
+    "issuingAuthority": "Government of the British Virgin Islands Portal (bvi.gov.vg)",
+    "officialOrganizationName": "Government of the British Virgin Islands Portal (bvi.gov.vg)",
+    "officialHttpsUrl": "https://bvi.gov.vg/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for British Virgin Islands (VG)."
+  }
+]

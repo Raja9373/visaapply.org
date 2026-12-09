@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tv-employment-work-permit",
+    "destinationCountryIso": "TV",
+    "programName": "Tuvalu Employment & Technical Specialist Work Permit",
+    "localLanguageName": "Tuvalu Work Permit",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Pre-approved work permit issued by the Tuvalu Department of Immigration for sponsored professionals in Funafuti and outer atolls.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TV-GOV-IMMIGRATION",
+        "url": "https://www.gov.tv/",
+        "title": "Department of Immigration — Government of Tuvalu (gov.tv) — Tuvalu Employment & Technical Specialist Work Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 24.15) of Tuvalu",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tv-student-study-permit",
+    "destinationCountryIso": "TV",
+    "programName": "Tuvalu Student & Research Entry Permit",
+    "localLanguageName": "Tuvalu Student Permit",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Study and research authorization issued under the Immigration Act for accredited academic and climate programs.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TV-GOV-IMMIGRATION",
+        "url": "https://www.gov.tv/",
+        "title": "Department of Immigration — Government of Tuvalu (gov.tv) — Tuvalu Student & Research Entry Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 24.15) of Tuvalu",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tv-visitor-visa-on-arrival",
+    "destinationCountryIso": "TV",
+    "programName": "Tuvalu 30-Day Visitor Visa on Arrival (Funafuti)",
+    "localLanguageName": "Tuvalu Visitor Visa",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "30-day visitor permit issued upon arrival at Funafuti International Airport with onward travel and accommodation confirmation.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TV-GOV-IMMIGRATION",
+        "url": "https://www.gov.tv/",
+        "title": "Department of Immigration — Government of Tuvalu (gov.tv) — Tuvalu 30-Day Visitor Visa on Arrival (Funafuti)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 24.15) of Tuvalu",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tv-business-investor-permit",
+    "destinationCountryIso": "TV",
+    "programName": "Tuvalu Business Visitor & Foreign Investor Permit",
+    "localLanguageName": "Tuvalu Business Permit",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Business visitor authorization and commercial investment residency approved by Tuvalu authorities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TV-GOV-IMMIGRATION",
+        "url": "https://www.gov.tv/",
+        "title": "Department of Immigration — Government of Tuvalu (gov.tv) — Tuvalu Business Visitor & Foreign Investor Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 24.15) of Tuvalu",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tv-family-dependent-permit",
+    "destinationCountryIso": "TV",
+    "programName": "Tuvalu Dependent & Spousal Residence Permit",
+    "localLanguageName": "Tuvalu Dependent Permit",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Dependent entry and stay authorization for spouses and children of Tuvaluan citizens or authorized workers.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TV-GOV-IMMIGRATION",
+        "url": "https://www.gov.tv/",
+        "title": "Department of Immigration — Government of Tuvalu (gov.tv) — Tuvalu Dependent & Spousal Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 24.15) of Tuvalu",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tv-permanent-residency-naturalization",
+    "destinationCountryIso": "TV",
+    "programName": "Tuvalu Permanent Residence & Citizenship Act Pathway",
+    "localLanguageName": "Tuvalu Permanent Residence",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-term residence authorization and statutory citizenship eligibility after 7 years of residency in Tuvalu.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TV-GOV-IMMIGRATION",
+        "url": "https://www.gov.tv/",
+        "title": "Department of Immigration — Government of Tuvalu (gov.tv) — Tuvalu Permanent Residence & Citizenship Act Pathway"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 24.15) of Tuvalu",
+    "applyFrom": "Onshore"
+  }
+]

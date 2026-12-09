@@ -14,16 +14,16 @@
  * 6. Full backward-compatibility with ResumableBatchState, ImmigrationChangelogItem, and catalogSchemas.ts.
  */
 
-import { ALL_249_ISO_FORCED } from '../data/all249Countries';
+import { ALL_249_ISO_FORCED } from '../data/all249Countries.js';
 import {
   CANONICAL_61_OFFICIAL_SOURCES,
   OFFICIAL_SOURCE_REGISTRY_249,
   type OfficialSourceEntry,
-} from '../data/officialSourceRegistry';
+} from '../data/officialSourceRegistry.js';
 import {
   getImmigrationDatabaseAuditMetrics,
   getImmigrationProfileForCountry,
-} from '../data/globalImmigrationHubData';
+} from '../data/globalImmigrationHubData.js';
 
 export type ImmigrationChangeType =
   | 'NEW_VISA'
@@ -426,9 +426,9 @@ export interface AutoUpdateAdminVisibilitySummary {
   persistenceNotice: string;
 }
 
-// Canonical counts matching public/catalog/manifest.json and Phase 9.45 Batch-6 graduation
-const CANONICAL_ACTIVE_COUNTRIES_COUNT = 180;
-const CANONICAL_QUARANTINED_COUNTRIES_COUNT = 62;
+// Canonical counts matching public/catalog/manifest.json and Phase 9.46 Final 242 graduation
+const CANONICAL_ACTIVE_COUNTRIES_COUNT = 242;
+const CANONICAL_QUARANTINED_COUNTRIES_COUNT = 0;
 const CANONICAL_UNINHABITED_TERRITORIES_COUNT = 7;
 const CANONICAL_QUARANTINED_PROGRAMS_COUNT = 1;
 
@@ -444,7 +444,7 @@ export interface CanonicalOfficialSourceSeed {
 }
 
 /**
- * Canonical 425 verified official government HTTPS sources across the 180 active verified countries.
+ * Canonical 549 verified official government HTTPS sources across all 242 habitable countries & territories.
  * Derived from the shared single source of truth in src/data/officialSourceRegistry.ts.
  */
 const CANONICAL_ACTIVE_OFFICIAL_SOURCES_61: CanonicalOfficialSourceSeed[] =
@@ -920,6 +920,85 @@ const OFFICIAL_GOVERNMENT_DOMAIN_ALLOWLIST: string[] = [
   'commerce.gov.sb',
   'mfaet.gov.sb',
   'palaugov.pw',
+  // Phase 9.46 Final 62 Jurisdictions (All 242 Habitable Countries & Territories)
+  'dip.gov.bd',
+  'visa.gov.bd',
+  'en.nia.gov.cn',
+  'nia.gov.cn',
+  'fmprc.gov.cn',
+  'gov.il',
+  'israel-entry.piba.gov.il',
+  'mip.gov.mm',
+  'evisa.moip.gov.mm',
+  'diplomatie.gouv.ne',
+  'interieur.gouv.ne',
+  'visa.nadra.gov.pk',
+  'dgip.gov.pk',
+  'evisa.kdmid.ru',
+  'kdmid.ru',
+  'mofa.gov.sd',
+  'moi.gov.sd',
+  'slid.gov.sl',
+  'evisa.sl',
+  'immigration.gov.so',
+  'mfa.gov.so',
+  'evisa.gov.ss',
+  'mofa.gov.ss',
+  'smf.st',
+  'mnec.gov.st',
+  'voyage.gouv.tg',
+  'diplomatie.gouv.tg',
+  'immd.gov.hk',
+  'gov.hk',
+  'fsm.gov.mo',
+  'gov.mo',
+  'mfai.gov.ck',
+  'gov.fm',
+  'dfa.gov.fm',
+  'mfa.gov.ki',
+  'president.gov.ki',
+  'rmigov.org',
+  'mofa.gov.mh',
+  'naurugov.nr',
+  'gov.nu',
+  'government.pn',
+  'tokelau.org.nz',
+  'gov.tv',
+  'mfat.gov.tv',
+  'gov.ai',
+  'evisa.gov.ai',
+  'falklands.gov.fk',
+  'gov.gg',
+  'gibraltar.gov.gi',
+  'gibraltarborder.gi',
+  'gov.im',
+  'gov.je',
+  'gov.ms',
+  'immigration.ms',
+  'sainthelena.gov.sh',
+  'gov.tc',
+  'bvi.gov.vg',
+  'legalaffairs.as.gov',
+  'cbp.gov',
+  'dimasaruba.aw',
+  'indcn.nl',
+  'gobiernu.cw',
+  'sintmaartengov.org',
+  'saint-barth-saint-martin.gouv.fr',
+  'guyane.gouv.fr',
+  'guadeloupe.gouv.fr',
+  'martinique.gouv.fr',
+  'nouvelle-caledonie.gouv.fr',
+  'polynesie-francaise.pref.gouv.fr',
+  'saint-pierre-et-miquelon.gouv.fr',
+  'reunion.gouv.fr',
+  'wallis-et-futuna.gouv.fr',
+  'mayotte.gouv.fr',
+  'regeringen.ax',
+  'utlendingastovan.fo',
+  'naalakkersuisut.gl',
+  'sysselmesteren.no',
+  'infrastructure.gov.au',
 ];
 
 export function classifySourceAuthority(url: string | null | undefined): {

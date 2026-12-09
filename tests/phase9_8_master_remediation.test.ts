@@ -112,6 +112,9 @@ test('9.8.1b: Real @vercel/node Lambda packaging and plain native Node.js ESM ex
     addFile('index.html');
     addFile(entrypoint);
     addDirRecursive('src/api');
+    addDirRecursive('src/db');
+    addDirRecursive('src/services');
+    addDirRecursive('src/types');
     addDirRecursive('src/utils');
     addDirRecursive('src/data');
     addDirRecursive('src/i18n');
@@ -488,17 +491,17 @@ test('9.8.5: Public sitemaps advertise only verified, published, indexable URLs 
 
   const flatXml = fs.readFileSync(path.join(publicDir, 'sitemap.xml'), 'utf8');
   const locs = [...flatXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 56);
-  assert.equal(new Set(locs).size, 56, 'Zero duplicate URLs in public/sitemap.xml');
+  assert.equal(locs.length, 1710);
+  assert.equal(new Set(locs).size, 1710, 'Zero duplicate URLs in public/sitemap.xml');
 
   // Verify every emitted lastmod is valid ISO YYYY-MM-DD
   const lastmods = [...flatXml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
-  assert.equal(lastmods.length, 56);
+  assert.equal(lastmods.length, 1710);
   for (const lm of lastmods) {
     assert.match(lm, /^\d{4}-\d{2}-\d{2}$/, `Invalid lastmod format: ${lm}`);
   }
 
-  // Verify ALL quarantined country records are preserved on disk in data/ AND strictly excluded from public sitemaps
+  // Verify ALL non-ACTIVE country records are preserved on disk in data/ AND strictly excluded from public sitemaps
   const countriesDir = path.join(ROOT, 'data/countries');
   const countryFiles = fs.readdirSync(countriesDir).filter((f) => f.endsWith('.json'));
   assert.equal(countryFiles.length, 249, 'All 249 ISO country records must remain preserved in data/countries/');
@@ -515,7 +518,7 @@ test('9.8.5: Public sitemaps advertise only verified, published, indexable URLs 
       );
     }
   }
-  assert.equal(quarantinedCount, 235, 'Expected 228 quarantined + 7 uninhabited = 235 non-ACTIVE country records preserved in data/');
+  assert.equal(quarantinedCount, 7, 'Expected 0 quarantined + 7 uninhabited = 7 non-ACTIVE country records preserved in data/');
 
   // Every single URL in public/sitemap.xml resolves HTTP 200 & indexable
   for (const loc of locs) {

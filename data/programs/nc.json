@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nc-work-authorization-titre-sejour",
+    "destinationCountryIso": "NC",
+    "programName": "New Caledonia Work Authorization & Carte de Séjour Salarié",
+    "localLanguageName": "Autorisation de travail et titre de séjour (NC)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Local labour protection clearance combined with Haut-Commissariat Carte de Séjour for skilled roles in Nouméa.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NC-HAUSSARIAT-SEJOUR",
+        "url": "https://www.nouvelle-caledonie.gouv.fr/",
+        "title": "Haut-Commissariat de la République en Nouvelle-Calédonie (nouvelle-caledonie.gouv.fr) — New Caledonia Work Authorization & Carte de Séjour Salarié"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance No. 2002-388 Governing Entry and Stay of Foreigners in New Caledonia",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nc-student-stay-permit",
+    "destinationCountryIso": "NC",
+    "programName": "New Caledonia Long-Stay Student Visa & Titre de Séjour",
+    "localLanguageName": "Titre de séjour étudiant (Nouvelle-Calédonie)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Overseas student visa and stay permit for international students admitted to the University of New Caledonia.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NC-HAUSSARIAT-SEJOUR",
+        "url": "https://www.nouvelle-caledonie.gouv.fr/",
+        "title": "Haut-Commissariat de la République en Nouvelle-Calédonie (nouvelle-caledonie.gouv.fr) — New Caledonia Long-Stay Student Visa & Titre de Séjour"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance No. 2002-388 Governing Entry and Stay of Foreigners in New Caledonia",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nc-ctom-short-stay-visitor-visa",
+    "destinationCountryIso": "NC",
+    "programName": "New Caledonia Short-Stay Visitor Entry (CTOM — Up to 90 Days)",
+    "localLanguageName": "Visa court séjour Nouvelle-Calédonie",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "90-day visa-free entry for EU, Australian, New Zealand, US, and Japanese citizens or prior CTOM visa via France-Visas.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NC-FRANCE-VISAS",
+        "url": "https://france-visas.gouv.fr/en/web/france-visas/",
+        "title": "France-Visas — New Caledonia Collectivity Portal (france-visas.gouv.fr) — New Caledonia Short-Stay Visitor Entry (CTOM — Up to 90 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance No. 2002-388 Governing Entry and Stay of Foreigners in New Caledonia",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nc-entrepreneur-investor-permit",
+    "destinationCountryIso": "NC",
+    "programName": "New Caledonia Entrepreneur & Investor Residence Permit",
+    "localLanguageName": "Carte de séjour commerçant / investisseur (NC)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Commercial activity and capital investment residence authorization under Ordinance No. 2002-388.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NC-HAUSSARIAT-SEJOUR",
+        "url": "https://www.nouvelle-caledonie.gouv.fr/",
+        "title": "Haut-Commissariat de la République en Nouvelle-Calédonie (nouvelle-caledonie.gouv.fr) — New Caledonia Entrepreneur & Investor Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance No. 2002-388 Governing Entry and Stay of Foreigners in New Caledonia",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nc-family-reunification-vpf",
+    "destinationCountryIso": "NC",
+    "programName": "New Caledonia Family Reunification (Vie Privée et Familiale)",
+    "localLanguageName": "Carte de séjour vie privée et familiale (NC)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Family residence permit for spouses and children of French citizens or long-term New Caledonia residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NC-HAUSSARIAT-SEJOUR",
+        "url": "https://www.nouvelle-caledonie.gouv.fr/",
+        "title": "Haut-Commissariat de la République en Nouvelle-Calédonie (nouvelle-caledonie.gouv.fr) — New Caledonia Family Reunification (Vie Privée et Familiale)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance No. 2002-388 Governing Entry and Stay of Foreigners in New Caledonia",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nc-carte-de-resident-10-years",
+    "destinationCountryIso": "NC",
+    "programName": "New Caledonia 10-Year Carte de Résident & Citizenship",
+    "localLanguageName": "Carte de résident 10 ans (Nouvelle-Calédonie)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "10-year Permanent Resident Card granted after continuous lawful residence under Ordinance No. 2002-388.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NC-HAUSSARIAT-SEJOUR",
+        "url": "https://www.nouvelle-caledonie.gouv.fr/",
+        "title": "Haut-Commissariat de la République en Nouvelle-Calédonie (nouvelle-caledonie.gouv.fr) — New Caledonia 10-Year Carte de Résident & Citizenship"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance No. 2002-388 Governing Entry and Stay of Foreigners in New Caledonia",
+    "applyFrom": "Onshore"
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KI-MFAI-IMMIGRATION",
+    "countryIso": "KI",
+    "issuingAuthority": "Ministry of Foreign Affairs and Immigration Republic of Kiribati (mfa.gov.ki)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and Immigration Republic of Kiribati (mfa.gov.ki)",
+    "officialHttpsUrl": "https://www.mfa.gov.ki/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Kiribati (KI)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-KI-PRESIDENT-GOV",
+    "countryIso": "KI",
+    "issuingAuthority": "Office of the President — Government of the Republic of Kiribati (president.gov.ki)",
+    "officialOrganizationName": "Office of the President — Government of the Republic of Kiribati (president.gov.ki)",
+    "officialHttpsUrl": "https://www.president.gov.ki/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Kiribati (KI)."
+  }
+]

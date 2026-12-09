@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "aw-dimas-work-residence-permit",
+    "destinationCountryIso": "AW",
+    "programName": "Aruba Work & Residence Permit (Vergunning tot Verblijf met Arbeid)",
+    "localLanguageName": "Vergunning tot Verblijf (DIMAS)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored DPL labour clearance and DIMAS Temporary Residence & Work Permit in Oranjestad, Aruba.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AW-DIMAS-IMMIGRATION",
+        "url": "https://www.dimasaruba.aw/",
+        "title": "DIMAS Aruba — Departamento di Integracion, Maneho y Admision di Stranhero (dimasaruba.aw) — Aruba Work & Residence Permit (Vergunning tot Verblijf met Arbeid)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Landsverordening Toelating en Uitzetting (LTU — DIMAS Aruba)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "aw-student-residence-permit",
+    "destinationCountryIso": "AW",
+    "programName": "Aruba Study Residence Permit (DIMAS)",
+    "localLanguageName": "Studievergunning (DIMAS Aruba)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual study permit issued by DIMAS for foreign students enrolled at the University of Aruba or Xavier University.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AW-DIMAS-IMMIGRATION",
+        "url": "https://www.dimasaruba.aw/",
+        "title": "DIMAS Aruba — Departamento di Integracion, Maneho y Admision di Stranhero (dimasaruba.aw) — Aruba Study Residence Permit (DIMAS)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Landsverordening Toelating en Uitzetting (LTU — DIMAS Aruba)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "aw-caribbean-visa-ed-card-entry",
+    "destinationCountryIso": "AW",
+    "programName": "Aruba Caribbean Short-Stay Visa & Online ED Card (90–180 Days)",
+    "localLanguageName": "Caribisch Visum & ED Card (Aruba)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay tourist access (up to 90–180 days with online ED Card) and Kingdom Caribbean Visas via Netherlandsworldwide.nl.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AW-NL-CARIBBEAN-VISA",
+        "url": "https://www.netherlandsworldwide.nl/caribbean-visa",
+        "title": "NetherlandsWorldwide — Caribbean Visa Portal for Aruba (netherlandsworldwide.nl) — Aruba Caribbean Short-Stay Visa & Online ED Card (90–180 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Landsverordening Toelating en Uitzetting (LTU — DIMAS Aruba)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "aw-investor-pensionado-residence",
+    "destinationCountryIso": "AW",
+    "programName": "Aruba Investor & Rentenier / Pensionado Residence Permit",
+    "localLanguageName": "Investeerder / Rentenier Vergunning (Aruba)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Self-funded Pensionado/Rentenier (AWG 50k–100k annual income) and Investor residence permits administered by DIMAS.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AW-DIMAS-IMMIGRATION",
+        "url": "https://www.dimasaruba.aw/",
+        "title": "DIMAS Aruba — Departamento di Integracion, Maneho y Admision di Stranhero (dimasaruba.aw) — Aruba Investor & Rentenier / Pensionado Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Landsverordening Toelating en Uitzetting (LTU — DIMAS Aruba)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "aw-family-reunification-permit",
+    "destinationCountryIso": "AW",
+    "programName": "Aruba Family Reunification & Spousal Residence Permit",
+    "localLanguageName": "Gezinshereniging Vergunning (DIMAS)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Dependent residence authorization for spouses and minor children of Dutch nationals or lawful Aruba permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AW-DIMAS-IMMIGRATION",
+        "url": "https://www.dimasaruba.aw/",
+        "title": "DIMAS Aruba — Departamento di Integracion, Maneho y Admision di Stranhero (dimasaruba.aw) — Aruba Family Reunification & Spousal Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Landsverordening Toelating en Uitzetting (LTU — DIMAS Aruba)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "aw-permanent-residence-free-entry",
+    "destinationCountryIso": "AW",
+    "programName": "Aruba Indefinite Residence & Naturalization (Koninkrijk)",
+    "localLanguageName": "Vergunning tot Verblijf voor Onbepaalde Tijd",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Indefinite residence authorization after 5–10 years continuous lawful stay in Aruba leading to Dutch Kingdom naturalization.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-AW-DIMAS-IMMIGRATION",
+        "url": "https://www.dimasaruba.aw/",
+        "title": "DIMAS Aruba — Departamento di Integracion, Maneho y Admision di Stranhero (dimasaruba.aw) — Aruba Indefinite Residence & Naturalization (Koninkrijk)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Landsverordening Toelating en Uitzetting (LTU — DIMAS Aruba)",
+    "applyFrom": "Onshore"
+  }
+]

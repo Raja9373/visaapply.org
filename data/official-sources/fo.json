@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-FO-UTLENDINGASTOVAN",
+    "countryIso": "FO",
+    "issuingAuthority": "Faroese Immigration Office — Útlendingastovan (utlendingastovan.fo)",
+    "officialOrganizationName": "Faroese Immigration Office — Útlendingastovan (utlendingastovan.fo)",
+    "officialHttpsUrl": "https://www.utlendingastovan.fo/en/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Faroe Islands (FO)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-FO-NYIDANMARK-FAROE",
+    "countryIso": "FO",
+    "issuingAuthority": "Danish Immigration Service (Ny i Danmark) — Faroe Islands Permits",
+    "officialOrganizationName": "Danish Immigration Service (Ny i Danmark) — Faroe Islands Permits",
+    "officialHttpsUrl": "https://www.nyidanmark.dk/en-GB/Applying/Work/The%20Faroe%20Islands",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Faroe Islands (FO)."
+  }
+]

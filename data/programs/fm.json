@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "fm-alien-worker-entry-permit",
+    "destinationCountryIso": "FM",
+    "programName": "FSM Alien Worker Entry Permit (Employment)",
+    "localLanguageName": "FSM Alien Worker Permit",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Department of Justice Division of Immigration & Labor work entry permit supported by an employer labor certification.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-FM-DOJ-IMMIGRATION",
+        "url": "https://www.gov.fm/",
+        "title": "Government of the Federated States of Micronesia — Immigration & Labor (gov.fm) — FSM Alien Worker Entry Permit (Employment)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "FSM Immigration Act (Title 50, FSM Code) & Compact of Free Association",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "fm-student-entry-permit",
+    "destinationCountryIso": "FM",
+    "programName": "FSM Student Entry Permit",
+    "localLanguageName": "FSM Student Entry Permit",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual study entry permit issued to international students attending the College of Micronesia-FSM or accredited institutions.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-FM-DOJ-IMMIGRATION",
+        "url": "https://www.gov.fm/",
+        "title": "Government of the Federated States of Micronesia — Immigration & Labor (gov.fm) — FSM Student Entry Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "FSM Immigration Act (Title 50, FSM Code) & Compact of Free Association",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "fm-30-day-visitor-entry-compact",
+    "destinationCountryIso": "FM",
+    "programName": "FSM 30-Day Visitor Permit on Arrival & Compact Visa-Free Entry",
+    "localLanguageName": "FSM Visitor Entry Permit",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "30-day visitor permit issued at Pohnpei, Chuuk, Yap, and Kosrae ports (extendable to 60 days; Compact entry for US/Palau/RMI citizens).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-FM-DOJ-IMMIGRATION",
+        "url": "https://www.gov.fm/",
+        "title": "Government of the Federated States of Micronesia — Immigration & Labor (gov.fm) — FSM 30-Day Visitor Permit on Arrival & Compact Visa-Free Entry"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "FSM Immigration Act (Title 50, FSM Code) & Compact of Free Association",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "fm-foreign-investor-permit",
+    "destinationCountryIso": "FM",
+    "programName": "FSM Foreign Investment & Business Entry Permit",
+    "localLanguageName": "FSM Foreign Investor Permit",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Foreign Investment Permit and multi-year executive stay authorization administered by FSM Department of Justice.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-FM-DOJ-IMMIGRATION",
+        "url": "https://www.gov.fm/",
+        "title": "Government of the Federated States of Micronesia — Immigration & Labor (gov.fm) — FSM Foreign Investment & Business Entry Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "FSM Immigration Act (Title 50, FSM Code) & Compact of Free Association",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "fm-dependent-spouse-entry-permit",
+    "destinationCountryIso": "FM",
+    "programName": "FSM Spouse & Dependent Entry Permit",
+    "localLanguageName": "FSM Dependent Entry Permit",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Dependent entry and stay authorization for spouses and minor children of FSM citizens or authorized foreign workers.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-FM-DOJ-IMMIGRATION",
+        "url": "https://www.gov.fm/",
+        "title": "Government of the Federated States of Micronesia — Immigration & Labor (gov.fm) — FSM Spouse & Dependent Entry Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "FSM Immigration Act (Title 50, FSM Code) & Compact of Free Association",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "fm-long-term-residence-citizenship",
+    "destinationCountryIso": "FM",
+    "programName": "FSM Long-Term Residence & Statutory Naturalization",
+    "localLanguageName": "FSM Permanent Stay & Naturalization",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-term renewable residence authorization and constitutional citizenship eligibility requiring 5+ years of FSM residency and Renunciation.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-FM-DOJ-IMMIGRATION",
+        "url": "https://www.gov.fm/",
+        "title": "Government of the Federated States of Micronesia — Immigration & Labor (gov.fm) — FSM Long-Term Residence & Statutory Naturalization"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "FSM Immigration Act (Title 50, FSM Code) & Compact of Free Association",
+    "applyFrom": "Onshore"
+  }
+]

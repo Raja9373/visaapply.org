@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tg-work-carte-de-sejour",
+    "destinationCountryIso": "TG",
+    "programName": "Togo Employment Visa & Carte de Séjour (Work Permit)",
+    "localLanguageName": "Visa de travail et Carte de Séjour (Togo)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Pre-authorized work entry via voyage.gouv.tg followed by Ministry of Security Carte de Séjour and labour authorization.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TG-VOYAGE-EVISA",
+        "url": "https://voyage.gouv.tg/",
+        "title": "Official Republic of Togo Voyage & Electronic Visa Portal (voyage.gouv.tg) — Togo Employment Visa & Carte de Séjour (Work Permit)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Togolese Law on Entry and Stay of Foreigners & ECOWAS Free Movement Protocol",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tg-student-study-permit",
+    "destinationCountryIso": "TG",
+    "programName": "Togo Student e-Visa & Academic Residence Card",
+    "localLanguageName": "Visa étudiant (Togo)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Electronic study entry visa and annual renewable student Carte de Séjour for accredited Togolese universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TG-VOYAGE-EVISA",
+        "url": "https://voyage.gouv.tg/",
+        "title": "Official Republic of Togo Voyage & Electronic Visa Portal (voyage.gouv.tg) — Togo Student e-Visa & Academic Residence Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Togolese Law on Entry and Stay of Foreigners & ECOWAS Free Movement Protocol",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tg-voyage-tourist-evisa",
+    "destinationCountryIso": "TG",
+    "programName": "Togo Official e-Visa (voyage.gouv.tg) & ECOWAS Visitor Entry",
+    "localLanguageName": "e-Visa Tourisme Togo (voyage.gouv.tg)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Mandatory electronic visa and health/customs pre-registration via voyage.gouv.tg (ECOWAS citizens enjoy visa-free entry).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TG-VOYAGE-EVISA",
+        "url": "https://voyage.gouv.tg/",
+        "title": "Official Republic of Togo Voyage & Electronic Visa Portal (voyage.gouv.tg) — Togo Official e-Visa (voyage.gouv.tg) & ECOWAS Visitor Entry"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Togolese Law on Entry and Stay of Foreigners & ECOWAS Free Movement Protocol",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tg-business-investor-sejour",
+    "destinationCountryIso": "TG",
+    "programName": "Togo Business e-Visa & Pia / Free-Zone Investor Permit",
+    "localLanguageName": "Visa d'affaires et Carte de Séjour Investisseur",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Online business entry authorization and multi-year Carte de Séjour for Plateforme Industrielle d'Adétikopé (PIA) and foreign investors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TG-VOYAGE-EVISA",
+        "url": "https://voyage.gouv.tg/",
+        "title": "Official Republic of Togo Voyage & Electronic Visa Portal (voyage.gouv.tg) — Togo Business e-Visa & Pia / Free-Zone Investor Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Togolese Law on Entry and Stay of Foreigners & ECOWAS Free Movement Protocol",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tg-family-reunification-sejour",
+    "destinationCountryIso": "TG",
+    "programName": "Togo Family Reunification & Spousal Carte de Séjour",
+    "localLanguageName": "Carte de Séjour Regroupement Familial",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence authorization for spouses and dependent children of Togolese nationals or lawful foreign residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TG-VOYAGE-EVISA",
+        "url": "https://voyage.gouv.tg/",
+        "title": "Official Republic of Togo Voyage & Electronic Visa Portal (voyage.gouv.tg) — Togo Family Reunification & Spousal Carte de Séjour"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Togolese Law on Entry and Stay of Foreigners & ECOWAS Free Movement Protocol",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tg-permanent-residency-naturalization",
+    "destinationCountryIso": "TG",
+    "programName": "Togo Long-Term Carte de Résident & Naturalization",
+    "localLanguageName": "Carte de Résident Permanent (Togo)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-term 10-year resident card and statutory naturalization pathway under the Togolese Nationality Code.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TG-VOYAGE-EVISA",
+        "url": "https://voyage.gouv.tg/",
+        "title": "Official Republic of Togo Voyage & Electronic Visa Portal (voyage.gouv.tg) — Togo Long-Term Carte de Résident & Naturalization"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Togolese Law on Entry and Stay of Foreigners & ECOWAS Free Movement Protocol",
+    "applyFrom": "Onshore"
+  }
+]

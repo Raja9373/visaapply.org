@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nr-employment-business-visa",
+    "destinationCountryIso": "NR",
+    "programName": "Nauru Employment & Sponsored Worker Visa",
+    "localLanguageName": "Nauru Employment Visa",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employment authorization issued by the Department of Justice and Border Control upon sponsorship by a Nauruan employer.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NR-DOJ-BORDER",
+        "url": "https://www.naurugov.nr/government/departments/department-of-justice-and-border-control.aspx",
+        "title": "Department of Justice and Border Control — Republic of Nauru (naurugov.nr) — Nauru Employment & Sponsored Worker Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2014 & Immigration Regulations of the Republic of Nauru",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nr-student-special-visa",
+    "destinationCountryIso": "NR",
+    "programName": "Nauru Student & Training Entry Visa",
+    "localLanguageName": "Nauru Student Visa",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Study and vocational training entry visa issued under Immigration Act 2014.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NR-DOJ-BORDER",
+        "url": "https://www.naurugov.nr/government/departments/department-of-justice-and-border-control.aspx",
+        "title": "Department of Justice and Border Control — Republic of Nauru (naurugov.nr) — Nauru Student & Training Entry Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2014 & Immigration Regulations of the Republic of Nauru",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nr-visitor-tourist-visa",
+    "destinationCountryIso": "NR",
+    "programName": "Nauru Visitor Visa (Prior Approval Required)",
+    "localLanguageName": "Nauru Visitor Visa",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay tourist visitor visa processed via Nauru Immigration Office prior to travel to Yaren.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NR-DOJ-BORDER",
+        "url": "https://www.naurugov.nr/government/departments/department-of-justice-and-border-control.aspx",
+        "title": "Department of Justice and Border Control — Republic of Nauru (naurugov.nr) — Nauru Visitor Visa (Prior Approval Required)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2014 & Immigration Regulations of the Republic of Nauru",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nr-business-commercial-visa",
+    "destinationCountryIso": "NR",
+    "programName": "Nauru Business & Commercial Visit Visa",
+    "localLanguageName": "Nauru Business Visa",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Authorized entry for corporate consultations, infrastructure contracting, and commercial investment evaluations.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NR-DOJ-BORDER",
+        "url": "https://www.naurugov.nr/government/departments/department-of-justice-and-border-control.aspx",
+        "title": "Department of Justice and Border Control — Republic of Nauru (naurugov.nr) — Nauru Business & Commercial Visit Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2014 & Immigration Regulations of the Republic of Nauru",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nr-dependent-family-visa",
+    "destinationCountryIso": "NR",
+    "programName": "Nauru Dependant & Spousal Residence Visa",
+    "localLanguageName": "Nauru Dependant Visa",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Dependent entry authorization for spouses and minor children of Nauruan citizens or sponsored workers.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NR-DOJ-BORDER",
+        "url": "https://www.naurugov.nr/government/departments/department-of-justice-and-border-control.aspx",
+        "title": "Department of Justice and Border Control — Republic of Nauru (naurugov.nr) — Nauru Dependant & Spousal Residence Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2014 & Immigration Regulations of the Republic of Nauru",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nr-long-term-residence-permit",
+    "destinationCountryIso": "NR",
+    "programName": "Nauru Long-Term Stay & Naturalization",
+    "localLanguageName": "Nauru Long-Term Residency",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Extended stay authorization and statutory citizenship eligibility under the Naoero Citizenship Act.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NR-DOJ-BORDER",
+        "url": "https://www.naurugov.nr/government/departments/department-of-justice-and-border-control.aspx",
+        "title": "Department of Justice and Border Control — Republic of Nauru (naurugov.nr) — Nauru Long-Term Stay & Naturalization"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2014 & Immigration Regulations of the Republic of Nauru",
+    "applyFrom": "Onshore"
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GU-CBP-GUAM-VWP",
+    "countryIso": "GU",
+    "issuingAuthority": "U.S. Customs and Border Protection — Guam-CNMI Visa Waiver Program (cbp.gov)",
+    "officialOrganizationName": "U.S. Customs and Border Protection — Guam-CNMI Visa Waiver Program (cbp.gov)",
+    "officialHttpsUrl": "https://www.cbp.gov/travel/international-visitors/i-94/guam-cnmi-vwp",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Guam (GU)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GU-USCIS-IMMIGRATION",
+    "countryIso": "GU",
+    "issuingAuthority": "U.S. Citizenship and Immigration Services — Guam Federal Jurisdiction (uscis.gov)",
+    "officialOrganizationName": "U.S. Citizenship and Immigration Services — Guam Federal Jurisdiction (uscis.gov)",
+    "officialHttpsUrl": "https://www.uscis.gov/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Guam (GU)."
+  }
+]

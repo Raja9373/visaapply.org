@@ -1,5 +1,5 @@
-import { ALL_249_ISO_FORCED } from './all249Countries';
-import { getOfficialSourceForCountry, OfficialSourceEntry } from './officialSourceRegistry';
+import { ALL_249_ISO_FORCED } from './all249Countries.js';
+import { getOfficialSourceForCountry, OfficialSourceEntry } from './officialSourceRegistry.js';
 
 export type PathwayVerificationStatus =
   | 'AVAILABLE_VERIFIED'

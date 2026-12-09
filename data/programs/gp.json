@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gp-carte-sejour-salarie-talent",
+    "destinationCountryIso": "GP",
+    "programName": "Guadeloupe Work Authorization & Carte de Séjour Salarié",
+    "localLanguageName": "Carte de séjour salarié (Guadeloupe)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Prefecture of Guadeloupe work permit and Salarié / Passeport Talent residence authorization.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GP-PREFECTURE-SEJOUR",
+        "url": "https://www.guadeloupe.gouv.fr/",
+        "title": "Préfecture de la Guadeloupe — Immigration & Séjour (guadeloupe.gouv.fr) — Guadeloupe Work Authorization & Carte de Séjour Salarié"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Guadeloupe DROM)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gp-student-vls-ts-permit",
+    "destinationCountryIso": "GP",
+    "programName": "Guadeloupe Student VLS-TS Residence Permit",
+    "localLanguageName": "Titre de séjour étudiant (Guadeloupe)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-stay student visa and residence card for international students enrolled at Université des Antilles (Guadeloupe campus).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GP-PREFECTURE-SEJOUR",
+        "url": "https://www.guadeloupe.gouv.fr/",
+        "title": "Préfecture de la Guadeloupe — Immigration & Séjour (guadeloupe.gouv.fr) — Guadeloupe Student VLS-TS Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Guadeloupe DROM)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gp-drom-short-stay-visitor-visa",
+    "destinationCountryIso": "GP",
+    "programName": "Guadeloupe Overseas Department (DROM) Short-Stay Visa",
+    "localLanguageName": "Visa court séjour DROM Guadeloupe",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay DROM visitor visa via France-Visas (EU, US, UK, Canada and qualifying cruise visitors enter visa-free up to 90 days).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GP-FRANCE-VISAS",
+        "url": "https://france-visas.gouv.fr/en/web/france-visas/",
+        "title": "France-Visas — Guadeloupe DROM Portal (france-visas.gouv.fr) — Guadeloupe Overseas Department (DROM) Short-Stay Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Guadeloupe DROM)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gp-entrepreneur-passeport-talent",
+    "destinationCountryIso": "GP",
+    "programName": "Guadeloupe Entrepreneur & Investor Residence Permit",
+    "localLanguageName": "Carte de séjour entrepreneur / Passeport Talent",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Commercial enterprise founder and EUR 300,000+ Passeport Talent Investor residence card.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GP-PREFECTURE-SEJOUR",
+        "url": "https://www.guadeloupe.gouv.fr/",
+        "title": "Préfecture de la Guadeloupe — Immigration & Séjour (guadeloupe.gouv.fr) — Guadeloupe Entrepreneur & Investor Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Guadeloupe DROM)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gp-family-reunification-vpf",
+    "destinationCountryIso": "GP",
+    "programName": "Guadeloupe Family Reunification (Vie Privée et Familiale)",
+    "localLanguageName": "Carte de séjour vie privée et familiale",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Full work-authorized family residence permit for spouses and children of French citizens or Guadeloupe residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GP-PREFECTURE-SEJOUR",
+        "url": "https://www.guadeloupe.gouv.fr/",
+        "title": "Préfecture de la Guadeloupe — Immigration & Séjour (guadeloupe.gouv.fr) — Guadeloupe Family Reunification (Vie Privée et Familiale)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Guadeloupe DROM)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gp-carte-de-resident-10-years",
+    "destinationCountryIso": "GP",
+    "programName": "Guadeloupe 10-Year Carte de Résident & French Naturalization",
+    "localLanguageName": "Carte de résident 10 ans (Guadeloupe)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "10-year Carte de Résident and French citizenship naturalization after 5 years continuous lawful stay.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GP-PREFECTURE-SEJOUR",
+        "url": "https://www.guadeloupe.gouv.fr/",
+        "title": "Préfecture de la Guadeloupe — Immigration & Séjour (guadeloupe.gouv.fr) — Guadeloupe 10-Year Carte de Résident & French Naturalization"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Guadeloupe DROM)",
+    "applyFrom": "Onshore"
+  }
+]

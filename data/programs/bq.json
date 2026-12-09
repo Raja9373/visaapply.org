@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bq-indcn-work-residence-permit",
+    "destinationCountryIso": "BQ",
+    "programName": "Caribbean Netherlands (Bonaire, St Eustatius & Saba) Work & Stay Permit",
+    "localLanguageName": "Verblijfsvergunning Arbeid in Loondienst (IND CN)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored TWV employment permit and IND CN residence permit for paid work on Bonaire, Sint Eustatius, or Saba.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BQ-INDCN-IMMIGRATION",
+        "url": "https://www.indcn.nl/en",
+        "title": "Immigration and Naturalisation Service Caribbean Netherlands — IND CN (indcn.nl) — Caribbean Netherlands (Bonaire, St Eustatius & Saba) Work & Stay Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Wet toelating en uitzetting BES (WTU-BES — IND Caribbean Netherlands)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bq-student-residence-permit",
+    "destinationCountryIso": "BQ",
+    "programName": "Caribbean Netherlands Study Residence Permit (IND CN)",
+    "localLanguageName": "Verblijfsvergunning Studie (IND CN)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Study stay authorization issued by IND Caribbean Netherlands for accredited tertiary or medical programs (incl. Saba/Statia).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BQ-INDCN-IMMIGRATION",
+        "url": "https://www.indcn.nl/en",
+        "title": "Immigration and Naturalisation Service Caribbean Netherlands — IND CN (indcn.nl) — Caribbean Netherlands Study Residence Permit (IND CN)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Wet toelating en uitzetting BES (WTU-BES — IND Caribbean Netherlands)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bq-caribbean-short-stay-visa",
+    "destinationCountryIso": "BQ",
+    "programName": "Bonaire Short-Stay Visitor Entry & Caribbean Visa (90 Days)",
+    "localLanguageName": "Caribisch Visum Kort Verblijf (BES)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 90-day tourist entry (180 days for Dutch/US citizens) and Kingdom Caribbean Visas for Bonaire, Statia, and Saba.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BQ-NL-CARIBBEAN-VISA",
+        "url": "https://www.netherlandsworldwide.nl/caribbean-visa",
+        "title": "NetherlandsWorldwide — Caribbean Netherlands Visa Portal (netherlandsworldwide.nl) — Bonaire Short-Stay Visitor Entry & Caribbean Visa (90 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Wet toelating en uitzetting BES (WTU-BES — IND Caribbean Netherlands)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bq-entrepreneur-investor-permit",
+    "destinationCountryIso": "BQ",
+    "programName": "Caribbean Netherlands Entrepreneur & Self-Employed Permit (IND CN)",
+    "localLanguageName": "Verblijfsvergunning Zelfstandig Ondernemer (IND CN)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence authorization for entrepreneurs, digital professionals, and capital investors establishing enterprises in the BES islands.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BQ-INDCN-IMMIGRATION",
+        "url": "https://www.indcn.nl/en",
+        "title": "Immigration and Naturalisation Service Caribbean Netherlands — IND CN (indcn.nl) — Caribbean Netherlands Entrepreneur & Self-Employed Permit (IND CN)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Wet toelating en uitzetting BES (WTU-BES — IND Caribbean Netherlands)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bq-family-reunification-permit",
+    "destinationCountryIso": "BQ",
+    "programName": "Caribbean Netherlands Family Formation & Partner Permit (IND CN)",
+    "localLanguageName": "Verblijfsvergunning Gezin en Partner (IND CN)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Partner and dependent child residency permit under WTU-BES administered in Kralendijk, Oranjestad, and The Bottom.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BQ-INDCN-IMMIGRATION",
+        "url": "https://www.indcn.nl/en",
+        "title": "Immigration and Naturalisation Service Caribbean Netherlands — IND CN (indcn.nl) — Caribbean Netherlands Family Formation & Partner Permit (IND CN)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Wet toelating en uitzetting BES (WTU-BES — IND Caribbean Netherlands)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bq-permanent-residence-5-years",
+    "destinationCountryIso": "BQ",
+    "programName": "Caribbean Netherlands Permanent Residence (Onbepaalde Tijd — 5 Years)",
+    "localLanguageName": "Verblijfsvergunning voor Onbepaalde Tijd (BES)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Indefinite permanent residence card granted after 5 years continuous lawful WTU-BES residency and Dutch civic integration.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BQ-INDCN-IMMIGRATION",
+        "url": "https://www.indcn.nl/en",
+        "title": "Immigration and Naturalisation Service Caribbean Netherlands — IND CN (indcn.nl) — Caribbean Netherlands Permanent Residence (Onbepaalde Tijd — 5 Years)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Wet toelating en uitzetting BES (WTU-BES — IND Caribbean Netherlands)",
+    "applyFrom": "Onshore"
+  }
+]

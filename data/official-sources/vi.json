@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-VI-USCIS-IMMIGRATION",
+    "countryIso": "VI",
+    "issuingAuthority": "U.S. Citizenship and Immigration Services — U.S. Virgin Islands Jurisdiction (uscis.gov)",
+    "officialOrganizationName": "U.S. Citizenship and Immigration Services — U.S. Virgin Islands Jurisdiction (uscis.gov)",
+    "officialHttpsUrl": "https://www.uscis.gov/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for US Virgin Islands (VI)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-VI-DOS-VISAS",
+    "countryIso": "VI",
+    "issuingAuthority": "U.S. Department of State — Consular Visas (travel.state.gov)",
+    "officialOrganizationName": "U.S. Department of State — Consular Visas (travel.state.gov)",
+    "officialHttpsUrl": "https://travel.state.gov/content/travel/en/us-visas.html",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for US Virgin Islands (VI)."
+  }
+]

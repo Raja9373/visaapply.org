@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SD-MOFA-CONSULAR",
+    "countryIso": "SD",
+    "issuingAuthority": "Ministry of Foreign Affairs of the Republic of the Sudan (mofa.gov.sd)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of the Republic of the Sudan (mofa.gov.sd)",
+    "officialHttpsUrl": "https://www.mofa.gov.sd/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Sudan (SD)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SD-MOI-IMMIGRATION",
+    "countryIso": "SD",
+    "issuingAuthority": "Ministry of Interior — Passports and Immigration Sudan (moi.gov.sd)",
+    "officialOrganizationName": "Ministry of Interior — Passports and Immigration Sudan (moi.gov.sd)",
+    "officialHttpsUrl": "https://www.moi.gov.sd/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Sudan (SD)."
+  }
+]

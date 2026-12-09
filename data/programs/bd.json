@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bd-e-visa-work-bida-permit",
+    "destinationCountryIso": "BD",
+    "programName": "Bangladesh Work Visa (Series E / A3) & BIDA Work Permit",
+    "localLanguageName": "ওয়ার্ক ভিসা ও বিডা ওয়ার্ক পারমিট",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored Work Visa (Series E) and BIDA/BEPZA work authorization for skilled foreign professionals and executives employed in Bangladesh.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BD-DIP-IMMIGRATION",
+        "url": "https://www.dip.gov.bd/",
+        "title": "Department of Immigration and Passports of Bangladesh (dip.gov.bd) — Bangladesh Work Visa (Series E / A3) & BIDA Work Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Passport Order 1973, Citizenship Act 1951 & Bangladesh Visa Policy (Ministry of Home Affairs)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bd-s-student-visa",
+    "destinationCountryIso": "BD",
+    "programName": "Bangladesh Student Visa (Series S)",
+    "localLanguageName": "শিক্ষার্থী ভিসা (S)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Academic study visa issued via visa.gov.bd and diplomatic missions for foreign students enrolled at accredited Bangladeshi universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BD-DIP-IMMIGRATION",
+        "url": "https://www.dip.gov.bd/",
+        "title": "Department of Immigration and Passports of Bangladesh (dip.gov.bd) — Bangladesh Student Visa (Series S)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Passport Order 1973, Citizenship Act 1951 & Bangladesh Visa Policy (Ministry of Home Affairs)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bd-t-tourist-evisa-voa",
+    "destinationCountryIso": "BD",
+    "programName": "Bangladesh Tourist Visa (Series T) & Visa on Arrival (VOA)",
+    "localLanguageName": "পর্যটক ভিসা (T)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay tourist entry via visa.gov.bd or designated international airport Visa on Arrival counters up to 30 days.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BD-VISA-PORTAL",
+        "url": "https://www.visa.gov.bd/",
+        "title": "Official Bangladesh Online Visa Portal (visa.gov.bd) — Bangladesh Tourist Visa (Series T) & Visa on Arrival (VOA)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Passport Order 1973, Citizenship Act 1951 & Bangladesh Visa Policy (Ministry of Home Affairs)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bd-b-business-investor-pi-visa",
+    "destinationCountryIso": "BD",
+    "programName": "Bangladesh Business (B) & Private Investor (PI) Visa",
+    "localLanguageName": "ব্যবসা ও বিনিয়োগকারী ভিসা (B / PI)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Business visitor and registered BIDA investor authorization supporting corporate incorporation and long-term capital investment.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BD-DIP-IMMIGRATION",
+        "url": "https://www.dip.gov.bd/",
+        "title": "Department of Immigration and Passports of Bangladesh (dip.gov.bd) — Bangladesh Business (B) & Private Investor (PI) Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Passport Order 1973, Citizenship Act 1951 & Bangladesh Visa Policy (Ministry of Home Affairs)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bd-f-family-reunification-visa",
+    "destinationCountryIso": "BD",
+    "programName": "Bangladesh Family Member (Series F / FE) Dependent Visa",
+    "localLanguageName": "পারিবারিক ভিসা (F / FE)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Dependent residence authorization for spouses and minor children of Bangladeshi nationals or lawful foreign E/PI visa holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BD-DIP-IMMIGRATION",
+        "url": "https://www.dip.gov.bd/",
+        "title": "Department of Immigration and Passports of Bangladesh (dip.gov.bd) — Bangladesh Family Member (Series F / FE) Dependent Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Passport Order 1973, Citizenship Act 1951 & Bangladesh Visa Policy (Ministry of Home Affairs)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bd-permanent-residency-citizenship",
+    "destinationCountryIso": "BD",
+    "programName": "Bangladesh Permanent Residence & Naturalization (NVR / Citizenship Act)",
+    "localLanguageName": "স্থায়ী বসবাস ও নাগরিকত্ব",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-term permanent residence, No Visa Required (NVR) endorsements, and statutory investor/spousal citizenship under the Citizenship Act 1951.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BD-DIP-IMMIGRATION",
+        "url": "https://www.dip.gov.bd/",
+        "title": "Department of Immigration and Passports of Bangladesh (dip.gov.bd) — Bangladesh Permanent Residence & Naturalization (NVR / Citizenship Act)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Passport Order 1973, Citizenship Act 1951 & Bangladesh Visa Policy (Ministry of Home Affairs)",
+    "applyFrom": "Onshore"
+  }
+]

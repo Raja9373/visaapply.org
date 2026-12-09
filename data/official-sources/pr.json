@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PR-USCIS-IMMIGRATION",
+    "countryIso": "PR",
+    "issuingAuthority": "U.S. Citizenship and Immigration Services — Puerto Rico Federal Jurisdiction (uscis.gov)",
+    "officialOrganizationName": "U.S. Citizenship and Immigration Services — Puerto Rico Federal Jurisdiction (uscis.gov)",
+    "officialHttpsUrl": "https://www.uscis.gov/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Puerto Rico (PR)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PR-DOS-VISAS",
+    "countryIso": "PR",
+    "issuingAuthority": "U.S. Department of State — Consular Visas (travel.state.gov)",
+    "officialOrganizationName": "U.S. Department of State — Consular Visas (travel.state.gov)",
+    "officialHttpsUrl": "https://travel.state.gov/content/travel/en/us-visas.html",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Puerto Rico (PR)."
+  }
+]

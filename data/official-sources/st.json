@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-ST-SMF-MIGRACAO",
+    "countryIso": "ST",
+    "issuingAuthority": "Serviço de Migração e Fronteiras de São Tomé e Príncipe (smf.st)",
+    "officialOrganizationName": "Serviço de Migração e Fronteiras de São Tomé e Príncipe (smf.st)",
+    "officialHttpsUrl": "https://www.smf.st/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Sao Tome & Principe (ST)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-ST-MNEC-CONSULAR",
+    "countryIso": "ST",
+    "issuingAuthority": "Ministry of Foreign Affairs, Cooperation and Communities STP (mnec.gov.st)",
+    "officialOrganizationName": "Ministry of Foreign Affairs, Cooperation and Communities STP (mnec.gov.st)",
+    "officialHttpsUrl": "https://www.mnec.gov.st/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Sao Tome & Principe (ST)."
+  }
+]

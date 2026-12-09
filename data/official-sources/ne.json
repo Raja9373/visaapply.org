@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NE-DIPLOMATIE-MFA",
+    "countryIso": "NE",
+    "issuingAuthority": "Ministry of Foreign Affairs and Cooperation of Niger (diplomatie.gouv.ne)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and Cooperation of Niger (diplomatie.gouv.ne)",
+    "officialHttpsUrl": "https://www.diplomatie.gouv.ne/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Niger (NE)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-NE-INTERIEUR-BORDER",
+    "countryIso": "NE",
+    "issuingAuthority": "Ministry of Interior and Public Security of Niger (interieur.gouv.ne)",
+    "officialOrganizationName": "Ministry of Interior and Public Security of Niger (interieur.gouv.ne)",
+    "officialHttpsUrl": "https://www.interieur.gouv.ne/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Niger (NE)."
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TC-BORDERFORCE-IMMIGRATION",
+    "countryIso": "TC",
+    "issuingAuthority": "Turks and Caicos Islands Border Force & Immigration (gov.tc/borderforce)",
+    "officialOrganizationName": "Turks and Caicos Islands Border Force & Immigration (gov.tc/borderforce)",
+    "officialHttpsUrl": "https://www.gov.tc/borderforce/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Turks & Caicos (TC)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TC-GOV-PORTAL",
+    "countryIso": "TC",
+    "issuingAuthority": "Government of the Turks and Caicos Islands Portal (gov.tc)",
+    "officialOrganizationName": "Government of the Turks and Caicos Islands Portal (gov.tc)",
+    "officialHttpsUrl": "https://www.gov.tc/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Turks & Caicos (TC)."
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TG-VOYAGE-EVISA",
+    "countryIso": "TG",
+    "issuingAuthority": "Official Republic of Togo Voyage & Electronic Visa Portal (voyage.gouv.tg)",
+    "officialOrganizationName": "Official Republic of Togo Voyage & Electronic Visa Portal (voyage.gouv.tg)",
+    "officialHttpsUrl": "https://voyage.gouv.tg/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Togo (TG)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TG-DIPLOMATIE-MFA",
+    "countryIso": "TG",
+    "issuingAuthority": "Ministry of Foreign Affairs, Regional Integration and Togolese Abroad (diplomatie.gouv.tg)",
+    "officialOrganizationName": "Ministry of Foreign Affairs, Regional Integration and Togolese Abroad (diplomatie.gouv.tg)",
+    "officialHttpsUrl": "https://diplomatie.gouv.tg/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Togo (TG)."
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mq-carte-sejour-salarie-talent",
+    "destinationCountryIso": "MQ",
+    "programName": "Martinique Work Permit & Carte de Séjour Salarié",
+    "localLanguageName": "Titre de séjour salarié (Martinique)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Prefecture of Martinique work permit and Salarié / Passeport Talent residence authorization in Fort-de-France.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MQ-PREFECTURE-SEJOUR",
+        "url": "https://www.martinique.gouv.fr/",
+        "title": "Préfecture de la Martinique — Étrangers & Titres de Séjour (martinique.gouv.fr) — Martinique Work Permit & Carte de Séjour Salarié"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Martinique DROM)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mq-student-vls-ts-permit",
+    "destinationCountryIso": "MQ",
+    "programName": "Martinique Student VLS-TS Residence Permit",
+    "localLanguageName": "Titre de séjour étudiant (Martinique)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-stay student visa and residence card for enrollment at Université des Antilles (Schoelcher campus).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MQ-PREFECTURE-SEJOUR",
+        "url": "https://www.martinique.gouv.fr/",
+        "title": "Préfecture de la Martinique — Étrangers & Titres de Séjour (martinique.gouv.fr) — Martinique Student VLS-TS Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Martinique DROM)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mq-drom-short-stay-visitor-visa",
+    "destinationCountryIso": "MQ",
+    "programName": "Martinique Overseas Department (DROM) Short-Stay Visa",
+    "localLanguageName": "Visa court séjour DROM Martinique",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "DROM tourist entry via France-Visas (distinct from metropolitan Schengen visa; 90-day visa-free access for EU/US/CA/UK).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MQ-FRANCE-VISAS",
+        "url": "https://france-visas.gouv.fr/en/web/france-visas/",
+        "title": "France-Visas — Martinique DROM Portal (france-visas.gouv.fr) — Martinique Overseas Department (DROM) Short-Stay Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Martinique DROM)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mq-entrepreneur-passeport-talent",
+    "destinationCountryIso": "MQ",
+    "programName": "Martinique Entrepreneur & Investor Passeport Talent",
+    "localLanguageName": "Passeport Talent Investisseur (Martinique)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Entrepreneurial and investment residency permit for commercial founders and EUR 300,000+ project investors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MQ-PREFECTURE-SEJOUR",
+        "url": "https://www.martinique.gouv.fr/",
+        "title": "Préfecture de la Martinique — Étrangers & Titres de Séjour (martinique.gouv.fr) — Martinique Entrepreneur & Investor Passeport Talent"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Martinique DROM)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mq-family-reunification-vpf",
+    "destinationCountryIso": "MQ",
+    "programName": "Martinique Family Reunification (Vie Privée et Familiale)",
+    "localLanguageName": "Carte de séjour vie privée et familiale",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Spousal and family residence card with full employment authorization in Martinique.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MQ-PREFECTURE-SEJOUR",
+        "url": "https://www.martinique.gouv.fr/",
+        "title": "Préfecture de la Martinique — Étrangers & Titres de Séjour (martinique.gouv.fr) — Martinique Family Reunification (Vie Privée et Familiale)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Martinique DROM)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "mq-carte-de-resident-10-years",
+    "destinationCountryIso": "MQ",
+    "programName": "Martinique 10-Year Carte de Résident & French Naturalization",
+    "localLanguageName": "Carte de résident 10 ans (Martinique)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "10-year Carte de Résident and statutory naturalization pathway after 5 years lawful residence in Martinique.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MQ-PREFECTURE-SEJOUR",
+        "url": "https://www.martinique.gouv.fr/",
+        "title": "Préfecture de la Martinique — Étrangers & Titres de Séjour (martinique.gouv.fr) — Martinique 10-Year Carte de Résident & French Naturalization"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Martinique DROM)",
+    "applyFrom": "Onshore"
+  }
+]

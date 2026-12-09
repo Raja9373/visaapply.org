@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-IL-PIBA-IMMIGRATION",
+    "countryIso": "IL",
+    "issuingAuthority": "Population and Immigration Authority Israel — PIBA (gov.il)",
+    "officialOrganizationName": "Population and Immigration Authority Israel — PIBA (gov.il)",
+    "officialHttpsUrl": "https://www.gov.il/en/departments/population_and_immigration_authority",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Israel (IL)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-IL-ETAIL-ENTRY",
+    "countryIso": "IL",
+    "issuingAuthority": "Official Israel Electronic Travel Authorization (ETA-IL) Portal (piba.gov.il)",
+    "officialOrganizationName": "Official Israel Electronic Travel Authorization (ETA-IL) Portal (piba.gov.il)",
+    "officialHttpsUrl": "https://israel-entry.piba.gov.il/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Israel (IL)."
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CK-MFAI-IMMIGRATION",
+    "countryIso": "CK",
+    "issuingAuthority": "Ministry of Foreign Affairs and Immigration — Cook Islands (mfai.gov.ck/immigration)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and Immigration — Cook Islands (mfai.gov.ck/immigration)",
+    "officialHttpsUrl": "https://www.mfai.gov.ck/immigration",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Cook Islands (CK)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CK-MFAI-MAIN",
+    "countryIso": "CK",
+    "issuingAuthority": "Ministry of Foreign Affairs and Immigration of the Cook Islands (mfai.gov.ck)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and Immigration of the Cook Islands (mfai.gov.ck)",
+    "officialHttpsUrl": "https://www.mfai.gov.ck/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Cook Islands (CK)."
+  }
+]

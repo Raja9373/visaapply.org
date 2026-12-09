@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MH-RMI-IMMIGRATION",
+    "countryIso": "MH",
+    "issuingAuthority": "Republic of the Marshall Islands — Division of Immigration (rmigov.org)",
+    "officialOrganizationName": "Republic of the Marshall Islands — Division of Immigration (rmigov.org)",
+    "officialHttpsUrl": "https://rmigov.org/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Marshall Islands (MH)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MH-MOFA-CONSULAR",
+    "countryIso": "MH",
+    "issuingAuthority": "Ministry of Foreign Affairs and Trade Republic of the Marshall Islands (mofa.gov.mh)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and Trade Republic of the Marshall Islands (mofa.gov.mh)",
+    "officialHttpsUrl": "https://mofa.gov.mh/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Marshall Islands (MH)."
+  }
+]

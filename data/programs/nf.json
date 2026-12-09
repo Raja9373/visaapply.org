@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nf-australian-skills-482-494-visa",
+    "destinationCountryIso": "NF",
+    "programName": "Norfolk Island Australian Work Visas (Subclass 482 / Regional 494)",
+    "localLanguageName": "Australian Subclass 482 / 494 Visa (NF)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Full integration into Australia's Migration Zone supporting Subclass 482 Skills in Demand and 494 Skilled Employer Sponsored Regional visas.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NF-HOMEAFFAIRS-BORDER",
+        "url": "https://immi.homeaffairs.gov.au/",
+        "title": "Australian Department of Home Affairs — Norfolk Island Visas (immi.homeaffairs.gov.au) — Norfolk Island Australian Work Visas (Subclass 482 / Regional 494)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration Act 1958 (Commonwealth of Australia — Norfolk Island Migration Zone Integration)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nf-australian-student-500-visa",
+    "destinationCountryIso": "NF",
+    "programName": "Norfolk Island Australian Student Visa (Subclass 500)",
+    "localLanguageName": "Australian Subclass 500 Visa (NF)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Australian Subclass 500 study authorization administered by Home Affairs.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NF-HOMEAFFAIRS-BORDER",
+        "url": "https://immi.homeaffairs.gov.au/",
+        "title": "Australian Department of Home Affairs — Norfolk Island Visas (immi.homeaffairs.gov.au) — Norfolk Island Australian Student Visa (Subclass 500)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration Act 1958 (Commonwealth of Australia — Norfolk Island Migration Zone Integration)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nf-australian-eta-601-evisitor-600",
+    "destinationCountryIso": "NF",
+    "programName": "Norfolk Island Australian ETA (601), eVisitor (651) & Visitor (600)",
+    "localLanguageName": "Australian Visitor / ETA (Norfolk Island)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Australian ETA (601), eVisitor (651), and Visitor (600) authorizations required for international arrivals to Norfolk Island.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NF-HOMEAFFAIRS-BORDER",
+        "url": "https://immi.homeaffairs.gov.au/",
+        "title": "Australian Department of Home Affairs — Norfolk Island Visas (immi.homeaffairs.gov.au) — Norfolk Island Australian ETA (601), eVisitor (651) & Visitor (600)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration Act 1958 (Commonwealth of Australia — Norfolk Island Migration Zone Integration)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nf-australian-business-innovation-visa",
+    "destinationCountryIso": "NF",
+    "programName": "Norfolk Island Australian Business & Regional Enterprise Visa",
+    "localLanguageName": "Australian Business Visa (Norfolk Island)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Commonwealth business visitor and enterprise residency programs covering Norfolk Island.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NF-HOMEAFFAIRS-BORDER",
+        "url": "https://immi.homeaffairs.gov.au/",
+        "title": "Australian Department of Home Affairs — Norfolk Island Visas (immi.homeaffairs.gov.au) — Norfolk Island Australian Business & Regional Enterprise Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration Act 1958 (Commonwealth of Australia — Norfolk Island Migration Zone Integration)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nf-australian-partner-820-309-visa",
+    "destinationCountryIso": "NF",
+    "programName": "Norfolk Island Australian Partner (820/309) & Family Visas",
+    "localLanguageName": "Australian Partner Visa (Norfolk Island)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Partner and dependent family migration pathways for spouses of Australian citizens or permanent residents on Norfolk Island.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NF-HOMEAFFAIRS-BORDER",
+        "url": "https://immi.homeaffairs.gov.au/",
+        "title": "Australian Department of Home Affairs — Norfolk Island Visas (immi.homeaffairs.gov.au) — Norfolk Island Australian Partner (820/309) & Family Visas"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration Act 1958 (Commonwealth of Australia — Norfolk Island Migration Zone Integration)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nf-australian-permanent-residency-189-191",
+    "destinationCountryIso": "NF",
+    "programName": "Norfolk Island Australian Permanent Residency (Subclass 189 / 191)",
+    "localLanguageName": "Australian Permanent Residence (NF)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Full Australian Permanent Residency and regional Subclass 191 settlement under the Commonwealth Migration Act 1958.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NF-HOMEAFFAIRS-BORDER",
+        "url": "https://immi.homeaffairs.gov.au/",
+        "title": "Australian Department of Home Affairs — Norfolk Island Visas (immi.homeaffairs.gov.au) — Norfolk Island Australian Permanent Residency (Subclass 189 / 191)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Migration Act 1958 (Commonwealth of Australia — Norfolk Island Migration Zone Integration)",
+    "applyFrom": "Both"
+  }
+]

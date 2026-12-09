@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SO-ICA-IMMIGRATION",
+    "countryIso": "SO",
+    "issuingAuthority": "Immigration and Citizenship Agency of the Federal Republic of Somalia (immigration.gov.so)",
+    "officialOrganizationName": "Immigration and Citizenship Agency of the Federal Republic of Somalia (immigration.gov.so)",
+    "officialHttpsUrl": "https://immigration.gov.so/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Somalia (SO)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SO-MFA-CONSULAR",
+    "countryIso": "SO",
+    "issuingAuthority": "Ministry of Foreign Affairs and International Cooperation Somalia (mfa.gov.so)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and International Cooperation Somalia (mfa.gov.so)",
+    "officialHttpsUrl": "https://www.mfa.gov.so/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Somalia (SO)."
+  }
+]

@@ -76,12 +76,12 @@ function invokeRenderApi(routePath: string, host = 'www.visaapply.org') {
   return { statusCode, headers, body };
 }
 
-test('Phase 9.39 (1): Official source registry has 125 verified HTTPS sovereign sources across 30 active hubs including NL, IE, CH, TH, MY, BR', () => {
-  assert.equal(CANONICAL_61_OFFICIAL_SOURCES.length, 425);
-  assert.equal(CANONICAL_OFFICIAL_SOURCES.length, 425);
+test('Phase 9.39 (1): Official source registry includes verified HTTPS sovereign sources for NL, IE, CH, TH, MY, BR (549 total)', () => {
+  assert.equal(CANONICAL_61_OFFICIAL_SOURCES.length, 549);
+  assert.equal(CANONICAL_OFFICIAL_SOURCES.length, 549);
 
   const canonical = getCanonicalOfficialSourceRegistry();
-  assert.equal(canonical.length, 425);
+  assert.equal(canonical.length, 549);
 
   const expectedPortalDomains: Record<string, string[]> = {
     NL: ['ind.nl', 'government.nl', 'netherlandsworldwide.nl', 'wetten.overheid.nl'],
@@ -147,8 +147,8 @@ test('Phase 9.39 (2): Complete 6-category coverage and official HTTPS sources ac
       .filter((r: any) => r.entityType === 'country')
       .map((r: any) => String(r.countryIso).toLowerCase())
   );
-  assert.equal(quarantineRecords.length, 63);
-  assert.equal(quarantinedCountryIsos.size, 62);
+  assert.equal(quarantineRecords.length, 1);
+  assert.equal(quarantinedCountryIsos.size, 0);
 
   for (const iso of GRADUATED_ISOS) {
     // 1. Removed from quarantine
@@ -264,17 +264,17 @@ test('Phase 9.39 (3): Static sitemaps include all 6 graduated country hubs, 36 n
     );
   }
 
-  // Ensure quarantined and uninhabited countries never leak into static sitemaps
-  for (const excluded of ['/immigration/bd', '/immigration/so', '/immigration/aq', '/immigration/bv']) {
-    assert.equal(countriesXml.includes(excluded), false, `Quarantined/uninhabited route leaked: ${excluded}`);
+  // Ensure uninhabited territories never leak into static sitemaps
+  for (const excluded of ['/immigration/aq', '/immigration/bv']) {
+    assert.equal(countriesXml.includes(excluded), false, `Uninhabited route leaked: ${excluded}`);
   }
 });
 
 test('Phase 9.39 (4): SSR api/render.ts serves HTTP 200, index, follow, canonical, hreflang, and JSON-LD for all 6 graduated hubs, 6 new corridors, and 36 new programs', () => {
-  assert.equal(CANONICAL_ACTIVE_COUNTRY_CODES_20.length, 180);
-  assert.equal(Object.keys(CANONICAL_ACTIVE_COUNTRY_PORTALS).length, 180);
+  assert.equal(CANONICAL_ACTIVE_COUNTRY_CODES_20.length, 242);
+  assert.equal(Object.keys(CANONICAL_ACTIVE_COUNTRY_PORTALS).length, 242);
   assert.equal(Object.keys(CANONICAL_BILATERAL_ROUTE_OVERRIDES).length, 55);
-  assert.equal(Object.keys(CANONICAL_VERIFIED_SSR_PROGRAMS).length, 1024);
+  assert.equal(Object.keys(CANONICAL_VERIFIED_SSR_PROGRAMS).length, 1396);
 
   for (const iso of GRADUATED_ISOS) {
     const res = invokeRenderApi(`/immigration/${iso}`);
@@ -315,7 +315,7 @@ test('Phase 9.39 (4): SSR api/render.ts serves HTTP 200, index, follow, canonica
   }
 });
 
-test('Phase 9.39 (5): PostgreSQL Migration 005 seeds all 125 official sources across 30 sovereign hubs including NL, IE, CH, TH, MY, BR', async () => {
+test('Phase 9.39 (5): PostgreSQL Migration 005 seeds all 549 official sources across 242 sovereign hubs including NL, IE, CH, TH, MY, BR', async () => {
   const executor = await createPostgresExecutor(undefined, {
     allowPglite: true,
     env: { NODE_ENV: 'test' },
@@ -325,7 +325,7 @@ test('Phase 9.39 (5): PostgreSQL Migration 005 seeds all 125 official sources ac
   try {
     await repo.runTrackedMigrations();
     const sources = await repo.getOfficialSources({ activeOnly: true });
-    assert.equal(sources.length, 425);
+    assert.equal(sources.length, 549);
 
     for (const isoLower of GRADUATED_ISOS) {
       const iso = isoLower.toUpperCase();

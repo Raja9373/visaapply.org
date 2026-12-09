@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CW-GOBIERNU-IMMIGRATION",
+    "countryIso": "CW",
+    "issuingAuthority": "Government of Curaçao — Toelatingsorganisatie Curaçao (gobiernu.cw)",
+    "officialOrganizationName": "Government of Curaçao — Toelatingsorganisatie Curaçao (gobiernu.cw)",
+    "officialHttpsUrl": "https://www.gobiernu.cw/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Curacao (CW)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-CW-NL-CARIBBEAN-VISA",
+    "countryIso": "CW",
+    "issuingAuthority": "NetherlandsWorldwide — Caribbean Visa Portal for Curaçao (netherlandsworldwide.nl)",
+    "officialOrganizationName": "NetherlandsWorldwide — Caribbean Visa Portal for Curaçao (netherlandsworldwide.nl)",
+    "officialHttpsUrl": "https://www.netherlandsworldwide.nl/caribbean-visa",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Curacao (CW)."
+  }
+]

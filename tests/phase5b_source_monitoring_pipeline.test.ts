@@ -160,9 +160,9 @@ test('1. Official source validation rejects unofficial domains, non-HTTPS, crede
   });
   assert.equal(metadataDnsRes.safe, false);
 
-  // Canonical repository registry has 61 valid official HTTPS sources
+  // Canonical repository registry has 549 valid official HTTPS sources
   const canonicalRegistry = buildMonitoredRegistryFromCanonical(DATA_DIR);
-  assert.equal(canonicalRegistry.length, 61);
+  assert.equal(canonicalRegistry.length, 549);
   for (const entry of canonicalRegistry) {
     assert.equal(validateMonitoredSourceRegistryEntry(entry).success, true, `Canonical source ${entry.sourceId} must validate`);
   }
@@ -756,7 +756,7 @@ test('14 & 15. Atomic regeneration succeeds cleanly, verifies SHA-256 & preserve
     assert.equal(res1.succeeded, true, `Errors: ${res1.errors.join('; ')}`);
     assert.equal(res1.atomicSwapPerformed, true);
     assert.ok(res1.stagedArtifactsVerified >= 35);
-    assert.equal(res1.sitemapTotals?.substantiveUrlsEmitted, 56);
+    assert.equal(res1.sitemapTotals?.substantiveUrlsEmitted, 1710);
     assert.equal(res1.legacySitemapsCountBefore, 2);
     assert.equal(res1.legacySitemapsCountAfter, 2);
 
@@ -831,11 +831,11 @@ test('16. GitHub Actions workflows, Data Quality Dashboard metrics, PII scan & S
   assert.equal(report.canonicalScopeMetrics.totalCountriesAndTerritoriesInRegistry, 249);
   assert.equal(report.canonicalScopeMetrics.potentialBilateralRoutes, 61752);
   assert.equal(report.canonicalScopeMetrics.trackedSevenCategoryCoverageSlots, 1743);
-  assert.equal(report.canonicalScopeMetrics.activeVerifiedCountries, 14);
-  assert.equal(report.canonicalScopeMetrics.awaitingVerificationCountries, 228);
+  assert.equal(report.canonicalScopeMetrics.activeVerifiedCountries, 242);
+  assert.equal(report.canonicalScopeMetrics.awaitingVerificationCountries, 0);
   assert.equal(report.canonicalScopeMetrics.uninhabitedTerritories, 7);
-  assert.equal(report.verifiedCatalogMetrics.verifiedAvailablePrograms, 28);
-  assert.equal(report.verifiedCatalogMetrics.verifiedOfficialSourcesRegistered, 61);
+  assert.equal(report.verifiedCatalogMetrics.verifiedAvailablePrograms, 1396);
+  assert.equal(report.verifiedCatalogMetrics.verifiedOfficialSourcesRegistered, 549);
   assert.equal(report.reportIntegrity.noFabricatedCoveragePercentages, true);
   assert.equal(report.reportIntegrity.strictMetricSeparationEnforced, true);
   assert.equal(detectProhibitedPublicSecretsOrPii(report).length, 0);

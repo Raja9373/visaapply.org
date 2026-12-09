@@ -25,7 +25,7 @@ import {
   sync30SectionsToLegacyDetails,
   syncLegacyDetailsTo30Sections,
   validateComprehensiveProfileHonesty
-} from '../types/visaComprehensiveProfile';
+} from '../types/visaComprehensiveProfile.js';
 import type {
   EvidenceStatus,
   EvidenceVerificationStatus,
@@ -38,7 +38,7 @@ import {
   OperationalEventSink,
   recordOperationalEvent,
   redactSensitiveData
-} from '../utils/operationalObservability';
+} from '../utils/operationalObservability.js';
 
 export {
   REQUIREMENT_CLASSIFICATIONS,

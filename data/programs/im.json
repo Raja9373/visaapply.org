@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "im-worker-migrant-visa",
+    "destinationCountryIso": "IM",
+    "programName": "Isle of Man Worker Migrant & Intra-Company Transfer Visa",
+    "localLanguageName": "Isle of Man Worker Migrant Visa",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Sponsored Worker Migrant visa under Isle of Man Confirmation of Employment (CoE) rules for skilled roles across finance, tech, and healthcare.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IM-GOV-IMMIGRATION",
+        "url": "https://www.gov.im/categories/travel-traffic-and-motoring/immigration/",
+        "title": "Isle of Man Government — Immigration Service (gov.im) — Isle of Man Worker Migrant & Intra-Company Transfer Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Rules (Isle of Man) & Control of Employment Act 2014",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "im-student-migrant-visa",
+    "destinationCountryIso": "IM",
+    "programName": "Isle of Man Student Immigration Route",
+    "localLanguageName": "Isle of Man Student Visa",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Study visa issued through the Isle of Man Immigration Service for licensed academic sponsors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IM-GOV-IMMIGRATION",
+        "url": "https://www.gov.im/categories/travel-traffic-and-motoring/immigration/",
+        "title": "Isle of Man Government — Immigration Service (gov.im) — Isle of Man Student Immigration Route"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Rules (Isle of Man) & Control of Employment Act 2014",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "im-standard-visitor-cta-entry",
+    "destinationCountryIso": "IM",
+    "programName": "Isle of Man Standard Visitor Entry (CTA Rules)",
+    "localLanguageName": "Isle of Man Visitor Visa",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 6 months visitor access aligned with UK/Common Travel Area immigration controls.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IM-GOV-IMMIGRATION",
+        "url": "https://www.gov.im/categories/travel-traffic-and-motoring/immigration/",
+        "title": "Isle of Man Government — Immigration Service (gov.im) — Isle of Man Standard Visitor Entry (CTA Rules)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Rules (Isle of Man) & Control of Employment Act 2014",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "im-innovator-business-migrant-visa",
+    "destinationCountryIso": "IM",
+    "programName": "Isle of Man Business Migrant (Innovator & Start-Up) Visa",
+    "localLanguageName": "Isle of Man Business Migrant Visa",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Department for Enterprise endorsed Business Migrant Innovator (GBP 50k+ qualifying business) and Start-Up visas.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IM-GOV-IMMIGRATION",
+        "url": "https://www.gov.im/categories/travel-traffic-and-motoring/immigration/",
+        "title": "Isle of Man Government — Immigration Service (gov.im) — Isle of Man Business Migrant (Innovator & Start-Up) Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Rules (Isle of Man) & Control of Employment Act 2014",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "im-family-dependant-visa",
+    "destinationCountryIso": "IM",
+    "programName": "Isle of Man Partner & Dependant Migrant Visa",
+    "localLanguageName": "Isle of Man Dependant Visa",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Full work-authorized dependent residency for partners and children of Worker/Business Migrants or Manx residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IM-GOV-IMMIGRATION",
+        "url": "https://www.gov.im/categories/travel-traffic-and-motoring/immigration/",
+        "title": "Isle of Man Government — Immigration Service (gov.im) — Isle of Man Partner & Dependant Migrant Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Rules (Isle of Man) & Control of Employment Act 2014",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "im-indefinite-leave-to-remain-ilr",
+    "destinationCountryIso": "IM",
+    "programName": "Isle of Man Indefinite Leave to Remain (ILR — 3 to 5 Years)",
+    "localLanguageName": "Isle of Man Indefinite Leave to Remain",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Indefinite Leave to Remain granted after 3 years (Innovator) or 5 years (Worker/Family) continuous lawful residence.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-IM-GOV-IMMIGRATION",
+        "url": "https://www.gov.im/categories/travel-traffic-and-motoring/immigration/",
+        "title": "Isle of Man Government — Immigration Service (gov.im) — Isle of Man Indefinite Leave to Remain (ILR — 3 to 5 Years)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Rules (Isle of Man) & Control of Employment Act 2014",
+    "applyFrom": "Onshore"
+  }
+]

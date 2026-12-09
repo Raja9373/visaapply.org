@@ -199,11 +199,11 @@ test('Group F: A11y skipToContent across all 15 languages and canonical baseline
   const appSrc = readRel('src/App.tsx');
   assert.ok(appSrc.includes('{getUIString(uiLang).skipToContent}'));
 
-  // Preserve Phase 9.42 canonical baseline counts (50 active hubs, 30 bilateral routes, 244 verified programs)
-  assert.equal(CANONICAL_ACTIVE_COUNTRY_CODES_14.length, 180);
+  // Preserve Phase 9.46 canonical baseline counts (242 active hubs, 55 bilateral routes, 1396 verified programs)
+  assert.equal(CANONICAL_ACTIVE_COUNTRY_CODES_14.length, 242);
   assert.equal(Object.keys(CANONICAL_BILATERAL_ROUTE_OVERRIDES).length, 55);
   const allPrograms = Object.values(CANONICAL_VERIFIED_SSR_PROGRAMS);
-  assert.equal(allPrograms.length, 1024);
+  assert.equal(allPrograms.length, 1396);
   const usPrograms = allPrograms.filter((p) => p.code === 'us');
   assert.equal(usPrograms.length, 7);
 });

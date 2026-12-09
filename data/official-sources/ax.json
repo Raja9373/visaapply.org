@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-AX-REGERINGEN-DOMICILE",
+    "countryIso": "AX",
+    "issuingAuthority": "Government of Åland — Ålands landskapsregering (regeringen.ax)",
+    "officialOrganizationName": "Government of Åland — Ålands landskapsregering (regeringen.ax)",
+    "officialHttpsUrl": "https://www.regeringen.ax/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Aland Islands (AX)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-AX-MIGRI-FINLAND",
+    "countryIso": "AX",
+    "issuingAuthority": "Finnish Immigration Service (Migri) — Residence Permits for Åland (migri.fi)",
+    "officialOrganizationName": "Finnish Immigration Service (Migri) — Residence Permits for Åland (migri.fi)",
+    "officialHttpsUrl": "https://migri.fi/en/home",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Aland Islands (AX)."
+  }
+]

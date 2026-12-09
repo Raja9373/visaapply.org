@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sx-employment-residence-permit",
+    "destinationCountryIso": "SX",
+    "programName": "Sint Maarten Employment & Temporary Residence Permit",
+    "localLanguageName": "Sint Maarten Work & Residence Permit",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "VSA Labour Affairs clearance and Immigration & Border Protection residence permit for skilled and hospitality employment in Philipsburg.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SX-GOV-IMMIGRATION",
+        "url": "https://www.sintmaartengov.org/",
+        "title": "Government of Sint Maarten — Immigration & Border Protection (sintmaartengov.org) — Sint Maarten Employment & Temporary Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Landsverordening Toelating en Uitzetting (LTU — Government of Sint Maarten)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sx-student-residence-permit",
+    "destinationCountryIso": "SX",
+    "programName": "Sint Maarten Study Residence Permit",
+    "localLanguageName": "Sint Maarten Study Permit",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual study residence permit issued for students enrolled at American University of the Caribbean (AUC) or local institutions.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SX-GOV-IMMIGRATION",
+        "url": "https://www.sintmaartengov.org/",
+        "title": "Government of Sint Maarten — Immigration & Border Protection (sintmaartengov.org) — Sint Maarten Study Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Landsverordening Toelating en Uitzetting (LTU — Government of Sint Maarten)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sx-caribbean-visa-ed-card",
+    "destinationCountryIso": "SX",
+    "programName": "Sint Maarten Short-Stay Entry (90 Days) & Caribbean Visa",
+    "localLanguageName": "Caribisch Visum & ED Card (Sint Maarten)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Up to 90-day visitor entry (with online ED form) and Kingdom Caribbean Visas processed via Netherlandsworldwide.nl.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SX-NL-CARIBBEAN-VISA",
+        "url": "https://www.netherlandsworldwide.nl/caribbean-visa",
+        "title": "NetherlandsWorldwide — Caribbean Visa Portal for Sint Maarten (netherlandsworldwide.nl) — Sint Maarten Short-Stay Entry (90 Days) & Caribbean Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Landsverordening Toelating en Uitzetting (LTU — Government of Sint Maarten)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sx-director-investor-residence",
+    "destinationCountryIso": "SX",
+    "programName": "Sint Maarten Company Director & Investor Residence Permit",
+    "localLanguageName": "Sint Maarten Investor & Director Permit",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Managing director and property/business investor temporary residence permit approved by the Ministry of Justice of Sint Maarten.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SX-GOV-IMMIGRATION",
+        "url": "https://www.sintmaartengov.org/",
+        "title": "Government of Sint Maarten — Immigration & Border Protection (sintmaartengov.org) — Sint Maarten Company Director & Investor Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Landsverordening Toelating en Uitzetting (LTU — Government of Sint Maarten)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sx-family-reunification-permit",
+    "destinationCountryIso": "SX",
+    "programName": "Sint Maarten Family Reunification & Spousal Permit",
+    "localLanguageName": "Sint Maarten Family Permit",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Dependent residence authorization for spouses and minor children of Dutch citizens or lawful Sint Maarten residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SX-GOV-IMMIGRATION",
+        "url": "https://www.sintmaartengov.org/",
+        "title": "Government of Sint Maarten — Immigration & Border Protection (sintmaartengov.org) — Sint Maarten Family Reunification & Spousal Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Landsverordening Toelating en Uitzetting (LTU — Government of Sint Maarten)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sx-permanent-residence-indefinite",
+    "destinationCountryIso": "SX",
+    "programName": "Sint Maarten Permanent Residence (Indefinite Stay)",
+    "localLanguageName": "Sint Maarten Permanent Residence",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Indefinite Permanent Residence status granted after 5–10 years of uninterrupted lawful residence in Sint Maarten.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SX-GOV-IMMIGRATION",
+        "url": "https://www.sintmaartengov.org/",
+        "title": "Government of Sint Maarten — Immigration & Border Protection (sintmaartengov.org) — Sint Maarten Permanent Residence (Indefinite Stay)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Landsverordening Toelating en Uitzetting (LTU — Government of Sint Maarten)",
+    "applyFrom": "Onshore"
+  }
+]

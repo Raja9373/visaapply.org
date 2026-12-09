@@ -1342,6 +1342,13 @@ const CURATED_DEDICATED_CODES = new Set([
         else if (b > 1) { b--; p++; }
         else break;
       }
+      if (
+        p === 0 &&
+        !['aq', 'bv', 'gs', 'hm', 'io', 'tf', 'um', 'va', 'kp'].includes(c)
+      ) {
+        if (w > 1) { w--; p++; }
+        else if (t > 2) { t--; p++; }
+      }
       while (p > PR_UNIQUE.length) {
         p--;
         if (t < TOURIST_UNIQUE.length) t++;

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MM-MOIP-IMMIGRATION",
+    "countryIso": "MM",
+    "issuingAuthority": "Ministry of Immigration and Population Myanmar (mip.gov.mm)",
+    "officialOrganizationName": "Ministry of Immigration and Population Myanmar (mip.gov.mm)",
+    "officialHttpsUrl": "https://www.mip.gov.mm/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Myanmar (MM)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MM-EVISA-PORTAL",
+    "countryIso": "MM",
+    "issuingAuthority": "Official Myanmar e-Visa Portal — MOIP (evisa.moip.gov.mm)",
+    "officialOrganizationName": "Official Myanmar e-Visa Portal — MOIP (evisa.moip.gov.mm)",
+    "officialHttpsUrl": "https://evisa.moip.gov.mm/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Myanmar (MM)."
+  }
+]

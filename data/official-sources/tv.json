@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TV-GOV-IMMIGRATION",
+    "countryIso": "TV",
+    "issuingAuthority": "Department of Immigration — Government of Tuvalu (gov.tv)",
+    "officialOrganizationName": "Department of Immigration — Government of Tuvalu (gov.tv)",
+    "officialHttpsUrl": "https://www.gov.tv/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Tuvalu (TV)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-TV-MFAT-CONSULAR",
+    "countryIso": "TV",
+    "issuingAuthority": "Ministry of Foreign Affairs of Tuvalu (mfat.gov.tv)",
+    "officialOrganizationName": "Ministry of Foreign Affairs of Tuvalu (mfat.gov.tv)",
+    "officialHttpsUrl": "https://mfat.gov.tv/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Tuvalu (TV)."
+  }
+]

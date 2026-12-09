@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gi-work-permit-registration",
+    "destinationCountryIso": "GI",
+    "programName": "Gibraltar Work Permit & Civilian Registration Card",
+    "localLanguageName": "Gibraltar Work & Residence Permit",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Ministry of Employment work permit paired with CSRO Civilian Registration Card and Residence Permit.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GI-CSRO-IMMIGRATION",
+        "url": "https://www.gibraltar.gov.gi/civil-status-and-registration-office",
+        "title": "HM Government of Gibraltar — Civil Status and Registration Office (gibraltar.gov.gi) — Gibraltar Work Permit & Civilian Registration Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration, Asylum and Refugee Act (HM Government of Gibraltar)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gi-student-residence-permit",
+    "destinationCountryIso": "GI",
+    "programName": "Gibraltar Student Residence Permit",
+    "localLanguageName": "Gibraltar Student Permit",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Annual study residence permit issued by CSRO for students admitted to the University of Gibraltar or accredited schools.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GI-CSRO-IMMIGRATION",
+        "url": "https://www.gibraltar.gov.gi/civil-status-and-registration-office",
+        "title": "HM Government of Gibraltar — Civil Status and Registration Office (gibraltar.gov.gi) — Gibraltar Student Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration, Asylum and Refugee Act (HM Government of Gibraltar)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gi-visitor-entry-border-visa",
+    "destinationCountryIso": "GI",
+    "programName": "Gibraltar Short-Stay Visitor Entry & Visa Regime",
+    "localLanguageName": "Gibraltar Visitor Entry",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay entry via Gibraltar Borders & Coastguard Agency (including UK multi-entry visa concession rules for designated nationals).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GI-BORDER-AGENCY",
+        "url": "https://www.gibraltarborder.gi/",
+        "title": "Gibraltar Borders and Coastguard Agency (gibraltarborder.gi) — Gibraltar Short-Stay Visitor Entry & Visa Regime"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration, Asylum and Refugee Act (HM Government of Gibraltar)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gi-cat2-heppss-hnw-residency",
+    "destinationCountryIso": "GI",
+    "programName": "Gibraltar Category 2 (Cat 2) & HEPSS High-Value Tax Residency",
+    "localLanguageName": "Gibraltar Cat 2 & HEPSS Residency",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Capped-tax High Net Worth Individual Category 2 and Higher Executive Possessing Specialist Skills (HEPSS) residency regimes.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GI-CSRO-IMMIGRATION",
+        "url": "https://www.gibraltar.gov.gi/civil-status-and-registration-office",
+        "title": "HM Government of Gibraltar — Civil Status and Registration Office (gibraltar.gov.gi) — Gibraltar Category 2 (Cat 2) & HEPSS High-Value Tax Residency"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration, Asylum and Refugee Act (HM Government of Gibraltar)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gi-family-dependant-residence",
+    "destinationCountryIso": "GI",
+    "programName": "Gibraltar Dependant & Spousal Residence Permit",
+    "localLanguageName": "Gibraltar Dependant Permit",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence authorization for spouses and minor children of Gibraltarian residents or qualifying permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GI-CSRO-IMMIGRATION",
+        "url": "https://www.gibraltar.gov.gi/civil-status-and-registration-office",
+        "title": "HM Government of Gibraltar — Civil Status and Registration Office (gibraltar.gov.gi) — Gibraltar Dependant & Spousal Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration, Asylum and Refugee Act (HM Government of Gibraltar)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "gi-permanent-residence-gi-status",
+    "destinationCountryIso": "GI",
+    "programName": "Gibraltar Permanent Residence & Gibraltarian Status",
+    "localLanguageName": "Gibraltar Permanent Residence",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent residence authorization after 5 years continuous residence and statutory Gibraltarian status eligibility.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-GI-CSRO-IMMIGRATION",
+        "url": "https://www.gibraltar.gov.gi/civil-status-and-registration-office",
+        "title": "HM Government of Gibraltar — Civil Status and Registration Office (gibraltar.gov.gi) — Gibraltar Permanent Residence & Gibraltarian Status"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration, Asylum and Refugee Act (HM Government of Gibraltar)",
+    "applyFrom": "Onshore"
+  }
+]

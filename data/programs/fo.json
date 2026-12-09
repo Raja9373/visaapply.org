@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "fo-faroe-work-residence-permit",
+    "destinationCountryIso": "FO",
+    "programName": "Faroe Islands Work & Fast-Track Residence Permit (EU/Non-EU)",
+    "localLanguageName": "Arbeiðs- og uppihaldsloyvi (Føroyar)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Non-EU/Non-Nordic salary-based Work Permit administered jointly by Útlendingastovan and SIRI/Danish Immigration Service (Note: EU citizens also require a Faroe Fast-Track Work Permit).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-FO-UTLENDINGASTOVAN",
+        "url": "https://www.utlendingastovan.fo/en/",
+        "title": "Faroese Immigration Office — Útlendingastovan (utlendingastovan.fo) — Faroe Islands Work & Fast-Track Residence Permit (EU/Non-EU)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Act for the Faroe Islands (Udlændingeloven for Færøerne — Outside Schengen)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "fo-faroe-student-residence-permit",
+    "destinationCountryIso": "FO",
+    "programName": "Faroe Islands Student Residence Permit",
+    "localLanguageName": "Uppihaldsloyvi til lestur (Føroyar)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence authorization for international students admitted to the University of the Faroe Islands (Fróðskaparsetur Føroya).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-FO-UTLENDINGASTOVAN",
+        "url": "https://www.utlendingastovan.fo/en/",
+        "title": "Faroese Immigration Office — Útlendingastovan (utlendingastovan.fo) — Faroe Islands Student Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Act for the Faroe Islands (Udlændingeloven for Færøerne — Outside Schengen)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "fo-non-schengen-visitor-visa",
+    "destinationCountryIso": "FO",
+    "programName": "Faroe Islands Visitor Entry & Specific Faroe Visa Endorsement",
+    "localLanguageName": "Vitjanarvisum til Føroya",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Important: Faroe Islands are outside Schengen — Schengen visas are NOT valid unless specifically endorsed \"Valid for the Faroe Islands\".",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-FO-NYIDANMARK-FAROE",
+        "url": "https://www.nyidanmark.dk/en-GB/Applying/Work/The%20Faroe%20Islands",
+        "title": "Danish Immigration Service (Ny i Danmark) — Faroe Islands Permits — Faroe Islands Visitor Entry & Specific Faroe Visa Endorsement"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Act for the Faroe Islands (Udlændingeloven for Færøerne — Outside Schengen)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "fo-self-employed-business-permit",
+    "destinationCountryIso": "FO",
+    "programName": "Faroe Islands Business Visit & Self-Employed Residence Permit",
+    "localLanguageName": "Vinnu- og íløguloyvi (Føroyar)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Authorized entry for commercial negotiations and specialized marine/energy enterprise operations in Tórshavn.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-FO-UTLENDINGASTOVAN",
+        "url": "https://www.utlendingastovan.fo/en/",
+        "title": "Faroese Immigration Office — Útlendingastovan (utlendingastovan.fo) — Faroe Islands Business Visit & Self-Employed Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Act for the Faroe Islands (Udlændingeloven for Færøerne — Outside Schengen)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "fo-family-reunification-permit",
+    "destinationCountryIso": "FO",
+    "programName": "Faroe Islands Family Reunification Residence Permit",
+    "localLanguageName": "Familjusamanføring (Føroyar)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Family residence authorization for spouses and minor children of Faroese/Nordic citizens or qualifying work permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-FO-UTLENDINGASTOVAN",
+        "url": "https://www.utlendingastovan.fo/en/",
+        "title": "Faroese Immigration Office — Útlendingastovan (utlendingastovan.fo) — Faroe Islands Family Reunification Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Act for the Faroe Islands (Udlændingeloven for Færøerne — Outside Schengen)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "fo-permanent-residence-permit",
+    "destinationCountryIso": "FO",
+    "programName": "Faroe Islands Permanent Residence Permit (Varandi Uppihaldsloyvi)",
+    "localLanguageName": "Varandi uppihaldsloyvi (Føroyar)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Indefinite Permanent Residence Permit granted after 5–8 years continuous lawful residence in the Faroe Islands.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-FO-UTLENDINGASTOVAN",
+        "url": "https://www.utlendingastovan.fo/en/",
+        "title": "Faroese Immigration Office — Útlendingastovan (utlendingastovan.fo) — Faroe Islands Permanent Residence Permit (Varandi Uppihaldsloyvi)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Aliens Act for the Faroe Islands (Udlændingeloven for Færøerne — Outside Schengen)",
+    "applyFrom": "Onshore"
+  }
+]

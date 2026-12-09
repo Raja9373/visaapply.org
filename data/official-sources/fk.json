@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-FK-CUSTOMS-IMMIGRATION",
+    "countryIso": "FK",
+    "issuingAuthority": "Falkland Islands Government — Customs & Immigration Service (falklands.gov.fk)",
+    "officialOrganizationName": "Falkland Islands Government — Customs & Immigration Service (falklands.gov.fk)",
+    "officialHttpsUrl": "https://www.falklands.gov.fk/customs-and-immigration/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Falkland Islands (FK)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-FK-GOV-PORTAL",
+    "countryIso": "FK",
+    "issuingAuthority": "Falkland Islands Government Official Portal (falklands.gov.fk)",
+    "officialOrganizationName": "Falkland Islands Government Official Portal (falklands.gov.fk)",
+    "officialHttpsUrl": "https://www.falklands.gov.fk/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Falkland Islands (FK)."
+  }
+]

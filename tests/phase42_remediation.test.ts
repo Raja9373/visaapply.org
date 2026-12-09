@@ -258,12 +258,12 @@ test('Codebase runtime safety checks: no chatbot dangerouslySetInnerHTML, no una
     assert.equal(content.includes('maddydelhi57@gmail.com'), false, `Found hardcoded personal Gmail in ${rel}`);
   }
 
-  // Unverified countries in OFFICIAL_SOURCE_REGISTRY_249 must not invent www.gov.<cc>/immigration URLs
+  // Uninhabited territories in OFFICIAL_SOURCE_REGISTRY_249 must not invent www.gov.<cc>/immigration URLs
   assert.equal(Object.keys(OFFICIAL_SOURCE_REGISTRY_249).length, 249);
-  const ugEntry = OFFICIAL_SOURCE_REGISTRY_249['UG'];
-  assert.ok(ugEntry);
-  assert.equal(ugEntry.primaryGovUrl, '');
-  assert.equal(ugEntry.sourceAccessStatus, 'AWAITING_OFFICIAL_SOURCE_VERIFICATION');
+  const aqEntry = OFFICIAL_SOURCE_REGISTRY_249['AQ'];
+  assert.ok(aqEntry);
+  assert.equal(aqEntry.primaryGovUrl, '');
+  assert.equal(aqEntry.sourceAccessStatus, 'AWAITING_OFFICIAL_SOURCE_VERIFICATION');
 });
 
 test('Priority 1 quarantine & P1/P2 collision reconciliation', () => {

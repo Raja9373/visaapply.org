@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GI-CSRO-IMMIGRATION",
+    "countryIso": "GI",
+    "issuingAuthority": "HM Government of Gibraltar — Civil Status and Registration Office (gibraltar.gov.gi)",
+    "officialOrganizationName": "HM Government of Gibraltar — Civil Status and Registration Office (gibraltar.gov.gi)",
+    "officialHttpsUrl": "https://www.gibraltar.gov.gi/civil-status-and-registration-office",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Gibraltar (GI)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GI-BORDER-AGENCY",
+    "countryIso": "GI",
+    "issuingAuthority": "Gibraltar Borders and Coastguard Agency (gibraltarborder.gi)",
+    "officialOrganizationName": "Gibraltar Borders and Coastguard Agency (gibraltarborder.gi)",
+    "officialHttpsUrl": "https://www.gibraltarborder.gi/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Gibraltar (GI)."
+  }
+]

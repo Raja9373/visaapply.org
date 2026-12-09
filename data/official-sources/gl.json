@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GL-NAALAKKERSUISUT",
+    "countryIso": "GL",
+    "issuingAuthority": "Government of Greenland — Naalakkersuisut (naalakkersuisut.gl)",
+    "officialOrganizationName": "Government of Greenland — Naalakkersuisut (naalakkersuisut.gl)",
+    "officialHttpsUrl": "https://naalakkersuisut.gl/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Greenland (GL)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GL-NYIDANMARK-GREENLAND",
+    "countryIso": "GL",
+    "issuingAuthority": "Danish Immigration Service (Ny i Danmark) — Greenland Permits",
+    "officialOrganizationName": "Danish Immigration Service (Ny i Danmark) — Greenland Permits",
+    "officialHttpsUrl": "https://www.nyidanmark.dk/en-GB/Applying/Work/Greenland",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Greenland (GL)."
+  }
+]

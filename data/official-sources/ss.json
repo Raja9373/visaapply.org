@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SS-EVISA-PORTAL",
+    "countryIso": "SS",
+    "issuingAuthority": "Official Republic of South Sudan e-Visa Portal — DNPI (evisa.gov.ss)",
+    "officialOrganizationName": "Official Republic of South Sudan e-Visa Portal — DNPI (evisa.gov.ss)",
+    "officialHttpsUrl": "https://www.evisa.gov.ss/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for South Sudan (SS)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SS-MOFA-CONSULAR",
+    "countryIso": "SS",
+    "issuingAuthority": "Ministry of Foreign Affairs and International Cooperation South Sudan (mofa.gov.ss)",
+    "officialOrganizationName": "Ministry of Foreign Affairs and International Cooperation South Sudan (mofa.gov.ss)",
+    "officialHttpsUrl": "https://www.mofa.gov.ss/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for South Sudan (SS)."
+  }
+]

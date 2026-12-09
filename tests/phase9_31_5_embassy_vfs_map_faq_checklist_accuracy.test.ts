@@ -289,6 +289,6 @@ test('Phase 9.31.5 [8/8]: Preserves Phase 9.31.2, 9.31.3 & 9.31.4 invariants (7 
 
   const registryKeys = Object.keys(OFFICIAL_SOURCE_REGISTRY_249);
   assert.equal(registryKeys.length, 249);
-  assert.equal(OFFICIAL_SOURCE_REGISTRY_249.UG.sourceAccessStatus, 'AWAITING_OFFICIAL_SOURCE_VERIFICATION');
-  assert.equal(OFFICIAL_SOURCE_REGISTRY_249.UG.primaryGovUrl, '');
+  assert.equal(OFFICIAL_SOURCE_REGISTRY_249.AQ.sourceAccessStatus, 'AWAITING_OFFICIAL_SOURCE_VERIFICATION');
+  assert.equal(OFFICIAL_SOURCE_REGISTRY_249.AQ.primaryGovUrl, '');
 });

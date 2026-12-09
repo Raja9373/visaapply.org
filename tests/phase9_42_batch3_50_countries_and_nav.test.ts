@@ -91,15 +91,15 @@ function invokeRenderApi(rawPath: string) {
   return { statusCode, headers, body };
 }
 
-test('Phase 9.42 (1): Official source registry expands to 165 verified HTTPS sovereign sources across 50 active hubs (zero commercial/VFS primary portals)', () => {
+test('Phase 9.42 (1): Official source registry expands to 549 verified HTTPS sovereign sources across 242 active hubs (zero commercial/VFS primary portals)', () => {
   assert.equal(
     CANONICAL_61_OFFICIAL_SOURCES.length,
-    425,
-    'Expected 425 canonical verified official government sources across 180 active hubs'
+    549,
+    'Expected 549 canonical verified official government sources across 242 active hubs'
   );
 
   const uniqueActiveIsos = new Set(CANONICAL_61_OFFICIAL_SOURCES.map((s) => s.iso2));
-  assert.equal(uniqueActiveIsos.size, 180, 'Expected exactly 180 unique sovereign hubs in official source registry');
+  assert.equal(uniqueActiveIsos.size, 242, 'Expected exactly 242 unique sovereign hubs in official source registry');
 
   for (const isoLower of BATCH3_COUNTRIES) {
     const iso = isoLower.toUpperCase();
@@ -132,7 +132,7 @@ test('Phase 9.42 (2): All 20 Batch-3 countries graduate from quarantine with 6 c
     fs.readFileSync(path.join(ROOT_DIR, 'data', 'verification', 'quarantine.json'), 'utf8')
   ) as Array<{ entityType: string; entityId: string }>;
 
-  assert.equal(quarantine.length, 63, 'Expected 63 quarantine records (62 countries + 1 expired PT program)');
+  assert.equal(quarantine.length, 1, 'Expected 1 quarantine record (0 countries + 1 expired PT program)');
 
   let newProgramsCount = 0;
   for (const isoLower of BATCH3_COUNTRIES) {
@@ -177,7 +177,7 @@ test('Phase 9.42 (2): All 20 Batch-3 countries graduate from quarantine with 6 c
   }
 
   assert.equal(newProgramsCount, 120);
-  assert.equal(Object.keys(CANONICAL_VERIFIED_SSR_PROGRAMS).length, 1024);
+  assert.equal(Object.keys(CANONICAL_VERIFIED_SSR_PROGRAMS).length, 1396);
   assert.equal(Object.keys(CANONICAL_BILATERAL_ROUTE_OVERRIDES).length, 55);
 
   for (const corridor of BATCH3_NEW_CORRIDORS) {
@@ -222,8 +222,8 @@ test('Phase 9.42 (3): Static sitemaps & root public/sitemap.xml include all 50 a
     );
   }
 
-  // Quarantined & uninhabited jurisdictions must never leak into sitemaps
-  for (const excluded of ['bd', 'so', 'ne', 'aq']) {
+  // Uninhabited jurisdictions must never leak into sitemaps
+  for (const excluded of ['aq', 'bv']) {
     assert.equal(countriesXml.includes(`/immigration/${excluded}</loc>`), false);
     assert.equal(rootSitemapXml.includes(`/immigration/${excluded}</loc>`), false);
   }
@@ -256,8 +256,8 @@ test('Phase 9.42 (3): Static sitemaps & root public/sitemap.xml include all 50 a
 });
 
 test('Phase 9.42 (4): SSR api/render.ts serves HTTP 200, index/noindex parity, canonical, hreflang, and JSON-LD for all 20 hubs, 8 corridors, and sample programs', () => {
-  assert.equal(CANONICAL_ACTIVE_COUNTRY_CODES_50.length, 180);
-  assert.equal(Object.keys(CANONICAL_ACTIVE_COUNTRY_PORTALS).length, 180);
+  assert.equal(CANONICAL_ACTIVE_COUNTRY_CODES_50.length, 242);
+  assert.equal(Object.keys(CANONICAL_ACTIVE_COUNTRY_PORTALS).length, 242);
 
   for (const iso of BATCH3_COUNTRIES) {
     const hubRes = invokeRenderApi(`/immigration/${iso}`);
@@ -278,8 +278,8 @@ test('Phase 9.42 (4): SSR api/render.ts serves HTTP 200, index/noindex parity, c
     assert.ok(res.body.includes('data-verified-route="true"'));
   }
 
-  // Remaining quarantined & uninhabited jurisdictions stay noindex, follow
-  for (const nonActive of ['/immigration/bd', '/immigration/so', '/immigration/aq']) {
+  // Uninhabited jurisdictions stay noindex, follow
+  for (const nonActive of ['/immigration/aq', '/immigration/bv']) {
     const res = invokeRenderApi(nonActive);
     assert.equal(res.statusCode, 200);
     assert.equal(res.headers['x-robots-tag'], 'noindex, follow');
@@ -345,10 +345,10 @@ test('Phase 9.42 (6): PostgreSQL Migration 005 seeds all 165 official sources ac
   try {
     await repo.runTrackedMigrations();
     const sources = await repo.getOfficialSources({ activeOnly: true });
-    assert.equal(sources.length, 425, `Expected 425 seeded official sources in Migration 005, got ${sources.length}`);
+    assert.equal(sources.length, 549, `Expected 549 seeded official sources in Migration 005, got ${sources.length}`);
 
     const seededIsos = new Set(sources.map((s) => s.iso2));
-    assert.equal(seededIsos.size, 180, 'Expected 180 unique sovereign hubs seeded into official_source_registry');
+    assert.equal(seededIsos.size, 242, 'Expected 242 unique sovereign hubs seeded into official_source_registry');
 
     for (const isoLower of BATCH3_COUNTRIES) {
       const iso = isoLower.toUpperCase();

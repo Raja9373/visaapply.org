@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ms-work-permit-remote-stamp",
+    "destinationCountryIso": "MS",
+    "programName": "Montserrat Work Permit & Remote Work Stamp",
+    "localLanguageName": "Montserrat Work & Remote Permit",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Ministry of Labour / Immigration Work Permit alongside the 12-Month Montserrat Remote Work Stamp for international professionals.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MS-GOV-IMMIGRATION",
+        "url": "https://www.gov.ms/",
+        "title": "Government of Montserrat — Immigration Department (gov.ms) — Montserrat Work Permit & Remote Work Stamp"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 13.01) & Labour Code of Montserrat",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ms-student-stay-permit",
+    "destinationCountryIso": "MS",
+    "programName": "Montserrat Student Study Permit",
+    "localLanguageName": "Montserrat Student Permit",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Study residence permit issued for students attending recognized higher-education programs on Montserrat.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MS-GOV-IMMIGRATION",
+        "url": "https://www.gov.ms/",
+        "title": "Government of Montserrat — Immigration Department (gov.ms) — Montserrat Student Study Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 13.01) & Labour Code of Montserrat",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ms-official-evisa-visitor-entry",
+    "destinationCountryIso": "MS",
+    "programName": "Montserrat Official Online e-Visa & Visitor Entry",
+    "localLanguageName": "Montserrat Online e-Visa",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Electronic tourist visa issued via immigration.ms (plus CARICOM/OECS visa-free regional travel and visa-exempt stays).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MS-EVISA-PORTAL",
+        "url": "https://www.immigration.ms/",
+        "title": "Official Montserrat Online Visa Portal (immigration.ms) — Montserrat Official Online e-Visa & Visitor Entry"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 13.01) & Labour Code of Montserrat",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ms-business-investor-residence",
+    "destinationCountryIso": "MS",
+    "programName": "Montserrat Business Visa & Investor Residence Permit",
+    "localLanguageName": "Montserrat Business & Investor Permit",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Commercial entry authorization and Trade & Investment endorsed long-term residency for local enterprise founders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MS-GOV-IMMIGRATION",
+        "url": "https://www.gov.ms/",
+        "title": "Government of Montserrat — Immigration Department (gov.ms) — Montserrat Business Visa & Investor Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 13.01) & Labour Code of Montserrat",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ms-dependent-spousal-permit",
+    "destinationCountryIso": "MS",
+    "programName": "Montserrat Spousal & Dependent Residence Permit",
+    "localLanguageName": "Montserrat Dependent Permit",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Dependent residence authorization for spouses and children of Montserratians or lawful permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MS-GOV-IMMIGRATION",
+        "url": "https://www.gov.ms/",
+        "title": "Government of Montserrat — Immigration Department (gov.ms) — Montserrat Spousal & Dependent Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 13.01) & Labour Code of Montserrat",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "ms-permanent-residence-belonger",
+    "destinationCountryIso": "MS",
+    "programName": "Montserrat Permanent Residence & Belonger Status",
+    "localLanguageName": "Montserrat Permanent Residence",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Residence certificate granted after 5+ years of continuous lawful residence under Immigration Act Cap. 13.01.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-MS-GOV-IMMIGRATION",
+        "url": "https://www.gov.ms/",
+        "title": "Government of Montserrat — Immigration Department (gov.ms) — Montserrat Permanent Residence & Belonger Status"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act (Cap. 13.01) & Labour Code of Montserrat",
+    "applyFrom": "Onshore"
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nu-work-entry-permit",
+    "destinationCountryIso": "NU",
+    "programName": "Niue Work Permit (Employer Sponsored)",
+    "localLanguageName": "Niue Work Permit",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Prior entry work permit approved by the Niue Immigration Office for non-New Zealand citizens taking up skilled roles on Niue.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NU-GOV-IMMIGRATION",
+        "url": "https://www.gov.nu/",
+        "title": "Immigration Office — Government of Niue (gov.nu) — Niue Work Permit (Employer Sponsored)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2011 of Niue (New Zealand Realm Self-Governing Territory)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nu-student-entry-permit",
+    "destinationCountryIso": "NU",
+    "programName": "Niue Student & Academic Research Permit",
+    "localLanguageName": "Niue Student Permit",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Study and research stay permit granted for approved educational or environmental research placements.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NU-GOV-IMMIGRATION",
+        "url": "https://www.gov.nu/",
+        "title": "Immigration Office — Government of Niue (gov.nu) — Niue Student & Academic Research Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2011 of Niue (New Zealand Realm Self-Governing Territory)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nu-30-day-visitor-entry",
+    "destinationCountryIso": "NU",
+    "programName": "Niue 30-Day Visitor Permit on Arrival",
+    "localLanguageName": "Niue Visitor Entry",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "30-day visitor permit issued upon arrival in Alofi for tourists holding return flights and confirmed accommodation.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NU-GOV-IMMIGRATION",
+        "url": "https://www.gov.nu/",
+        "title": "Immigration Office — Government of Niue (gov.nu) — Niue 30-Day Visitor Permit on Arrival"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2011 of Niue (New Zealand Realm Self-Governing Territory)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nu-business-investor-permit",
+    "destinationCountryIso": "NU",
+    "programName": "Niue Business Visitor & Investor Permit",
+    "localLanguageName": "Niue Investor Permit",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Commercial visitor authorization and Cabinet-approved business investor residency.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NU-GOV-IMMIGRATION",
+        "url": "https://www.gov.nu/",
+        "title": "Immigration Office — Government of Niue (gov.nu) — Niue Business Visitor & Investor Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2011 of Niue (New Zealand Realm Self-Governing Territory)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nu-family-spousal-permit",
+    "destinationCountryIso": "NU",
+    "programName": "Niue Spousal & Dependent Residence Permit",
+    "localLanguageName": "Niue Family Permit",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence authorization for spouses and minor children of Niuean / NZ citizens or lawful work permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NU-GOV-IMMIGRATION",
+        "url": "https://www.gov.nu/",
+        "title": "Immigration Office — Government of Niue (gov.nu) — Niue Spousal & Dependent Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2011 of Niue (New Zealand Realm Self-Governing Territory)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "nu-permanent-residence-pr",
+    "destinationCountryIso": "NU",
+    "programName": "Niue Permanent Residence Permit (PR)",
+    "localLanguageName": "Niue Permanent Residence",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent Residence permit issued by Cabinet after sustained continuous lawful residence under the Immigration Act 2011.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-NU-GOV-IMMIGRATION",
+        "url": "https://www.gov.nu/",
+        "title": "Immigration Office — Government of Niue (gov.nu) — Niue Permanent Residence Permit (PR)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Immigration Act 2011 of Niue (New Zealand Realm Self-Governing Territory)",
+    "applyFrom": "Onshore"
+  }
+]

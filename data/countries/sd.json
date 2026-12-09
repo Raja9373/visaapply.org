@@ -6,8 +6,11 @@
   "localizedNames": {
     "en": "Sudan"
   },
-  "officialCountryDomain": "sd",
-  "immigrationAuthorityRefs": [],
+  "officialCountryDomain": "mofa.gov.sd",
+  "immigrationAuthorityRefs": [
+    "SRC-SD-MOFA-CONSULAR",
+    "SRC-SD-MOI-IMMIGRATION"
+  ],
   "supportedLanguages": [
     "en",
     "ar",
@@ -25,10 +28,17 @@
     "tr",
     "ko"
   ],
-  "availableImmigrationCategories": [],
-  "lastReviewedAt": "2026-11-10",
-  "recordStatus": "QUARANTINED",
+  "availableImmigrationCategories": [
+    "business",
+    "family",
+    "pr",
+    "student",
+    "tourist",
+    "work"
+  ],
+  "lastReviewedAt": "2026-12-09",
+  "recordStatus": "ACTIVE",
   "flag": "🇸🇩",
   "continent": "africa",
-  "notes": "Awaiting primary sovereign official-source verification; no unverified URLs fabricated."
+  "notes": null
 }

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SX-GOV-IMMIGRATION",
+    "countryIso": "SX",
+    "issuingAuthority": "Government of Sint Maarten — Immigration & Border Protection (sintmaartengov.org)",
+    "officialOrganizationName": "Government of Sint Maarten — Immigration & Border Protection (sintmaartengov.org)",
+    "officialHttpsUrl": "https://www.sintmaartengov.org/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Sint Maarten (SX)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SX-NL-CARIBBEAN-VISA",
+    "countryIso": "SX",
+    "issuingAuthority": "NetherlandsWorldwide — Caribbean Visa Portal for Sint Maarten (netherlandsworldwide.nl)",
+    "officialOrganizationName": "NetherlandsWorldwide — Caribbean Visa Portal for Sint Maarten (netherlandsworldwide.nl)",
+    "officialHttpsUrl": "https://www.netherlandsworldwide.nl/caribbean-visa",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Sint Maarten (SX)."
+  }
+]

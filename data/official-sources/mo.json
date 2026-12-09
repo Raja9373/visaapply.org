@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MO-CPSP-IMMIGRATION",
+    "countryIso": "MO",
+    "issuingAuthority": "Public Security Police Force — Residence & Stay Affairs Dept. Macao SAR (fsm.gov.mo)",
+    "officialOrganizationName": "Public Security Police Force — Residence & Stay Affairs Dept. Macao SAR (fsm.gov.mo)",
+    "officialHttpsUrl": "https://www.fsm.gov.mo/psp/eng/main.html",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Macao (MO)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-MO-GOVMO-PORTAL",
+    "countryIso": "MO",
+    "issuingAuthority": "Macao SAR Government Portal (gov.mo)",
+    "officialOrganizationName": "Macao SAR Government Portal (gov.mo)",
+    "officialHttpsUrl": "https://www.gov.mo/en/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Macao (MO)."
+  }
+]

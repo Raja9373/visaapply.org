@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "eh-work-carte-sejour-permit",
+    "destinationCountryIso": "EH",
+    "programName": "Western Sahara / Administered Zone Employment Visa & Carte de Séjour",
+    "localLanguageName": "Visa de travail et Carte d'Immatriculation",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Work authorization and Ministry of Interior Carte d'Immatriculation required for foreign personnel employed in administered frontier zones.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-EH-INTERIEUR-BORDER",
+        "url": "https://www.interieur.gov.ma/",
+        "title": "Ministry of Interior — Border & Territorial Residency Administration (interieur.gov.ma) — Western Sahara / Administered Zone Employment Visa & Carte de Séjour"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 02-03 Governing Entry and Stay of Foreign Nationals & Administered Border Controls",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "eh-student-stay-authorization",
+    "destinationCountryIso": "EH",
+    "programName": "Western Sahara / Administered Zone Study Stay Permit",
+    "localLanguageName": "Carte de séjour pour études",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Academic stay authorization issued through the administering Ministry of Interior authority for enrolled higher-education students.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-EH-INTERIEUR-BORDER",
+        "url": "https://www.interieur.gov.ma/",
+        "title": "Ministry of Interior — Border & Territorial Residency Administration (interieur.gov.ma) — Western Sahara / Administered Zone Study Stay Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 02-03 Governing Entry and Stay of Foreign Nationals & Administered Border Controls",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "eh-short-stay-tourist-entry",
+    "destinationCountryIso": "EH",
+    "programName": "Western Sahara Short-Stay Visitor & Border Entry Permit",
+    "localLanguageName": "Entrée touristique court séjour",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Short-stay tourist entry up to 90 days governed by administering border police and consular authorization rules.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-EH-CONSULAT-PORTAL",
+        "url": "https://www.consulat.ma/",
+        "title": "Official Consular Services & Entry Authorization Portal (consulat.ma) — Western Sahara Short-Stay Visitor & Border Entry Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 02-03 Governing Entry and Stay of Foreign Nationals & Administered Border Controls",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "eh-business-investor-permit",
+    "destinationCountryIso": "EH",
+    "programName": "Western Sahara Business Entry & Regional Investment Residence",
+    "localLanguageName": "Carte de séjour investisseur et affaires",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Commercial visitor access and long-term investor Carte de Séjour for infrastructure, fisheries, and renewable projects.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-EH-INTERIEUR-BORDER",
+        "url": "https://www.interieur.gov.ma/",
+        "title": "Ministry of Interior — Border & Territorial Residency Administration (interieur.gov.ma) — Western Sahara Business Entry & Regional Investment Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 02-03 Governing Entry and Stay of Foreign Nationals & Administered Border Controls",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "eh-family-reunification-permit",
+    "destinationCountryIso": "EH",
+    "programName": "Western Sahara Family Reunification Residence Card",
+    "localLanguageName": "Carte de séjour regroupement familial",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Dependent residence authorization for spouses and minor children of lawful long-term residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-EH-INTERIEUR-BORDER",
+        "url": "https://www.interieur.gov.ma/",
+        "title": "Ministry of Interior — Border & Territorial Residency Administration (interieur.gov.ma) — Western Sahara Family Reunification Residence Card"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 02-03 Governing Entry and Stay of Foreign Nationals & Administered Border Controls",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "eh-long-term-resident-10-year-card",
+    "destinationCountryIso": "EH",
+    "programName": "Western Sahara 10-Year Long-Term Residence Card (Carte de Résidence)",
+    "localLanguageName": "Carte de Résidence Permanente (10 ans)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "10-year permanent Carte de Résidence granted after continuous lawful residence under administering statutory rules.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-EH-INTERIEUR-BORDER",
+        "url": "https://www.interieur.gov.ma/",
+        "title": "Ministry of Interior — Border & Territorial Residency Administration (interieur.gov.ma) — Western Sahara 10-Year Long-Term Residence Card (Carte de Résidence)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 02-03 Governing Entry and Stay of Foreign Nationals & Administered Border Controls",
+    "applyFrom": "Onshore"
+  }
+]

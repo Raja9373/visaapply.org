@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "st-work-residence-permit",
+    "destinationCountryIso": "ST",
+    "programName": "São Tomé & Príncipe Work Visa & Temporary Residence Permit",
+    "localLanguageName": "Visto de Trabalho e Autorização de Residência",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Consular work visa convertible into a renewable Temporary Residence Permit through Serviço de Migração e Fronteiras (SMF).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ST-SMF-MIGRACAO",
+        "url": "https://www.smf.st/",
+        "title": "Serviço de Migração e Fronteiras de São Tomé e Príncipe (smf.st) — São Tomé & Príncipe Work Visa & Temporary Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 5/2008 — Legal Regime of Entry, Stay, Exit and Expulsion of Foreigners (SMF STP)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "st-student-study-permit",
+    "destinationCountryIso": "ST",
+    "programName": "São Tomé & Príncipe Student Visa & Study Residence",
+    "localLanguageName": "Visto de Estudo (STP)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Student entry authorization and renewable SMF stay permit for foreign students enrolled in São Tomé and Príncipe.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ST-SMF-MIGRACAO",
+        "url": "https://www.smf.st/",
+        "title": "Serviço de Migração e Fronteiras de São Tomé e Príncipe (smf.st) — São Tomé & Príncipe Student Visa & Study Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 5/2008 — Legal Regime of Entry, Stay, Exit and Expulsion of Foreigners (SMF STP)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "st-evisa-tourist-short-stay",
+    "destinationCountryIso": "ST",
+    "programName": "São Tomé & Príncipe eVisaSTP & Short-Stay Visitor Entry",
+    "localLanguageName": "eVisaSTP e Visto de Turismo",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Electronic short-stay tourist entry via SMF and 15-day visa-free exemptions for designated partner passports.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ST-SMF-MIGRACAO",
+        "url": "https://www.smf.st/",
+        "title": "Serviço de Migração e Fronteiras de São Tomé e Príncipe (smf.st) — São Tomé & Príncipe eVisaSTP & Short-Stay Visitor Entry"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 5/2008 — Legal Regime of Entry, Stay, Exit and Expulsion of Foreigners (SMF STP)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "st-business-investor-residence",
+    "destinationCountryIso": "ST",
+    "programName": "São Tomé & Príncipe Business Visa & Investor Residence",
+    "localLanguageName": "Visto de Negócios e Residência para Investidores",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Business authorization and long-term investor residence permits under São Tomé and Príncipe Investment Code.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ST-SMF-MIGRACAO",
+        "url": "https://www.smf.st/",
+        "title": "Serviço de Migração e Fronteiras de São Tomé e Príncipe (smf.st) — São Tomé & Príncipe Business Visa & Investor Residence"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 5/2008 — Legal Regime of Entry, Stay, Exit and Expulsion of Foreigners (SMF STP)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "st-family-reunification-permit",
+    "destinationCountryIso": "ST",
+    "programName": "São Tomé & Príncipe Family Reunification Permit",
+    "localLanguageName": "Autorização de Residência por Reagrupamento Familiar",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Family residence authorization for spouses and dependent relatives of Santomean citizens or resident permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ST-SMF-MIGRACAO",
+        "url": "https://www.smf.st/",
+        "title": "Serviço de Migração e Fronteiras de São Tomé e Príncipe (smf.st) — São Tomé & Príncipe Family Reunification Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 5/2008 — Legal Regime of Entry, Stay, Exit and Expulsion of Foreigners (SMF STP)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "st-permanent-residence-permit",
+    "destinationCountryIso": "ST",
+    "programName": "São Tomé & Príncipe Permanent Residence Permit",
+    "localLanguageName": "Autorização de Residência Permanente (STP)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Permanent residence authorization granted after continuous temporary residence under Law No. 5/2008.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-ST-SMF-MIGRACAO",
+        "url": "https://www.smf.st/",
+        "title": "Serviço de Migração e Fronteiras de São Tomé e Príncipe (smf.st) — São Tomé & Príncipe Permanent Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Law No. 5/2008 — Legal Regime of Entry, Stay, Exit and Expulsion of Foreigners (SMF STP)",
+    "applyFrom": "Onshore"
+  }
+]

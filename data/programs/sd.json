@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sd-work-residence-permit",
+    "destinationCountryIso": "SD",
+    "programName": "Sudan Work Entry Visa & Foreigner Work Permit",
+    "localLanguageName": "تأشيرة عمل وإقامة عمل (السودان)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Employer-sponsored entry visa and Ministry of Interior work/residence permit for skilled personnel operating in Sudan.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SD-MOI-IMMIGRATION",
+        "url": "https://www.moi.gov.sd/",
+        "title": "Ministry of Interior — Passports and Immigration Sudan (moi.gov.sd) — Sudan Work Entry Visa & Foreigner Work Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Sudan Passports and Immigration Act 2015",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sd-student-entry-visa",
+    "destinationCountryIso": "SD",
+    "programName": "Sudan Student Visa & Academic Stay Permit",
+    "localLanguageName": "تأشيرة طالب (السودان)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Consular study entry visa and annual renewable stay permit for students enrolled at recognized Sudanese universities.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SD-MOFA-CONSULAR",
+        "url": "https://www.mofa.gov.sd/",
+        "title": "Ministry of Foreign Affairs of the Republic of the Sudan (mofa.gov.sd) — Sudan Student Visa & Academic Stay Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Sudan Passports and Immigration Act 2015",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sd-visitor-entry-visa",
+    "destinationCountryIso": "SD",
+    "programName": "Sudan Consular Visitor & Entry Visa",
+    "localLanguageName": "تأشيرة دخول وزيارة (السودان)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Consular entry authorization issued via diplomatic missions of Sudan with mandatory Aliens Registration upon arrival.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SD-MOFA-CONSULAR",
+        "url": "https://www.mofa.gov.sd/",
+        "title": "Ministry of Foreign Affairs of the Republic of the Sudan (mofa.gov.sd) — Sudan Consular Visitor & Entry Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Sudan Passports and Immigration Act 2015",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sd-business-investor-visa",
+    "destinationCountryIso": "SD",
+    "programName": "Sudan Business Entry Visa & Investment Residence Permit",
+    "localLanguageName": "تأشيرة رجال الأعمال والمستثمرين",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Commercial entry authorization and Ministry of Interior investment residence permits for foreign investors and corporate directors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SD-MOFA-CONSULAR",
+        "url": "https://www.mofa.gov.sd/",
+        "title": "Ministry of Foreign Affairs of the Republic of the Sudan (mofa.gov.sd) — Sudan Business Entry Visa & Investment Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Sudan Passports and Immigration Act 2015",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sd-family-dependent-residence",
+    "destinationCountryIso": "SD",
+    "programName": "Sudan Family & Spousal Dependent Residence Permit",
+    "localLanguageName": "إقامة عائلية (السودان)",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Dependent residence authorization for spouses and minor children of Sudanese nationals or lawful work/investment permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SD-MOI-IMMIGRATION",
+        "url": "https://www.moi.gov.sd/",
+        "title": "Ministry of Interior — Passports and Immigration Sudan (moi.gov.sd) — Sudan Family & Spousal Dependent Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Sudan Passports and Immigration Act 2015",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "sd-long-term-permanent-residency",
+    "destinationCountryIso": "SD",
+    "programName": "Sudan Long-Term Permanent Residence & Naturalization",
+    "localLanguageName": "الإقامة الدائمة والتجنس (السودان)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-term settlement status and statutory naturalization eligibility under the Sudanese Nationality and Immigration statutes.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-SD-MOI-IMMIGRATION",
+        "url": "https://www.moi.gov.sd/",
+        "title": "Ministry of Interior — Passports and Immigration Sudan (moi.gov.sd) — Sudan Long-Term Permanent Residence & Naturalization"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Sudan Passports and Immigration Act 2015",
+    "applyFrom": "Onshore"
+  }
+]

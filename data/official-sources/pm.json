@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PM-PREFECTURE-SEJOUR",
+    "countryIso": "PM",
+    "issuingAuthority": "Préfecture de Saint-Pierre-et-Miquelon (saint-pierre-et-miquelon.gouv.fr)",
+    "officialOrganizationName": "Préfecture de Saint-Pierre-et-Miquelon (saint-pierre-et-miquelon.gouv.fr)",
+    "officialHttpsUrl": "https://www.saint-pierre-et-miquelon.gouv.fr/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for St Pierre & Miquelon (PM)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PM-FRANCE-VISAS",
+    "countryIso": "PM",
+    "issuingAuthority": "France-Visas — Saint-Pierre-et-Miquelon Portal (france-visas.gouv.fr)",
+    "officialOrganizationName": "France-Visas — Saint-Pierre-et-Miquelon Portal (france-visas.gouv.fr)",
+    "officialHttpsUrl": "https://france-visas.gouv.fr/en/web/france-visas/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for St Pierre & Miquelon (PM)."
+  }
+]

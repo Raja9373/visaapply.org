@@ -11,14 +11,14 @@ import {
   type PgExecutor,
   type PostgresConnectionPurpose,
   type PostgresTimeoutConfig
-} from './postgresDatabase';
+} from './postgresDatabase.js';
 import {
   createAsyncSqliteRepositoryAdapter,
   type DatabaseBackendKind,
   type MigrationCapableRepository,
   type ReadOnlyImmigrationRepository,
   type ReadWriteImmigrationRepository
-} from './repository';
+} from './repository.js';
 
 export { DatabaseConfigurationError, isDatabaseConfigurationError };
 
@@ -121,7 +121,7 @@ async function createExplicitLocalSqliteRepository(
   assertSqliteAllowed(env);
 
   // Dynamic import ensures better-sqlite3 native module is NEVER eagerly loaded or opened at import time.
-  const sqliteCore = await import('./sqliteCore');
+  const sqliteCore = await import('./sqliteCore.js');
   const configuredPath = (options.sqlitePath || env.VISAAPPLY_SQLITE_PATH || '').trim();
   if (!configuredPath) {
     throw new DatabaseConfigurationError(

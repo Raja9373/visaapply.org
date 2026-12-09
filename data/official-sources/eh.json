@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-EH-INTERIEUR-BORDER",
+    "countryIso": "EH",
+    "issuingAuthority": "Ministry of Interior — Border & Territorial Residency Administration (interieur.gov.ma)",
+    "officialOrganizationName": "Ministry of Interior — Border & Territorial Residency Administration (interieur.gov.ma)",
+    "officialHttpsUrl": "https://www.interieur.gov.ma/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Western Sahara (EH)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-EH-CONSULAT-PORTAL",
+    "countryIso": "EH",
+    "issuingAuthority": "Official Consular Services & Entry Authorization Portal (consulat.ma)",
+    "officialOrganizationName": "Official Consular Services & Entry Authorization Portal (consulat.ma)",
+    "officialHttpsUrl": "https://www.consulat.ma/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Western Sahara (EH)."
+  }
+]

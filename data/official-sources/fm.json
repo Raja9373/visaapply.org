@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-FM-DOJ-IMMIGRATION",
+    "countryIso": "FM",
+    "issuingAuthority": "Government of the Federated States of Micronesia — Immigration & Labor (gov.fm)",
+    "officialOrganizationName": "Government of the Federated States of Micronesia — Immigration & Labor (gov.fm)",
+    "officialHttpsUrl": "https://www.gov.fm/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Micronesia (FM)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-FM-DFA-CONSULAR",
+    "countryIso": "FM",
+    "issuingAuthority": "Department of Foreign Affairs — Federated States of Micronesia (dfa.gov.fm)",
+    "officialOrganizationName": "Department of Foreign Affairs — Federated States of Micronesia (dfa.gov.fm)",
+    "officialHttpsUrl": "https://dfa.gov.fm/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Micronesia (FM)."
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tk-official-employment-permit",
+    "destinationCountryIso": "TK",
+    "programName": "Tokelau Employment & Technical Specialist Entry Permit",
+    "localLanguageName": "Tokelau Work Permit",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Prior Entry Permit authorized by the General Fono / Administrator for skilled technical, medical, and public service personnel.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TK-GOV-COUNCIL",
+        "url": "https://www.tokelau.org.nz/",
+        "title": "Office of the Council for the Ongoing Government of Tokelau (tokelau.org.nz) — Tokelau Employment & Technical Specialist Entry Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Tokelau Immigration Regulations & Tokelau Act 1948 (New Zealand Realm)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tk-educational-research-permit",
+    "destinationCountryIso": "TK",
+    "programName": "Tokelau Educational & Field Research Entry Permit",
+    "localLanguageName": "Tokelau Study & Research Permit",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Approved Entry Permit for academic researchers and visiting educators invited by Tokelau village Taupulega.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TK-GOV-COUNCIL",
+        "url": "https://www.tokelau.org.nz/",
+        "title": "Office of the Council for the Ongoing Government of Tokelau (tokelau.org.nz) — Tokelau Educational & Field Research Entry Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Tokelau Immigration Regulations & Tokelau Act 1948 (New Zealand Realm)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tk-visitor-entry-permit",
+    "destinationCountryIso": "TK",
+    "programName": "Tokelau Visitor Entry Permit (Pre-Authorized Boat/Samoa Transit)",
+    "localLanguageName": "Tokelau Visitor Permit",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Pre-authorized Visitor Entry Permit required prior to boarding the official Apia–Tokelau vessel transit.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TK-GOV-COUNCIL",
+        "url": "https://www.tokelau.org.nz/",
+        "title": "Office of the Council for the Ongoing Government of Tokelau (tokelau.org.nz) — Tokelau Visitor Entry Permit (Pre-Authorized Boat/Samoa Transit)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Tokelau Immigration Regulations & Tokelau Act 1948 (New Zealand Realm)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tk-business-development-permit",
+    "destinationCountryIso": "TK",
+    "programName": "Tokelau Commercial & Infrastructure Mission Permit",
+    "localLanguageName": "Tokelau Commercial Permit",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Pre-authorized entry permit for renewable energy, telecommunications, and development contractors.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TK-GOV-COUNCIL",
+        "url": "https://www.tokelau.org.nz/",
+        "title": "Office of the Council for the Ongoing Government of Tokelau (tokelau.org.nz) — Tokelau Commercial & Infrastructure Mission Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Tokelau Immigration Regulations & Tokelau Act 1948 (New Zealand Realm)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tk-family-visit-residence-permit",
+    "destinationCountryIso": "TK",
+    "programName": "Tokelau Family & Dependent Entry Permit",
+    "localLanguageName": "Tokelau Family Permit",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Prior Entry Permit for spouses and relatives of Tokelauan citizens and long-term public service staff.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TK-GOV-COUNCIL",
+        "url": "https://www.tokelau.org.nz/",
+        "title": "Office of the Council for the Ongoing Government of Tokelau (tokelau.org.nz) — Tokelau Family & Dependent Entry Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Tokelau Immigration Regulations & Tokelau Act 1948 (New Zealand Realm)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "tk-long-term-community-residence",
+    "destinationCountryIso": "TK",
+    "programName": "Tokelau Long-Term Residency & New Zealand Realm Link",
+    "localLanguageName": "Tokelau Long-Term Residence",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Extended stay authorization approved by local Taupulega and Office of the Council for Ongoing Government.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-TK-GOV-COUNCIL",
+        "url": "https://www.tokelau.org.nz/",
+        "title": "Office of the Council for the Ongoing Government of Tokelau (tokelau.org.nz) — Tokelau Long-Term Residency & New Zealand Realm Link"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Tokelau Immigration Regulations & Tokelau Act 1948 (New Zealand Realm)",
+    "applyFrom": "Onshore"
+  }
+]

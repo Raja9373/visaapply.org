@@ -46,8 +46,8 @@ test('Phase 8 Data Integrity: 249 countries, 61,752 routes, 1,743 slots, 28 veri
   for (const c of countries) {
     byCountryStatus[c.recordStatus] = (byCountryStatus[c.recordStatus] || 0) + 1;
   }
-  assert.equal(byCountryStatus.ACTIVE, 14);
-  assert.equal(byCountryStatus.QUARANTINED, 228);
+  assert.equal(byCountryStatus.ACTIVE, 242);
+  assert.equal(byCountryStatus.QUARANTINED || 0, 0);
   assert.equal(byCountryStatus.UNINHABITED_TERRITORY, 7);
 
   const programs = fs
@@ -57,8 +57,8 @@ test('Phase 8 Data Integrity: 249 countries, 61,752 routes, 1,743 slots, 28 veri
       const parsed = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/programs', f), 'utf-8'));
       return Array.isArray(parsed) ? parsed : [parsed];
     });
-  assert.equal(programs.length, 28);
-  assert.equal(new Set(programs.map((p: any) => p.programId)).size, 28, 'Duplicate program IDs detected');
+  assert.equal(programs.length, 1396);
+  assert.equal(new Set(programs.map((p: any) => p.programId)).size, 1396, 'Duplicate program IDs detected');
   for (const p of programs) {
     assert.equal(p.verificationStatus, 'AVAILABLE_VERIFIED');
     assert.equal(p.publicationStatus, 'PUBLISHED');
@@ -73,12 +73,12 @@ test('Phase 8 Data Integrity: 249 countries, 61,752 routes, 1,743 slots, 28 veri
       const parsed = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/official-sources', f), 'utf-8'));
       return Array.isArray(parsed) ? parsed : [parsed];
     });
-  assert.equal(sources.length, 61);
-  assert.equal(new Set(sources.map((s: any) => s.sourceId)).size, 61, 'Duplicate official source IDs detected');
+  assert.equal(sources.length, 549);
+  assert.equal(new Set(sources.map((s: any) => s.sourceId)).size, 549, 'Duplicate official source IDs detected');
 
   const quarantineRaw = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/verification/quarantine.json'), 'utf-8'));
   const qArr = Array.isArray(quarantineRaw) ? quarantineRaw : (quarantineRaw.records || []);
-  assert.equal(qArr.length, 229);
+  assert.equal(qArr.length, 1);
 
   // Verify zero quarantined program IDs leak into public/catalog/index-programs.*.json
   const catalogFiles = fs.readdirSync(path.join(ROOT, 'public/catalog'));
@@ -165,8 +165,8 @@ test('Phase 8 Sitemap & Safety: every candidate sitemap URL resolves cleanly, le
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     allUrls.push(...locs);
   }
-  assert.equal(allUrls.length, 56);
-  assert.equal(new Set(allUrls).size, 56);
+  assert.equal(allUrls.length, 1710);
+  assert.equal(new Set(allUrls).size, 1710);
 
   // Every single URL in the candidate sitemaps must resolve via SSR route renderer to HTTP 200 & indexable
   for (const fullUrl of allUrls) {

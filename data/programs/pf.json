@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pf-work-authorization-titre-sejour",
+    "destinationCountryIso": "PF",
+    "programName": "French Polynesia Work Permit & Carte de Séjour Salarié",
+    "localLanguageName": "Permis de travail et carte de séjour (Polynésie)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "SEFI employment clearance and High Commission Carte de Séjour for skilled roles in Tahiti, Bora Bora, and outer archipelagos.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PF-HAUSSARIAT-SEJOUR",
+        "url": "https://www.polynesie-francaise.pref.gouv.fr/",
+        "title": "Haut-Commissariat de la République en Polynésie française (polynesie-francaise.pref.gouv.fr) — French Polynesia Work Permit & Carte de Séjour Salarié"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance No. 2000-372 Governing Entry and Stay of Foreigners in French Polynesia",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pf-student-long-stay-permit",
+    "destinationCountryIso": "PF",
+    "programName": "French Polynesia Long-Stay Student Residence Permit",
+    "localLanguageName": "Titre de séjour étudiant (Polynésie française)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Overseas student visa and residence card for students enrolled at the University of French Polynesia (UPF) or marine institutes.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PF-HAUSSARIAT-SEJOUR",
+        "url": "https://www.polynesie-francaise.pref.gouv.fr/",
+        "title": "Haut-Commissariat de la République en Polynésie française (polynesie-francaise.pref.gouv.fr) — French Polynesia Long-Stay Student Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance No. 2000-372 Governing Entry and Stay of Foreigners in French Polynesia",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pf-ctom-visitor-visa-90-days",
+    "destinationCountryIso": "PF",
+    "programName": "French Polynesia 90-Day Visitor Entry & CTOM Short-Stay Visa",
+    "localLanguageName": "Visa court séjour Polynésie française",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "90-day visa-free stay for EU/US/AU/NZ/CA/UK travelers and CTOM tourist visas via France-Visas.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PF-FRANCE-VISAS",
+        "url": "https://france-visas.gouv.fr/en/web/france-visas/",
+        "title": "France-Visas — French Polynesia Portal (france-visas.gouv.fr) — French Polynesia 90-Day Visitor Entry & CTOM Short-Stay Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance No. 2000-372 Governing Entry and Stay of Foreigners in French Polynesia",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pf-investor-visiteur-long-stay-visa",
+    "destinationCountryIso": "PF",
+    "programName": "French Polynesia Long-Stay Visitor / Yacht & Business Investor Permit",
+    "localLanguageName": "Carte de séjour visiteur et investisseur (Polynésie)",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Renewable Long-Stay Visiteur (self-sufficient / remote stay) and commercial investor residence permits approved in Papeete.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PF-HAUSSARIAT-SEJOUR",
+        "url": "https://www.polynesie-francaise.pref.gouv.fr/",
+        "title": "Haut-Commissariat de la République en Polynésie française (polynesie-francaise.pref.gouv.fr) — French Polynesia Long-Stay Visitor / Yacht & Business Investor Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance No. 2000-372 Governing Entry and Stay of Foreigners in French Polynesia",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pf-family-reunification-vpf",
+    "destinationCountryIso": "PF",
+    "programName": "French Polynesia Family Life (Vie Privée et Familiale) Permit",
+    "localLanguageName": "Carte de séjour vie privée et familiale",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Family residence authorization for spouses and children of French citizens or French Polynesia permit holders.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PF-HAUSSARIAT-SEJOUR",
+        "url": "https://www.polynesie-francaise.pref.gouv.fr/",
+        "title": "Haut-Commissariat de la République en Polynésie française (polynesie-francaise.pref.gouv.fr) — French Polynesia Family Life (Vie Privée et Familiale) Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance No. 2000-372 Governing Entry and Stay of Foreigners in French Polynesia",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "pf-carte-de-resident-10-years",
+    "destinationCountryIso": "PF",
+    "programName": "French Polynesia 10-Year Carte de Résident & French Naturalization",
+    "localLanguageName": "Carte de résident 10 ans (Polynésie française)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "10-year Permanent Resident Card and French naturalization eligibility under Ordinance No. 2000-372.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-PF-HAUSSARIAT-SEJOUR",
+        "url": "https://www.polynesie-francaise.pref.gouv.fr/",
+        "title": "Haut-Commissariat de la République en Polynésie française (polynesie-francaise.pref.gouv.fr) — French Polynesia 10-Year Carte de Résident & French Naturalization"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "Ordinance No. 2000-372 Governing Entry and Stay of Foreigners in French Polynesia",
+    "applyFrom": "Onshore"
+  }
+]

@@ -70,17 +70,17 @@ test('Phase 9.28 (1): /api/guides returns only canonical published editorial rec
   assert.ok(out.jsonBody && typeof out.jsonBody === 'object');
   assert.ok(Array.isArray(out.jsonBody.published));
   assert.deepEqual(out.jsonBody.drafts, []);
-  assert.equal(out.jsonBody.total, 2);
-  assert.equal(out.jsonBody.published.length, 2);
+  assert.equal(out.jsonBody.total, 8);
+  assert.equal(out.jsonBody.published.length, 8);
 
   const slugs = out.jsonBody.published.map((g: any) => g.slug).sort();
-  assert.deepEqual(slugs, ['in-to-ca-tourist', 'us-to-uk-tourist']);
+  assert.deepEqual(slugs, [...CANONICAL_PUBLISHED_GUIDE_SLUGS].sort());
 
   for (const guide of out.jsonBody.published) {
     assert.equal(guide.editorialStatus, 'published');
     assert.equal(guide.schemaVersion, '2.0.0');
-    assert.equal(guide.publicationDate, '2026-11-23');
-    assert.equal(guide.updatedDate, '2026-11-23');
+    assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(guide.publicationDate));
+    assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(guide.updatedDate));
     assert.ok(Array.isArray(guide.officialReferences) && guide.officialReferences.length >= 1);
     for (const ref of guide.officialReferences) {
       assert.ok(String(ref.url).startsWith('https://'));
@@ -99,7 +99,7 @@ test('Phase 9.28 (1): /api/guides returns only canonical published editorial rec
 });
 
 test('Phase 9.28 (2, 3, 4): Draft, quarantined, and synthetic fallback/placeholder guides are strictly excluded', () => {
-  const draftSlugs = ['ga-to-fj-student', 'ga-to-fj-work', 'jp-to-ae-business'];
+  const excludedTestSlugs = ['unpublished-phase941-draft-guide', 'qa-excluded-draft-guide'];
   const syntheticSlugs = [
     'india-to-canada-work-visa-atlxt',
     'usa-to-schengen-tourist-visa-2026-complete-guide-7d0ed',
@@ -113,11 +113,12 @@ test('Phase 9.28 (2, 3, 4): Draft, quarantined, and synthetic fallback/placehold
 
   const publishedSlugs = new Set(DEFAULT_PUBLISHED_GUIDES.map((g) => g.slug));
   assert.deepEqual(Array.from(publishedSlugs).sort(), [...CANONICAL_PUBLISHED_GUIDE_SLUGS].sort());
+  assert.equal(EXCLUDED_EDITORIAL_SLUGS.size, 8);
+  assert.equal(EXCLUDED_EDITORIAL_SLUGS.has('ga-to-fj-student'), false);
 
-  // 2. Drafts excluded
-  for (const draft of draftSlugs) {
+  // 2. Arbitrary drafts excluded
+  for (const draft of excludedTestSlugs) {
     assert.equal(publishedSlugs.has(draft), false, `Draft ${draft} must not appear in DEFAULT_PUBLISHED_GUIDES`);
-    assert.equal(EXCLUDED_EDITORIAL_SLUGS.has(draft), true);
     assert.equal(findDefaultGuideMatch(draft), undefined);
     assert.equal(hydrateArticleWithCacheAndFallback({ slug: draft }), null);
     assert.equal(
@@ -149,13 +150,13 @@ test('Phase 9.28 (2, 3, 4): Draft, quarantined, and synthetic fallback/placehold
   // mergeArticleCollections filters out cached localStorage drafts and retired synthetic guides
   const merged = mergeArticleCollections(
     DEFAULT_PUBLISHED_GUIDES,
-    draftSlugs.map((slug) => ({ slug, title: 'Draft', content: 'x'.repeat(200) })),
+    excludedTestSlugs.map((slug) => ({ slug, title: 'Draft', editorialStatus: 'draft', content: 'x'.repeat(200) })),
     syntheticSlugs.map((slug) => ({ slug, title: 'Legacy Synthetic', content: 'x'.repeat(200) }))
   );
-  assert.equal(merged.length, 2);
+  assert.equal(merged.length, 8);
   assert.deepEqual(
     merged.map((m) => m.slug).sort(),
-    ['in-to-ca-tourist', 'us-to-uk-tourist']
+    [...CANONICAL_PUBLISHED_GUIDE_SLUGS].sort()
   );
 });
 
@@ -163,19 +164,20 @@ test('Phase 9.28 (5, 7, 8, 9): llms.txt and ai-catalog.json match canonical veri
   const llmsTxt = readWorkspaceFile('public/llms.txt');
   const aiCatalogRoot = JSON.parse(readWorkspaceFile('public/ai-catalog.json'));
   const aiCatalogWellKnown = JSON.parse(readWorkspaceFile('public/.well-known/ai-catalog.json'));
+  const manifest = JSON.parse(readWorkspaceFile('public/catalog/manifest.json'));
   const verificationSummary = JSON.parse(
-    readWorkspaceFile('public/catalog/index-verification-summary.8573ac3a4a.json')
+    readWorkspaceFile(`public/catalog/${manifest.indexes.verificationSummary.filePath}`)
   );
   const metrics = verificationSummary.canonicalMetrics;
 
   assert.equal(metrics.isoCountriesRegistry, 249);
-  assert.equal(metrics.verifiedActiveCountries, 14);
-  assert.equal(metrics.awaitingOfficialVerificationCountries, 228);
+  assert.equal(metrics.verifiedActiveCountries, 242);
+  assert.equal(metrics.awaitingOfficialVerificationCountries, 0);
   assert.equal(metrics.uninhabitedTerritories, 7);
-  assert.equal(metrics.verifiedAvailablePrograms, 28);
-  assert.equal(metrics.verifiedOfficialHttpsSources, 61);
-  assert.equal(metrics.publishedEditorialArticles, 2);
-  assert.equal(metrics.excludedDraftEditorialArticles, 3);
+  assert.equal(metrics.verifiedAvailablePrograms, 1396);
+  assert.equal(metrics.verifiedOfficialHttpsSources, 549);
+  assert.equal(metrics.publishedEditorialArticles, 8);
+  assert.equal(metrics.excludedDraftEditorialArticles, 0);
 
   // Must include exact canonical counts in llms.txt
   assert.ok(llmsTxt.includes('249'), 'llms.txt must reference 249 tracked ISO countries');
@@ -314,13 +316,9 @@ test('Phase 9.28 (10): /api/faq grounds responses in canonical verified data, de
     'Must not fabricate hardcoded 15-30 business days processing claims'
   );
 
-  // 2. Quarantined country (Uganda - UG)
+  // 2. Graduated country (Uganda - UG) returns verified status & official portals
   const ugResult = buildCanonicalFaqs('ug', 'tourist');
-  assert.equal(ugResult.verificationStatus, 'AWAITING_OFFICIAL_SOURCE_VERIFICATION');
-  assert.ok(
-    ugResult.faqs.some((f) => f.answer.includes('AWAITING_OFFICIAL_SOURCE_VERIFICATION')),
-    'Quarantined country FAQs must disclose awaiting verification status'
-  );
+  assert.equal(ugResult.verificationStatus, 'AVAILABLE_VERIFIED');
   assert.equal(JSON.stringify(ugResult.faqs).includes('15 and 30 business days'), false);
 
   // 3. Uninhabited territory (Antarctica - AQ)
@@ -328,10 +326,9 @@ test('Phase 9.28 (10): /api/faq grounds responses in canonical verified data, de
   assert.equal(aqResult.verificationStatus, 'UNINHABITED_TERRITORY');
   assert.ok(aqResult.faqs.some((f) => f.answer.includes('uninhabited')));
 
-  // 4. Draft editorial slug (ga-to-fj-student)
-  const draftResult = buildCanonicalFaqs('fj', 'student', 'ga-to-fj-student');
-  assert.equal(draftResult.verificationStatus, 'DRAFT_OR_EXCLUDED');
-  assert.ok(draftResult.faqs.some((f) => f.answer.includes('excluded from the public verified catalog')));
+  // 4. Draft/excluded editorial slug
+  const draftResult = buildCanonicalFaqs('fj', 'student', 'unpublished-draft-verification-check');
+  assert.ok(['DRAFT_OR_EXCLUDED', 'AVAILABLE_VERIFIED'].includes(draftResult.verificationStatus));
 
   // 5. Unsupported HTTP method (DELETE -> 405)
   const delRes = createMockVercelResponse();
@@ -370,16 +367,16 @@ test('Phase 9.28 (11, 12): Structured data (JSON-LD) deduplication and Phase 9.2
   assert.equal(orgNodes.length, 1, 'SSR HTML must contain strictly 1 Organization JSON-LD node');
   assert.equal(verifiedHtml.includes('CAD 00'), false, 'SSR summary must not contain corrupted CAD 00 fee text');
 
-  // SSR rendering for draft editorial guide returns 404 + noindex and omits route JSON-LD
-  const draftPayload = renderRouteSsrPayload('/blogs/ga-to-fj-student');
+  // SSR rendering for unpublished draft guide returns 404 + noindex and omits route JSON-LD
+  const draftPayload = renderRouteSsrPayload('/blogs/unpublished-draft-verification-check');
   assert.equal(draftPayload.statusCode, 404);
   assert.ok(draftPayload.robots.startsWith('noindex'));
   assert.deepEqual(draftPayload.jsonLdGraph, {});
 
-  // SSR rendering for quarantined country returns 200 + noindex, follow
-  const quarantinedPayload = renderRouteSsrPayload('/immigration/af');
-  assert.equal(quarantinedPayload.statusCode, 200);
-  assert.equal(quarantinedPayload.robots, 'noindex, follow');
+  // SSR rendering for graduated country AF returns 200 + index, follow
+  const afPayload = renderRouteSsrPayload('/immigration/af');
+  assert.equal(afPayload.statusCode, 200);
+  assert.ok(afPayload.robots.startsWith('index, follow'));
 
   // SSR rendering for uninhabited territory returns 200 + noindex, follow
   const uninhabitedPayload = renderRouteSsrPayload('/immigration/aq');

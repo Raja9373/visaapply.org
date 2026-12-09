@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SL-SLID-IMMIGRATION",
+    "countryIso": "SL",
+    "issuingAuthority": "Sierra Leone Immigration Department (slid.gov.sl)",
+    "officialOrganizationName": "Sierra Leone Immigration Department (slid.gov.sl)",
+    "officialHttpsUrl": "https://www.slid.gov.sl/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Sierra Leone (SL)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SL-EVISA-PORTAL",
+    "countryIso": "SL",
+    "issuingAuthority": "Official Republic of Sierra Leone Electronic Visa Portal (evisa.sl)",
+    "officialOrganizationName": "Official Republic of Sierra Leone Electronic Visa Portal (evisa.sl)",
+    "officialHttpsUrl": "https://www.evisa.sl/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Sierra Leone (SL)."
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bl-carte-sejour-salarie-travailleur",
+    "destinationCountryIso": "BL",
+    "programName": "Saint-Barthélemy Work Visa & Carte de Séjour Salarié",
+    "localLanguageName": "Carte de séjour salarié (Saint-Barthélemy)",
+    "immigrationCategory": "work",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Collectivity work authorization and Prefecture Carte de Séjour for hospitality, yachting, and professional employees.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BL-PREFECTURE-SEJOUR",
+        "url": "https://www.saint-barth-saint-martin.gouv.fr/",
+        "title": "Préfecture de Saint-Barthélemy et de Saint-Martin (saint-barth-saint-martin.gouv.fr) — Saint-Barthélemy Work Visa & Carte de Séjour Salarié"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Overseas Collectivities)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bl-student-long-stay-visa",
+    "destinationCountryIso": "BL",
+    "programName": "Saint-Barthélemy Long-Stay Student Visa",
+    "localLanguageName": "Visa long séjour étudiant (Saint-Barthélemy)",
+    "immigrationCategory": "student",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "French overseas long-stay study visa issued via France-Visas and validated by the Prefecture of Saint-Barthélemy and Saint-Martin.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BL-PREFECTURE-SEJOUR",
+        "url": "https://www.saint-barth-saint-martin.gouv.fr/",
+        "title": "Préfecture de Saint-Barthélemy et de Saint-Martin (saint-barth-saint-martin.gouv.fr) — Saint-Barthélemy Long-Stay Student Visa"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Overseas Collectivities)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bl-drom-com-short-stay-visa",
+    "destinationCountryIso": "BL",
+    "programName": "Saint-Barthélemy Short-Stay Overseas Visa (CTOM — Up to 90 Days)",
+    "localLanguageName": "Visa court séjour CTOM (Saint-Barthélemy)",
+    "immigrationCategory": "tourist",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Territory-specific CTOM short-stay overseas visa via France-Visas (visa-free up to 90 days for EU/Schengen, US, UK, Canada).",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BL-FRANCE-VISAS",
+        "url": "https://france-visas.gouv.fr/en/web/france-visas/",
+        "title": "France-Visas — Overseas France Collectivities Portal (france-visas.gouv.fr) — Saint-Barthélemy Short-Stay Overseas Visa (CTOM — Up to 90 Days)"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Overseas Collectivities)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bl-entrepreneur-passeport-talent",
+    "destinationCountryIso": "BL",
+    "programName": "Saint-Barthélemy Entrepreneur / Investor Residence Permit",
+    "localLanguageName": "Carte de séjour entrepreneur et investisseur",
+    "immigrationCategory": "business",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Long-stay entrepreneur and high-value property/commercial residence authorization validated by the Prefecture.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BL-PREFECTURE-SEJOUR",
+        "url": "https://www.saint-barth-saint-martin.gouv.fr/",
+        "title": "Préfecture de Saint-Barthélemy et de Saint-Martin (saint-barth-saint-martin.gouv.fr) — Saint-Barthélemy Entrepreneur / Investor Residence Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Overseas Collectivities)",
+    "applyFrom": "Offshore"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bl-family-reunification-vpf",
+    "destinationCountryIso": "BL",
+    "programName": "Saint-Barthélemy Family Life (Vie Privée et Familiale) Permit",
+    "localLanguageName": "Carte de séjour vie privée et familiale",
+    "immigrationCategory": "family",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "Residence card granting work rights for spouses and minor children of French citizens or lawful residents.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BL-PREFECTURE-SEJOUR",
+        "url": "https://www.saint-barth-saint-martin.gouv.fr/",
+        "title": "Préfecture de Saint-Barthélemy et de Saint-Martin (saint-barth-saint-martin.gouv.fr) — Saint-Barthélemy Family Life (Vie Privée et Familiale) Permit"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Overseas Collectivities)",
+    "applyFrom": "Both"
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "programId": "bl-carte-de-resident-10-years",
+    "destinationCountryIso": "BL",
+    "programName": "Saint-Barthélemy 10-Year Carte de Résident & Citizenship",
+    "localLanguageName": "Carte de résident de 10 ans (CESEDA)",
+    "immigrationCategory": "pr",
+    "programType": "Actual Immigration Program",
+    "eligibilitySummary": "10-year renewable Carte de Résident granted after 3–5 years continuous lawful residence under French CESEDA rules.",
+    "officialSourceRefs": [
+      {
+        "sourceId": "SRC-BL-PREFECTURE-SEJOUR",
+        "url": "https://www.saint-barth-saint-martin.gouv.fr/",
+        "title": "Préfecture de Saint-Barthélemy et de Saint-Martin (saint-barth-saint-martin.gouv.fr) — Saint-Barthélemy 10-Year Carte de Résident & Citizenship"
+      }
+    ],
+    "verificationStatus": "AVAILABLE_VERIFIED",
+    "createdDate": "2026-12-09",
+    "lastVerifiedDate": "2026-12-09",
+    "lastUpdatedDate": "2026-12-09",
+    "publicationStatus": "PUBLISHED",
+    "legalBasis": "French Code for Entry and Residence of Foreigners (CESEDA — Overseas Collectivities)",
+    "applyFrom": "Onshore"
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GG-BORDER-IMMIGRATION",
+    "countryIso": "GG",
+    "issuingAuthority": "States of Guernsey — Guernsey Border Agency & Immigration (gov.gg)",
+    "officialOrganizationName": "States of Guernsey — Guernsey Border Agency & Immigration (gov.gg)",
+    "officialHttpsUrl": "https://www.gov.gg/immigration",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Guernsey (GG)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-GG-GOV-PORTAL",
+    "countryIso": "GG",
+    "issuingAuthority": "States of Guernsey Official Government Portal (gov.gg)",
+    "officialOrganizationName": "States of Guernsey Official Government Portal (gov.gg)",
+    "officialHttpsUrl": "https://www.gov.gg/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Guernsey (GG)."
+  }
+]

@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import pg from 'pg';
 import { Pool as NeonPool, neonConfig } from '@neondatabase/serverless';
 import { PGlite } from '@electric-sql/pglite';
-import { recordOperationalEvent, redactSensitiveData } from '../utils/operationalObservability';
+import { recordOperationalEvent, redactSensitiveData } from '../utils/operationalObservability.js';
 import {
   REQUIREMENT_CLASSIFICATIONS,
   EVIDENCE_STATUSES,
@@ -14,7 +14,7 @@ import {
   denormalize30SectionsToLegacy13,
   validateComprehensiveProfileHonesty,
   evaluateClaimIntegrity
-} from '../types/visaComprehensiveProfile';
+} from '../types/visaComprehensiveProfile.js';
 import type {
   RequirementClassification,
   EvidenceStatus,
@@ -73,7 +73,7 @@ import type {
   VerificationQueueStatus
 } from './repository';
 import type { OperationalEvent } from '../utils/operationalObservability';
-import { CANONICAL_61_OFFICIAL_SOURCES } from '../data/officialSourceRegistry';
+import { CANONICAL_61_OFFICIAL_SOURCES } from '../data/officialSourceRegistry.js';
 
 const { Pool: PgPool } = pg;
 
@@ -2901,7 +2901,7 @@ export class PostgresImmigrationRepository implements MigrationCapableRepository
     let sql = `SELECT * FROM official_source_registry ${whereClause} ORDER BY source_id ASC`;
 
     if (typeof options.limit === 'number' && options.limit > 0) {
-      params.push(Math.min(500, Math.floor(options.limit)));
+      params.push(Math.min(2000, Math.floor(options.limit)));
       sql += ` LIMIT $${params.length}`;
     }
     if (typeof options.offset === 'number' && options.offset >= 0) {

@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PN-GOV-IMMIGRATION",
+    "countryIso": "PN",
+    "issuingAuthority": "Pitcairn Islands Immigration — Government of Pitcairn (government.pn)",
+    "officialOrganizationName": "Pitcairn Islands Immigration — Government of Pitcairn (government.pn)",
+    "officialHttpsUrl": "https://www.government.pn/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Pitcairn (PN)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-PN-FCDO-CONSULAR",
+    "countryIso": "PN",
+    "issuingAuthority": "UK FCDO — Pitcairn Islands Administration (gov.uk)",
+    "officialOrganizationName": "UK FCDO — Pitcairn Islands Administration (gov.uk)",
+    "officialHttpsUrl": "https://www.gov.uk/world/pitcairn-island",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Pitcairn (PN)."
+  }
+]

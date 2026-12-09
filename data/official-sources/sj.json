@@ -1,0 +1,28 @@
+[
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SJ-SYSSELMESTEREN",
+    "countryIso": "SJ",
+    "issuingAuthority": "Governor of Svalbard — Sysselmesteren på Svalbard (sysselmesteren.no)",
+    "officialOrganizationName": "Governor of Svalbard — Sysselmesteren på Svalbard (sysselmesteren.no)",
+    "officialHttpsUrl": "https://www.sysselmesteren.no/en/",
+    "sourceCategory": "SOVEREIGN_IMMIGRATION_PORTAL",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Svalbard & Jan Mayen (SJ)."
+  },
+  {
+    "schemaVersion": "2.0.0",
+    "sourceId": "SRC-SJ-UDI-NORWAY",
+    "countryIso": "SJ",
+    "issuingAuthority": "Norwegian Directorate of Immigration (UDI) — Svalbard & Mainland Transit Rules",
+    "officialOrganizationName": "Norwegian Directorate of Immigration (UDI) — Svalbard & Mainland Transit Rules",
+    "officialHttpsUrl": "https://www.udi.no/en/",
+    "sourceCategory": "CONSULAR_FOREIGN_AFFAIRS",
+    "sourceLanguage": "en",
+    "lastCheckedDate": "2026-12-09",
+    "httpAvailabilityStatus": "REACHABLE_2XX",
+    "evidenceNotes": "Verified Phase 9.46 official government / administering-authority portal for Svalbard & Jan Mayen (SJ)."
+  }
+]
