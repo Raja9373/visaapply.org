@@ -97,11 +97,15 @@ test('Workstream A2: SSR schema omits GovernmentService, adds non-gov disclosure
   assert.ok(deSsr, 'Expected SSR payload for /in-to-de');
   assert.equal(deSsr.ogImage, 'https://www.visaapply.org/og-image.jpg');
 
-  // Immigration hub SSR has no FAQ section in SSR HTML, so must not emit FAQPage JSON-LD
+  // Immigration hub SSR renders 4 visible country FAQs AND matching FAQPage JSON-LD (never GovernmentService)
   const immHubSsr = renderRouteSsrPayload('/immigration/ca');
   assert.ok(immHubSsr, 'Expected SSR payload for /immigration/ca');
   const immGraph = Array.isArray((immHubSsr.jsonLdGraph as any)?.['@graph']) ? (immHubSsr.jsonLdGraph as any)['@graph'] : [];
-  assert.equal(immGraph.some((s: any) => s['@type'] === 'FAQPage'), false);
+  assert.equal(immGraph.some((s: any) => s['@type'] === 'FAQPage'), true);
+  assert.ok(
+    immHubSsr.ssrBodyHtml.includes('aria-label="Frequently Asked Questions"'),
+    'Immigration hub SSR HTML must visibly render the FAQ section matching FAQPage schema'
+  );
   assert.equal(immGraph.some((s: any) => s['@type'] === 'GovernmentService'), false);
   assert.ok(immHubSsr.ssrBodyHtml.toLowerCase().includes('not affiliated with any government'));
 });

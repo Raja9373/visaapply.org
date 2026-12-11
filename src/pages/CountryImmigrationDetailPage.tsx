@@ -17,7 +17,13 @@ import type {
 } from '../data/globalImmigrationHubData';
 import type { SupportedLangCode } from '../i18n/config';
 import { NAME_MAP_249, FLAG_MAP_249 } from '../data/countryLightRegistry';
-import { CANONICAL_ACTIVE_COUNTRY_SET } from '../data/canonicalSsrCatalog';
+import {
+  CANONICAL_ACTIVE_COUNTRY_PORTALS,
+  CANONICAL_ACTIVE_COUNTRY_SET,
+} from '../data/canonicalSsrCatalog';
+import { getCountryCardProcessingWindow } from '../data/anyToAnyLight';
+import { getNeighboringActiveCountries } from '../data/regionDirectory';
+import { getCoreDocumentChecklist, getCountryAndCategoryFaqs } from '../data/countrySeoFaqs';
 import { CountryPAAFaqSection } from '../components/CountryPAAFaqSection';
 import {
   buildCountryImmigrationUrl,
@@ -248,14 +254,20 @@ export function CountryImmigrationDetailPage({
     'Pending verification';
   const primaryAuthority =
     countryChunk?.officialSources[0]?.officialOrganizationName ||
+    CANONICAL_ACTIVE_COUNTRY_PORTALS[lowerCode]?.authorityName ||
     legacyProfile?.officialSource?.authorityName ||
     (chunkState === 'uninhabited'
       ? 'Not Applicable (Uninhabited Territory)'
       : 'Primary Sovereign Authority Verification Pending');
   const primaryPortalUrl =
     countryChunk?.officialSources[0]?.officialHttpsUrl ||
+    CANONICAL_ACTIVE_COUNTRY_PORTALS[lowerCode]?.primaryPortalUrl ||
     legacyProfile?.officialSource?.primaryGovUrl ||
     null;
+  const consularPortalUrl = CANONICAL_ACTIVE_COUNTRY_PORTALS[lowerCode]?.consularPortalUrl || null;
+  const officialDomain = CANONICAL_ACTIVE_COUNTRY_PORTALS[lowerCode]?.officialDomain || undefined;
+  const typicalProcessingWindow = getCountryCardProcessingWindow('in', lowerCode);
+  const neighboringCountries = getNeighboringActiveCountries(lowerCode, 8);
 
   const activeCategoryMeta = categories.find((c) => c.id === activeCategory) || categories[0];
 
@@ -337,10 +349,14 @@ export function CountryImmigrationDetailPage({
         <div className="max-w-5xl mx-auto text-center space-y-4">
           <div className="text-6xl leading-none h-[60px] flex items-center justify-center mb-2" aria-hidden="true">{countryFlag}</div>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-            {countryName} Immigration &amp; Residency Hub
+            {focusedProgram
+              ? `${countryName} ${focusedProgram.programName} — Official Visa Portal & Requirements (2026)`
+              : initialCategory
+                ? `${countryName} ${activeCategoryMeta.label} — Official Visa Portal & Requirements (2026)`
+                : `${countryName} Official Visa Portal & Immigration Guide (2026)`}
           </h1>
           <p className="text-blue-100 text-base sm:text-lg max-w-2xl mx-auto font-normal">
-            Evidence-based guide to verified immigration pathways in {countryName}, cross-referenced against official sovereign HTTPS portals.
+            Verified sovereign government portals, typical processing windows, and document checklists for {countryName} ({normCode}) across all visa categories.
           </p>
           <p className="text-amber-200/95 text-xs max-w-2xl mx-auto font-semibold min-h-[64px] sm:min-h-[36px]">
             Informational Guide Only: VisaApply.org is not affiliated with the government of {countryName} or any embassy. Legal and statutory clauses are maintained in verified English{uiLang !== 'en' ? ` (UI language: ${uiLang.toUpperCase()})` : ''}; always confirm final eligibility on the official government portal below.
@@ -392,6 +408,93 @@ export function CountryImmigrationDetailPage({
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        {/* Above-the-Fold Official Government Portal & Processing Window Snapshot Card */}
+        {isCanonicalActiveCountry && (
+          <section
+            aria-labelledby="official-portal-snapshot-heading"
+            className="mb-8 bg-white rounded-2xl border-2 border-blue-200 shadow-sm p-5 sm:p-6 space-y-5"
+          >
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+              <div>
+                <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wide">
+                  <Shield className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+                  <span>Official Portal &amp; Processing Snapshot • {normCode}</span>
+                </span>
+                <h2 id="official-portal-snapshot-heading" className="text-lg sm:text-xl font-black text-slate-900 mt-2">
+                  {countryName} Official Visa Portal, Processing Window &amp; Core Checklist
+                </h2>
+              </div>
+              {primaryPortalUrl && (
+                <div className="flex flex-wrap gap-2 shrink-0">
+                  <a
+                    href={primaryPortalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#0B3D91] hover:bg-blue-900 text-white rounded-xl text-xs font-extrabold transition-colors"
+                  >
+                    <span>Open Official {countryName} Portal</span>
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                  {consularPortalUrl && consularPortalUrl !== primaryPortalUrl && (
+                    <a
+                      href={consularPortalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold transition-colors"
+                    >
+                      <span>Consular Portal</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
+                <div className="text-[11px] font-extrabold uppercase tracking-wide text-slate-500">
+                  Sovereign Issuing Authority
+                </div>
+                <div className="text-sm font-black text-slate-900">{primaryAuthority}</div>
+                {officialDomain && (
+                  <div className="text-xs font-semibold text-[#0B3D91]">{officialDomain}</div>
+                )}
+              </div>
+              <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-1">
+                <div className="text-[11px] font-extrabold uppercase tracking-wide text-amber-800">
+                  Typical Official Processing Window
+                </div>
+                <div className="text-sm font-black text-amber-950">{typicalProcessingWindow}</div>
+                <p className="text-[11px] text-amber-900">
+                  Typical range only — verify current post wait times directly on the official portal.
+                </p>
+              </div>
+              <div className="bg-blue-50/60 border border-blue-200 rounded-xl p-4 space-y-1">
+                <div className="text-[11px] font-extrabold uppercase tracking-wide text-blue-900">
+                  Filing Fee Policy on VisaApply.org
+                </div>
+                <div className="text-sm font-black text-slate-900">$0 Service Fee (Direct Portal Links)</div>
+                <p className="text-[11px] text-slate-600">
+                  Independent guide. Pay mandatory government visa fees only on official sovereign portals.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-2">
+                Core Required Documents Checklist ({activeCategoryMeta.label})
+              </h3>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                {getCoreDocumentChecklist(activeCategory).map((item) => (
+                  <li key={item} className="flex items-start gap-2 bg-slate-50 border border-slate-200/80 rounded-lg px-3 py-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
         {/* Loading Skeleton */}
         {loading && (
           <div className="space-y-6 animate-pulse min-h-[900px]" aria-busy="true">
@@ -522,8 +625,8 @@ export function CountryImmigrationDetailPage({
         {/* ACTIVE VERIFIED HUB (Static Catalog or Legacy Rollback) */}
         {!loading && !errorMsg && chunkState === 'ok' && (countryChunk || legacyProfile) && (
           <>
-            {/* 8 Tracked Category Tabs */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 mb-10">
+            {/* 8 Tracked Category Tabs (Real Crawlable <a> Links) */}
+            <nav aria-label={`${countryName} visa categories`} className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 mb-10">
               {categories.map((cat) => {
                 const isActive = activeCategory === cat.id;
                 const countInCat = legacyProfile
@@ -531,17 +634,20 @@ export function CountryImmigrationDetailPage({
                       (p) => (p.category as string) === cat.id && p.verificationStatus === 'AVAILABLE_VERIFIED'
                     ).length
                   : (countryChunk?.programs || []).filter((p) => p.immigrationCategory === cat.id).length;
+                const catHref =
+                  cat.id === 'student'
+                    ? `/immigration/${normCode.toLowerCase()}/student`
+                    : buildCountryImmigrationUrl(normCode.toLowerCase(), cat.id);
 
                 return (
-                  <button
+                  <a
                     key={cat.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveCategory(cat.id);
-                      if (cat.id === 'student') {
-                        navigate(`/immigration/${normCode.toLowerCase()}/student`);
-                      } else {
-                        navigate(buildCountryImmigrationUrl(normCode.toLowerCase(), cat.id));
+                    href={catHref}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        setActiveCategory(cat.id);
+                        navigate(catHref);
                       }
                     }}
                     className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
@@ -564,13 +670,13 @@ export function CountryImmigrationDetailPage({
                               : 'bg-slate-100 text-slate-600 border border-slate-200'
                         }`}
                       >
-                        {countInCat > 0 ? `${countInCat} Verified` : 'No Verified Entry'}
+                        {countInCat > 0 ? `${countInCat} Verified` : 'Explore Category'}
                       </span>
                     </div>
-                  </button>
+                  </a>
                 );
               })}
-            </div>
+            </nav>
 
             {/* Active Category Header */}
             <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm mb-8">
@@ -772,7 +878,94 @@ export function CountryImmigrationDetailPage({
           </div>
         </section>
 
-        <div className="mt-12 pt-8 border-t border-slate-200">
+        {/* Neighboring Verified Countries in Region */}
+        {neighboringCountries.length > 0 && (
+          <section
+            aria-label={`Neighboring verified visa hubs near ${countryName}`}
+            className="mt-8 bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 className="text-lg font-extrabold text-slate-900">
+                  Neighboring Verified Countries &amp; Regional Visa Hubs
+                </h2>
+                <p className="text-xs text-slate-600">
+                  Explore verified government visa portals and entry checklists in neighboring destinations.
+                </p>
+              </div>
+              <a
+                href="/immigration"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate('/immigration');
+                  }
+                }}
+                className="text-xs font-bold text-[#0B3D91] hover:underline self-start sm:self-center"
+              >
+                View All 242 Countries →
+              </a>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              {neighboringCountries.map((neighbor) => (
+                <a
+                  key={neighbor.code}
+                  href={`/immigration/${neighbor.code}`}
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      navigate(`/immigration/${neighbor.code}`);
+                    }
+                  }}
+                  className="p-3 bg-slate-50 hover:bg-blue-50/70 border border-slate-200 rounded-xl transition-colors flex items-center gap-2 font-bold text-slate-900 hover:text-[#0B3D91]"
+                >
+                  <span className="text-lg shrink-0" aria-hidden="true">{neighbor.flag}</span>
+                  <span className="truncate">{neighbor.name}</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Canonical 4 Country/Category FAQs Matching FAQPage Schema */}
+        {isCanonicalActiveCountry && (
+          <section
+            aria-label="Frequently Asked Questions"
+            className="mt-8 bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4"
+          >
+            <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+              Frequently Asked Questions — {countryName} {initialCategory ? activeCategoryMeta.label : 'Official Visa Portals'}
+            </h2>
+            <div className="space-y-3">
+              {getCountryAndCategoryFaqs({
+                code: lowerCode,
+                countryName,
+                authorityName: primaryAuthority,
+                officialDomain,
+                primaryPortalUrl: primaryPortalUrl || undefined,
+                categoryKey: activeCategory,
+                categoryLabel: initialCategory ? activeCategoryMeta.label : undefined,
+                programName: focusedProgram?.programName,
+                processingWindow: typicalProcessingWindow,
+              }).map((faq) => (
+                <details
+                  key={faq.question}
+                  open
+                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-4"
+                >
+                  <summary className="font-bold text-sm text-slate-900 cursor-pointer">
+                    {faq.question}
+                  </summary>
+                  <p className="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    {faq.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <div className="mt-10 pt-8 border-t border-slate-200">
           <CountryPAAFaqSection
             countryName={countryName}
             countryCode={normCode}

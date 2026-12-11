@@ -2022,8 +2022,44 @@ const handleSubSitemapXml = (req: any, res: any) => {
   }
 };
 
-app.get(['/sitemap.xml', '/sitemap_index.xml', '/sitemap-index.xml', '/api/sitemap.xml', '/api/sitemap'], handleSitemapIndexXml);
+const handleRootSitemapXml = (req: any, res: any) => {
+  try {
+    const rootSitemapPath = path.join(__dirname, 'public', 'sitemap.xml');
+    if (fs.existsSync(rootSitemapPath)) {
+      const xml = stripAdminUrlsFromXml(fs.readFileSync(rootSitemapPath, 'utf-8'));
+      res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+      res.setHeader('X-Robots-Tag', 'noindex, follow');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      return res.status(200).send(xml);
+    }
+    return handleSitemapIndexXml(req, res);
+  } catch (err: any) {
+    return sendSafeTextServerError(res, 'sitemap-root', err);
+  }
+};
+
+app.get('/sitemap.xml', handleRootSitemapXml);
+app.get(['/sitemap_index.xml', '/sitemap-index.xml', '/api/sitemap.xml', '/api/sitemap'], handleSitemapIndexXml);
 app.get('/sitemap-:sub.xml', handleSubSitemapXml);
+app.get('/sitemaps-static/:file', (req, res) => {
+  try {
+    const safeFile = String(req.params?.file || '').replace(/[^a-zA-Z0-9._-]/g, '');
+    if (!safeFile.endsWith('.xml')) {
+      return res.status(404).send('Sitemap not found');
+    }
+    const filePath = path.join(__dirname, 'public', 'sitemaps-static', safeFile);
+    if (fs.existsSync(filePath)) {
+      const xml = stripAdminUrlsFromXml(fs.readFileSync(filePath, 'utf-8'));
+      res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+      res.setHeader('X-Robots-Tag', 'noindex, follow');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      return res.status(200).send(xml);
+    }
+    return res.status(404).send('Sitemap not found');
+  } catch (err: any) {
+    return sendSafeTextServerError(res, 'sitemaps-static', err);
+  }
+});
 
 app.get('/ads.txt', (req, res) => {
   const adsPath = path.join(__dirname, 'public', 'ads.txt');

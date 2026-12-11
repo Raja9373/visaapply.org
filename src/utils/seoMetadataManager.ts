@@ -281,9 +281,9 @@ export function resolveValidOgImageUrl(keyOrUrl?: string): string {
 }
 
 const DEFAULT_TITLE =
-  'VisaApply.org – Global Visa Guides, Immigration Pathways & Official Links (249 Countries)';
+  'VisaApply.org — Official Visa Portals & Application Directory for All 242 Countries (2026)';
 const DEFAULT_DESCRIPTION =
-  'Independent global visa and immigration guide across 249 ISO countries & territories, 61,752 bilateral routes, and 15 interface languages with official government links.';
+  'Direct links to verified government visa portals, 6 visa categories, typical processing windows, and core document checklists across all 242 active countries & territories (2026).';
 const DEFAULT_OG_IMAGE = 'https://www.visaapply.org/og-image.jpg';
 const DEFAULT_OG_IMAGE_ALT = 'VisaApply.org - 249 Countries, 61,752 Bilateral Routes';
 

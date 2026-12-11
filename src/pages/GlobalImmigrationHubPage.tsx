@@ -789,9 +789,16 @@ export function GlobalImmigrationHubPage({
                       : countryPrograms.find((p) => p.category === selectedCategory);
 
                   return (
-                    <div
+                    <a
                       key={c.iso}
-                      onClick={() => navigate(destinationUrl)}
+                      href={destinationUrl}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+                          return;
+                        }
+                        e.preventDefault();
+                        navigate(destinationUrl);
+                      }}
                       className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg hover:border-[#0B3D91] transition-all cursor-pointer flex flex-col justify-between group"
                     >
                       <div className="space-y-3">
@@ -840,7 +847,7 @@ export function GlobalImmigrationHubPage({
                         </span>
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                       </div>
-                    </div>
+                    </a>
                   );
                 })}
               </div>

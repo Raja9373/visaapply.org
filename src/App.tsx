@@ -42,6 +42,11 @@ import {
   filterUsVisasForPublicDisplay,
   isSyntheticUsVisaRecord
 } from './utils/usVisaQuarantine';
+import {
+  TRENDING_TIER1_HUB_CODES,
+  TRENDING_HUB_DISPLAY_NOTES,
+  getGroupedActiveCountriesByRegion
+} from './data/regionDirectory';
 const VerificationView = React.lazy(() => import('./components/VerificationView').then(m => ({ default: m.VerificationView })));
 const BlogArticleView = React.lazy(() => import('./components/BlogArticleView').then(m => ({ default: m.BlogArticleView })));
 const EligibilityChecker = React.lazy(() => import('./components/EligibilityChecker').then(m => ({ default: m.EligibilityChecker })));
@@ -4834,6 +4839,96 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
 
       {/* Main Homepage Sections */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        {/* Trending Tier-1 Official Visa Portals (Direct Crawlable HTML Hubs) */}
+        <section aria-labelledby="trending-tier1-visa-hubs-heading" className="mb-10 bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+            <div>
+              <span className="inline-flex items-center gap-1.5 bg-blue-50 text-[#0B3D91] border border-blue-200 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide">
+                Verified Sovereign Portals • Direct Access
+              </span>
+              <h2 id="trending-tier1-visa-hubs-heading" className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+                Trending Tier-1 Official Visa Hubs (2026)
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                Jump directly to verified official immigration portals, typical processing windows, and all 6 visa categories for the world&apos;s highest-demand destinations.
+              </p>
+            </div>
+            <a
+              href="/immigration"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                  e.preventDefault();
+                  navigate('/immigration');
+                }
+              }}
+              className="text-xs font-extrabold text-[#0B3D91] hover:underline shrink-0"
+            >
+              Browse All 242 Verified Hubs →
+            </a>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+            {TRENDING_TIER1_HUB_CODES.map((code) => {
+              const displayName = getCountryDisplayName(code);
+              const flag = getCountryFlag(code);
+              const authorityNote = TRENDING_HUB_DISPLAY_NOTES[code] || CANONICAL_ACTIVE_COUNTRY_PORTALS[code]?.authorityName || 'Official Portal';
+              const typicalWindow = getCountryCardProcessingWindow((selectedOrigin?.code || 'IN').toLowerCase(), code);
+              return (
+                <div
+                  key={code}
+                  className="rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white hover:border-[#0B3D91] hover:shadow-md transition-all p-3.5 flex flex-col justify-between gap-2.5"
+                >
+                  <a
+                    href={`/immigration/${code}`}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        navigate(`/immigration/${code}`);
+                      }
+                    }}
+                    className="flex items-start justify-between gap-2 group"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="text-2xl shrink-0" aria-hidden="true">{flag}</span>
+                      <div className="min-w-0">
+                        <div className="font-extrabold text-sm text-slate-900 group-hover:text-[#0B3D91] truncate">
+                          {displayName}
+                        </div>
+                        <div className="text-[11px] text-slate-600 truncate">{authorityNote}</div>
+                      </div>
+                    </div>
+                    <span className="text-xs font-bold text-[#0B3D91] shrink-0">→</span>
+                  </a>
+                  <div className="text-[10px] font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1 truncate">
+                    ⏱ {typicalWindow}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 pt-1 border-t border-slate-200/80 text-[11px]">
+                    {[
+                      { slug: 'work', label: 'Work' },
+                      { slug: 'student', label: 'Student' },
+                      { slug: 'tourist', label: 'Tourist' },
+                      { slug: 'pr', label: 'PR' },
+                    ].map((cat) => (
+                      <a
+                        key={cat.slug}
+                        href={`/immigration/${code}/${cat.slug}`}
+                        onClick={(e) => {
+                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                            e.preventDefault();
+                            navigate(`/immigration/${code}/${cat.slug}`);
+                          }
+                        }}
+                        className="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 hover:border-[#0B3D91] hover:text-[#0B3D91] font-semibold"
+                      >
+                        {cat.label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
         {/* Prominent Global Immigration & Residency Hub Section */}
         <GlobalImmigrationPromoSection onNavigate={navigate} className="mb-10" />
 
@@ -5351,6 +5446,74 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
             </table>
           </div>
         </div>
+
+        {/* Complete 242-Country Region-Grouped HTML Directory (Crawlable <a> Links) */}
+        <section
+          id="all-242-countries-directory"
+          aria-labelledby="all-242-directory-heading"
+          className="mt-10 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide">
+                Complete Global Crawl Index • 242 Verified Hubs
+              </span>
+              <h2 id="all-242-directory-heading" className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+                Complete 242-Country Official Visa Directory by Region (2026)
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                Every habitable country and territory organized by region with direct links to official government portals, 6 visa categories, processing windows, and core checklists.
+              </p>
+            </div>
+            <a
+              href="/sitemap"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                  e.preventDefault();
+                  navigate('/sitemap');
+                }
+              }}
+              className="text-xs font-extrabold text-[#0B3D91] hover:underline shrink-0"
+            >
+              Open Full HTML Sitemap →
+            </a>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {getGroupedActiveCountriesByRegion().map((region) => (
+              <div key={region.key} className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5">
+                <div className="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-200">
+                  <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                    <span aria-hidden="true">{region.icon}</span>
+                    <span>{region.label}</span>
+                  </h3>
+                  <span className="text-[11px] font-bold bg-white border border-slate-200 text-slate-700 px-2 py-0.5 rounded-full">
+                    {region.countries.length} Countries
+                  </span>
+                </div>
+                <p className="text-[11px] text-slate-600 mb-3">{region.subtitle}</p>
+                <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1.5 text-xs">
+                  {region.countries.map((item) => (
+                    <li key={item.code} className="min-w-0">
+                      <a
+                        href={`/immigration/${item.code}`}
+                        onClick={(e) => {
+                          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                            e.preventDefault();
+                            navigate(`/immigration/${item.code}`);
+                          }
+                        }}
+                        className="inline-flex items-center gap-1.5 text-slate-800 hover:text-[#0B3D91] hover:underline font-medium truncate max-w-full"
+                      >
+                        <span aria-hidden="true">{item.flag}</span>
+                        <span className="truncate">{item.name}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
       </section>
 
       {/* Phase 1 BOTTOM - Full Detail Services Section */}

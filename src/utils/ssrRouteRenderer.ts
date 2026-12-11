@@ -21,6 +21,18 @@ import {
   getCanonicalStaticCatalogProgramsForDestinationCategory,
   type CanonicalPublishedEditorialMeta,
 } from '../data/canonicalSsrCatalog.js';
+import {
+  TRENDING_TIER1_HUB_CODES,
+  TRENDING_HUB_DISPLAY_NOTES,
+  getGroupedActiveCountriesByRegion,
+  getNeighboringActiveCountries,
+} from '../data/regionDirectory.js';
+import {
+  getCoreDocumentChecklist,
+  getCountryAndCategoryFaqs,
+  getCountryProcessingSummary,
+  type CountrySeoFaqItem,
+} from '../data/countrySeoFaqs.js';
 
 export interface SsrRouteRenderResult {
   statusCode: number;
@@ -980,6 +992,17 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       const matchingPrograms = Object.values(CANONICAL_VERIFIED_SSR_PROGRAMS).filter(
         (p) => p.code === code && p.category.toLowerCase() === catMeta.canonicalKey && p.sourceType === 'STATIC_CATALOG'
       );
+      const catProcessingWindow = getCountryProcessingSummary(code);
+      const catFaqs = getCountryAndCategoryFaqs({
+        code,
+        countryName,
+        authorityName: activePortal?.authorityName,
+        officialDomain: activePortal?.officialDomain,
+        primaryPortalUrl: activePortal?.primaryPortalUrl,
+        categoryKey: catMeta.canonicalKey,
+        categoryLabel: catMeta.label,
+        processingWindow: catProcessingWindow,
+      });
 
       const jsonLdGraph = {
         '@context': 'https://schema.org',
@@ -991,6 +1014,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
             name: title,
             description,
             inLanguage: langCtx.htmlLang,
+            dateModified: '2026-12-09',
             isPartOf: { '@id': 'https://www.visaapply.org/#website' },
           },
           {
@@ -1009,9 +1033,12 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
             name: `${countryName} ${catMeta.label}`,
             about: `${countryName} ${catMeta.label}`,
             url: canonicalCatUrl,
+            inLanguage: langCtx.htmlLang,
+            dateModified: '2026-12-09',
             publisher: { '@id': 'https://www.visaapply.org/#organization' },
             ...(activePortal?.primaryPortalUrl ? { citation: activePortal.primaryPortalUrl } : {}),
           },
+          buildFaqPageSchemaNode(canonicalCatUrl, catFaqs),
         ],
       };
 
@@ -1036,6 +1063,25 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
   </aside>`
           : '';
 
+      const catSnapshotHtml = buildPortalSnapshotSsrHtml({
+        code,
+        countryName,
+        portal: activePortal,
+        categoryKey: catMeta.canonicalKey,
+        categoryLabel: catMeta.label,
+      });
+      const siblingCategoryLinksHtml = COUNTRY_CATEGORY_SUBPATHS.filter((c) => c.slug !== catMeta.canonicalKey)
+        .map(
+          (c) =>
+            `<li><a href="/immigration/${escapeHtml(code)}/${escapeHtml(c.slug)}">${escapeHtml(countryName)} ${escapeHtml(c.label)}</a></li>`
+        )
+        .join('\n');
+      const neighborLinksHtml = buildNeighboringCountriesSsrHtml(code, countryName);
+      const catFaqHtml = buildFaqSectionSsrHtml(
+        `Frequently Asked Questions — ${countryName} ${catMeta.label}`,
+        catFaqs
+      );
+
       const categoryBodyHtml = `<main class="ssr-active-country-category" data-active-country="true" data-immigration-category="${escapeHtml(catMeta.canonicalKey)}" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
   <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;">
     <a href="/">Home</a> &rsaquo; <a href="/immigration">Global Immigration Hub</a> &rsaquo; <a href="/immigration/${escapeHtml(code)}">${escapeHtml(countryName)} Immigration Hub</a> &rsaquo; <span>${escapeHtml(catMeta.label)}</span>
@@ -1043,10 +1089,14 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
   <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#047857;margin:0 0 8px 0;">
     Verified Sovereign Category Guide • ${escapeHtml(code.toUpperCase())} (${escapeHtml(catMeta.canonicalKey.toUpperCase())})
   </p>
-  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(countryName)} ${escapeHtml(catMeta.label)} (2026 Official Guide)</h1>
+  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(countryName)} ${escapeHtml(catMeta.label)} — Official Visa Portal &amp; Requirements (2026)</h1>
   <p style="font-size:16px;color:#334155;margin:0 0 14px 0;">${escapeHtml(description)}</p>
-  ${activePortal ? `<p style="font-size:14px;color:#1e40af;margin:0 0 16px 0;">Primary Official Government Portal: <a href="${escapeHtml(activePortal.primaryPortalUrl)}" rel="noopener noreferrer">${escapeHtml(activePortal.primaryPortalUrl)}</a> • Consular Portal: <a href="${escapeHtml(activePortal.consularPortalUrl)}" rel="noopener noreferrer">${escapeHtml(activePortal.consularPortalUrl)}</a></p>` : ''}
+  ${catSnapshotHtml}
   ${programListHtml ? `<h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified ${escapeHtml(countryName)} ${escapeHtml(catMeta.label)}</h2>\n  <ul style="padding-left:20px;margin:0 0 24px 0;">${programListHtml}</ul>` : ''}${studyAbroadCompanionHtml}
+  <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Other ${escapeHtml(countryName)} Visa Categories</h2>
+  <ul style="padding-left:20px;margin:0 0 24px 0;">${siblingCategoryLinksHtml}</ul>
+  ${neighborLinksHtml}
+  ${catFaqHtml}
   <p style="font-size:12px;color:#475569;margin:0 0 16px 0;">Independent Information Portal: VisaApply.org is not affiliated with any government, embassy, or VFS Global.</p>
   <p><a href="/immigration/${escapeHtml(code)}">All ${escapeHtml(countryName)} Immigration Categories</a> • <a href="/immigration">Global Immigration Hub</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
 </main>`;
@@ -1593,6 +1643,21 @@ function buildBilateralJsonLd(params: {
   };
 }
 
+function buildFaqPageSchemaNode(canonicalUrl: string, faqs: CountrySeoFaqItem[]): Record<string, unknown> {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${canonicalUrl}#faq`,
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  };
+}
+
 function buildCountryHubJsonLd(params: {
   canonicalUrl: string;
   title: string;
@@ -1607,6 +1672,14 @@ function buildCountryHubJsonLd(params: {
   const citations = portal
     ? Array.from(new Set([portal.primaryPortalUrl, portal.consularPortalUrl].filter(Boolean)))
     : [];
+  const faqs = getCountryAndCategoryFaqs({
+    code,
+    countryName,
+    authorityName: portal?.authorityName,
+    officialDomain: portal?.officialDomain,
+    primaryPortalUrl: portal?.primaryPortalUrl,
+    processingWindow: getCountryProcessingSummary(code),
+  });
 
   return {
     '@context': 'https://schema.org',
@@ -1650,6 +1723,7 @@ function buildCountryHubJsonLd(params: {
             }
           : {}),
       },
+      buildFaqPageSchemaNode(canonicalUrl, faqs),
     ],
   };
 }
@@ -1670,6 +1744,17 @@ function buildVerifiedProgramJsonLd(params: {
   const citations = Array.from(
     new Set([program.officialUrl, portal?.primaryPortalUrl, portal?.consularPortalUrl].filter(Boolean))
   );
+  const faqs = getCountryAndCategoryFaqs({
+    code,
+    countryName,
+    authorityName: portal?.authorityName,
+    officialDomain: portal?.officialDomain,
+    primaryPortalUrl: program.officialUrl || portal?.primaryPortalUrl,
+    categoryKey: catSlug,
+    categoryLabel: catLabel,
+    programName: program.name,
+    processingWindow: getCountryProcessingSummary(code),
+  });
 
   return {
     '@context': 'https://schema.org',
@@ -1707,6 +1792,7 @@ function buildVerifiedProgramJsonLd(params: {
         author: { '@id': 'https://www.visaapply.org/#organization' },
         ...(citations.length > 0 ? { citation: citations } : {}),
       },
+      buildFaqPageSchemaNode(canonicalUrl, faqs),
     ],
   };
 }
@@ -2182,6 +2268,60 @@ function buildEditorialGuideLinksHtml(): string {
     .join('\n');
 }
 
+function buildPortalSnapshotSsrHtml(params: {
+  code: string;
+  countryName: string;
+  portal?: (typeof CANONICAL_ACTIVE_COUNTRY_PORTALS)[string];
+  categoryKey?: string;
+  categoryLabel?: string;
+  overrideOfficialUrl?: string;
+}): string {
+  const { code, countryName, portal, categoryKey, categoryLabel, overrideOfficialUrl } = params;
+  const primaryUrl = overrideOfficialUrl || portal?.primaryPortalUrl || '';
+  const consularUrl = portal?.consularPortalUrl || '';
+  const processingWindow = getCountryProcessingSummary(code);
+  const checklistItems = getCoreDocumentChecklist(categoryKey)
+    .map((item) => `<li>${escapeHtml(item)}</li>`)
+    .join('\n');
+
+  return `<section aria-label="Official Government Portal and Processing Snapshot" style="border:1px solid #bfdbfe;background:#f8fafc;border-radius:12px;padding:18px;margin:0 0 22px 0;">
+    <h2 style="font-size:18px;font-weight:800;margin:0 0 10px 0;color:#0f172a;">Official Portal &amp; Processing Snapshot (${escapeHtml(countryName)}${categoryLabel ? ` — ${escapeHtml(categoryLabel)}` : ''})</h2>
+    <p style="font-size:14px;margin:0 0 6px 0;"><strong>Issuing Authority:</strong> ${escapeHtml(portal?.authorityName || `${countryName} Official Immigration Authority`)}${portal?.officialDomain ? ` (${escapeHtml(portal.officialDomain)})` : ''}</p>
+    ${primaryUrl ? `<p style="font-size:14px;margin:0 0 6px 0;"><strong>Official Portal:</strong> <a href="${escapeHtml(primaryUrl)}" rel="noopener noreferrer">${escapeHtml(primaryUrl)}</a>${consularUrl && consularUrl !== primaryUrl ? ` • <strong>Consular Portal:</strong> <a href="${escapeHtml(consularUrl)}" rel="noopener noreferrer">${escapeHtml(consularUrl)}</a>` : ''}</p>` : ''}
+    <p style="font-size:14px;margin:0 0 10px 0;"><strong>Typical Processing Window:</strong> ${escapeHtml(processingWindow)} <em>(typical range; confirm live wait times on the official portal)</em></p>
+    <h3 style="font-size:15px;font-weight:700;margin:0 0 6px 0;color:#1e293b;">Core Required Documents Checklist</h3>
+    <ul style="padding-left:20px;margin:0;font-size:14px;color:#334155;">${checklistItems}</ul>
+  </section>`;
+}
+
+function buildNeighboringCountriesSsrHtml(code: string, countryName: string): string {
+  const neighbors = getNeighboringActiveCountries(code, 8);
+  if (neighbors.length === 0) return '';
+  const items = neighbors
+    .map((n) => `<li><a href="/immigration/${escapeHtml(n.code)}">${escapeHtml(n.name)} Official Visa Portal (${escapeHtml(n.code.toUpperCase())})</a></li>`)
+    .join('\n');
+  return `<section aria-label="Neighboring Verified Countries">
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Neighboring Verified Countries Near ${escapeHtml(countryName)}</h2>
+    <ul style="padding-left:20px;margin:0 0 24px 0;">${items}</ul>
+  </section>`;
+}
+
+function buildFaqSectionSsrHtml(heading: string, faqs: CountrySeoFaqItem[]): string {
+  const faqItemsHtml = faqs
+    .map(
+      (faq) => `<div style="margin-bottom:14px;padding:12px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">
+      <h3 style="font-size:15px;font-weight:700;margin:0 0 6px 0;color:#0f172a;">${escapeHtml(faq.question)}</h3>
+      <p style="font-size:14px;margin:0;color:#334155;">${escapeHtml(faq.answer)}</p>
+    </div>`
+    )
+    .join('\n');
+
+  return `<section aria-label="Frequently Asked Questions" style="margin:24px 0;">
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 12px 0;">${escapeHtml(heading)}</h2>
+    ${faqItemsHtml}
+  </section>`;
+}
+
 function buildCountryHubSsrHtml(params: {
   cleanPath: string;
   canonicalUrl: string;
@@ -2219,6 +2359,21 @@ function buildCountryHubSsrHtml(params: {
   </aside>`
     : '';
 
+  const snapshotHtml = buildPortalSnapshotSsrHtml({ code, countryName, portal });
+  const neighborLinksHtml = buildNeighboringCountriesSsrHtml(code, countryName);
+  const faqs = getCountryAndCategoryFaqs({
+    code,
+    countryName,
+    authorityName: portal?.authorityName,
+    officialDomain: portal?.officialDomain,
+    primaryPortalUrl: portal?.primaryPortalUrl,
+    processingWindow: getCountryProcessingSummary(code),
+  });
+  const faqHtml = buildFaqSectionSsrHtml(
+    `Frequently Asked Questions — ${countryName} Official Visa Portals`,
+    faqs
+  );
+
   return `<main class="ssr-active-country" data-active-country="true" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
   <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;">
     <a href="/">Home</a> &rsaquo; <a href="/immigration">Global Immigration Hub</a> &rsaquo; <span>${escapeHtml(countryName)} Immigration Hub</span>
@@ -2226,16 +2381,17 @@ function buildCountryHubSsrHtml(params: {
   <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#047857;margin:0 0 8px 0;">
     Verified Active Country Record • Tier-1 Sovereign Government Sources (${escapeHtml(code.toUpperCase())})
   </p>
-  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(countryName)} Immigration, Visa Categories &amp; Official Portal Guide (2026)</h1>
+  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(countryName)} Official Visa Portal &amp; Immigration Guide (2026)</h1>
   <p style="font-size:16px;color:#334155;margin:0 0 12px 0;">
     Verified 2026 immigration pathway directory for ${escapeHtml(countryName)} (${escapeHtml(code.toUpperCase())}).${portal ? ` Official Immigration Authority: ${escapeHtml(portal.authorityName)} (${escapeHtml(portal.officialDomain)}).` : ''}
   </p>
-  ${portal ? `<p style="font-size:14px;color:#1e40af;margin:0 0 16px 0;">Primary Official Government Portal: <a href="${escapeHtml(portal.primaryPortalUrl)}" rel="noopener noreferrer">${escapeHtml(portal.primaryPortalUrl)}</a> • Consular Portal: <a href="${escapeHtml(portal.consularPortalUrl)}" rel="noopener noreferrer">${escapeHtml(portal.consularPortalUrl)}</a></p>` : ''}
-  <p style="font-size:12px;color:#475569;margin:0 0 20px 0;">Independent Information Portal: VisaApply.org is not affiliated with any government, embassy, or VFS Global.</p>
+  <p style="font-size:12px;color:#475569;margin:0 0 18px 0;">Independent Information Portal: VisaApply.org is not affiliated with any government, embassy, or VFS Global.</p>
+  ${snapshotHtml}
   <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">${escapeHtml(countryName)} Immigration Categories</h2>
   <ul style="padding-left:20px;margin:0 0 24px 0;">${categorySubLinksHtml}</ul>
   ${verifiedProgramsForCountry ? `<h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Statutory Immigration Programs in ${escapeHtml(countryName)}</h2>\n  <ul style="padding-left:20px;margin:0 0 24px 0;">${verifiedProgramsForCountry}</ul>` : ''}
   ${studyCompanionHtml}
+  ${neighborLinksHtml}
   <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Free Visa Tools &amp; Planning Guides</h2>
   <ul style="padding-left:20px;margin:0 0 24px 0;">
     <li><a href="/tools/cost-calculator">Visa &amp; Relocation Cost Calculator</a></li>
@@ -2246,6 +2402,7 @@ function buildCountryHubSsrHtml(params: {
     <li><a href="/proof-of-funds-bank-statement-standards">Proof of Funds &amp; Bank Statement Standards (2026)</a></li>
     <li><a href="/221g-administrative-processing-refusal-appeal-playbook">221(g) &amp; Visa Refusal Appeal Playbook</a></li>
   </ul>
+  ${faqHtml}
   <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Flagship Verified Active Country Immigration Hubs</h2>
   <ul style="padding-left:20px;margin:0 0 24px 0;">${otherActiveHubs}</ul>
   <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Bilateral Travel &amp; Visa Guides</h2>
@@ -2312,7 +2469,37 @@ function buildVerifiedProgramSsrHtml(params: {
   const { code, countryName, program } = params;
   const catSlug = String(program.category || 'work').toLowerCase();
   const catLabel = CATEGORY_LABELS[catSlug] || `${catSlug.toUpperCase()} Visa`;
+  const activePortal = CANONICAL_ACTIVE_COUNTRY_PORTALS[code];
   const activeHubs = buildActiveCountryHubDirectoryLinksHtml(code);
+  const snapshotHtml = buildPortalSnapshotSsrHtml({
+    code,
+    countryName,
+    portal: activePortal,
+    categoryKey: catSlug,
+    categoryLabel: program.name,
+    overrideOfficialUrl: program.officialUrl,
+  });
+  const siblingCategoriesHtml = COUNTRY_CATEGORY_SUBPATHS.map(
+    (c) =>
+      `<li><a href="/immigration/${escapeHtml(code)}/${escapeHtml(c.slug)}">${escapeHtml(countryName)} ${escapeHtml(c.label)}</a></li>`
+  ).join('\n');
+  const neighborLinksHtml = buildNeighboringCountriesSsrHtml(code, countryName);
+  const progFaqs = getCountryAndCategoryFaqs({
+    code,
+    countryName,
+    authorityName: activePortal?.authorityName,
+    officialDomain: activePortal?.officialDomain,
+    primaryPortalUrl: program.officialUrl || activePortal?.primaryPortalUrl,
+    categoryKey: catSlug,
+    categoryLabel: catLabel,
+    programName: program.name,
+    processingWindow: getCountryProcessingSummary(code),
+  });
+  const faqHtml = buildFaqSectionSsrHtml(
+    `Frequently Asked Questions — ${countryName} ${program.name}`,
+    progFaqs
+  );
+
   return `<main class="ssr-verified-program" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
   <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;">
     <a href="/">Home</a> &rsaquo; <a href="/immigration">Global Immigration Hub</a> &rsaquo; <a href="/immigration/${escapeHtml(code)}">${escapeHtml(countryName)}</a> &rsaquo; <a href="/immigration/${escapeHtml(code)}/${escapeHtml(catSlug)}">${escapeHtml(catLabel)}</a> &rsaquo; <span>${escapeHtml(program.name)}</span>
@@ -2320,30 +2507,62 @@ function buildVerifiedProgramSsrHtml(params: {
   <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#047857;margin:0 0 8px 0;">
     Verification Status: AVAILABLE_VERIFIED • Program ID: ${escapeHtml(program.id)}
   </p>
-  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(countryName)} — ${escapeHtml(program.name)} (2026 Official Pathway Guide)</h1>
+  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(countryName)} — ${escapeHtml(program.name)} (2026 Official Visa Portal &amp; Requirements)</h1>
   <p style="font-size:16px;color:#334155;margin:0 0 12px 0;">
     Verified statutory immigration pathway for ${escapeHtml(countryName)} (${escapeHtml(code.toUpperCase())}) in category <strong>${escapeHtml(program.category)}</strong>.
   </p>
-  <p style="font-size:14px;color:#1e40af;margin:0 0 16px 0;">
-    Direct Sovereign Government Reference: <a href="${escapeHtml(program.officialUrl)}" rel="noopener noreferrer">${escapeHtml(program.officialUrl)}</a>
-  </p>
-  <p style="font-size:12px;color:#475569;margin:0 0 20px 0;">Independent Information Portal: VisaApply.org is not affiliated with any government, embassy, or VFS Global.</p>
-  <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Related ${escapeHtml(countryName)} Pathways &amp; Planning Tools</h2>
+  <p style="font-size:12px;color:#475569;margin:0 0 18px 0;">Independent Information Portal: VisaApply.org is not affiliated with any government, embassy, or VFS Global.</p>
+  ${snapshotHtml}
+  <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">All ${escapeHtml(countryName)} Visa Categories &amp; Planning Tools</h2>
   <ul style="padding-left:20px;margin:0 0 24px 0;">
     ${CANONICAL_ACTIVE_COUNTRY_SET.has(code) ? `<li><a href="/immigration/${escapeHtml(code)}">${escapeHtml(countryName)} Official Immigration Hub</a></li>` : ''}
-    <li><a href="/immigration/${escapeHtml(code)}/${escapeHtml(catSlug)}">All ${escapeHtml(countryName)} ${escapeHtml(catLabel)} Pathways</a></li>
+    ${siblingCategoriesHtml}
     <li><a href="/tools/cost-calculator">Visa &amp; Relocation Cost Calculator</a></li>
     <li><a href="/tools/document-checklist">Visa Document Checklist Builder</a></li>
     <li><a href="/tools/eligibility-checker">Visa Eligibility Checker</a></li>
     <li><a href="/proof-of-funds-bank-statement-standards">Proof of Funds &amp; Bank Statement Standards</a></li>
     <li><a href="/221g-administrative-processing-refusal-appeal-playbook">221(g) &amp; Visa Refusal Appeal Playbook</a></li>
   </ul>
+  ${neighborLinksHtml}
+  ${faqHtml}
   <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Flagship Verified Active Country Immigration Hubs</h2>
   <ul style="padding-left:20px;margin:0 0 24px 0;">
     ${activeHubs}
   </ul>
   <p><a href="/immigration">Global Immigration Hub (${CANONICAL_ACTIVE_COUNTRY_CODES_14.length} Countries)</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
 </main>`;
+}
+
+function buildTrendingAndRegionalDirectorySsrHtml(): string {
+  const trendingHtml = TRENDING_TIER1_HUB_CODES.map((code) => {
+    const name = ISO2_COUNTRY_NAMES[code] || code.toUpperCase();
+    const note = TRENDING_HUB_DISPLAY_NOTES[code] || CANONICAL_ACTIVE_COUNTRY_PORTALS[code]?.authorityName || 'Official Portal';
+    return `<li><a href="/immigration/${escapeHtml(code)}">${escapeHtml(name)} Official Visa Portal</a> (${escapeHtml(note)}) — <a href="/immigration/${escapeHtml(code)}/work">Work</a>, <a href="/immigration/${escapeHtml(code)}/student">Student</a>, <a href="/immigration/${escapeHtml(code)}/tourist">Tourist</a>, <a href="/immigration/${escapeHtml(code)}/business">Business</a>, <a href="/immigration/${escapeHtml(code)}/family">Family</a>, <a href="/immigration/${escapeHtml(code)}/pr">PR</a></li>`;
+  }).join('\n');
+
+  const regionsHtml = getGroupedActiveCountriesByRegion()
+    .map((group) => {
+      const links = group.countries
+        .map(
+          (item) =>
+            `<li><a href="/immigration/${escapeHtml(item.code)}">${escapeHtml(item.name)} Official Visa Portal (${escapeHtml(item.code.toUpperCase())})</a></li>`
+        )
+        .join('\n');
+      return `<section aria-label="${escapeHtml(group.label)} Visa Directory">
+        <h3 style="font-size:17px;font-weight:700;margin:14px 0 6px 0;">${escapeHtml(group.label)} (${group.countries.length} Countries)</h3>
+        <ul style="padding-left:20px;margin:0 0 12px 0;">${links}</ul>
+      </section>`;
+    })
+    .join('\n');
+
+  return `<section aria-label="Trending Tier-1 Official Visa Hubs">
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Trending Tier-1 Official Visa Hubs (2026)</h2>
+    <ul style="padding-left:20px;margin:0 0 22px 0;">${trendingHtml}</ul>
+  </section>
+  <section aria-label="Complete 242-Country Region-Grouped Visa Directory">
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Complete 242-Country Official Visa Directory by Region (2026)</h2>
+    ${regionsHtml}
+  </section>`;
 }
 
 function buildStaticDirectorySsrHtml(params: {
@@ -2354,7 +2573,10 @@ function buildStaticDirectorySsrHtml(params: {
 }): string {
   const { title, description, cleanPath } = params;
   const isFullDirectoryPage = cleanPath === '/' || cleanPath === '/immigration' || cleanPath === '/sitemap';
-  const hubLinks = buildActiveCountryHubDirectoryLinksHtml(undefined, { fullDirectory: isFullDirectoryPage });
+  const hubLinks = isFullDirectoryPage
+    ? ''
+    : buildActiveCountryHubDirectoryLinksHtml(undefined, { fullDirectory: false });
+  const regionDirectoryHtml = isFullDirectoryPage ? buildTrendingAndRegionalDirectorySsrHtml() : '';
   const verifiedRouteLinks = buildVerifiedBilateralDirectoryLinksHtml();
   const editorialGuideLinks = buildEditorialGuideLinksHtml();
   const isStudentToolRoute =
@@ -2368,11 +2590,12 @@ function buildStaticDirectorySsrHtml(params: {
     : '';
 
   return `<main style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
-  ${cleanPath !== '/' ? `<nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:14px;color:#475569;"><a href="/">Home</a> &rsaquo; <span>${escapeHtml(title.replace(/\s*[–|]\s*VisaApply\.org.*$/i, ''))}</span></nav>` : ''}
+  ${cleanPath !== '/' ? `<nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:14px;color:#475569;"><a href="/">Home</a> &rsaquo; <span>${escapeHtml(title.replace(/\s*[–—|]\s*VisaApply\.org.*$/i, ''))}</span></nav>` : ''}
   <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(title)}</h1>
   <p style="font-size:16px;color:#334155;margin:0 0 20px 0;">${escapeHtml(description)}</p>
   ${studentToolCompanionHtml}
   <nav aria-label="Core Visa Directories">
+    ${regionDirectoryHtml}
     <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Primary Global Visa &amp; Immigration Directories</h2>
     <ul style="padding-left:20px;margin:0 0 20px 0;">
       <li><a href="/immigration">Global Immigration Hub (${CANONICAL_ACTIVE_COUNTRY_CODES_14.length} Verified Countries)</a></li>
@@ -2419,8 +2642,7 @@ function buildStaticDirectorySsrHtml(params: {
     </ul>
     <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Published Editorial Guides</h2>
     <ul style="padding-left:20px;margin:0 0 20px 0;">${editorialGuideLinks}</ul>
-    <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Active Country Immigration Hubs (${CANONICAL_ACTIVE_COUNTRY_CODES_14.length} Countries)</h2>
-    <ul style="padding-left:20px;margin:0 0 20px 0;">${hubLinks}</ul>
+    ${hubLinks ? `<h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Active Country Immigration Hubs (${CANONICAL_ACTIVE_COUNTRY_CODES_14.length} Countries)</h2>\n    <ul style="padding-left:20px;margin:0 0 20px 0;">${hubLinks}</ul>` : ''}
     <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Bilateral Routes (${VERIFIED_BILATERAL_ROUTE_LINKS.length} Overrides)</h2>
     <ul style="padding-left:20px;margin:0 0 20px 0;">${verifiedRouteLinks}</ul>
     <p style="font-size:13px;color:#475569;"><a href="/about">About &amp; Editorial Policy</a> • <a href="/contact">Contact</a> • <a href="/privacy">Privacy Policy</a> • <a href="/terms">Terms of Service</a></p>

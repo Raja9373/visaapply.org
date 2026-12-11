@@ -153,3 +153,78 @@ test('Phase 9.47 (6): Country card PROCESSING badge uses verified typical window
   }
 });
 
+import {
+  TRENDING_TIER1_HUB_CODES,
+  getGroupedActiveCountriesByRegion,
+} from '../src/data/regionDirectory.ts';
+import { CANONICAL_ACTIVE_COUNTRY_CODES_14 } from '../src/data/canonicalSsrCatalog.ts';
+
+test('Phase 9.47 (7): Sitemaps emit X-Robots-Tag noindex across Vercel, Cloudflare _headers, api/sitemap, and server.ts while robots.txt permits crawling', () => {
+  const vercelJson = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'vercel.json'), 'utf8'));
+  const headersRules: Array<{ source: string; headers: Array<{ key: string; value: string }> }> = vercelJson.headers || [];
+  for (const source of ['/sitemap.xml', '/sitemap-index.xml', '/sitemap-(.*).xml', '/sitemaps-static/(.*)']) {
+    const rule = headersRules.find((r) => r.source === source);
+    assert.ok(rule, `Missing vercel.json header rule for ${source}`);
+    const xRobots = rule.headers.find((h) => h.key.toLowerCase() === 'x-robots-tag');
+    assert.equal(xRobots?.value, 'noindex, follow', `${source} must emit X-Robots-Tag: noindex, follow`);
+  }
+
+  const cfHeaders = fs.readFileSync(path.join(ROOT_DIR, 'public', '_headers'), 'utf8');
+  assert.ok(cfHeaders.includes('/sitemap.xml\n  Content-Type: application/xml; charset=utf-8\n  X-Robots-Tag: noindex, follow'));
+  assert.ok(cfHeaders.includes('/sitemaps-static/*\n  Content-Type: application/xml; charset=utf-8\n  X-Robots-Tag: noindex, follow'));
+
+  const robotsTxt = fs.readFileSync(path.join(ROOT_DIR, 'public', 'robots.txt'), 'utf8');
+  assert.equal(/Disallow:\s*\/sitemap/i.test(robotsTxt), false, 'robots.txt must not block /sitemap*.xml so crawlers can read X-Robots-Tag: noindex');
+});
+
+test('Phase 9.47 (8): Homepage renders high-CTR title, all 13 Trending Tier-1 hubs, and complete 242-country region-grouped crawlable link directory', () => {
+  const homeSsr = renderRouteSsrPayload('/');
+  assert.equal(homeSsr.statusCode, 200);
+  assert.ok(
+    homeSsr.title.includes('Official Visa Portals & Application Directory for All 242 Countries (2026)'),
+    `Unexpected homepage SSR title: ${homeSsr.title}`
+  );
+  const rootIndexHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+  assert.ok(rootIndexHtml.includes('Official Visa Portals &amp; Application Directory for All 242 Countries (2026)'));
+
+  for (const code of TRENDING_TIER1_HUB_CODES) {
+    assert.ok(homeSsr.ssrBodyHtml.includes(`href="/immigration/${code}"`), `Homepage SSR missing Tier-1 link /immigration/${code}`);
+    assert.ok(homeSsr.ssrBodyHtml.includes(`href="/immigration/${code}/work"`), `Homepage SSR missing Tier-1 work sublink /immigration/${code}/work`);
+  }
+
+  const groups = getGroupedActiveCountriesByRegion();
+  assert.equal(groups.length, 6, 'Expected 6 regional directory buckets');
+  const totalGrouped = groups.reduce((acc, g) => acc + g.countries.length, 0);
+  assert.equal(totalGrouped, 242, 'All 242 active countries must appear in the regional directory');
+  for (const code of CANONICAL_ACTIVE_COUNTRY_CODES_14) {
+    assert.ok(
+      homeSsr.ssrBodyHtml.includes(`href="/immigration/${code}"`),
+      `Homepage SSR missing region-grouped link for active country /immigration/${code}`
+    );
+  }
+});
+
+test('Phase 9.47 (9): Country hubs, category subpages, and verified programs render portal snapshots, checklists, neighbors, and matching FAQPage schema + DOM', () => {
+  for (const route of ['/immigration/de', '/immigration/de/work', '/visa/us/us-eb2-niw']) {
+    const ssr = renderRouteSsrPayload(route);
+    assert.equal(ssr.statusCode, 200);
+    assert.ok(ssr.robots.startsWith('index, follow'));
+    assert.ok(ssr.ssrBodyHtml.includes('aria-label="Official Government Portal and Processing Snapshot"'), `Missing snapshot on ${route}`);
+    assert.ok(ssr.ssrBodyHtml.includes('Core Required Documents Checklist'), `Missing checklist on ${route}`);
+    assert.ok(ssr.ssrBodyHtml.includes('aria-label="Neighboring Verified Countries"'), `Missing neighboring countries on ${route}`);
+    assert.ok(ssr.ssrBodyHtml.includes('aria-label="Frequently Asked Questions"'), `Missing visible FAQ DOM on ${route}`);
+
+    const nodes = getGraphNodes(ssr);
+    const faqNode = nodes.find((n) => n['@type'] === 'FAQPage');
+    assert.ok(faqNode && Array.isArray(faqNode.mainEntity) && faqNode.mainEntity.length === 4, `Expected 4 FAQPage entries on ${route}`);
+    assert.equal(nodes.some((n) => n['@type'] === 'GovernmentService'), false, `Must never emit GovernmentService on ${route}`);
+  }
+
+  // Uninhabited territories remain strictly noindex, follow
+  for (const iso of ['aq', 'bv', 'gs', 'hm', 'io', 'tf', 'um']) {
+    const ssr = renderRouteSsrPayload(`/immigration/${iso}`);
+    assert.equal(ssr.robots, 'noindex, follow', `Uninhabited territory /immigration/${iso} must emit noindex, follow`);
+  }
+});
+
+
