@@ -3711,6 +3711,19 @@ export default function App() {
           {/* Nav Links */}
           <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 2xl:gap-2.5 text-[11px] xl:text-xs font-medium text-blue-100 whitespace-nowrap min-w-0 shrink">
             <button type="button" aria-label="VisaApply.org Home" onClick={() => navigate('/')} className={`min-h-[32px] px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isHome ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navHome}</button>
+            <a
+              href="/country"
+              aria-label="All 242 Countries Directory"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                  e.preventDefault();
+                  navigate('/country');
+                }
+              }}
+              className={`min-h-[32px] inline-flex items-center px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${isCountryDirectory || countrySlugMatch ? 'text-amber-300 font-bold' : 'text-amber-200 hover:text-white font-semibold'}`}
+            >
+              All 242 Countries Directory
+            </a>
             <button type="button" aria-label="61,752 Global Visa Routes Directory" onClick={() => navigate('/routes')} className={`min-h-[32px] px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isRoutes ? 'text-amber-300 font-bold' : 'text-amber-200 hover:text-white'}`}>{getUIString(uiLang).navRoutes}</button>
             <button type="button" aria-label="International Flight Search" onClick={() => navigate('/flights')} className={`min-h-[32px] px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isFlights ? 'text-emerald-300 font-bold' : 'text-emerald-200 hover:text-white'}`}>{getUIString(uiLang).navFlights}</button>
             <button
@@ -3776,6 +3789,23 @@ export default function App() {
                       <div className="text-[10px] text-emerald-300 font-medium">PR, Citizenship, Work, Investor, Nomad</div>
                     </div>
                   </button>
+                  <a
+                    href="/country"
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        navigate('/country');
+                        setServicesDropdownOpen(false);
+                      }
+                    }}
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold"
+                  >
+                    <Globe className="w-4 h-4 text-emerald-300 shrink-0" />
+                    <div>
+                      <div className="text-emerald-300 font-black">All 242 Countries Directory</div>
+                      <div className="text-[10px] text-blue-200 font-medium">Direct links to every /country/[slug] hub</div>
+                    </div>
+                  </a>
                   <div className="my-1 border-t border-blue-800/70" />
                   <button
                     type="button"
@@ -4069,6 +4099,19 @@ export default function App() {
           <div>
             <div className="px-6 py-4 space-y-3">
               <button onClick={() => { navigate('/'); setMobileMenuOpen(false); }} className="block w-full text-start py-2 text-blue-100 hover:text-white font-medium transition-colors">{getUIString(uiLang).navHome}</button>
+              <a
+                href="/country"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate('/country');
+                    setMobileMenuOpen(false);
+                  }
+                }}
+                className="block w-full text-start py-2 text-amber-300 hover:text-white font-bold transition-colors"
+              >
+                All 242 Countries Directory
+              </a>
               <button onClick={() => { navigate('/routes'); setMobileMenuOpen(false); }} className="block w-full text-start py-2 text-amber-300 hover:text-white font-bold transition-colors">{getUIString(uiLang).navRoutes}</button>
               <button onClick={() => { navigate('/flights'); setMobileMenuOpen(false); }} className="block w-full text-start py-2 text-emerald-300 hover:text-white font-bold transition-colors">{getUIString(uiLang).navFlights}</button>
               <button
@@ -4460,6 +4503,21 @@ export default function App() {
           <div>
             <h2 className="text-white font-semibold mb-3 text-sm tracking-wide">Quick Links &amp; Tools</h2>
             <ul className="space-y-2 text-sm">
+              <li>
+                <a
+                  href="/country"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      navigate('/country');
+                    }
+                  }}
+                  className="text-emerald-300 hover:text-emerald-200 font-bold transition-colors inline-flex items-center gap-1.5"
+                >
+                  <Globe className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>All 242 Countries Directory</span>
+                </a>
+              </li>
               <li><button onClick={() => navigate('/immigration')} className="text-amber-300 hover:text-amber-200 font-bold transition-colors cursor-pointer">🌐 Global Immigration Hub (249 Countries)</button></li>
               <li><button onClick={() => navigate('/about')} className="hover:text-white transition-colors cursor-pointer">About Us & Editorial Policy</button></li>
               <li><button onClick={() => navigate('/about')} className="text-emerald-300 hover:text-emerald-200 font-semibold transition-colors cursor-pointer">🔗 Free Visa Widget (Backlink)</button></li>
@@ -5586,18 +5644,32 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
                 Every habitable country and territory organized by region with direct links to official government portals, 6 visa categories, processing windows, and core checklists.
               </p>
             </div>
-            <a
-              href="/sitemap"
-              onClick={(e) => {
-                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
-                  e.preventDefault();
-                  navigate('/sitemap');
-                }
-              }}
-              className="text-xs font-extrabold text-[#0B3D91] hover:underline shrink-0"
-            >
-              Open Full HTML Sitemap →
-            </a>
+            <div className="flex flex-wrap items-center gap-4 shrink-0">
+              <a
+                href="/country"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate('/country');
+                  }
+                }}
+                className="text-xs font-extrabold text-[#0B3D91] hover:underline shrink-0"
+              >
+                All 242 Countries Directory →
+              </a>
+              <a
+                href="/sitemap"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate('/sitemap');
+                  }
+                }}
+                className="text-xs font-extrabold text-[#0B3D91] hover:underline shrink-0"
+              >
+                Open Full HTML Sitemap →
+              </a>
+            </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {getGroupedActiveCountriesByRegion().map((region) => (

@@ -19,6 +19,7 @@ import {
   type HreflangAlternate
 } from '../src/utils/seoMetadataManager';
 import { UNINHABITED_TERRITORY_CODES } from '../src/utils/ssrRouteRenderer';
+import { getCanonicalCountrySlug } from '../src/data/countrySlugRegistry';
 import { validateStaticCatalog } from './validateStaticCatalog';
 
 const BASE_ORIGIN = 'https://www.visaapply.org';
@@ -180,9 +181,10 @@ export function generateStaticSitemaps(options: GenerateStaticSitemapsOptions = 
     entries.push({ loc: canonical, lastmod: lastmod.slice(0, 10), changefreq, priority, alternates, bucket });
   };
 
-  // 1. Core substantive platform pages, verified pillar guides, and free consular planning tools (43 URLs)
+  // 1. Core substantive platform pages, verified pillar guides, and free consular planning tools (44 URLs)
   const corePages: Array<{ path: string; priority: string; freq: 'daily' | 'weekly' | 'monthly' }> = [
     { path: '/', priority: '1.0', freq: 'daily' },
+    { path: '/country', priority: '0.95', freq: 'daily' },
     { path: '/immigration', priority: '0.95', freq: 'daily' },
     { path: '/routes', priority: '0.9', freq: 'weekly' },
     { path: '/blogs', priority: '0.85', freq: 'weekly' },
@@ -242,6 +244,7 @@ export function generateStaticSitemaps(options: GenerateStaticSitemapsOptions = 
       quarantinedCountriesExcluded++;
       continue;
     }
+    pushEntry(`/country/${getCanonicalCountrySlug(c.slug)}`, c.lastReviewedAt, 'weekly', '0.95', 'countries');
     pushEntry(`/immigration/${c.slug}`, c.lastReviewedAt, 'weekly', '0.9', 'countries');
   }
 
@@ -326,7 +329,8 @@ export function generateStaticSitemaps(options: GenerateStaticSitemapsOptions = 
       }
     }
     for (const uCode of UNINHABITED_TERRITORY_CODES) {
-      if (urlPath === `/immigration/${uCode}`) {
+      const uCountrySlug = getCanonicalCountrySlug(uCode);
+      if (urlPath === `/immigration/${uCode}` || (uCountrySlug && urlPath === `/country/${uCountrySlug}`)) {
         validationErrors.push(`Uninhabited territory leaked into sitemap: ${entry.loc}`);
       }
     }

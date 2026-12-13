@@ -26,6 +26,7 @@ import {
   TRENDING_HUB_DISPLAY_NOTES,
   getGroupedActiveCountriesByRegion,
   getNeighboringActiveCountries,
+  getRelatedCountryGuides,
 } from '../data/regionDirectory.js';
 import {
   getCoreDocumentChecklist,
@@ -211,6 +212,7 @@ function buildNotFoundSsrHtml(rawRequestPath: string): string {
     <h2 style="font-size:18px;font-weight:700;margin:0 0 12px 0;">Explore Verified Pages</h2>
     <ul style="padding-left:20px;margin:0;color:#1e40af;">
       <li><a href="/">VisaApply.org Home</a></li>
+      <li><a href="/country">All 242 Countries Directory</a></li>
       <li><a href="/immigration">Global Immigration Hub (Verified Countries)</a></li>
       <li><a href="/routes">All Bilateral Visa Routes Directory</a></li>
       <li><a href="/tools/visa-comparison">Visa Comparison Tool</a></li>
@@ -1395,7 +1397,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
             `<li><a href="${escapeHtml(canonicalBasePath)}/${escapeHtml(c.slug)}">${escapeHtml(countryName)} ${escapeHtml(c.label)}</a></li>`
         )
         .join('\n');
-      const neighborLinksHtml = buildNeighboringCountriesSsrHtml(code, countryName);
+      const relatedGuidesHtml = buildRelatedCountryVisaGuidesSsrHtml(code, countryName);
       const catFaqHtml = buildFaqSectionSsrHtml(
         `Frequently Asked Questions — ${countryName} ${slugCatMeta.label}`,
         catFaqs
@@ -1414,10 +1416,10 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
   ${programListHtml ? `<h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified ${escapeHtml(countryName)} ${escapeHtml(slugCatMeta.label)}</h2>\n  <ul style="padding-left:20px;margin:0 0 24px 0;">${programListHtml}</ul>` : ''}
   <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Other ${escapeHtml(countryName)} Visa Categories</h2>
   <ul style="padding-left:20px;margin:0 0 24px 0;">${siblingCategoryLinksHtml}</ul>
-  ${neighborLinksHtml}
+  ${relatedGuidesHtml}
   ${catFaqHtml}
   <p style="font-size:12px;color:#475569;margin:0 0 16px 0;">Independent Information Portal: VisaApply.org is not affiliated with any government, embassy, or VFS Global.</p>
-  <p><a href="${escapeHtml(canonicalBasePath)}">All ${escapeHtml(countryName)} Immigration Categories</a> • <a href="/immigration/${escapeHtml(code)}">ISO Hub (${escapeHtml(code.toUpperCase())})</a> • <a href="/immigration">Global Immigration Hub</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
+  <p><a href="${escapeHtml(canonicalBasePath)}">All ${escapeHtml(countryName)} Immigration Categories</a> • <a href="/country">All 242 Countries Directory</a> • <a href="/immigration">Global Immigration Hub</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
 </main>`;
 
       return {
@@ -2688,6 +2690,22 @@ function buildNeighboringCountriesSsrHtml(code: string, countryName: string): st
   </section>`;
 }
 
+function buildRelatedCountryVisaGuidesSsrHtml(code: string, countryName: string): string {
+  const related = getRelatedCountryGuides(code, 6);
+  if (related.length === 0) return '';
+  const items = related
+    .map(
+      (r) =>
+        `<li><a href="/country/${escapeHtml(r.slug)}">${escapeHtml(r.name)} Official Visa Portal (${escapeHtml(r.code.toUpperCase())})</a></li>`
+    )
+    .join('\n');
+  return `<section aria-label="Related Country Visa Guides">
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Related Country Visa Guides</h2>
+    <p style="font-size:13px;color:#475569;margin:0 0 8px 0;">Explore verified official visa portals for 6 neighboring and popular destinations near ${escapeHtml(countryName)}:</p>
+    <ul style="padding-left:20px;margin:0 0 24px 0;">${items}</ul>
+  </section>`;
+}
+
 function buildFaqSectionSsrHtml(heading: string, faqs: CountrySeoFaqItem[]): string {
   const faqItemsHtml = faqs
     .map(
@@ -2743,8 +2761,11 @@ function buildCountryHubSsrHtml(params: {
   </aside>`
     : '';
 
+  const isCountrySlugHub = Boolean(canonicalBasePath?.startsWith('/country/'));
   const snapshotHtml = buildPortalSnapshotSsrHtml({ code, countryName, portal });
-  const neighborLinksHtml = buildNeighboringCountriesSsrHtml(code, countryName);
+  const neighborLinksHtml = isCountrySlugHub
+    ? buildRelatedCountryVisaGuidesSsrHtml(code, countryName)
+    : buildNeighboringCountriesSsrHtml(code, countryName);
   const faqs = getCountryAndCategoryFaqs({
     code,
     countryName,
@@ -2757,8 +2778,6 @@ function buildCountryHubSsrHtml(params: {
     `Frequently Asked Questions — ${countryName} Official Visa Portals`,
     faqs
   );
-
-  const isCountrySlugHub = Boolean(canonicalBasePath?.startsWith('/country/'));
 
   return `<main class="ssr-active-country" data-active-country="true" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
   <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;">
@@ -2797,7 +2816,7 @@ function buildCountryHubSsrHtml(params: {
   <ul style="padding-left:20px;margin:0 0 24px 0;">${otherActiveHubs}</ul>
   <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Bilateral Travel &amp; Visa Guides</h2>
   <ul style="padding-left:20px;margin:0 0 24px 0;">${verifiedBilateralLinks}</ul>
-  <p><a href="/immigration">Browse All ${CANONICAL_ACTIVE_COUNTRY_CODES_14.length} Verified Country Hubs</a> • <a href="/routes">Browse All Bilateral Routes</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
+  <p><a href="/country">All 242 Countries Directory</a> • <a href="/immigration">Browse All ${CANONICAL_ACTIVE_COUNTRY_CODES_14.length} Verified Country Hubs</a> • <a href="/routes">Browse All Bilateral Routes</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
 </main>`;
 }
 
@@ -3017,7 +3036,18 @@ function buildStaticDirectorySsrHtml(params: {
   </aside>`
     : '';
 
-  return `<main style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
+  return `<header style="max-width:1120px;margin:0 auto;padding:16px 16px 0;font-family:system-ui,sans-serif;">
+  <nav aria-label="Primary navigation" style="display:flex;flex-wrap:wrap;gap:14px;font-size:13px;font-weight:700;padding-bottom:12px;border-bottom:1px solid #e2e8f0;">
+    <a href="/">Home</a>
+    <a href="/country">All 242 Countries Directory</a>
+    <a href="/immigration">Global Immigration Hub</a>
+    <a href="/routes">61,752 Visa Routes</a>
+    <a href="/golden-visa">Golden Visa</a>
+    <a href="/blogs">Visa Blogs</a>
+    <a href="/sitemap">HTML Sitemap</a>
+  </nav>
+</header>
+<main style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
   ${cleanPath !== '/' ? `<nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:14px;color:#475569;"><a href="/">Home</a> &rsaquo; <span>${escapeHtml(title.replace(/\s*[–—|]\s*VisaApply\.org.*$/i, ''))}</span></nav>` : ''}
   <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(title)}</h1>
   <p style="font-size:16px;color:#334155;margin:0 0 20px 0;">${escapeHtml(description)}</p>
@@ -3026,6 +3056,7 @@ function buildStaticDirectorySsrHtml(params: {
     ${regionDirectoryHtml}
     <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Primary Global Visa &amp; Immigration Directories</h2>
     <ul style="padding-left:20px;margin:0 0 20px 0;">
+      <li><a href="/country">All 242 Countries Directory</a></li>
       <li><a href="/immigration">Global Immigration Hub (${CANONICAL_ACTIVE_COUNTRY_CODES_14.length} Verified Countries)</a></li>
       <li><a href="/routes">All Bilateral Visa Routes Directory</a></li>
       <li><a href="/blogs">Verified Editorial Visa Guides</a></li>
@@ -3073,9 +3104,11 @@ function buildStaticDirectorySsrHtml(params: {
     ${hubLinks ? `<h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Active Country Immigration Hubs (${CANONICAL_ACTIVE_COUNTRY_CODES_14.length} Countries)</h2>\n    <ul style="padding-left:20px;margin:0 0 20px 0;">${hubLinks}</ul>` : ''}
     <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Bilateral Routes (${VERIFIED_BILATERAL_ROUTE_LINKS.length} Overrides)</h2>
     <ul style="padding-left:20px;margin:0 0 20px 0;">${verifiedRouteLinks}</ul>
-    <p style="font-size:13px;color:#475569;"><a href="/about">About &amp; Editorial Policy</a> • <a href="/contact">Contact</a> • <a href="/privacy">Privacy Policy</a> • <a href="/terms">Terms of Service</a></p>
   </nav>
-</main>`;
+</main>
+<footer style="max-width:1120px;margin:0 auto;padding:16px;border-top:1px solid #e2e8f0;font-family:system-ui,sans-serif;font-size:13px;color:#475569;">
+  <p style="margin:0 0 6px 0;"><a href="/country">All 242 Countries Directory</a> • <a href="/immigration">Global Immigration Hub</a> • <a href="/sitemap">Complete HTML Sitemap</a> • <a href="/about">About &amp; Editorial Policy</a> • <a href="/contact">Contact</a> • <a href="/privacy">Privacy Policy</a> • <a href="/terms">Terms of Service</a></p>
+</footer>`;
 }
 
 /**

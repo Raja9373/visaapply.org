@@ -1,4 +1,5 @@
 import { CANONICAL_ACTIVE_COUNTRY_CODES_14 } from './canonicalSsrCatalog.js';
+import { getCanonicalCountrySlug } from './countrySlugRegistry.js';
 import { NAME_MAP_249, FLAG_MAP_249 } from './countryLightRegistry.js';
 import { CONTINENT_MAP_249 } from './continentMap.js';
 
@@ -178,4 +179,78 @@ export function getNeighboringActiveCountries(code: string, limit = 8): RegionCo
       return a.name.localeCompare(b.name);
     })
     .slice(0, limit);
+}
+
+export interface RelatedCountryGuide extends RegionCountryLink {
+  slug: string;
+  relationship: 'neighbor' | 'popular';
+}
+
+const GLOBAL_POPULAR_GUIDE_FALLBACKS: readonly string[] = [
+  'us', 'gb', 'ca', 'au', 'de', 'fr', 'jp', 'ae', 'sg', 'es', 'it', 'nl',
+];
+
+/**
+ * Returns `limit` (default 6) related country guides combining circular regional neighbors
+ * (+1, -1, +2, -2) with popular regional/global visa destinations so every one of the 242
+ * habitable countries receives multiple incoming internal `/country/[slug]` links.
+ */
+export function getRelatedCountryGuides(code: string, limit = 6): RelatedCountryGuide[] {
+  const lower = (code || '').trim().toLowerCase();
+  const grouped = getGroupedActiveCountriesByRegion();
+  const regionKey = getRegionKeyForCountry(lower);
+  const group = grouped.find((g) => g.key === regionKey) || grouped[0];
+  if (!group || group.countries.length === 0) return [];
+
+  const picked: RelatedCountryGuide[] = [];
+  const seen = new Set<string>([lower]);
+  const addItem = (country: RegionCountryLink, relationship: 'neighbor' | 'popular') => {
+    if (!country || seen.has(country.code) || picked.length >= limit) return;
+    seen.add(country.code);
+    picked.push({
+      ...country,
+      slug: getCanonicalCountrySlug(country.code),
+      relationship,
+    });
+  };
+
+  // 1. Symmetric circular regional neighbors guarantee >= 4 incoming links per country
+  const regionList = group.countries;
+  const idx = regionList.findIndex((c) => c.code === lower);
+  const baseIdx = idx >= 0 ? idx : 0;
+  const circularOffsets = [1, -1, 2, -2, 3, -3];
+  for (const offset of circularOffsets) {
+    if (picked.length >= Math.min(4, limit)) break;
+    const neighborIdx = (baseIdx + offset + regionList.length) % regionList.length;
+    addItem(regionList[neighborIdx], 'neighbor');
+  }
+
+  // 2. Popular destinations in the same region first
+  const regionByCode = new Map(regionList.map((c) => [c.code, c]));
+  for (const popCode of REGION_FEATURED_PRIORITY) {
+    if (picked.length >= limit) break;
+    const match = regionByCode.get(popCode);
+    if (match) addItem(match, 'popular');
+  }
+
+  // 3. Popular global visa hubs if remaining slots remain
+  const allByCode = new Map<string, RegionCountryLink>();
+  for (const g of grouped) {
+    for (const c of g.countries) {
+      allByCode.set(c.code, c);
+    }
+  }
+  for (const globalCode of GLOBAL_POPULAR_GUIDE_FALLBACKS) {
+    if (picked.length >= limit) break;
+    const match = allByCode.get(globalCode);
+    if (match) addItem(match, 'popular');
+  }
+
+  // 4. Deterministic fallback if still below limit
+  for (const c of regionList) {
+    if (picked.length >= limit) break;
+    addItem(c, 'neighbor');
+  }
+
+  return picked;
 }

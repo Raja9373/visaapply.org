@@ -181,10 +181,27 @@ test('Phase 9.48 (4): Legacy /countries/:slug and single-segment /visa/:slug 301
   );
 });
 
-test('Phase 9.48 (5): Every single <loc> URL in public/sitemap.xml resolves HTTP 200 with indexable directives', () => {
+test('Phase 9.48 (5): Every single <loc> URL in public/sitemap.xml resolves HTTP 200 with indexable directives and includes all 242 /country/[slug] URLs with <lastmod>', () => {
   const sitemapXml = fs.readFileSync(path.join(ROOT_DIR, 'public', 'sitemap.xml'), 'utf8');
   const locs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 1744, `Expected 1,744 URLs in public/sitemap.xml, got ${locs.length}`);
+  assert.equal(locs.length, 1987, `Expected 1,987 URLs in public/sitemap.xml, got ${locs.length}`);
+
+  const urlBlocks = [...sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+  assert.equal(urlBlocks.length, 1987);
+  const lastmodByLoc = new Map<string, string>();
+  for (const block of urlBlocks) {
+    const locM = block.match(/<loc>([^<]+)<\/loc>/);
+    const lmM = block.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/);
+    assert.ok(locM && lmM, 'Every <url> block in sitemap.xml must include <loc> and YYYY-MM-DD <lastmod>');
+    lastmodByLoc.set(locM[1], lmM[1]);
+  }
+
+  for (const slug of getAllActiveCountrySlugs()) {
+    const expectedUrl = `https://www.visaapply.org/country/${slug}`;
+    assert.ok(lastmodByLoc.has(expectedUrl), `Missing ${expectedUrl} in public/sitemap.xml`);
+    assert.match(lastmodByLoc.get(expectedUrl) || '', /^\d{4}-\d{2}-\d{2}$/);
+  }
+  assert.ok(lastmodByLoc.has('https://www.visaapply.org/country'), 'Missing /country in public/sitemap.xml');
 
   for (const loc of locs) {
     assert.ok(loc.startsWith('https://www.visaapply.org'), `Non-canonical sitemap URL: ${loc}`);
@@ -256,5 +273,54 @@ test('Phase 9.48 (7): /country and /country/ return HTTP 200 with all 242 countr
       const targetRes = invokeRenderApi(href);
       assert.equal(targetRes.statusCode, 200, `Visible breadcrumb link ${href} on ${routePath} returned HTTP ${targetRes.statusCode}`);
     }
+  }
+});
+
+test('Phase 9.48 (8): Homepage nav/footer link to /country and every /country/[slug] has 6 Related Country Visa Guides creating multi-incoming link mesh across all 242 nations', () => {
+  const appSrc = fs.readFileSync(path.join(ROOT_DIR, 'src', 'App.tsx'), 'utf8');
+  assert.ok(
+    /<nav\s+aria-label="Primary navigation"[\s\S]*href="\/country"[\s\S]*All 242 Countries Directory[\s\S]*<\/nav>/i.test(appSrc),
+    'App.tsx desktop navigation must include direct <a href="/country">All 242 Countries Directory</a> link'
+  );
+  assert.ok(
+    /<footer[\s\S]*href="\/country"[\s\S]*All 242 Countries Directory[\s\S]*<\/footer>/i.test(appSrc),
+    'App.tsx footer must include direct <a href="/country">All 242 Countries Directory</a> link'
+  );
+
+  const homeSsr = renderRouteSsrPayload('/');
+  assert.ok(
+    /<nav\s+aria-label="Primary navigation"[\s\S]*href="\/country"[\s\S]*All 242 Countries Directory[\s\S]*<\/nav>/i.test(homeSsr.ssrBodyHtml),
+    'Homepage SSR navigation must include <a href="/country">All 242 Countries Directory</a>'
+  );
+  assert.ok(
+    /<footer[\s\S]*href="\/country"[\s\S]*All 242 Countries Directory[\s\S]*<\/footer>/i.test(homeSsr.ssrBodyHtml),
+    'Homepage SSR footer must include <a href="/country">All 242 Countries Directory</a>'
+  );
+
+  const allSlugs = getAllActiveCountrySlugs();
+  const incomingCounts = new Map<string, number>();
+  for (const s of allSlugs) incomingCounts.set(s, 0);
+
+  for (const slug of allSlugs) {
+    const ssr = renderRouteSsrPayload(`/country/${slug}`);
+    assert.equal(ssr.statusCode, 200);
+    const sectionMatch = ssr.ssrBodyHtml.match(/<section\s+aria-label="Related Country Visa Guides"[\s\S]*?<\/section>/i);
+    assert.ok(sectionMatch, `Missing Related Country Visa Guides section on /country/${slug}`);
+    assert.ok(sectionMatch[0].includes('Related Country Visa Guides'));
+
+    const relatedLinks = [...sectionMatch[0].matchAll(/href="\/country\/([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(relatedLinks.length, 6, `Expected 6 related links on /country/${slug}, got ${relatedLinks.length}`);
+    assert.equal(new Set(relatedLinks).size, 6, `Expected 6 distinct related links on /country/${slug}`);
+    assert.equal(relatedLinks.includes(slug), false, `Related links on /country/${slug} must not self-link`);
+
+    for (const targetSlug of relatedLinks) {
+      assert.ok(incomingCounts.has(targetSlug), `Unknown related slug ${targetSlug} on /country/${slug}`);
+      incomingCounts.set(targetSlug, (incomingCounts.get(targetSlug) || 0) + 1);
+    }
+  }
+
+  for (const slug of allSlugs) {
+    const count = incomingCounts.get(slug) || 0;
+    assert.ok(count >= 4, `Expected >= 4 incoming /country/[slug] links for ${slug}, got ${count}`);
   }
 });

@@ -23,7 +23,7 @@ import {
   CANONICAL_ACTIVE_COUNTRY_SET,
 } from '../data/canonicalSsrCatalog';
 import { getCountryCardProcessingWindow } from '../data/anyToAnyLight';
-import { getNeighboringActiveCountries } from '../data/regionDirectory';
+import { getNeighboringActiveCountries, getRelatedCountryGuides } from '../data/regionDirectory';
 import { getCoreDocumentChecklist, getCountryAndCategoryFaqs } from '../data/countrySeoFaqs';
 import { CountryPAAFaqSection } from '../components/CountryPAAFaqSection';
 import {
@@ -272,6 +272,7 @@ export function CountryImmigrationDetailPage({
   const officialDomain = CANONICAL_ACTIVE_COUNTRY_PORTALS[lowerCode]?.officialDomain || undefined;
   const typicalProcessingWindow = getCountryCardProcessingWindow('in', lowerCode);
   const neighboringCountries = getNeighboringActiveCountries(lowerCode, 8);
+  const relatedCountryGuides = getRelatedCountryGuides(lowerCode, 6);
 
   const activeCategoryMeta = categories.find((c) => c.id === activeCategory) || categories[0];
 
@@ -939,8 +940,62 @@ export function CountryImmigrationDetailPage({
           </div>
         </section>
 
-        {/* Neighboring Verified Countries in Region */}
-        {neighboringCountries.length > 0 && (
+        {/* Neighboring / Related Country Visa Guides */}
+        {isCanonicalSlugRoute && relatedCountryGuides.length > 0 ? (
+          <section
+            aria-label="Related Country Visa Guides"
+            className="mt-8 bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 className="text-lg font-extrabold text-slate-900">
+                  Related Country Visa Guides
+                </h2>
+                <p className="text-xs text-slate-600">
+                  Explore 6 neighboring and popular sovereign visa portals related to {countryName}.
+                </p>
+              </div>
+              <a
+                href="/country"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate('/country');
+                  }
+                }}
+                className="text-xs font-bold text-[#0B3D91] hover:underline self-start sm:self-center"
+              >
+                All 242 Countries Directory →
+              </a>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              {relatedCountryGuides.map((related) => {
+                const relatedHref = `/country/${related.slug}`;
+                return (
+                  <a
+                    key={related.code}
+                    href={relatedHref}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        navigate(relatedHref);
+                      }
+                    }}
+                    className="p-3 bg-slate-50 hover:bg-blue-50/70 border border-slate-200 rounded-xl transition-colors flex items-center justify-between gap-2 font-bold text-slate-900 hover:text-[#0B3D91]"
+                  >
+                    <span className="flex items-center gap-2 min-w-0">
+                      <span className="text-lg shrink-0" aria-hidden="true">{related.flag}</span>
+                      <span className="truncate">{related.name} Visa Guide</span>
+                    </span>
+                    <span className="text-[10px] font-extrabold uppercase text-slate-500 shrink-0">
+                      {related.code.toUpperCase()}
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        ) : neighboringCountries.length > 0 && (
           <section
             aria-label={`Neighboring verified visa hubs near ${countryName}`}
             className="mt-8 bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4"
