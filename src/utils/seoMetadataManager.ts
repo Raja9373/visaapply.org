@@ -5,6 +5,7 @@ import {
   CANONICAL_PUBLISHED_EDITORIAL_GUIDES,
   isCanonicalVerifiedBilateralRoute,
 } from '../data/canonicalSsrCatalog.js';
+import { getCountryBySlug } from '../data/countrySlugRegistry.js';
 
 export interface SeoMetadataPayload {
   title: string;
@@ -702,6 +703,14 @@ const KNOWN_DYNAMIC_ROUTE_PATTERNS: ReadonlyArray<{ name: string; regex: RegExp 
     regex: /^\/immigration\/([a-z]{2,3})\/(work|student|study|tourist|visitor|business|investor|family|pr|permanent-residency|citizenship|digital_nomad|digital-nomad)$/i,
   },
   {
+    name: 'Canonical Country Hub (/country/:slug)',
+    regex: /^\/country\/([^/]+)$/i,
+  },
+  {
+    name: 'Canonical Country Category (/country/:slug/:category)',
+    regex: /^\/country\/([^/]+)\/(work|student|study|tourist|visitor|business|investor|family|pr|permanent-residency|citizenship|digital_nomad|digital-nomad)$/i,
+  },
+  {
     name: 'Canonical Sovereign Pathway (/visa/:country/:slug)',
     regex: /^\/visa\/([a-z0-9-]+)\/([a-z0-9-]+)$/i,
   },
@@ -786,6 +795,12 @@ export function isHreflangEligibleRoute(rawPath: string): boolean {
     return CANONICAL_ACTIVE_COUNTRY_SET.has(immCode);
   }
 
+  const countryRouteMatch = cleanStripped.match(/^\/country\/([^/]+)(?:\/([a-z0-9_-]+))?$/i);
+  if (countryRouteMatch) {
+    const resolved = getCountryBySlug(countryRouteMatch[1]);
+    return Boolean(resolved && resolved.isActive);
+  }
+
   return true;
 }
 
@@ -859,6 +874,43 @@ export function normalizeCanonicalUrl(rawPath: string, baseOrigin?: string): str
   const selfRouteMatch = cleanedPath.match(/^\/([a-z]{2})-to-\1(?:-|$)/);
   if (selfRouteMatch) {
     cleanedPath = `/immigration/${selfRouteMatch[1]}`;
+  }
+
+  const CANONICAL_CATEGORY_ALIAS_MAP: Record<string, string> = {
+    work: 'work',
+    student: 'student',
+    study: 'student',
+    tourist: 'tourist',
+    visitor: 'tourist',
+    business: 'business',
+    investor: 'business',
+    family: 'family',
+    pr: 'pr',
+    'permanent-residency': 'pr',
+    citizenship: 'citizenship',
+    digital_nomad: 'digital_nomad',
+    'digital-nomad': 'digital_nomad',
+  };
+
+  // Canonicalize /country/:slug(/cat), legacy /countries/:slug(/cat), and single-segment /visa/:slug
+  const countryOrLegacyMatch = cleanedPath.match(/^\/(?:country|countries)\/([^/]+)(?:\/([a-z0-9_-]+))?$/i);
+  if (countryOrLegacyMatch) {
+    const resolvedCountry = getCountryBySlug(countryOrLegacyMatch[1]);
+    if (resolvedCountry) {
+      const rawCat = (countryOrLegacyMatch[2] || '').toLowerCase();
+      const canonicalCat = rawCat ? CANONICAL_CATEGORY_ALIAS_MAP[rawCat] || rawCat : '';
+      cleanedPath = canonicalCat
+        ? `/country/${resolvedCountry.canonicalSlug}/${canonicalCat}`
+        : `/country/${resolvedCountry.canonicalSlug}`;
+    }
+  } else {
+    const singleVisaCountryMatch = cleanedPath.match(/^\/visa\/([^/]+)$/i);
+    if (singleVisaCountryMatch) {
+      const resolvedCountry = getCountryBySlug(singleVisaCountryMatch[1]);
+      if (resolvedCountry) {
+        cleanedPath = `/country/${resolvedCountry.canonicalSlug}`;
+      }
+    }
   }
 
   return `${base}${cleanedPath === '/' ? '/' : cleanedPath}`;

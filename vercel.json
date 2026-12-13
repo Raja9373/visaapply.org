@@ -34,6 +34,21 @@
       "source": "/in-to-in-:rest*",
       "destination": "https://www.visaapply.org/immigration/in",
       "permanent": true
+    },
+    {
+      "source": "/countries/:slug",
+      "destination": "https://www.visaapply.org/country/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/countries/:slug/:category",
+      "destination": "https://www.visaapply.org/country/:slug/:category",
+      "permanent": true
+    },
+    {
+      "source": "/visa/:slug",
+      "destination": "https://www.visaapply.org/country/:slug",
+      "permanent": true
     }
   ],
   "headers": [

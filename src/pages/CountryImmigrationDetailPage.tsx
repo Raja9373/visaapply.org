@@ -17,6 +17,7 @@ import type {
 } from '../data/globalImmigrationHubData';
 import type { SupportedLangCode } from '../i18n/config';
 import { NAME_MAP_249, FLAG_MAP_249 } from '../data/countryLightRegistry';
+import { getCanonicalCountrySlug } from '../data/countrySlugRegistry';
 import {
   CANONICAL_ACTIVE_COUNTRY_PORTALS,
   CANONICAL_ACTIVE_COUNTRY_SET,
@@ -57,6 +58,7 @@ interface CountryImmigrationDetailPageProps {
   locationSearch?: string;
   initialProgramId?: string;
   initialCategory?: string;
+  canonicalBasePath?: string;
 }
 
 type CountryTabCategoryKey = ImmigrationCategoryKey | 'student';
@@ -89,10 +91,12 @@ export function CountryImmigrationDetailPage({
   locationSearch,
   initialProgramId,
   initialCategory,
+  canonicalBasePath,
 }: CountryImmigrationDetailPageProps) {
   const rawNorm = (countryCode || 'US').trim().toUpperCase();
   const normCode = rawNorm === 'UK' ? 'GB' : rawNorm;
   const normalizedTargetProgramId = (initialProgramId || '').trim().toLowerCase();
+  const normalizedCanonicalBase = canonicalBasePath ? canonicalBasePath.replace(/\/+$/, '') : '';
 
   const [activeCategory, setActiveCategory] = useState<CountryTabCategoryKey>(() =>
     normalizeInitialImmigrationCategory(initialCategory) || parseCategoryFromSearchOrWindow(locationSearch)
@@ -605,7 +609,7 @@ export function CountryImmigrationDetailPage({
               {normalizedTargetProgramId && (
                 <button
                   type="button"
-                  onClick={() => navigate(`/immigration/${normCode.toLowerCase()}`)}
+                  onClick={() => navigate(normalizedCanonicalBase || `/immigration/${normCode.toLowerCase()}`)}
                   className="px-4 py-2 bg-[#0B3D91] text-white rounded-xl text-xs font-bold cursor-pointer"
                 >
                   View {countryName} Immigration Hub
@@ -634,8 +638,9 @@ export function CountryImmigrationDetailPage({
                       (p) => (p.category as string) === cat.id && p.verificationStatus === 'AVAILABLE_VERIFIED'
                     ).length
                   : (countryChunk?.programs || []).filter((p) => p.immigrationCategory === cat.id).length;
-                const catHref =
-                  cat.id === 'student'
+                const catHref = normalizedCanonicalBase
+                  ? `${normalizedCanonicalBase}/${cat.id}`
+                  : cat.id === 'student'
                     ? `/immigration/${normCode.toLowerCase()}/student`
                     : buildCountryImmigrationUrl(normCode.toLowerCase(), cat.id);
 
@@ -907,22 +912,27 @@ export function CountryImmigrationDetailPage({
               </a>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-              {neighboringCountries.map((neighbor) => (
-                <a
-                  key={neighbor.code}
-                  href={`/immigration/${neighbor.code}`}
-                  onClick={(e) => {
-                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
-                      e.preventDefault();
-                      navigate(`/immigration/${neighbor.code}`);
-                    }
-                  }}
-                  className="p-3 bg-slate-50 hover:bg-blue-50/70 border border-slate-200 rounded-xl transition-colors flex items-center gap-2 font-bold text-slate-900 hover:text-[#0B3D91]"
-                >
-                  <span className="text-lg shrink-0" aria-hidden="true">{neighbor.flag}</span>
-                  <span className="truncate">{neighbor.name}</span>
-                </a>
-              ))}
+              {neighboringCountries.map((neighbor) => {
+                const neighborHref = normalizedCanonicalBase.startsWith('/country/')
+                  ? `/country/${getCanonicalCountrySlug(neighbor.code) || neighbor.code}`
+                  : `/immigration/${neighbor.code}`;
+                return (
+                  <a
+                    key={neighbor.code}
+                    href={neighborHref}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        navigate(neighborHref);
+                      }
+                    }}
+                    className="p-3 bg-slate-50 hover:bg-blue-50/70 border border-slate-200 rounded-xl transition-colors flex items-center gap-2 font-bold text-slate-900 hover:text-[#0B3D91]"
+                  >
+                    <span className="text-lg shrink-0" aria-hidden="true">{neighbor.flag}</span>
+                    <span className="truncate">{neighbor.name}</span>
+                  </a>
+                );
+              })}
             </div>
           </section>
         )}

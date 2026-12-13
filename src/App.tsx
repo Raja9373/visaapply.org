@@ -47,6 +47,7 @@ import {
   TRENDING_HUB_DISPLAY_NOTES,
   getGroupedActiveCountriesByRegion
 } from './data/regionDirectory';
+import { getCountryBySlug } from './data/countrySlugRegistry';
 const VerificationView = React.lazy(() => import('./components/VerificationView').then(m => ({ default: m.VerificationView })));
 const BlogArticleView = React.lazy(() => import('./components/BlogArticleView').then(m => ({ default: m.BlogArticleView })));
 const EligibilityChecker = React.lazy(() => import('./components/EligibilityChecker').then(m => ({ default: m.EligibilityChecker })));
@@ -494,6 +495,22 @@ function dedupeVisaNameSingleCountry(rawVisaName: string, toCountryName: string,
   return toCountryName ? `${toCountryName} ${subtype}`.replace(/\s{2,}/g, ' ').trim() : subtype;
 }
 
+const COUNTRY_CATEGORY_LABEL_MAP: Record<string, { canonicalKey: string; label: string }> = {
+  work: { canonicalKey: 'work', label: 'Work Visas & Employment Permits' },
+  student: { canonicalKey: 'student', label: 'Student & Study Visas' },
+  study: { canonicalKey: 'student', label: 'Student & Study Visas' },
+  tourist: { canonicalKey: 'tourist', label: 'Tourist & Short-Stay Visitor Visas' },
+  visitor: { canonicalKey: 'tourist', label: 'Tourist & Short-Stay Visitor Visas' },
+  business: { canonicalKey: 'business', label: 'Business, Startup & Investor Visas' },
+  investor: { canonicalKey: 'business', label: 'Business, Startup & Investor Visas' },
+  family: { canonicalKey: 'family', label: 'Family Reunification & Dependent Visas' },
+  pr: { canonicalKey: 'pr', label: 'Permanent Residency & Long-Term Settlement' },
+  'permanent-residency': { canonicalKey: 'pr', label: 'Permanent Residency & Long-Term Settlement' },
+  citizenship: { canonicalKey: 'citizenship', label: 'Citizenship & Naturalization' },
+  digital_nomad: { canonicalKey: 'digital_nomad', label: 'Digital Nomad & Remote Work Visas' },
+  'digital-nomad': { canonicalKey: 'digital_nomad', label: 'Digital Nomad & Remote Work Visas' },
+};
+
 function generateMetadata(rawPath: string, countries: Country[], article?: Article | null) {
   const { lang: routeLang, strippedPath: path } = getLangFromUrlPath(rawPath);
   injectLocaleHreflangTags(rawPath);
@@ -542,6 +559,19 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
   const isScholarshipFinder = path === '/scholarship-finder' || path === '/scholarship-finder/' || path.startsWith('/scholarship-finder?');
   const isImmigrationHub = path === '/immigration' || path === '/immigration/';
   const immigrationDetailMatch = path.match(/^\/immigration\/([a-z]{2,3})(?:\/(work|student|study|tourist|visitor|business|investor|family|pr|permanent-residency|citizenship|digital_nomad|digital-nomad))?$/i);
+  const rawCountrySlugMetaMatch = cleanNoQueryPath.match(/^\/country\/([^/]+)(?:\/([a-z0-9_-]+))?$/i);
+  const rawLegacyCountriesMetaMatch = cleanNoQueryPath.match(/^\/countries\/([^/]+)(?:\/([a-z0-9_-]+))?$/i);
+  const rawSingleVisaCountryMetaMatch = !/^\/visa\/[a-z0-9-]+\/[a-z0-9-]+$/i.test(cleanNoQueryPath)
+    ? cleanNoQueryPath.match(/^\/visa\/([^/]+)$/i)
+    : null;
+  const countryMetaCandidate = rawCountrySlugMetaMatch || rawLegacyCountriesMetaMatch || rawSingleVisaCountryMetaMatch;
+  const resolvedCountryMeta = countryMetaCandidate ? getCountryBySlug(countryMetaCandidate[1]) : null;
+  const rawCountryMetaCat = countryMetaCandidate?.[2]?.toLowerCase() || '';
+  const countryMetaCatInfo = rawCountryMetaCat ? COUNTRY_CATEGORY_LABEL_MAP[rawCountryMetaCat] : undefined;
+  const validCountrySlugMeta =
+    resolvedCountryMeta && (!rawCountryMetaCat || countryMetaCatInfo)
+      ? { country: resolvedCountryMeta, catMeta: countryMetaCatInfo }
+      : null;
   const isRoutes = path === '/routes' || path === '/routes/';
   const isSitemap = path === '/sitemap';
   const isAbout = path === '/about' || path === '/backlink-widget';
@@ -671,6 +701,32 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
         title = `${cName} Immigration & Visa Pathways (2026 Official Portal Guide) – VisaApply.org`;
         description = `Explore official 2026 ${cName} visa categories, work permits, permanent residency pathways, citizenship rules, and government links on VisaApply.org.`;
       }
+    }
+  } else if (validCountrySlugMeta) {
+    const immCode = validCountrySlugMeta.country.code;
+    const cName = validCountrySlugMeta.country.name;
+    const catMeta = validCountrySlugMeta.catMeta;
+    const catLabel = catMeta?.label || '';
+    ogImageUrl = resolveValidOgImageUrl(immCode);
+    ogImageAlt = catLabel
+      ? `${cName} ${catLabel} - VisaApply.org`
+      : `${cName} Official Visa Portal & Immigration Guide - VisaApply.org`;
+    if (UNINHABITED_TERRITORY_CODES_LOCAL.has(immCode)) {
+      title = catLabel
+        ? `${cName} (${immCode.toUpperCase()}) ${catLabel} – Uninhabited Territory Status | VisaApply.org`
+        : `${cName} (${immCode.toUpperCase()}) – Uninhabited Territory Status | VisaApply.org`;
+      description = `${cName} (${immCode.toUpperCase()}) is an uninhabited territory. Standard civilian immigration, residency, and work visa programs do not apply.`;
+      isNoindexFollowImmigration = true;
+    } else if (!CANONICAL_ACTIVE_COUNTRY_SET.has(immCode)) {
+      title = `${cName} (${immCode.toUpperCase()}) Immigration – Verification Pending | VisaApply.org`;
+      description = `${cName} (${immCode.toUpperCase()}) immigration records are currently quarantined pending primary sovereign government HTTPS portal verification on VisaApply.org.`;
+      isNoindexFollowImmigration = true;
+    } else if (catLabel) {
+      title = `${cName} ${catLabel} (2026 Official Guide) – VisaApply.org`;
+      description = `Verified 2026 ${cName} ${catLabel.toLowerCase()} backed by official ${cName} government HTTPS portals on VisaApply.org.`;
+    } else {
+      title = `${cName} Official Visa Portal & Immigration Pathways (2026 Guide) – VisaApply.org`;
+      description = `Explore official 2026 ${cName} visa categories, work permits, student visas, permanent residency pathways, and verified government links on VisaApply.org.`;
     }
   } else if (publishedEditorialEntry) {
     title = `${publishedEditorialEntry.title} (2026) | VisaApply.org`;
@@ -868,12 +924,14 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
   const isCanonicalPathwayPath =
     !isStaticProgramPath && /^\/visa\/[a-z0-9-]+\/[a-z0-9-]+$/i.test(path);
   const isUnregisteredUnknownRoute =
-    path !== '/' &&
-    !article &&
-    !publishedEditorialEntry &&
-    !isStaticProgramPath &&
-    !isCanonicalPathwayPath &&
-    !isRouteRegisteredInSeoManager(rawPath).registered;
+    Boolean(rawCountrySlugMetaMatch && !validCountrySlugMeta) ||
+    (path !== '/' &&
+      !article &&
+      !publishedEditorialEntry &&
+      !validCountrySlugMeta &&
+      !isStaticProgramPath &&
+      !isCanonicalPathwayPath &&
+      !isRouteRegisteredInSeoManager(rawPath).registered);
 
   if (isUnregisteredUnknownRoute) {
     title = '404 – Page or Immigration Pathway Not Found | VisaApply.org';
@@ -1041,6 +1099,19 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     const cName = getCountryDisplayName(immCode);
     breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "Global Immigration Hub", "item": `${baseUrl}/immigration` });
     breadcrumbItems.push({ "@type": "ListItem", "position": 3, "name": `${cName} Immigration Hub`, "item": `${baseUrl}/immigration/${immCode}` });
+  } else if (validCountrySlugMeta) {
+    const cName = validCountrySlugMeta.country.name;
+    const countryHubUrl = `${baseUrl}/country/${validCountrySlugMeta.country.canonicalSlug}`;
+    breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "Global Immigration Hub", "item": `${baseUrl}/immigration` });
+    breadcrumbItems.push({ "@type": "ListItem", "position": 3, "name": `${cName} Visa Hub`, "item": countryHubUrl });
+    if (validCountrySlugMeta.catMeta) {
+      breadcrumbItems.push({
+        "@type": "ListItem",
+        "position": 4,
+        "name": validCountrySlugMeta.catMeta.label,
+        "item": `${countryHubUrl}/${validCountrySlugMeta.catMeta.canonicalKey}`
+      });
+    }
   } else if (level3DetailMatch) {
     // -------------------------------------------------------------------------------------------------
     // Visa Detail Page: Dynamic 4-Level Hierarchy -> Home > From-To > Category > Visa Detail
@@ -3466,6 +3537,37 @@ export default function App() {
     rawImmigrationDetailMatch && isValidIso2Code(rawImmigrationDetailMatch[1])
       ? rawImmigrationDetailMatch
       : null;
+  const cleanRoutePathname = routePath.replace(/\/+$/, '') || '/';
+  const rawCountrySlugMatch = cleanRoutePathname.match(/^\/country\/([^/]+)(?:\/([a-z0-9_-]+))?$/i);
+  const rawLegacyCountriesMatch = cleanRoutePathname.match(/^\/countries\/([^/]+)(?:\/([a-z0-9_-]+))?$/i);
+  const rawSingleVisaCountryMatch = !/^\/visa\/[a-z0-9-]+\/[a-z0-9-]+$/i.test(cleanRoutePathname)
+    ? cleanRoutePathname.match(/^\/visa\/([^/]+)$/i)
+    : null;
+  const countryRouteCandidate = rawCountrySlugMatch || rawLegacyCountriesMatch || rawSingleVisaCountryMatch;
+  const resolvedCountryBySlug = countryRouteCandidate ? getCountryBySlug(countryRouteCandidate[1]) : null;
+  const rawCountrySlugCat = countryRouteCandidate?.[2]?.toLowerCase() || '';
+  const resolvedCountrySlugCatMeta = rawCountrySlugCat ? COUNTRY_CATEGORY_LABEL_MAP[rawCountrySlugCat] : undefined;
+  const countrySlugMatch =
+    resolvedCountryBySlug && (!rawCountrySlugCat || resolvedCountrySlugCatMeta)
+      ? {
+          country: resolvedCountryBySlug,
+          categoryKey: resolvedCountrySlugCatMeta?.canonicalKey,
+          isLegacyRedirect: Boolean(rawLegacyCountriesMatch || rawSingleVisaCountryMatch),
+        }
+      : null;
+  useEffect(() => {
+    if (!countrySlugMatch || typeof window === 'undefined') return;
+    const canonicalCountryPath = countrySlugMatch.categoryKey
+      ? `/country/${countrySlugMatch.country.canonicalSlug}/${countrySlugMatch.categoryKey}`
+      : `/country/${countrySlugMatch.country.canonicalSlug}`;
+    const langPrefix = getLangFromUrlPath(currentPath).lang;
+    const expectedPath = langPrefix && langPrefix !== 'en' ? `/${langPrefix}${canonicalCountryPath}` : canonicalCountryPath;
+    if (countrySlugMatch.isLegacyRedirect || cleanRoutePathname !== canonicalCountryPath) {
+      const nextUrl = `${expectedPath}${routeSearch || ''}`;
+      window.history.replaceState({}, '', nextUrl);
+      setCurrentPath(nextUrl);
+    }
+  }, [countrySlugMatch, cleanRoutePathname, currentPath, routeSearch]);
   const isRoutes = routePath === '/routes' || routePath === '/routes/';
   const isAbout = routePath === '/about' || routePath === '/backlink-widget';
   const isFlights = routePath === '/flights' || routePath === '/flights/' || routePath.startsWith('/flights?');
@@ -3562,7 +3664,7 @@ export default function App() {
     cleanPathSlug
   );
 
-  const isBlogMatch = !isHome && !isAnyAdminRoute && !isCanonicalPathway && !staticProgramRouteMatch && !isAtlysVsVisaApply && !isGoldenVisa && !isDummyTicket && !isCoverLetter && !isSlotAlert && !isPhotoResizer && !isRejectionAppeal && !isSopGenerator && !isVisaTracking && !isVisaMap && !isMultiCountryPlanner && !isBankStatementGuide && !isTravelInsuranceCompare && !isEsim249 && !isForexCardCompare && !isSponsorshipFinder && !isWorkPermitGuide && !isStudentVisaUniversity && !isPassportSevaGuide && !isOciPioGuide && !isScholarshipFinder && !isImmigrationHub && !immigrationDetailMatch && !isRoutes && !isAbout && !isFlights && !isBlogs && !interviewMatch && !isAudit && !isContact && !isPrivacy && !isTerms && !isSitemap && !isVerification && !isCostCalculator && !isFundsCalculator && !isTimelinePlanner && !isDocumentChecklist && !isStayCalculator && !isReadinessChecker && !isEligibilityChecker && !isFamilyPlanner && !isVisaComparison && !isSourceVerifier && !isIntelligenceHub && !isGlobalDataCoverage && !isGlobalVerificationPilot && !isEvidenceTraceability && !isOfficialSourceMonitoring && !isGlobalVisaCoverageAudit &&
+  const isBlogMatch = !isHome && !isAnyAdminRoute && !isCanonicalPathway && !staticProgramRouteMatch && !isAtlysVsVisaApply && !isGoldenVisa && !isDummyTicket && !isCoverLetter && !isSlotAlert && !isPhotoResizer && !isRejectionAppeal && !isSopGenerator && !isVisaTracking && !isVisaMap && !isMultiCountryPlanner && !isBankStatementGuide && !isTravelInsuranceCompare && !isEsim249 && !isForexCardCompare && !isSponsorshipFinder && !isWorkPermitGuide && !isStudentVisaUniversity && !isPassportSevaGuide && !isOciPioGuide && !isScholarshipFinder && !isImmigrationHub && !immigrationDetailMatch && !countrySlugMatch && !rawCountrySlugMatch && !isRoutes && !isAbout && !isFlights && !isBlogs && !interviewMatch && !isAudit && !isContact && !isPrivacy && !isTerms && !isSitemap && !isVerification && !isCostCalculator && !isFundsCalculator && !isTimelinePlanner && !isDocumentChecklist && !isStayCalculator && !isReadinessChecker && !isEligibilityChecker && !isFamilyPlanner && !isVisaComparison && !isSourceVerifier && !isIntelligenceHub && !isGlobalDataCoverage && !isGlobalVerificationPilot && !isEvidenceTraceability && !isOfficialSourceMonitoring && !isGlobalVisaCoverageAudit &&
     !isLevel1Match && !isLevel2Match && !isLevel3Match && (
       isCanonicalPublishedEditorialSlug || Boolean(blogSlugMatch) || Boolean(matchedBlogArticle) || (
         !cleanPathSlug.includes('/') && (cleanPathSlug.includes('guide') || cleanPathSlug.includes('blog') || cleanPathSlug.includes('visa'))
@@ -4184,6 +4286,15 @@ export default function App() {
             uiLang={uiLang}
             locationSearch={routeSearch}
             initialCategory={immigrationDetailMatch[2]}
+          />
+        ) : countrySlugMatch ? (
+          <CountryImmigrationDetailPage
+            countryCode={countrySlugMatch.country.code}
+            navigate={navigate}
+            uiLang={uiLang}
+            locationSearch={routeSearch}
+            initialCategory={countrySlugMatch.categoryKey}
+            canonicalBasePath={`/country/${countrySlugMatch.country.canonicalSlug}`}
           />
         ) : isAtlysVsVisaApply ? (
           <AtlysVsVisaApplyPage onNavigate={navigate} />

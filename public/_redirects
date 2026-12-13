@@ -6,3 +6,6 @@
 
 /in-to-in /immigration/in 301
 /in-to-in-* /immigration/in 301
+/countries/:slug https://www.visaapply.org/country/:slug 301
+/countries/:slug/:category https://www.visaapply.org/country/:slug/:category 301
+/visa/:slug https://www.visaapply.org/country/:slug 301
