@@ -195,12 +195,66 @@ test('Phase 9.48 (5): Every single <loc> URL in public/sitemap.xml resolves HTTP
   }
 });
 
-test('Phase 9.48 (6): App.tsx & CountryImmigrationDetailPage wire /country/[slug] client-side routing cleanly', () => {
+test('Phase 9.48 (6): App.tsx & CountryImmigrationDetailPage wire /country and /country/[slug] cleanly', () => {
   const appSrc = fs.readFileSync(path.join(ROOT_DIR, 'src', 'App.tsx'), 'utf8');
   const detailSrc = fs.readFileSync(path.join(ROOT_DIR, 'src', 'pages', 'CountryImmigrationDetailPage.tsx'), 'utf8');
 
   assert.ok(appSrc.includes('getCountryBySlug'), 'App.tsx must use getCountryBySlug');
+  assert.ok(appSrc.includes('CountryDirectoryPage'), 'App.tsx must wire CountryDirectoryPage');
+  assert.ok(appSrc.includes('isCountryDirectory'), 'App.tsx must match /country index route');
   assert.ok(appSrc.includes('countrySlugMatch'), 'App.tsx must route countrySlugMatch');
   assert.ok(appSrc.includes('canonicalBasePath={`/country/${countrySlugMatch.country.canonicalSlug}`}'));
   assert.ok(detailSrc.includes('canonicalBasePath?: string'));
+  assert.ok(detailSrc.includes("const parentHubHref = isCanonicalSlugRoute ? '/country' : '/immigration'"));
+});
+
+test('Phase 9.48 (7): /country and /country/ return HTTP 200 with all 242 country links and zero-404 breadcrumbs', () => {
+  for (const dirPath of ['/country', '/country/']) {
+    const res = invokeRenderApi(dirPath);
+    assert.equal(res.statusCode, 200, `Expected HTTP 200 for ${dirPath}`);
+    assert.ok(res.headers['x-robots-tag']?.startsWith('index, follow'), `Expected index, follow for ${dirPath}`);
+    assert.ok(
+      res.body.includes('rel="canonical" href="https://www.visaapply.org/country"'),
+      `Expected self-canonical on ${dirPath}`
+    );
+    assert.ok(res.body.includes('All 242 Countries Official Visa Portals'), `Expected directory heading on ${dirPath}`);
+
+    const allSlugs = getAllActiveCountrySlugs();
+    for (const slug of allSlugs) {
+      assert.ok(res.body.includes(`href="/country/${slug}"`), `Missing /country/${slug} link on ${dirPath}`);
+    }
+  }
+
+  const routesToCheckBreadcrumbs = [
+    '/country',
+    '/country/united-states',
+    '/country/united-kingdom',
+    '/country/australia',
+    '/country/united-states/work',
+  ];
+
+  for (const routePath of routesToCheckBreadcrumbs) {
+    const payload = renderRouteSsrPayload(routePath);
+    assert.equal(payload.statusCode, 200);
+    const graph = (payload.jsonLdGraph as any)?.['@graph'] || [];
+    assert.ok(graph.some((n: any) => n['@type'] === 'CollectionPage'), `Missing CollectionPage JSON-LD on ${routePath}`);
+    const breadcrumbNode = graph.find((n: any) => n['@type'] === 'BreadcrumbList');
+    assert.ok(breadcrumbNode, `Missing BreadcrumbList JSON-LD on ${routePath}`);
+
+    for (const elem of breadcrumbNode.itemListElement || []) {
+      const itemUrl = String(elem.item || '');
+      assert.ok(itemUrl.startsWith('https://www.visaapply.org'), `Invalid breadcrumb item URL: ${itemUrl}`);
+      const rel = itemUrl.replace('https://www.visaapply.org', '') || '/';
+      const targetRes = invokeRenderApi(rel);
+      assert.equal(targetRes.statusCode, 200, `Breadcrumb URL ${itemUrl} on ${routePath} returned HTTP ${targetRes.statusCode}`);
+    }
+
+    const hrefMatches = [...payload.ssrBodyHtml.matchAll(/<nav[^>]*aria-label="Breadcrumb"[\s\S]*?<\/nav>/gi)];
+    assert.ok(hrefMatches.length > 0, `Expected visible Breadcrumb nav on ${routePath}`);
+    const anchorHrefs = [...hrefMatches[0][0].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    for (const href of anchorHrefs) {
+      const targetRes = invokeRenderApi(href);
+      assert.equal(targetRes.statusCode, 200, `Visible breadcrumb link ${href} on ${routePath} returned HTTP ${targetRes.statusCode}`);
+    }
+  }
 });

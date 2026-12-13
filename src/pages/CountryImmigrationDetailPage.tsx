@@ -328,20 +328,76 @@ export function CountryImmigrationDetailPage({
     }
   }, [isCanonicalActiveCountry, chunkState, normCode]);
 
+  const isCanonicalSlugRoute = normalizedCanonicalBase.startsWith('/country/');
+  const parentHubHref = isCanonicalSlugRoute ? '/country' : '/immigration';
+  const parentHubLabel = isCanonicalSlugRoute ? 'All Countries' : 'Global Immigration Hub';
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 pb-16">
       <div className="sticky top-0 bg-white/95 backdrop-blur-sm z-20 py-3 border-b border-slate-200 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={() => navigate('/immigration')}
-            className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 shadow-xs cursor-pointer"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-            Back to Global Immigration Hub
-          </button>
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => navigate(parentHubHref)}
+              className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 shadow-xs cursor-pointer"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+              {isCanonicalSlugRoute ? 'Back to All 242 Countries' : 'Back to Global Immigration Hub'}
+            </button>
+            <nav aria-label="Breadcrumb" className="hidden md:flex items-center gap-1.5 text-xs text-slate-600">
+              <a
+                href="/"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate('/');
+                  }
+                }}
+                className="font-semibold text-[#0B3D91] hover:underline"
+              >
+                Home
+              </a>
+              <span aria-hidden="true">/</span>
+              <a
+                href={parentHubHref}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate(parentHubHref);
+                  }
+                }}
+                className="font-semibold text-[#0B3D91] hover:underline"
+              >
+                {parentHubLabel}
+              </a>
+              <span aria-hidden="true">/</span>
+              {(initialCategory || focusedProgram) && (normalizedCanonicalBase || !isCanonicalSlugRoute) ? (
+                <>
+                  <a
+                    href={normalizedCanonicalBase || `/immigration/${lowerCode}`}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        navigate(normalizedCanonicalBase || `/immigration/${lowerCode}`);
+                      }
+                    }}
+                    className="font-semibold text-[#0B3D91] hover:underline"
+                  >
+                    {countryName}
+                  </a>
+                  <span aria-hidden="true">/</span>
+                  <span className="font-bold text-slate-900">
+                    {focusedProgram ? focusedProgram.programName : activeCategoryMeta.label}
+                  </span>
+                </>
+              ) : (
+                <span className="font-bold text-slate-900">{countryName}</span>
+              )}
+            </nav>
+          </div>
           <span className="text-xs font-bold text-slate-500 hidden sm:inline">
             Official Sovereign Directory • {countryName} ({normCode})
           </span>
@@ -560,7 +616,7 @@ export function CountryImmigrationDetailPage({
             <div className="flex flex-wrap gap-3 pt-2">
               <button
                 type="button"
-                onClick={() => navigate('/immigration')}
+                onClick={() => navigate(parentHubHref)}
                 className="px-4 py-2.5 bg-[#0B3D91] hover:bg-blue-900 text-white rounded-xl text-xs font-bold cursor-pointer"
               >
                 Browse 14 Verified Country Hubs
@@ -617,7 +673,7 @@ export function CountryImmigrationDetailPage({
               )}
               <button
                 type="button"
-                onClick={() => navigate('/immigration')}
+                onClick={() => navigate(parentHubHref)}
                 className="px-4 py-2 bg-slate-100 text-slate-800 rounded-xl text-xs font-bold cursor-pointer"
               >
                 Return to All 249 Country Hubs
@@ -899,11 +955,11 @@ export function CountryImmigrationDetailPage({
                 </p>
               </div>
               <a
-                href="/immigration"
+                href={parentHubHref}
                 onClick={(e) => {
                   if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
                     e.preventDefault();
-                    navigate('/immigration');
+                    navigate(parentHubHref);
                   }
                 }}
                 className="text-xs font-bold text-[#0B3D91] hover:underline self-start sm:self-center"

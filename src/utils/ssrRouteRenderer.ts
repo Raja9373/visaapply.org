@@ -33,7 +33,7 @@ import {
   getCountryProcessingSummary,
   type CountrySeoFaqItem,
 } from '../data/countrySeoFaqs.js';
-import { getCountryBySlug } from '../data/countrySlugRegistry.js';
+import { getCanonicalCountrySlug, getCountryBySlug } from '../data/countrySlugRegistry.js';
 
 export interface SsrRouteRenderResult {
   statusCode: number;
@@ -1355,7 +1355,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
             '@id': `${canonicalCatUrl}#breadcrumb`,
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.visaapply.org/' },
-              { '@type': 'ListItem', position: 2, name: 'Global Immigration Hub', item: 'https://www.visaapply.org/immigration' },
+              { '@type': 'ListItem', position: 2, name: 'All Countries', item: 'https://www.visaapply.org/country' },
               { '@type': 'ListItem', position: 3, name: `${countryName} Visa Hub`, item: canonicalCountryUrl },
               { '@type': 'ListItem', position: 4, name: slugCatMeta.label, item: canonicalCatUrl },
             ],
@@ -1403,7 +1403,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
 
       const categoryBodyHtml = `<main class="ssr-active-country-category" data-active-country="true" data-immigration-category="${escapeHtml(slugCatMeta.canonicalKey)}" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
   <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;">
-    <a href="/">Home</a> &rsaquo; <a href="/immigration">Global Immigration Hub</a> &rsaquo; <a href="${escapeHtml(canonicalBasePath)}">${escapeHtml(countryName)} Visa Hub</a> &rsaquo; <span>${escapeHtml(slugCatMeta.label)}</span>
+    <a href="/">Home</a> &rsaquo; <a href="/country">All Countries</a> &rsaquo; <a href="${escapeHtml(canonicalBasePath)}">${escapeHtml(countryName)} Visa Hub</a> &rsaquo; <span>${escapeHtml(slugCatMeta.label)}</span>
   </nav>
   <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#047857;margin:0 0 8px 0;">
     Verified Sovereign Category Guide • ${escapeHtml(code.toUpperCase())} (${escapeHtml(slugCatMeta.canonicalKey.toUpperCase())})
@@ -1693,16 +1693,21 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       noindex: Boolean(staticEntry.noindex),
     });
 
-    const ssrBodyHtml = prependLanguageContextBanner(
-      buildStaticDirectorySsrHtml({
-        cleanPath,
-        canonicalUrl,
-        title,
-        description,
-      }),
-      langCtx,
-      cleanPath
-    );
+    const rawStaticHtml =
+      cleanPath === '/country'
+        ? buildCountrySlugDirectorySsrHtml({
+            canonicalUrl,
+            title,
+            description,
+          })
+        : buildStaticDirectorySsrHtml({
+            cleanPath,
+            canonicalUrl,
+            title,
+            description,
+          });
+
+    const ssrBodyHtml = prependLanguageContextBanner(rawStaticHtml, langCtx, cleanPath);
 
     return {
       statusCode: 200,
@@ -2037,7 +2042,8 @@ function buildCountryHubJsonLd(params: {
   inLanguage?: string;
   canonicalBasePath?: string;
 }): Record<string, unknown> {
-  const { canonicalUrl, title, description, code, countryName, portal, programs, inLanguage = 'en' } = params;
+  const { canonicalUrl, title, description, code, countryName, portal, programs, inLanguage = 'en', canonicalBasePath } = params;
+  const isCountrySlugHub = Boolean(canonicalBasePath?.startsWith('/country/'));
   const citations = portal
     ? Array.from(new Set([portal.primaryPortalUrl, portal.consularPortalUrl].filter(Boolean)))
     : [];
@@ -2066,11 +2072,17 @@ function buildCountryHubJsonLd(params: {
       {
         '@type': 'BreadcrumbList',
         '@id': `${canonicalUrl}#breadcrumb`,
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.visaapply.org/' },
-          { '@type': 'ListItem', position: 2, name: 'Global Immigration Hub', item: 'https://www.visaapply.org/immigration' },
-          { '@type': 'ListItem', position: 3, name: `${countryName} Immigration Hub`, item: canonicalUrl },
-        ],
+        itemListElement: isCountrySlugHub
+          ? [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.visaapply.org/' },
+              { '@type': 'ListItem', position: 2, name: 'All Countries', item: 'https://www.visaapply.org/country' },
+              { '@type': 'ListItem', position: 3, name: `${countryName} Visa Hub`, item: canonicalUrl },
+            ]
+          : [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.visaapply.org/' },
+              { '@type': 'ListItem', position: 2, name: 'Global Immigration Hub', item: 'https://www.visaapply.org/immigration' },
+              { '@type': 'ListItem', position: 3, name: `${countryName} Immigration Hub`, item: canonicalUrl },
+            ],
       },
       {
         '@type': 'CollectionPage',
@@ -2191,6 +2203,7 @@ const TOOL_SCHEMA_PATHS = new Set<string>([
 ]);
 
 const COLLECTION_SCHEMA_PATHS = new Set<string>([
+  '/country',
   '/immigration',
   '/routes',
   '/blogs',
@@ -2745,9 +2758,15 @@ function buildCountryHubSsrHtml(params: {
     faqs
   );
 
+  const isCountrySlugHub = Boolean(canonicalBasePath?.startsWith('/country/'));
+
   return `<main class="ssr-active-country" data-active-country="true" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
   <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;">
-    <a href="/">Home</a> &rsaquo; <a href="/immigration">Global Immigration Hub</a> &rsaquo; <span>${escapeHtml(countryName)} Immigration Hub</span>
+    ${
+      isCountrySlugHub
+        ? `<a href="/">Home</a> &rsaquo; <a href="/country">All Countries</a> &rsaquo; <span>${escapeHtml(countryName)} Visa Hub</span>`
+        : `<a href="/">Home</a> &rsaquo; <a href="/immigration">Global Immigration Hub</a> &rsaquo; <span>${escapeHtml(countryName)} Immigration Hub</span>`
+    }
   </nav>
   <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#047857;margin:0 0 8px 0;">
     Verified Active Country Record • Tier-1 Sovereign Government Sources (${escapeHtml(code.toUpperCase())})
@@ -2934,6 +2953,44 @@ function buildTrendingAndRegionalDirectorySsrHtml(): string {
     <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Complete 242-Country Official Visa Directory by Region (2026)</h2>
     ${regionsHtml}
   </section>`;
+}
+
+function buildCountrySlugDirectorySsrHtml(params: {
+  canonicalUrl: string;
+  title: string;
+  description: string;
+}): string {
+  const { title, description } = params;
+  const groups = getGroupedActiveCountriesByRegion();
+  const totalCount = groups.reduce((sum, g) => sum + g.countries.length, 0);
+  const regionsHtml = groups
+    .map((group) => {
+      const itemsHtml = group.countries
+        .map((item) => {
+          const slug = getCanonicalCountrySlug(item.code);
+          const portal = CANONICAL_ACTIVE_COUNTRY_PORTALS[item.code];
+          const domainNote = portal?.officialDomain ? ` (${escapeHtml(portal.officialDomain)})` : '';
+          return `<li><a href="/country/${escapeHtml(slug)}">${escapeHtml(item.name)} Official Visa Portal (${escapeHtml(item.code.toUpperCase())})</a>${domainNote}</li>`;
+        })
+        .join('\n');
+      return `<section aria-label="${escapeHtml(group.label)} Countries Directory">
+        <h2 style="font-size:20px;font-weight:700;margin:18px 0 8px 0;">${escapeHtml(group.label)} (${group.countries.length} Countries)</h2>
+        <p style="font-size:13px;color:#475569;margin:0 0 8px 0;">${escapeHtml(group.subtitle)}</p>
+        <ul style="padding-left:20px;margin:0 0 16px 0;">${itemsHtml}</ul>
+      </section>`;
+    })
+    .join('\n');
+
+  return `<main class="ssr-country-directory" data-country-directory="true" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
+  <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;">
+    <a href="/">Home</a> &rsaquo; <span>All ${totalCount} Countries</span>
+  </nav>
+  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(title)}</h1>
+  <p style="font-size:16px;color:#334155;margin:0 0 20px 0;">${escapeHtml(description)}</p>
+  <p style="font-size:12px;color:#475569;margin:0 0 20px 0;">Independent Information Portal: VisaApply.org is not affiliated with any government, embassy, or VFS Global.</p>
+  ${regionsHtml}
+  <p><a href="/immigration">Global Immigration &amp; Category Filter Hub</a> • <a href="/routes">All Bilateral Visa Routes</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
+</main>`;
 }
 
 function buildStaticDirectorySsrHtml(params: {

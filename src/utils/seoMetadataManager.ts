@@ -457,6 +457,12 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
       '100% Free Scholarship Finder: Compare Fully Funded, Partial, and Merit scholarships (Fulbright, Chevening, DAAD, Vanier, Gates Cambridge) and verify current deadlines on official portals.',
     breadcrumbName: 'Scholarship Finder',
   },
+  '/country': {
+    title: 'All 242 Countries Official Visa Portals & Directory (2026) – VisaApply.org',
+    description:
+      'Browse all 242 habitable countries and territories grouped by region with verified sovereign government visa portal links, processing windows, and /country/[slug] guides.',
+    breadcrumbName: 'All Countries',
+  },
   '/immigration': {
     title: 'Global Immigration & Residency Hub (249 Countries) – VisaApply.org',
     description:

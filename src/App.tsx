@@ -86,6 +86,7 @@ const PassportSevaGuidePage = React.lazy(() => import('./pages/PassportSevaGuide
 const OciPioGuidePage = React.lazy(() => import('./pages/OciPioGuidePage').then(m => ({ default: m.OciPioGuidePage })));
 const ScholarshipFinderPage = React.lazy(() => import('./pages/ScholarshipFinderPage').then(m => ({ default: m.ScholarshipFinderPage })));
 const GlobalImmigrationHubPage = React.lazy(() => import('./pages/GlobalImmigrationHubPage').then(m => ({ default: m.GlobalImmigrationHubPage })));
+const CountryDirectoryPage = React.lazy(() => import('./pages/CountryDirectoryPage').then(m => ({ default: m.CountryDirectoryPage })));
 const CountryImmigrationDetailPage = React.lazy(() => import('./pages/CountryImmigrationDetailPage').then(m => ({ default: m.CountryImmigrationDetailPage })));
 const CostCalculatorPage = React.lazy(() => import('./pages/tools/CostCalculatorPage').then(m => ({ default: m.CostCalculatorPage })));
 const FundsCalculatorPage = React.lazy(() => import('./pages/tools/FundsCalculatorPage').then(m => ({ default: m.FundsCalculatorPage })));
@@ -558,6 +559,7 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     path === '/oci- pio-guide/';
   const isScholarshipFinder = path === '/scholarship-finder' || path === '/scholarship-finder/' || path.startsWith('/scholarship-finder?');
   const isImmigrationHub = path === '/immigration' || path === '/immigration/';
+  const isCountryDirectory = cleanNoQueryPath === '/country';
   const immigrationDetailMatch = path.match(/^\/immigration\/([a-z]{2,3})(?:\/(work|student|study|tourist|visitor|business|investor|family|pr|permanent-residency|citizenship|digital_nomad|digital-nomad))?$/i);
   const rawCountrySlugMetaMatch = cleanNoQueryPath.match(/^\/country\/([^/]+)(?:\/([a-z0-9_-]+))?$/i);
   const rawLegacyCountriesMetaMatch = cleanNoQueryPath.match(/^\/countries\/([^/]+)(?:\/([a-z0-9_-]+))?$/i);
@@ -813,6 +815,9 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
   } else if (isScholarshipFinder) {
     title = 'Scholarship Finder (USA, UK, Canada, Australia, Germany) – VisaApply.org';
     description = '100% Free Scholarship Finder: Compare Fully Funded, Partial, and Merit scholarships (Fulbright, Chevening, DAAD, Vanier, Gates Cambridge) and verify current deadlines on official portals.';
+  } else if (isCountryDirectory) {
+    title = 'All 242 Countries Official Visa Portals & Directory (2026) – VisaApply.org';
+    description = 'Browse all 242 habitable countries and sovereign territories grouped by region with official government visa portals, typical processing windows, and document checklists.';
   } else if (isRoutes) {
     title = '61,752 Global Visa Routes (249 × 248 Any-to-Any Country Matrix) – VisaApply.org';
     description = 'Search all 61,752 bilateral visa routes between 249 countries and territories. Check Visa-Free, e-Visa, Visa on Arrival (VOA), and Embassy Visa requirements for any passport.';
@@ -1099,10 +1104,12 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     const cName = getCountryDisplayName(immCode);
     breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "Global Immigration Hub", "item": `${baseUrl}/immigration` });
     breadcrumbItems.push({ "@type": "ListItem", "position": 3, "name": `${cName} Immigration Hub`, "item": `${baseUrl}/immigration/${immCode}` });
+  } else if (isCountryDirectory) {
+    breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "All Countries", "item": `${baseUrl}/country` });
   } else if (validCountrySlugMeta) {
     const cName = validCountrySlugMeta.country.name;
     const countryHubUrl = `${baseUrl}/country/${validCountrySlugMeta.country.canonicalSlug}`;
-    breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "Global Immigration Hub", "item": `${baseUrl}/immigration` });
+    breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "All Countries", "item": `${baseUrl}/country` });
     breadcrumbItems.push({ "@type": "ListItem", "position": 3, "name": `${cName} Visa Hub`, "item": countryHubUrl });
     if (validCountrySlugMeta.catMeta) {
       breadcrumbItems.push({
@@ -3538,6 +3545,7 @@ export default function App() {
       ? rawImmigrationDetailMatch
       : null;
   const cleanRoutePathname = routePath.replace(/\/+$/, '') || '/';
+  const isCountryDirectory = cleanRoutePathname === '/country';
   const rawCountrySlugMatch = cleanRoutePathname.match(/^\/country\/([^/]+)(?:\/([a-z0-9_-]+))?$/i);
   const rawLegacyCountriesMatch = cleanRoutePathname.match(/^\/countries\/([^/]+)(?:\/([a-z0-9_-]+))?$/i);
   const rawSingleVisaCountryMatch = !/^\/visa\/[a-z0-9-]+\/[a-z0-9-]+$/i.test(cleanRoutePathname)
@@ -3664,7 +3672,7 @@ export default function App() {
     cleanPathSlug
   );
 
-  const isBlogMatch = !isHome && !isAnyAdminRoute && !isCanonicalPathway && !staticProgramRouteMatch && !isAtlysVsVisaApply && !isGoldenVisa && !isDummyTicket && !isCoverLetter && !isSlotAlert && !isPhotoResizer && !isRejectionAppeal && !isSopGenerator && !isVisaTracking && !isVisaMap && !isMultiCountryPlanner && !isBankStatementGuide && !isTravelInsuranceCompare && !isEsim249 && !isForexCardCompare && !isSponsorshipFinder && !isWorkPermitGuide && !isStudentVisaUniversity && !isPassportSevaGuide && !isOciPioGuide && !isScholarshipFinder && !isImmigrationHub && !immigrationDetailMatch && !countrySlugMatch && !rawCountrySlugMatch && !isRoutes && !isAbout && !isFlights && !isBlogs && !interviewMatch && !isAudit && !isContact && !isPrivacy && !isTerms && !isSitemap && !isVerification && !isCostCalculator && !isFundsCalculator && !isTimelinePlanner && !isDocumentChecklist && !isStayCalculator && !isReadinessChecker && !isEligibilityChecker && !isFamilyPlanner && !isVisaComparison && !isSourceVerifier && !isIntelligenceHub && !isGlobalDataCoverage && !isGlobalVerificationPilot && !isEvidenceTraceability && !isOfficialSourceMonitoring && !isGlobalVisaCoverageAudit &&
+  const isBlogMatch = !isHome && !isAnyAdminRoute && !isCanonicalPathway && !staticProgramRouteMatch && !isAtlysVsVisaApply && !isGoldenVisa && !isDummyTicket && !isCoverLetter && !isSlotAlert && !isPhotoResizer && !isRejectionAppeal && !isSopGenerator && !isVisaTracking && !isVisaMap && !isMultiCountryPlanner && !isBankStatementGuide && !isTravelInsuranceCompare && !isEsim249 && !isForexCardCompare && !isSponsorshipFinder && !isWorkPermitGuide && !isStudentVisaUniversity && !isPassportSevaGuide && !isOciPioGuide && !isScholarshipFinder && !isImmigrationHub && !isCountryDirectory && !immigrationDetailMatch && !countrySlugMatch && !rawCountrySlugMatch && !isRoutes && !isAbout && !isFlights && !isBlogs && !interviewMatch && !isAudit && !isContact && !isPrivacy && !isTerms && !isSitemap && !isVerification && !isCostCalculator && !isFundsCalculator && !isTimelinePlanner && !isDocumentChecklist && !isStayCalculator && !isReadinessChecker && !isEligibilityChecker && !isFamilyPlanner && !isVisaComparison && !isSourceVerifier && !isIntelligenceHub && !isGlobalDataCoverage && !isGlobalVerificationPilot && !isEvidenceTraceability && !isOfficialSourceMonitoring && !isGlobalVisaCoverageAudit &&
     !isLevel1Match && !isLevel2Match && !isLevel3Match && (
       isCanonicalPublishedEditorialSlug || Boolean(blogSlugMatch) || Boolean(matchedBlogArticle) || (
         !cleanPathSlug.includes('/') && (cleanPathSlug.includes('guide') || cleanPathSlug.includes('blog') || cleanPathSlug.includes('visa'))
@@ -4287,6 +4295,8 @@ export default function App() {
             locationSearch={routeSearch}
             initialCategory={immigrationDetailMatch[2]}
           />
+        ) : isCountryDirectory ? (
+          <CountryDirectoryPage navigate={navigate} />
         ) : countrySlugMatch ? (
           <CountryImmigrationDetailPage
             countryCode={countrySlugMatch.country.code}
