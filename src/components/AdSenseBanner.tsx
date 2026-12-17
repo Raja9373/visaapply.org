@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 declare global {
   interface Window {
@@ -102,9 +102,26 @@ export function AdSenseBanner({
   const suppressed = isAdFreeTrustRoute(effectivePath);
   const resolvedClient = resolveAdSenseClient();
   const resolvedSlot = resolveAdSenseSlot(placement, slot);
+  const insRef = useRef<HTMLModElement | null>(null);
+  const [isFilled, setIsFilled] = useState(false);
 
   useEffect(() => {
     if (suppressed) return;
+    setIsFilled(false);
+
+    const el = insRef.current;
+    const syncFillStatus = () => {
+      if (!el) return;
+      const status = el.getAttribute('data-ad-status');
+      if (status === 'filled') {
+        setIsFilled(true);
+      } else if (status === 'unfilled') {
+        setIsFilled(false);
+      } else if (el.offsetHeight > 0 && el.querySelector('iframe')) {
+        setIsFilled(true);
+      }
+    };
+
     try {
       if (typeof window !== 'undefined') {
         (window.adsbygoogle = window.adsbygoogle || []).push({});
@@ -112,6 +129,24 @@ export function AdSenseBanner({
     } catch {
       // Ignore adsbygoogle errors when blocked by browser or dev environment
     }
+
+    syncFillStatus();
+
+    let observer: MutationObserver | null = null;
+    if (el && typeof MutationObserver !== 'undefined') {
+      observer = new MutationObserver(() => syncFillStatus());
+      observer.observe(el, {
+        attributes: true,
+        attributeFilter: ['data-ad-status', 'style'],
+        childList: true,
+      });
+    }
+
+    const timer = typeof window !== 'undefined' ? window.setTimeout(syncFillStatus, 1800) : null;
+    return () => {
+      if (observer) observer.disconnect();
+      if (timer !== null && typeof window !== 'undefined') window.clearTimeout(timer);
+    };
   }, [suppressed, resolvedSlot, effectivePath]);
 
   if (suppressed) {
@@ -121,10 +156,17 @@ export function AdSenseBanner({
   return (
     <div
       data-adsense-placement={placement}
-      className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 w-full no-print ${className}`.trim()}
+      data-ad-filled={isFilled ? 'true' : 'false'}
+      aria-hidden={!isFilled}
+      className={
+        isFilled
+          ? `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 w-full no-print ${className}`.trim()
+          : 'h-0 overflow-hidden m-0 p-0 border-0 pointer-events-none no-print'
+      }
     >
       <div className="w-full text-center overflow-hidden flex items-center justify-center">
         <ins
+          ref={insRef}
           className="adsbygoogle"
           style={{ display: 'block', width: '100%' }}
           data-ad-client={resolvedClient}

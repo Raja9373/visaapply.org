@@ -491,12 +491,12 @@ test('9.8.5: Public sitemaps advertise only verified, published, indexable URLs 
 
   const flatXml = fs.readFileSync(path.join(publicDir, 'sitemap.xml'), 'utf8');
   const locs = [...flatXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 1987);
-  assert.equal(new Set(locs).size, 1987, 'Zero duplicate URLs in public/sitemap.xml');
+  assert.equal(locs.length, 2007);
+  assert.equal(new Set(locs).size, 2007, 'Zero duplicate URLs in public/sitemap.xml');
 
   // Verify every emitted lastmod is valid ISO YYYY-MM-DD
   const lastmods = [...flatXml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
-  assert.equal(lastmods.length, 1987);
+  assert.equal(lastmods.length, 2007);
   for (const lm of lastmods) {
     assert.match(lm, /^\d{4}-\d{2}-\d{2}$/, `Invalid lastmod format: ${lm}`);
   }

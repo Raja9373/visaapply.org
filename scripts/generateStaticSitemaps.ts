@@ -20,6 +20,7 @@ import {
 } from '../src/utils/seoMetadataManager';
 import { UNINHABITED_TERRITORY_CODES } from '../src/utils/ssrRouteRenderer';
 import { getCanonicalCountrySlug } from '../src/data/countrySlugRegistry';
+import { getAllTopCorridorSlugs } from '../src/data/topCorridors20';
 import { validateStaticCatalog } from './validateStaticCatalog';
 
 const BASE_ORIGIN = 'https://www.visaapply.org';
@@ -269,7 +270,7 @@ export function generateStaticSitemaps(options: GenerateStaticSitemapsOptions = 
     }
   }
 
-  // 4. Verified bilateral route overrides ONLY (eliminates tens of thousands of thin placeholder route URLs)
+  // 4. Verified bilateral route overrides & Top 20 most-searched visa corridors
   let verifiedRoutesCount = 0;
   for (const fp of listFiles(path.join(dataDir, 'routes/overrides'), '.json')) {
     const routes = readJson<BilateralRouteOverrideRecord[]>(fp);
@@ -284,6 +285,15 @@ export function generateStaticSitemaps(options: GenerateStaticSitemapsOptions = 
         'routes'
       );
     }
+  }
+  for (const corridorSlug of getAllTopCorridorSlugs()) {
+    pushEntry(
+      `/routes/${corridorSlug}`,
+      '2026-12-16',
+      'weekly',
+      '0.9',
+      'routes'
+    );
   }
 
   // 5. Published editorial articles ONLY (drafts strictly excluded)

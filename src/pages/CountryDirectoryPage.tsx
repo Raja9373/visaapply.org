@@ -65,7 +65,7 @@ export function CountryDirectoryPage({ navigate }: CountryDirectoryPageProps) {
               Home
             </a>
             <span aria-hidden="true">/</span>
-            <span className="text-slate-900 font-bold">All {totalCountries} Countries</span>
+            <span className="text-slate-900 font-bold">All 249 Countries &amp; Territories</span>
           </nav>
           <a
             href="/immigration"
@@ -86,10 +86,10 @@ export function CountryDirectoryPage({ navigate }: CountryDirectoryPageProps) {
         <div className="max-w-5xl mx-auto text-center space-y-4">
           <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-3.5 py-1 rounded-full text-xs font-extrabold tracking-wide uppercase text-emerald-200">
             <Shield className="w-3.5 h-3.5 text-emerald-300" aria-hidden="true" />
-            <span>{totalCountries} Verified Habitable Countries &amp; Territories</span>
+            <span>249 Countries &amp; Territories Directory ({totalCountries} Active Hubs)</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-            All {totalCountries} Countries — Official Visa Portals &amp; Guides (2026)
+            All 249 Countries &amp; Territories — Official Visa Portals &amp; Guides (2026)
           </h1>
           <p className="text-blue-100 text-base sm:text-lg max-w-3xl mx-auto">
             Browse every habitable sovereign nation and territory grouped by region with direct links to each country&apos;s verified government visa portal, document checklists, and visa categories.
@@ -109,7 +109,7 @@ export function CountryDirectoryPage({ navigate }: CountryDirectoryPageProps) {
                 aria-hidden="true"
               />
               <label htmlFor="country-directory-search" className="sr-only">
-                Search all 242 countries by name, ISO code, or official portal
+                Search all 249 countries and territories by name, ISO code, or official portal
               </label>
               <input
                 id="country-directory-search"
@@ -121,7 +121,7 @@ export function CountryDirectoryPage({ navigate }: CountryDirectoryPageProps) {
               />
             </div>
             <div className="text-xs font-bold text-slate-600 shrink-0 px-1">
-              Showing {matchingCount} of {totalCountries} Countries
+              Showing {matchingCount} of {totalCountries} Active Hubs (249 Countries &amp; Territories)
             </div>
           </div>
 
@@ -265,7 +265,7 @@ export function CountryDirectoryPage({ navigate }: CountryDirectoryPageProps) {
 
         <div className="bg-slate-100 border border-slate-200 rounded-2xl p-4 sm:p-5 text-xs text-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p>
-            <strong>Coverage Note:</strong> All 242 habitable countries and territories are active above. The remaining 7 uninhabited ISO territories (AQ, BV, GS, HM, IO, TF, UM) carry <code className="bg-white px-1 py-0.5 rounded border border-slate-200">noindex, follow</code> status with no civilian immigration portals.
+            <strong>Coverage Note:</strong> Across all 249 ISO Countries &amp; Territories, {totalCountries} habitable sovereign countries and territories are active above. The remaining 7 uninhabited ISO territories (AQ, BV, GS, HM, IO, TF, UM) carry <code className="bg-white px-1 py-0.5 rounded border border-slate-200">noindex, follow</code> status with no civilian immigration portals.
           </p>
           <a
             href="/sitemap"

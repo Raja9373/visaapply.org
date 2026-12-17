@@ -182,11 +182,11 @@ test('Phase 9.47 (8): Homepage renders high-CTR title, all 13 Trending Tier-1 hu
   const homeSsr = renderRouteSsrPayload('/');
   assert.equal(homeSsr.statusCode, 200);
   assert.ok(
-    homeSsr.title.includes('Official Visa Portals & Application Directory for All 242 Countries (2026)'),
+    homeSsr.title.includes('Official Visa Portals & Application Directory for All 249 Countries & Territories (2026)'),
     `Unexpected homepage SSR title: ${homeSsr.title}`
   );
   const rootIndexHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
-  assert.ok(rootIndexHtml.includes('Official Visa Portals &amp; Application Directory for All 242 Countries (2026)'));
+  assert.ok(rootIndexHtml.includes('Official Visa Portals &amp; Application Directory for All 249 Countries &amp; Territories (2026)'));
 
   for (const code of TRENDING_TIER1_HUB_CODES) {
     assert.ok(homeSsr.ssrBodyHtml.includes(`href="/immigration/${code}"`), `Homepage SSR missing Tier-1 link /immigration/${code}`);

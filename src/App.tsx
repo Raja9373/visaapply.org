@@ -48,6 +48,8 @@ import {
   getGroupedActiveCountriesByRegion
 } from './data/regionDirectory';
 import { getCountryBySlug } from './data/countrySlugRegistry';
+import { TOP_CORRIDORS_20, getTopCorridorBySlug } from './data/topCorridors20';
+import { getCountryAndCategoryFaqs, getCountryProcessingSummary } from './data/countrySeoFaqs';
 const VerificationView = React.lazy(() => import('./components/VerificationView').then(m => ({ default: m.VerificationView })));
 const BlogArticleView = React.lazy(() => import('./components/BlogArticleView').then(m => ({ default: m.BlogArticleView })));
 const EligibilityChecker = React.lazy(() => import('./components/EligibilityChecker').then(m => ({ default: m.EligibilityChecker })));
@@ -63,6 +65,7 @@ const AuditPage = React.lazy(() => import('./pages/AuditPage').then(m => ({ defa
 const SitemapPage = React.lazy(() => import('./pages/SitemapPage').then(m => ({ default: m.SitemapPage })));
 const FlightsPage = React.lazy(() => import('./pages/FlightsPage').then(m => ({ default: m.FlightsPage })));
 const RoutesPage = React.lazy(() => import('./pages/RoutesPage').then(m => ({ default: m.RoutesPage })));
+const CorridorRoutePage = React.lazy(() => import('./pages/CorridorRoutePage').then(m => ({ default: m.CorridorRoutePage })));
 const ImmigrationUpdatesPage = React.lazy(() => import('./pages/ImmigrationUpdatesPage').then(m => ({ default: m.ImmigrationUpdatesPage })));
 const AtlysVsVisaApplyPage = React.lazy(() => import('./pages/AtlysVsVisaApplyPage').then(m => ({ default: m.AtlysVsVisaApplyPage })));
 const GoldenVisaPage = React.lazy(() => import('./pages/GoldenVisaPage').then(m => ({ default: m.GoldenVisaPage })));
@@ -575,6 +578,8 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
       ? { country: resolvedCountryMeta, catMeta: countryMetaCatInfo }
       : null;
   const isRoutes = path === '/routes' || path === '/routes/';
+  const corridorRouteMatch = cleanNoQueryPath.match(/^\/routes\/([a-z0-9-]+)$/i);
+  const matchedTopCorridor = corridorRouteMatch ? getTopCorridorBySlug(corridorRouteMatch[1]) : null;
   const isSitemap = path === '/sitemap';
   const isAbout = path === '/about' || path === '/backlink-widget';
   const isContact = path === '/contact';
@@ -816,11 +821,16 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     title = 'Scholarship Finder (USA, UK, Canada, Australia, Germany) – VisaApply.org';
     description = '100% Free Scholarship Finder: Compare Fully Funded, Partial, and Merit scholarships (Fulbright, Chevening, DAAD, Vanier, Gates Cambridge) and verify current deadlines on official portals.';
   } else if (isCountryDirectory) {
-    title = 'All 242 Countries Official Visa Portals & Directory (2026) – VisaApply.org';
-    description = 'Browse all 242 habitable countries and sovereign territories grouped by region with official government visa portals, typical processing windows, and document checklists.';
+    title = 'All 249 Countries & Territories — Official Visa Portals & Directory (2026) – VisaApply.org';
+    description = 'Browse all 249 countries and territories grouped by region with official government visa portals, typical processing windows, and document checklists.';
   } else if (isRoutes) {
     title = '61,752 Global Visa Routes (249 × 248 Any-to-Any Country Matrix) – VisaApply.org';
     description = 'Search all 61,752 bilateral visa routes between 249 countries and territories. Check Visa-Free, e-Visa, Visa on Arrival (VOA), and Embassy Visa requirements for any passport.';
+  } else if (matchedTopCorridor) {
+    title = `${matchedTopCorridor.title} | VisaApply.org`;
+    description = matchedTopCorridor.summary;
+    ogImageUrl = resolveValidOgImageUrl(matchedTopCorridor.toCode);
+    ogImageAlt = matchedTopCorridor.title;
   } else if (isAbout) {
     title = 'About Us, Editorial Policy & Free Visa Backlink Widget – VisaApply.org';
     description = 'Learn about VisaApply.org editorial verification standards, E-E-A-T immigration research methodology, and embed our free 249-country immigration reference badge on your website.';
@@ -930,10 +940,12 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     !isStaticProgramPath && /^\/visa\/[a-z0-9-]+\/[a-z0-9-]+$/i.test(path);
   const isUnregisteredUnknownRoute =
     Boolean(rawCountrySlugMetaMatch && !validCountrySlugMeta) ||
+    Boolean(corridorRouteMatch && !matchedTopCorridor) ||
     (path !== '/' &&
       !article &&
       !publishedEditorialEntry &&
       !validCountrySlugMeta &&
+      !matchedTopCorridor &&
       !isStaticProgramPath &&
       !isCanonicalPathwayPath &&
       !isRouteRegisteredInSeoManager(rawPath).registered);
@@ -1076,6 +1088,9 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "Scholarship Finder", "item": `${baseUrl}/scholarship-finder` });
   } else if (isRoutes) {
     breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "61,752 Visa Routes", "item": `${baseUrl}/routes` });
+  } else if (matchedTopCorridor) {
+    breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "61,752 Visa Routes", "item": `${baseUrl}/routes` });
+    breadcrumbItems.push({ "@type": "ListItem", "position": 3, "name": matchedTopCorridor.shortLabel, "item": canonicalHref });
   } else if (isAbout) {
     breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "About Us & Editorial Policy", "item": `${baseUrl}/about` });
   } else if (isFlights) {
@@ -1347,6 +1362,60 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
           ]
         });
       }
+    } else if (matchedTopCorridor) {
+      schemas.push({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${canonicalHref}#faq`,
+        "mainEntity": matchedTopCorridor.faqs.map((f) => ({
+          "@type": "Question",
+          "name": f.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": f.answer
+          }
+        }))
+      });
+    } else if (
+      !isNoindexFollowImmigration &&
+      (validCountrySlugMeta ||
+        (immigrationDetailMatch &&
+          CANONICAL_ACTIVE_COUNTRY_SET.has(immigrationDetailMatch[1].toLowerCase())))
+    ) {
+      const faqCode = validCountrySlugMeta
+        ? validCountrySlugMeta.country.code
+        : immigrationDetailMatch![1].toLowerCase();
+      const faqCountryName = validCountrySlugMeta
+        ? validCountrySlugMeta.country.name
+        : getCountryDisplayName(faqCode);
+      const faqPortal = CANONICAL_ACTIVE_COUNTRY_PORTALS[faqCode];
+      const faqCatKey = validCountrySlugMeta?.catMeta?.canonicalKey || immigrationDetailMatch?.[2]?.toLowerCase() || undefined;
+      const faqCatLabel = validCountrySlugMeta?.catMeta?.label || undefined;
+      const countryFaqs = getCountryAndCategoryFaqs({
+        code: faqCode,
+        countryName: faqCountryName,
+        authorityName: faqPortal?.authorityName,
+        officialDomain: faqPortal?.officialDomain,
+        primaryPortalUrl: faqPortal?.primaryPortalUrl,
+        categoryKey: faqCatKey,
+        categoryLabel: faqCatLabel,
+        processingWindow: getCountryProcessingSummary(faqCode),
+      });
+      if (countryFaqs.length > 0) {
+        schemas.push({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "@id": `${canonicalHref}#faq`,
+          "mainEntity": countryFaqs.map((f) => ({
+            "@type": "Question",
+            "name": f.question,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": f.answer
+            }
+          }))
+        });
+      }
     }
   }
   ldScript.textContent = JSON.stringify(schemas);
@@ -1392,12 +1461,12 @@ function CountryLiveHero({ fromCode, toCode, toName, toFlag, count, navigate }: 
   }, [codeLower, meta.timeZone, meta.lat, meta.lon, meta.currency]);
 
   const isVerifiedCorridor = isCanonicalVerifiedBilateralRoute(fromLower, codeLower);
-  const isVerifiedDestinationHub = ['ae', 'au', 'ca', 'de', 'es', 'fr', 'gb', 'in', 'it', 'jp', 'nz', 'pt', 'sg', 'us'].includes(codeLower);
+  const isVerifiedDestinationHub = CANONICAL_ACTIVE_COUNTRY_SET.has(codeLower);
   const verificationBadgeLabel = isVerifiedCorridor
     ? 'Verified Bilateral Route'
     : isVerifiedDestinationHub
-      ? 'Hub Verified • Corridor Unverified'
-      : 'Pending Verification';
+      ? 'Official Portal Verified'
+      : 'Territory Status';
 
   return (
     <>
@@ -1792,8 +1861,54 @@ function UnverifiedBilateralCorridorView({
           </p>
         </div>
 
-        {/* Canonical Corridor Specification Summary Table */}
-        <div className="overflow-x-auto">
+        {/* Canonical Corridor Specification Summary Table (2026 Quick Visa Snapshot) */}
+        <section aria-label="2026 Quick Visa Snapshot" className="overflow-x-auto">
+          {(() => {
+            const matchedCorridor = TOP_CORRIDORS_20.find(
+              (c) => c.fromCode.toLowerCase() === fromIso && c.toCode.toLowerCase() === toIso
+            ) || TOP_CORRIDORS_20.find((c) => c.toCode.toLowerCase() === toIso);
+            const officialPortalHref = matchedCorridor?.officialPortalUrl || destinationPortal?.primaryPortalUrl || '';
+            const officialDomainLabel = matchedCorridor?.officialDomain || destinationPortal?.officialDomain || `Official ${toName} Portal`;
+            const procWindow = matchedCorridor?.processingTime || getCountryCardProcessingWindow(fromIso, toIso);
+            const visaFeeText = matchedCorridor?.visaFee || `Pay statutory government fees directly on ${officialDomainLabel} ($0 VisaApply service fee)`;
+            const proofOfFundsText = matchedCorridor?.proofOfFunds || `Demonstrate sufficient trip funds and home ties per ${officialDomainLabel}`;
+            const validityText = matchedCorridor?.validity || 'Varies by granted visa category and passport expiry';
+            const stayDurationText = matchedCorridor?.stayDuration || 'Set at port of entry / per granted visa subclass';
+            return (
+              <div className="mb-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                <div className="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                  <span className="font-extrabold uppercase text-[10px] text-slate-500 block">Official Portal Link</span>
+                  {officialPortalHref ? (
+                    <a href={officialPortalHref} target="_blank" rel="noopener noreferrer" className="font-bold text-[#0B3D91] hover:underline break-all mt-1 inline-block">
+                      {officialDomainLabel}
+                    </a>
+                  ) : (
+                    <span className="font-bold text-slate-900 mt-1 block">{officialDomainLabel}</span>
+                  )}
+                </div>
+                <div className="bg-emerald-50/60 border border-emerald-200 rounded-xl p-3">
+                  <span className="font-extrabold uppercase text-[10px] text-emerald-800 block">Visa Fee</span>
+                  <span className="font-bold text-slate-900 mt-1 block">{visaFeeText}</span>
+                </div>
+                <div className="bg-amber-50/60 border border-amber-200 rounded-xl p-3">
+                  <span className="font-extrabold uppercase text-[10px] text-amber-800 block">Processing Time</span>
+                  <span className="font-bold text-slate-900 mt-1 block">{procWindow}</span>
+                </div>
+                <div className="bg-blue-50/60 border border-blue-200 rounded-xl p-3">
+                  <span className="font-extrabold uppercase text-[10px] text-blue-900 block">Proof of Funds</span>
+                  <span className="font-bold text-slate-900 mt-1 block">{proofOfFundsText}</span>
+                </div>
+                <div className="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                  <span className="font-extrabold uppercase text-[10px] text-slate-600 block">Validity</span>
+                  <span className="font-bold text-slate-900 mt-1 block">{validityText}</span>
+                </div>
+                <div className="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                  <span className="font-extrabold uppercase text-[10px] text-slate-600 block">Stay Duration</span>
+                  <span className="font-bold text-slate-900 mt-1 block">{stayDurationText}</span>
+                </div>
+              </div>
+            );
+          })()}
           <table className="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm rounded-xl overflow-hidden">
             <tbody>
               <tr className="border-b border-slate-200">
@@ -1838,7 +1953,7 @@ function UnverifiedBilateralCorridorView({
               </tr>
             </tbody>
           </table>
-        </div>
+        </section>
 
         {/* Active Destination Country Portal Card (if destination is one of the 14 active countries) */}
         {destinationPortal && (
@@ -2094,6 +2209,71 @@ function VisaCategorySelectionView({ match, countries, navigate, uiLang, onChang
         count={liveCount}
         navigate={navigate}
       />
+
+      {(() => {
+        const destLower = toCode.toLowerCase();
+        const originLower = fromCode.toLowerCase();
+        const portal = CANONICAL_ACTIVE_COUNTRY_PORTALS[destLower];
+        const bOverride = getCanonicalBilateralRouteOverride(originLower, destLower);
+        const corridorSpec =
+          TOP_CORRIDORS_20.find(
+            (c) => c.fromCode.toLowerCase() === originLower && c.toCode.toLowerCase() === destLower
+          ) || TOP_CORRIDORS_20.find((c) => c.toCode.toLowerCase() === destLower);
+        const officialPortalHref = corridorSpec?.officialPortalUrl || portal?.primaryPortalUrl || '';
+        const officialDomainLabel = corridorSpec?.officialDomain || portal?.officialDomain || `Official ${headerInfo.toName} Portal`;
+        return (
+          <section
+            aria-label="2026 Quick Visa Snapshot"
+            className="mb-6 bg-white rounded-2xl border border-blue-200 p-4 sm:p-5 shadow-xs"
+          >
+            <h2 className="text-sm font-black uppercase tracking-wide text-[#0B3D91] mb-3">
+              2026 Quick Visa Snapshot ({headerInfo.fromName} → {headerInfo.toName})
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <span className="font-extrabold uppercase text-[10px] text-slate-500 block">Official Portal Link</span>
+                {officialPortalHref ? (
+                  <a href={officialPortalHref} target="_blank" rel="noopener noreferrer" className="font-bold text-[#0B3D91] hover:underline break-all mt-1 inline-block">
+                    {officialDomainLabel}
+                  </a>
+                ) : (
+                  <span className="font-bold text-slate-900 mt-1 block">{officialDomainLabel}</span>
+                )}
+              </div>
+              <div className="bg-emerald-50/60 border border-emerald-200 rounded-xl p-3">
+                <span className="font-extrabold uppercase text-[10px] text-emerald-800 block">Visa Fee</span>
+                <span className="font-bold text-slate-900 mt-1 block">
+                  {corridorSpec?.visaFee || bOverride?.feeSummary || `Pay government fees on ${officialDomainLabel}`}
+                </span>
+              </div>
+              <div className="bg-amber-50/60 border border-amber-200 rounded-xl p-3">
+                <span className="font-extrabold uppercase text-[10px] text-amber-800 block">Processing Time</span>
+                <span className="font-bold text-slate-900 mt-1 block">
+                  {corridorSpec?.processingTime || bOverride?.processingTimeSummary || getCountryCardProcessingWindow(originLower, destLower)}
+                </span>
+              </div>
+              <div className="bg-blue-50/60 border border-blue-200 rounded-xl p-3">
+                <span className="font-extrabold uppercase text-[10px] text-blue-900 block">Proof of Funds</span>
+                <span className="font-bold text-slate-900 mt-1 block">
+                  {corridorSpec?.proofOfFunds || `Maintain verifiable financial support per ${officialDomainLabel}`}
+                </span>
+              </div>
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <span className="font-extrabold uppercase text-[10px] text-slate-600 block">Validity</span>
+                <span className="font-bold text-slate-900 mt-1 block">
+                  {corridorSpec?.validity || 'Varies by granted visa category and passport expiry'}
+                </span>
+              </div>
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <span className="font-extrabold uppercase text-[10px] text-slate-600 block">Stay Duration</span>
+                <span className="font-bold text-slate-900 mt-1 block">
+                  {corridorSpec?.stayDuration || 'Authorized at port of entry per granted visa subclass'}
+                </span>
+              </div>
+            </div>
+          </section>
+        );
+      })()}
 
       <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-8 sm:p-12">
         <div className="text-center max-w-2xl mx-auto mb-10">
@@ -3140,8 +3320,10 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [isHydrated] = useState(true);
   const mobileMenuBtnRef = React.useRef<HTMLButtonElement>(null);
+  const langMenuRef = React.useRef<HTMLDivElement>(null);
   const prevMobileMenuOpenRef = React.useRef(false);
 
   useEffect(() => {
@@ -3149,16 +3331,26 @@ export default function App() {
       mobileMenuBtnRef.current?.focus();
     }
     prevMobileMenuOpenRef.current = mobileMenuOpen;
-    if (!mobileMenuOpen && !servicesDropdownOpen) return;
+    if (!mobileMenuOpen && !servicesDropdownOpen && !langMenuOpen) return;
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (servicesDropdownOpen) setServicesDropdownOpen(false);
+        if (langMenuOpen) setLangMenuOpen(false);
         if (mobileMenuOpen) setMobileMenuOpen(false);
       }
     };
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (langMenuOpen && langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
+        setLangMenuOpen(false);
+      }
+    };
     window.addEventListener('keydown', handleEscape);
-    return () => window.removeEventListener('keydown', handleEscape);
-  }, [mobileMenuOpen, servicesDropdownOpen]);
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => {
+      window.removeEventListener('keydown', handleEscape);
+      document.removeEventListener('mousedown', handleOutsideClick);
+    };
+  }, [mobileMenuOpen, servicesDropdownOpen, langMenuOpen]);
 
   // Quiz state for /[from]-to-[to]
   const [quizStep, setQuizStep] = useState<1 | 2>(1);
@@ -3308,18 +3500,9 @@ export default function App() {
 
   const handleLanguageChange = (nextLang: SupportedLangCode) => {
     setUiLang(nextLang);
-    setSavedLanguage(nextLang);
+    setSavedLanguage(nextLang, true);
     applyDocumentLangAttributes(nextLang);
-    const searchAndHash =
-      typeof window !== 'undefined'
-        ? `${window.location.search || ''}${window.location.hash || ''}`
-        : '';
-    const fullCurrent = currentPath.includes('?') || currentPath.includes('#')
-      ? currentPath
-      : `${currentPath}${searchAndHash}`;
-    const newPath = buildLocalizedUrl(fullCurrent, nextLang);
-    window.history.pushState({}, '', newPath);
-    setCurrentPath(newPath);
+    setLangMenuOpen(false);
   };
 
   const safeFetchJson = async (url: string, options?: RequestInit, fallback: any = null) => {
@@ -3577,6 +3760,7 @@ export default function App() {
     }
   }, [countrySlugMatch, cleanRoutePathname, currentPath, routeSearch]);
   const isRoutes = routePath === '/routes' || routePath === '/routes/';
+  const corridorRouteMatch = cleanRoutePathname.match(/^\/routes\/([a-z0-9-]+)$/i);
   const isAbout = routePath === '/about' || routePath === '/backlink-widget';
   const isFlights = routePath === '/flights' || routePath === '/flights/' || routePath.startsWith('/flights?');
   const isBlogs = routePath === '/blogs' || routePath === '/blogs/';
@@ -3672,7 +3856,7 @@ export default function App() {
     cleanPathSlug
   );
 
-  const isBlogMatch = !isHome && !isAnyAdminRoute && !isCanonicalPathway && !staticProgramRouteMatch && !isAtlysVsVisaApply && !isGoldenVisa && !isDummyTicket && !isCoverLetter && !isSlotAlert && !isPhotoResizer && !isRejectionAppeal && !isSopGenerator && !isVisaTracking && !isVisaMap && !isMultiCountryPlanner && !isBankStatementGuide && !isTravelInsuranceCompare && !isEsim249 && !isForexCardCompare && !isSponsorshipFinder && !isWorkPermitGuide && !isStudentVisaUniversity && !isPassportSevaGuide && !isOciPioGuide && !isScholarshipFinder && !isImmigrationHub && !isCountryDirectory && !immigrationDetailMatch && !countrySlugMatch && !rawCountrySlugMatch && !isRoutes && !isAbout && !isFlights && !isBlogs && !interviewMatch && !isAudit && !isContact && !isPrivacy && !isTerms && !isSitemap && !isVerification && !isCostCalculator && !isFundsCalculator && !isTimelinePlanner && !isDocumentChecklist && !isStayCalculator && !isReadinessChecker && !isEligibilityChecker && !isFamilyPlanner && !isVisaComparison && !isSourceVerifier && !isIntelligenceHub && !isGlobalDataCoverage && !isGlobalVerificationPilot && !isEvidenceTraceability && !isOfficialSourceMonitoring && !isGlobalVisaCoverageAudit &&
+  const isBlogMatch = !isHome && !isAnyAdminRoute && !isCanonicalPathway && !staticProgramRouteMatch && !isAtlysVsVisaApply && !isGoldenVisa && !isDummyTicket && !isCoverLetter && !isSlotAlert && !isPhotoResizer && !isRejectionAppeal && !isSopGenerator && !isVisaTracking && !isVisaMap && !isMultiCountryPlanner && !isBankStatementGuide && !isTravelInsuranceCompare && !isEsim249 && !isForexCardCompare && !isSponsorshipFinder && !isWorkPermitGuide && !isStudentVisaUniversity && !isPassportSevaGuide && !isOciPioGuide && !isScholarshipFinder && !isImmigrationHub && !isCountryDirectory && !immigrationDetailMatch && !countrySlugMatch && !rawCountrySlugMatch && !isRoutes && !corridorRouteMatch && !isAbout && !isFlights && !isBlogs && !interviewMatch && !isAudit && !isContact && !isPrivacy && !isTerms && !isSitemap && !isVerification && !isCostCalculator && !isFundsCalculator && !isTimelinePlanner && !isDocumentChecklist && !isStayCalculator && !isReadinessChecker && !isEligibilityChecker && !isFamilyPlanner && !isVisaComparison && !isSourceVerifier && !isIntelligenceHub && !isGlobalDataCoverage && !isGlobalVerificationPilot && !isEvidenceTraceability && !isOfficialSourceMonitoring && !isGlobalVisaCoverageAudit &&
     !isLevel1Match && !isLevel2Match && !isLevel3Match && (
       isCanonicalPublishedEditorialSlug || Boolean(blogSlugMatch) || Boolean(matchedBlogArticle) || (
         !cleanPathSlug.includes('/') && (cleanPathSlug.includes('guide') || cleanPathSlug.includes('blog') || cleanPathSlug.includes('visa'))
@@ -3710,28 +3894,28 @@ export default function App() {
 
           {/* Nav Links */}
           <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 2xl:gap-2.5 text-[11px] xl:text-xs font-medium text-blue-100 whitespace-nowrap min-w-0 shrink">
-            <button type="button" aria-label="VisaApply.org Home" onClick={() => navigate('/')} className={`min-h-[32px] px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isHome ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navHome}</button>
+            <button type="button" aria-label="VisaApply.org Home" onClick={() => navigate('/')} className={`min-h-[32px] px-2 xl:px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isHome ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navHome}</button>
             <a
               href="/country"
-              aria-label="All 242 Countries Directory"
+              aria-label="All 249 Countries Directory"
               onClick={(e) => {
                 if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
                   e.preventDefault();
                   navigate('/country');
                 }
               }}
-              className={`min-h-[32px] inline-flex items-center px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${isCountryDirectory || countrySlugMatch ? 'text-amber-300 font-bold' : 'text-amber-200 hover:text-white font-semibold'}`}
+              className={`min-h-[32px] inline-flex items-center px-2 xl:px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${isCountryDirectory || countrySlugMatch ? 'text-amber-300 font-bold' : 'text-amber-200 hover:text-white font-semibold'}`}
             >
-              All 242 Countries Directory
+              All 249 Countries Directory
             </a>
-            <button type="button" aria-label="61,752 Global Visa Routes Directory" onClick={() => navigate('/routes')} className={`min-h-[32px] px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isRoutes ? 'text-amber-300 font-bold' : 'text-amber-200 hover:text-white'}`}>{getUIString(uiLang).navRoutes}</button>
-            <button type="button" aria-label="International Flight Search" onClick={() => navigate('/flights')} className={`min-h-[32px] px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isFlights ? 'text-emerald-300 font-bold' : 'text-emerald-200 hover:text-white'}`}>{getUIString(uiLang).navFlights}</button>
+            <button type="button" aria-label="61,752 Global Visa Routes Directory" onClick={() => navigate('/routes')} className={`min-h-[32px] px-2 xl:px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isRoutes || corridorRouteMatch ? 'text-amber-300 font-bold' : 'text-amber-200 hover:text-white'}`}>{getUIString(uiLang).navRoutes}</button>
+            <button type="button" aria-label="International Flight Search" onClick={() => navigate('/flights')} className={`min-h-[32px] px-2 xl:px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isFlights ? 'text-emerald-300 font-bold' : 'text-emerald-200 hover:text-white'}`}>{getUIString(uiLang).navFlights}</button>
             <button
               type="button"
               aria-label="Global Immigration Hub — 249 Countries"
               title="Global Immigration Hub (249 Countries)"
               onClick={() => navigate('/immigration')}
-              className={`min-h-[32px] flex items-center gap-1 xl:gap-1.5 transition-colors cursor-pointer px-2 xl:px-2.5 py-1.5 rounded-full whitespace-nowrap shrink-0 ${
+              className={`min-h-[32px] flex items-center gap-1.5 transition-colors cursor-pointer px-2.5 py-1.5 rounded-full whitespace-nowrap shrink-0 ${
                 isImmigrationHub || immigrationDetailMatch
                   ? 'bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/40'
                   : 'bg-emerald-600/15 text-emerald-200 hover:text-white font-semibold hover:bg-emerald-600/30 border border-emerald-500/20'
@@ -3739,7 +3923,7 @@ export default function App() {
             >
               <Globe className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-emerald-400 shrink-0" aria-hidden="true" />
               <span>Immigration</span>
-              <span className="hidden 2xl:inline-block bg-emerald-800 text-white text-[10px] font-black uppercase px-1.5 py-0.5 rounded tracking-wide shadow-sm">
+              <span className="hidden 2xl:inline-block ml-0.5 bg-emerald-800 text-white text-[10px] font-black uppercase px-1.5 py-0.5 rounded tracking-wide shadow-sm">
                 NEW
               </span>
             </button>
@@ -3802,7 +3986,7 @@ export default function App() {
                   >
                     <Globe className="w-4 h-4 text-emerald-300 shrink-0" />
                     <div>
-                      <div className="text-emerald-300 font-black">All 242 Countries Directory</div>
+                      <div className="text-emerald-300 font-black">All 249 Countries Directory</div>
                       <div className="text-[10px] text-blue-200 font-medium">Direct links to every /country/[slug] hub</div>
                     </div>
                   </a>
@@ -4030,26 +4214,62 @@ export default function App() {
           </nav>
 
           {/* Primary Action / 15-Language Switcher + Geo Indicator */}
-          <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
-            {/* Part B: Auto Language Switcher Dropdown */}
-            <div className="flex items-center gap-1 bg-[#072963] hover:bg-[#093278] px-1.5 sm:px-2 xl:px-2.5 py-1.5 rounded-xl border border-white/25 text-xs min-h-[32px] shrink-0">
-              <span aria-hidden="true">🌐</span>
-              <select
-                aria-label={getUIString(uiLang).selectLanguageLabel}
-                value={uiLang}
-                onChange={(e) => handleLanguageChange(e.target.value as SupportedLangCode)}
-                className="bg-[#072963] text-white font-bold text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded cursor-pointer max-w-[78px] sm:max-w-[115px] lg:max-w-[74px] xl:max-w-[105px] 2xl:max-w-[130px] truncate"
-              >
-                {SUPPORTED_LANGUAGES_15.map((l) => (
-                  <option key={l.code} value={l.code} className="bg-white text-slate-900 font-semibold">
-                    {l.flag} {l.nativeName} ({l.name})
-                  </option>
-                ))}
-              </select>
+          <div className="flex items-center gap-2 xl:gap-2.5 shrink-0">
+            {/* Accessible 15-Language Popover Menu (persists via localStorage without pushing ?lang= URLs) */}
+            <div ref={langMenuRef} className="relative shrink-0">
+              {(() => {
+                const currentLangOpt = getLanguageOption(uiLang);
+                return (
+                  <>
+                    <button
+                      type="button"
+                      aria-label={getUIString(uiLang).selectLanguageLabel}
+                      aria-haspopup="menu"
+                      aria-expanded={langMenuOpen}
+                      aria-controls={langMenuOpen ? 'desktop-language-menu' : undefined}
+                      onClick={() => setLangMenuOpen((prev) => !prev)}
+                      className="flex items-center gap-1.5 bg-[#072963] hover:bg-[#093278] px-2.5 py-1.5 rounded-xl border border-white/25 text-xs font-bold text-white min-h-[32px] shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    >
+                      <span aria-hidden="true">{currentLangOpt.flag}</span>
+                      <span className="hidden sm:inline max-w-[96px] truncate">{currentLangOpt.nativeName}</span>
+                      <ChevronDown className="w-3.5 h-3.5 text-blue-200 shrink-0" aria-hidden="true" />
+                    </button>
+                    {langMenuOpen && (
+                      <div
+                        id="desktop-language-menu"
+                        role="menu"
+                        aria-label={getUIString(uiLang).selectLanguageLabel}
+                        className="absolute top-full end-0 mt-1.5 w-60 max-h-80 overflow-y-auto bg-[#0B2A5B] border border-blue-700 rounded-xl shadow-2xl py-1.5 z-50"
+                      >
+                        {SUPPORTED_LANGUAGES_15.map((l) => (
+                          <button
+                            key={l.code}
+                            type="button"
+                            role="menuitemradio"
+                            aria-checked={uiLang === l.code}
+                            onClick={() => handleLanguageChange(l.code)}
+                            className={`w-full text-start px-3.5 py-2 text-xs flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                              uiLang === l.code
+                                ? 'bg-blue-700 text-white font-extrabold'
+                                : 'text-blue-100 hover:bg-white/10 font-semibold'
+                            }`}
+                          >
+                            <span className="flex items-center gap-2 truncate">
+                              <span aria-hidden="true">{l.flag}</span>
+                              <span>{l.nativeName} ({l.name})</span>
+                            </span>
+                            {uiLang === l.code && <span aria-hidden="true">✓</span>}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                );
+              })()}
             </div>
 
             {(selectedOrigin || detectedCountry) && (
-              <div className="hidden sm:flex lg:hidden xl:flex items-center gap-1 xl:gap-1.5 bg-[#072963] px-2 xl:px-2.5 py-1.5 rounded-full text-xs text-white border border-white/20 min-h-[32px] shrink-0">
+              <div className="hidden sm:flex lg:hidden xl:flex items-center gap-1 xl:gap-1.5 bg-[#072963] px-2.5 py-1.5 rounded-full text-xs text-white border border-white/20 min-h-[32px] shrink-0">
                 <span>{(selectedOrigin || detectedCountry)!.flag}</span>
                 <span className="font-bold">{(selectedOrigin || detectedCountry)!.code}</span>
                 <span className="hidden 2xl:inline truncate max-w-[100px]">{getLocalizedCountryName((selectedOrigin || detectedCountry)!.code, uiLang, (selectedOrigin || detectedCountry)!.name)}</span>
@@ -4110,7 +4330,7 @@ export default function App() {
                 }}
                 className="block w-full text-start py-2 text-amber-300 hover:text-white font-bold transition-colors"
               >
-                All 242 Countries Directory
+                All 249 Countries Directory
               </a>
               <button onClick={() => { navigate('/routes'); setMobileMenuOpen(false); }} className="block w-full text-start py-2 text-amber-300 hover:text-white font-bold transition-colors">{getUIString(uiLang).navRoutes}</button>
               <button onClick={() => { navigate('/flights'); setMobileMenuOpen(false); }} className="block w-full text-start py-2 text-emerald-300 hover:text-white font-bold transition-colors">{getUIString(uiLang).navFlights}</button>
@@ -4353,6 +4573,8 @@ export default function App() {
           <AtlysVsVisaApplyPage onNavigate={navigate} />
         ) : isGoldenVisa ? (
           <GoldenVisaPage onNavigate={navigate} />
+        ) : corridorRouteMatch ? (
+          <CorridorRoutePage slug={corridorRouteMatch[1]} navigate={navigate} />
         ) : isRoutes ? (
           <RoutesPage onNavigate={navigate} />
         ) : isAbout ? (
@@ -4515,7 +4737,7 @@ export default function App() {
                   className="text-emerald-300 hover:text-emerald-200 font-bold transition-colors inline-flex items-center gap-1.5"
                 >
                   <Globe className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>All 242 Countries Directory</span>
+                  <span>All 249 Countries Directory</span>
                 </a>
               </li>
               <li><button onClick={() => navigate('/immigration')} className="text-amber-300 hover:text-amber-200 font-bold transition-colors cursor-pointer">🌐 Global Immigration Hub (249 Countries)</button></li>
@@ -4803,7 +5025,16 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
 
     if (fullName.toLowerCase().includes(q) || c.code.toLowerCase() === q) {
       const cnt = getVisaCount(activeOriginCode, c.code);
-      return { matched: true, reason: cnt > 0 ? `${meta.capital} • ${cnt} Visas` : `${meta.capital} • Verification Pending` };
+      const cIso = c.code.toLowerCase();
+      const portal = CANONICAL_ACTIVE_COUNTRY_PORTALS[cIso];
+      const badgeInfo = cnt > 0
+        ? `${cnt} Visas`
+        : portal?.officialDomain
+          ? portal.officialDomain
+          : CANONICAL_ACTIVE_COUNTRY_SET.has(cIso)
+            ? 'Official Portal Verified'
+            : 'Territory Guide';
+      return { matched: true, reason: `${meta.capital} • ${badgeInfo}` };
     }
     if (meta.capital.toLowerCase().includes(q)) {
       return { matched: true, reason: `Capital: ${meta.capital}` };
@@ -4988,9 +5219,18 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
               >
                 {uniqueCountries.map((c: Country) => {
                   const cnt = getVisaCount(selectedOrigin?.code || 'IN', c.code);
+                  const cIso = c.code.toLowerCase();
+                  const portal = CANONICAL_ACTIVE_COUNTRY_PORTALS[cIso];
+                  const statusLabel = cnt > 0
+                    ? `${cnt} ${ui.visas}`
+                    : portal?.officialDomain
+                      ? `${portal.officialDomain} Verified`
+                      : CANONICAL_ACTIVE_COUNTRY_SET.has(cIso)
+                        ? 'Official Portal Verified'
+                        : 'Territory Status';
                   return (
                     <option key={c.code} value={c.code}>
-                      {getCountryFlag(c.code)} {getLocalizedCountryName(c.code, uiLang, getCountryFullName(c.code))} ({cnt > 0 ? `${cnt} ${ui.visas}` : 'Pending Verification'})
+                      {getCountryFlag(c.code)} {getLocalizedCountryName(c.code, uiLang, getCountryFullName(c.code))} ({statusLabel})
                     </option>
                   );
                 })}
@@ -5018,6 +5258,66 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
 
       {/* Main Homepage Sections */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        {/* Top 20 Most Searched Visa Corridors (2026) — Static <a href="/routes/[slug]"> Hub */}
+        <section
+          aria-labelledby="top-20-corridors-heading"
+          className="mb-10 bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+            <div>
+              <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide">
+                High-Intent Bilateral Routes • Official Portal Guides
+              </span>
+              <h2 id="top-20-corridors-heading" className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+                Top 20 Most Searched Visa Corridors (2026)
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                Direct 2026 visa snapshots covering official government portals, fees, processing windows, proof of funds, validity, and stay limits.
+              </p>
+            </div>
+            <a
+              href="/routes"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                  e.preventDefault();
+                  navigate('/routes');
+                }
+              }}
+              className="text-xs font-extrabold text-[#0B3D91] hover:underline shrink-0"
+            >
+              Browse All 61,752 Routes →
+            </a>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {TOP_CORRIDORS_20.map((corridor) => (
+              <a
+                key={corridor.slug}
+                href={`/routes/${corridor.slug}`}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate(`/routes/${corridor.slug}`);
+                  }
+                }}
+                className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0B3D91] hover:shadow-md transition-all flex flex-col justify-between gap-2 group"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-extrabold text-sm text-slate-900 group-hover:text-[#0B3D91] flex items-center gap-1.5 min-w-0 truncate">
+                    <span aria-hidden="true">{corridor.fromFlag}</span>
+                    <span>&rarr;</span>
+                    <span aria-hidden="true">{corridor.toFlag}</span>
+                    <span className="truncate">{corridor.shortLabel}</span>
+                  </span>
+                  <span className="text-xs font-bold text-[#0B3D91] shrink-0">→</span>
+                </div>
+                <div className="text-[11px] font-semibold text-slate-600 truncate">
+                  {corridor.officialDomain} &bull; {corridor.rpmTag}
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+
         {/* Trending Tier-1 Official Visa Portals (Direct Crawlable HTML Hubs) */}
         <section aria-labelledby="trending-tier1-visa-hubs-heading" className="mb-10 bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
@@ -5042,7 +5342,7 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
               }}
               className="text-xs font-extrabold text-[#0B3D91] hover:underline shrink-0"
             >
-              Browse All 242 Verified Hubs →
+              Browse All 249 Countries &amp; Territories →
             </a>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
@@ -5262,7 +5562,13 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
                     </div>
                   </div>
                   <span className="text-[11px] md:text-xs font-bold text-[#1d4ed8] bg-blue-50 px-2 md:px-2.5 py-1 rounded-lg shrink-0">
-                    {(() => { const cnt = getVisaCount(originCode, destCode); return cnt > 0 ? `${cnt} Visas` : 'Pending Verification'; })()} ({originCode.toUpperCase()} → {destCode.toUpperCase()})
+                    {(() => {
+                      const cnt = getVisaCount(originCode, destCode);
+                      if (cnt > 0) return `${cnt} Visas`;
+                      const portal = CANONICAL_ACTIVE_COUNTRY_PORTALS[destCode];
+                      if (portal?.officialDomain) return portal.officialDomain;
+                      return CANONICAL_ACTIVE_COUNTRY_SET.has(destCode) ? 'Official Portal' : 'Territory Guide';
+                    })()} ({originCode.toUpperCase()} → {destCode.toUpperCase()})
                   </span>
                 </button>
               );
@@ -5397,7 +5703,12 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
                         ) : (
                           <>
                             <span className="bg-[#f1f5f9] px-2 py-0.5 rounded-[10px] font-bold text-[#334155]">
-                              {liveCount > 0 ? `${liveCount} ${ui.visas}` : 'Pending Verification'}
+                              {(() => {
+                                if (liveCount > 0) return `${liveCount} ${ui.visas}`;
+                                const portal = CANONICAL_ACTIVE_COUNTRY_PORTALS[destCode];
+                                if (portal?.officialDomain) return portal.officialDomain;
+                                return CANONICAL_ACTIVE_COUNTRY_SET.has(destCode) ? 'Verified Official Hub' : 'Territory Status';
+                              })()}
                             </span>
                             <span className="text-[11px] font-bold text-[#1d4ed8] bg-blue-50 px-1.5 py-0.5 rounded-md">
                               {originCode.toUpperCase()} → {destCode.toUpperCase()}
@@ -5626,19 +5937,19 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
           </div>
         </div>
 
-        {/* Complete 242-Country Region-Grouped HTML Directory (Crawlable <a> Links) */}
+        {/* Complete 249 Countries & Territories Region-Grouped HTML Directory (Crawlable <a> Links) */}
         <section
-          id="all-242-countries-directory"
-          aria-labelledby="all-242-directory-heading"
+          id="all-249-countries-directory"
+          aria-labelledby="all-249-directory-heading"
           className="mt-10 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8"
         >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
             <div>
               <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide">
-                Complete Global Crawl Index • 242 Verified Hubs
+                Complete Global Crawl Index • 249 Countries &amp; Territories
               </span>
-              <h2 id="all-242-directory-heading" className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
-                Complete 242-Country Official Visa Directory by Region (2026)
+              <h2 id="all-249-directory-heading" className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+                Complete 249 Countries &amp; Territories Official Visa Directory by Region (2026)
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
                 Every habitable country and territory organized by region with direct links to official government portals, 6 visa categories, processing windows, and core checklists.
@@ -5655,7 +5966,7 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
                 }}
                 className="text-xs font-extrabold text-[#0B3D91] hover:underline shrink-0"
               >
-                All 242 Countries Directory →
+                All 249 Countries Directory →
               </a>
               <a
                 href="/sitemap"

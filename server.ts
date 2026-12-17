@@ -115,12 +115,26 @@ app.set('trust proxy', true);
 app.use(securityHeadersMiddleware);
 app.use(express.json());
 
-// Enforce canonical https://www.visaapply.org (301 redirect from http:// and non-www visaapply.org)
+// Enforce canonical https://www.visaapply.org (301 redirect from http:// and non-www visaapply.org) and strip legacy ?lang= query params
 app.use((req, res, next) => {
   const rawHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').toLowerCase().split(':')[0];
   const rawProto = String(req.headers['x-forwarded-proto'] || req.protocol || 'https').toLowerCase().split(',')[0].trim();
   if (rawHost === 'visaapply.org' || (rawHost === 'www.visaapply.org' && rawProto === 'http')) {
     return res.redirect(301, `https://www.visaapply.org${req.originalUrl || '/'}`);
+  }
+  if ((req.method === 'GET' || req.method === 'HEAD') && !req.path.startsWith('/api/')) {
+    try {
+      const parsed = new URL(req.originalUrl || '/', 'https://www.visaapply.org');
+      if (parsed.searchParams.has('lang')) {
+        parsed.searchParams.delete('lang');
+        const cleanPathname = parsed.pathname.length > 1 ? parsed.pathname.replace(/\/+$/, '') : '/';
+        const qs = parsed.searchParams.toString();
+        res.setHeader('X-Robots-Tag', 'noindex, follow');
+        return res.redirect(301, `${cleanPathname}${qs ? `?${qs}` : ''}`);
+      }
+    } catch {
+      // Ignore malformed URLs and continue
+    }
   }
   next();
 });

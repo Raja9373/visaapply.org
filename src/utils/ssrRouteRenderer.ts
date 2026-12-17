@@ -35,6 +35,7 @@ import {
   type CountrySeoFaqItem,
 } from '../data/countrySeoFaqs.js';
 import { getCanonicalCountrySlug, getCountryBySlug } from '../data/countrySlugRegistry.js';
+import { TOP_CORRIDORS_20, getTopCorridorBySlug } from '../data/topCorridors20.js';
 
 export interface SsrRouteRenderResult {
   statusCode: number;
@@ -212,7 +213,7 @@ function buildNotFoundSsrHtml(rawRequestPath: string): string {
     <h2 style="font-size:18px;font-weight:700;margin:0 0 12px 0;">Explore Verified Pages</h2>
     <ul style="padding-left:20px;margin:0;color:#1e40af;">
       <li><a href="/">VisaApply.org Home</a></li>
-      <li><a href="/country">All 242 Countries Directory</a></li>
+      <li><a href="/country">All 249 Countries Directory</a></li>
       <li><a href="/immigration">Global Immigration Hub (Verified Countries)</a></li>
       <li><a href="/routes">All Bilateral Visa Routes Directory</a></li>
       <li><a href="/tools/visa-comparison">Visa Comparison Tool</a></li>
@@ -1213,7 +1214,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
         cleanPath,
         title: '404 – Country Visa Hub Not Found | VisaApply.org',
         description:
-          'The requested country visa hub could not be found on VisaApply.org. Browse all 242 verified country portals.',
+          'The requested country visa hub could not be found on VisaApply.org. Browse all 249 countries and territories.',
         ogImage: 'https://www.visaapply.org/og-image.jpg',
         ogType: 'website',
         robots: 'noindex, nofollow',
@@ -1419,7 +1420,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
   ${relatedGuidesHtml}
   ${catFaqHtml}
   <p style="font-size:12px;color:#475569;margin:0 0 16px 0;">Independent Information Portal: VisaApply.org is not affiliated with any government, embassy, or VFS Global.</p>
-  <p><a href="${escapeHtml(canonicalBasePath)}">All ${escapeHtml(countryName)} Immigration Categories</a> • <a href="/country">All 242 Countries Directory</a> • <a href="/immigration">Global Immigration Hub</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
+  <p><a href="${escapeHtml(canonicalBasePath)}">All ${escapeHtml(countryName)} Immigration Categories</a> • <a href="/country">All 249 Countries Directory</a> • <a href="/immigration">Global Immigration Hub</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
 </main>`;
 
       return {
@@ -1664,6 +1665,141 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       isEnglishFallback: langCtx.isEnglishFallback,
       jsonLdGraph,
       ssrBodyHtml,
+    };
+  }
+
+  // 4c. Check Top 20 Most Searched Visa Corridors (/routes/:slug)
+  const corridorRouteMatch = cleanPath.match(/^\/routes\/([a-z0-9-]+)$/);
+  if (corridorRouteMatch) {
+    const corridor = getTopCorridorBySlug(corridorRouteMatch[1]);
+    if (!corridor) {
+      return {
+        statusCode: 404,
+        canonicalUrl: '',
+        cleanPath,
+        title: '404 – Visa Corridor Guide Not Found | VisaApply.org',
+        description:
+          'The requested visa corridor guide could not be found on VisaApply.org. Browse all 61,752 bilateral routes and Top 20 high-demand corridors.',
+        ogImage: 'https://www.visaapply.org/og-image.jpg',
+        ogType: 'website',
+        robots: 'noindex, nofollow',
+        htmlLang: 'en',
+        htmlDir: 'ltr',
+        ogLocale: 'en_US',
+        requestedLang: langCtx.requestedLang,
+        isEnglishFallback: false,
+        jsonLdGraph: {},
+        ssrBodyHtml: buildNotFoundSsrHtml(rawRequestPath),
+      };
+    }
+
+    const canonicalCorridorPath = `/routes/${corridor.slug}`;
+    const canonicalCorridorUrl = `https://www.visaapply.org${canonicalCorridorPath}`;
+    const title = `${corridor.title} | VisaApply.org`;
+    const description = corridor.summary;
+    const ogImage = resolveValidOgImageUrl(corridor.toCode);
+
+    const jsonLdGraph = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': `${canonicalCorridorUrl}#webpage`,
+          url: canonicalCorridorUrl,
+          name: title,
+          description,
+          inLanguage: langCtx.htmlLang,
+          dateModified: '2026-12-17',
+          isPartOf: { '@id': 'https://www.visaapply.org/#website' },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${canonicalCorridorUrl}#breadcrumb`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.visaapply.org/' },
+            { '@type': 'ListItem', position: 2, name: '61,752 Visa Routes', item: 'https://www.visaapply.org/routes' },
+            { '@type': 'ListItem', position: 3, name: corridor.shortLabel, item: canonicalCorridorUrl },
+          ],
+        },
+        {
+          '@type': 'Article',
+          '@id': `${canonicalCorridorUrl}#article`,
+          headline: corridor.title,
+          description,
+          inLanguage: langCtx.htmlLang,
+          dateModified: '2026-12-17',
+          mainEntityOfPage: canonicalCorridorUrl,
+          publisher: { '@id': 'https://www.visaapply.org/#organization' },
+          author: { '@id': 'https://www.visaapply.org/#organization' },
+          citation: [corridor.officialPortalUrl],
+        },
+        buildFaqPageSchemaNode(canonicalCorridorUrl, corridor.faqs),
+      ],
+    };
+
+    const reqItemsHtml = corridor.keyRequirements.map((req) => `<li>${escapeHtml(req)}</li>`).join('\n');
+    const relatedCorridorLinksHtml = TOP_CORRIDORS_20.filter((c) => c.slug !== corridor.slug)
+      .slice(0, 8)
+      .map((c) => `<li><a href="/routes/${escapeHtml(c.slug)}">${escapeHtml(c.shortLabel)} Visa Guide (${escapeHtml(c.officialDomain)})</a></li>`)
+      .join('\n');
+    const faqHtml = buildFaqSectionSsrHtml(`Frequently Asked Questions — ${corridor.shortLabel} Visa Guide`, corridor.faqs);
+
+    const corridorBodyHtml = `<main class="ssr-corridor-guide" data-top-corridor="true" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,-apple-system,sans-serif;color:#0f172a;line-height:1.6;">
+  <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;color:#475569;">
+    <a href="/">Home</a> &rsaquo; <a href="/routes">61,752 Visa Routes</a> &rsaquo; <span>${escapeHtml(corridor.shortLabel)}</span>
+  </nav>
+  <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#047857;margin:0 0 8px 0;">
+    Verified Official Sovereign Portal &bull; ${escapeHtml(corridor.officialDomain)} &bull; ${escapeHtml(corridor.fromCode)} &rarr; ${escapeHtml(corridor.toCode)}
+  </p>
+  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(corridor.title)}</h1>
+  <p style="font-size:16px;color:#334155;margin:0 0 14px 0;">${escapeHtml(corridor.summary)}</p>
+  <p style="font-size:12px;color:#475569;margin:0 0 18px 0;">Independent Information Portal: VisaApply.org is not affiliated with ${escapeHtml(corridor.officialAuthority)} or any government agency.</p>
+  <section aria-label="2026 Quick Visa Snapshot" style="border:1px solid #bfdbfe;background:#f8fafc;border-radius:12px;padding:18px;margin:0 0 24px 0;">
+    <h2 style="font-size:18px;font-weight:800;margin:0 0 12px 0;">2026 Quick Visa Snapshot (${escapeHtml(corridor.shortLabel)})</h2>
+    <table style="width:100%;border-collapse:collapse;border:1px solid #cbd5e1;font-size:14px;background:#fff;">
+      <tbody>
+        <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left;padding:10px 12px;background:#f8fafc;width:30%;">Official Portal Link</th><td style="padding:10px 12px;"><a href="${escapeHtml(corridor.officialPortalUrl)}" rel="noopener noreferrer">${escapeHtml(corridor.officialPortalUrl)}</a> (${escapeHtml(corridor.officialAuthority)})</td></tr>
+        <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left;padding:10px 12px;background:#f8fafc;">Visa Fee</th><td style="padding:10px 12px;">${escapeHtml(corridor.visaFee)}</td></tr>
+        <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left;padding:10px 12px;background:#f8fafc;">Processing Time</th><td style="padding:10px 12px;">${escapeHtml(corridor.processingTime)}</td></tr>
+        <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left;padding:10px 12px;background:#f8fafc;">Proof of Funds</th><td style="padding:10px 12px;">${escapeHtml(corridor.proofOfFunds)}</td></tr>
+        <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left;padding:10px 12px;background:#f8fafc;">Validity</th><td style="padding:10px 12px;">${escapeHtml(corridor.validity)}</td></tr>
+        <tr><th style="text-align:left;padding:10px 12px;background:#f8fafc;">Stay Duration</th><td style="padding:10px 12px;">${escapeHtml(corridor.stayDuration)}</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Core Document &amp; Entry Requirements</h2>
+  <ul style="padding-left:20px;margin:0 0 24px 0;">${reqItemsHtml}</ul>
+  <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Free Visa Cost, Funds &amp; Checklist Tools</h2>
+  <ul style="padding-left:20px;margin:0 0 24px 0;">
+    <li><a href="/tools/cost-calculator">Visa Cost &amp; Fee Calculator</a></li>
+    <li><a href="/tools/funds-calculator">Proof of Funds Calculator</a></li>
+    <li><a href="/tools/document-checklist">Document Checklist Builder</a></li>
+    <li><a href="/tools/stay-calculator">Stay Duration Calculator</a></li>
+    <li><a href="/country/${escapeHtml(corridor.destinationCountrySlug)}">${escapeHtml(corridor.toName)} All 6 Visa Categories</a></li>
+    <li><a href="/${escapeHtml(corridor.fromCode.toLowerCase())}-to-${escapeHtml(corridor.toCode.toLowerCase())}">${escapeHtml(corridor.shortLabel)} Bilateral Matrix</a></li>
+  </ul>
+  ${faqHtml}
+  <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Related Top Searched Visa Corridors (2026)</h2>
+  <ul style="padding-left:20px;margin:0 0 24px 0;">${relatedCorridorLinksHtml}</ul>
+  <p><a href="/routes">All 61,752 Visa Routes</a> • <a href="/country">All 249 Countries Directory</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
+</main>`;
+
+    return {
+      statusCode: 200,
+      canonicalUrl: canonicalCorridorUrl,
+      cleanPath: canonicalCorridorPath,
+      title,
+      description,
+      ogImage,
+      ogType: 'article',
+      robots: indexableRobots,
+      htmlLang: langCtx.htmlLang,
+      htmlDir: langCtx.htmlDir,
+      ogLocale: langCtx.ogLocale,
+      requestedLang: langCtx.requestedLang,
+      isEnglishFallback: langCtx.isEnglishFallback,
+      jsonLdGraph,
+      ssrBodyHtml: prependLanguageContextBanner(corridorBodyHtml, langCtx, canonicalCorridorPath),
     };
   }
 
@@ -2598,11 +2734,23 @@ function buildBilateralSsrHtml(params: {
           <td style="padding:10px 12px;">${escapeHtml(metrics.processingWindow)}</td>
         </tr>
         <tr style="border-bottom:1px solid #e2e8f0;">
-          <th style="text-align:left;padding:10px 12px;background:#f8fafc;">Consular Base Fee Guidance</th>
+          <th style="text-align:left;padding:10px 12px;background:#f8fafc;">Visa Fee</th>
           <td style="padding:10px 12px;">${escapeHtml(metrics.standardFeeUsd)}</td>
         </tr>
         <tr style="border-bottom:1px solid #e2e8f0;">
-          <th style="text-align:left;padding:10px 12px;background:#f8fafc;">Permitted Stay Duration</th>
+          <th style="text-align:left;padding:10px 12px;background:#f8fafc;">Official Portal Link</th>
+          <td style="padding:10px 12px;">${metrics.officialSourceUrl ? `<a href="${escapeHtml(metrics.officialSourceUrl)}" rel="noopener noreferrer">${escapeHtml(metrics.officialSourceUrl)}</a>` : `Verify on Official ${escapeHtml(toName)} Portal`}</td>
+        </tr>
+        <tr style="border-bottom:1px solid #e2e8f0;">
+          <th style="text-align:left;padding:10px 12px;background:#f8fafc;">Proof of Funds</th>
+          <td style="padding:10px 12px;">Verify financial sufficiency requirements on the official ${escapeHtml(toName)} consular portal</td>
+        </tr>
+        <tr style="border-bottom:1px solid #e2e8f0;">
+          <th style="text-align:left;padding:10px 12px;background:#f8fafc;">Validity</th>
+          <td style="padding:10px 12px;">Varies by visa subclass and consular authorization</td>
+        </tr>
+        <tr style="border-bottom:1px solid #e2e8f0;">
+          <th style="text-align:left;padding:10px 12px;background:#f8fafc;">Stay Duration</th>
           <td style="padding:10px 12px;">${escapeHtml(metrics.stayDuration)}</td>
         </tr>
         <tr>
@@ -2664,15 +2812,36 @@ function buildPortalSnapshotSsrHtml(params: {
   const primaryUrl = overrideOfficialUrl || portal?.primaryPortalUrl || '';
   const consularUrl = portal?.consularPortalUrl || '';
   const processingWindow = getCountryProcessingSummary(code);
+  const corridorSpec = TOP_CORRIDORS_20.find((c) => c.toCode.toLowerCase() === code.toLowerCase()) || null;
+  const visaFeeText =
+    corridorSpec?.visaFee ||
+    `Verify statutory government fees on ${portal?.officialDomain || 'the official government portal'} ($0 VisaApply service fee)`;
+  const proofOfFundsText =
+    corridorSpec?.proofOfFunds ||
+    `Demonstrate sufficient funds and home ties per ${portal?.officialDomain || `${countryName} official portal`} category guidelines`;
+  const validityText =
+    corridorSpec?.validity ||
+    `Varies by visa category and passport expiry`;
+  const stayDurationText =
+    corridorSpec?.stayDuration ||
+    `Set by ${countryName} immigration/border authorization per visa subclass`;
   const checklistItems = getCoreDocumentChecklist(categoryKey)
     .map((item) => `<li>${escapeHtml(item)}</li>`)
     .join('\n');
 
   return `<section aria-label="Official Government Portal and Processing Snapshot" style="border:1px solid #bfdbfe;background:#f8fafc;border-radius:12px;padding:18px;margin:0 0 22px 0;">
-    <h2 style="font-size:18px;font-weight:800;margin:0 0 10px 0;color:#0f172a;">Official Portal &amp; Processing Snapshot (${escapeHtml(countryName)}${categoryLabel ? ` — ${escapeHtml(categoryLabel)}` : ''})</h2>
-    <p style="font-size:14px;margin:0 0 6px 0;"><strong>Issuing Authority:</strong> ${escapeHtml(portal?.authorityName || `${countryName} Official Immigration Authority`)}${portal?.officialDomain ? ` (${escapeHtml(portal.officialDomain)})` : ''}</p>
-    ${primaryUrl ? `<p style="font-size:14px;margin:0 0 6px 0;"><strong>Official Portal:</strong> <a href="${escapeHtml(primaryUrl)}" rel="noopener noreferrer">${escapeHtml(primaryUrl)}</a>${consularUrl && consularUrl !== primaryUrl ? ` • <strong>Consular Portal:</strong> <a href="${escapeHtml(consularUrl)}" rel="noopener noreferrer">${escapeHtml(consularUrl)}</a>` : ''}</p>` : ''}
-    <p style="font-size:14px;margin:0 0 10px 0;"><strong>Typical Processing Window:</strong> ${escapeHtml(processingWindow)} <em>(typical range; confirm live wait times on the official portal)</em></p>
+    <h2 style="font-size:18px;font-weight:800;margin:0 0 10px 0;color:#0f172a;">2026 Quick Visa Snapshot (${escapeHtml(countryName)}${categoryLabel ? ` — ${escapeHtml(categoryLabel)}` : ''})</h2>
+    <p style="font-size:14px;margin:0 0 8px 0;"><strong>Issuing Authority:</strong> ${escapeHtml(portal?.authorityName || `${countryName} Official Immigration Authority`)}${portal?.officialDomain ? ` (${escapeHtml(portal.officialDomain)})` : ''}</p>
+    <table aria-label="2026 Quick Visa Snapshot Table" style="width:100%;border-collapse:collapse;border:1px solid #cbd5e1;font-size:14px;background:#fff;margin:0 0 14px 0;">
+      <tbody>
+        <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left;padding:8px 12px;background:#f8fafc;width:30%;">Official Portal Link</th><td style="padding:8px 12px;">${primaryUrl ? `<a href="${escapeHtml(primaryUrl)}" rel="noopener noreferrer">${escapeHtml(primaryUrl)}</a>${consularUrl && consularUrl !== primaryUrl ? ` • <a href="${escapeHtml(consularUrl)}" rel="noopener noreferrer">Consular Portal</a>` : ''}` : 'Verify on Official Sovereign Portal'}</td></tr>
+        <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left;padding:8px 12px;background:#f8fafc;">Visa Fee</th><td style="padding:8px 12px;">${escapeHtml(visaFeeText)}</td></tr>
+        <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left;padding:8px 12px;background:#f8fafc;">Processing Time</th><td style="padding:8px 12px;">${escapeHtml(corridorSpec?.processingTime || processingWindow)} <em>(typical range; confirm live wait times on the official portal)</em></td></tr>
+        <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left;padding:8px 12px;background:#f8fafc;">Proof of Funds</th><td style="padding:8px 12px;">${escapeHtml(proofOfFundsText)}</td></tr>
+        <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left;padding:8px 12px;background:#f8fafc;">Validity</th><td style="padding:8px 12px;">${escapeHtml(validityText)}</td></tr>
+        <tr><th style="text-align:left;padding:8px 12px;background:#f8fafc;">Stay Duration</th><td style="padding:8px 12px;">${escapeHtml(stayDurationText)}</td></tr>
+      </tbody>
+    </table>
     <h3 style="font-size:15px;font-weight:700;margin:0 0 6px 0;color:#1e293b;">Core Required Documents Checklist</h3>
     <ul style="padding-left:20px;margin:0;font-size:14px;color:#334155;">${checklistItems}</ul>
   </section>`;
@@ -2816,7 +2985,7 @@ function buildCountryHubSsrHtml(params: {
   <ul style="padding-left:20px;margin:0 0 24px 0;">${otherActiveHubs}</ul>
   <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Bilateral Travel &amp; Visa Guides</h2>
   <ul style="padding-left:20px;margin:0 0 24px 0;">${verifiedBilateralLinks}</ul>
-  <p><a href="/country">All 242 Countries Directory</a> • <a href="/immigration">Browse All ${CANONICAL_ACTIVE_COUNTRY_CODES_14.length} Verified Country Hubs</a> • <a href="/routes">Browse All Bilateral Routes</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
+  <p><a href="/country">All 249 Countries Directory</a> • <a href="/immigration">Browse All ${CANONICAL_ACTIVE_COUNTRY_CODES_14.length} Verified Country Hubs</a> • <a href="/routes">Browse All Bilateral Routes</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
 </main>`;
 }
 
@@ -2964,12 +3133,21 @@ function buildTrendingAndRegionalDirectorySsrHtml(): string {
     })
     .join('\n');
 
-  return `<section aria-label="Trending Tier-1 Official Visa Hubs">
+  const top20CorridorsHtml = TOP_CORRIDORS_20.map(
+    (c) =>
+      `<li><a href="/routes/${escapeHtml(c.slug)}">${escapeHtml(c.shortLabel)} Visa Guide (2026)</a> — ${escapeHtml(c.officialDomain)}</li>`
+  ).join('\n');
+
+  return `<section aria-label="Top 20 Most Searched Visa Corridors (2026)">
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Top 20 Most Searched Visa Corridors (2026)</h2>
+    <ul style="padding-left:20px;margin:0 0 22px 0;">${top20CorridorsHtml}</ul>
+  </section>
+  <section aria-label="Trending Tier-1 Official Visa Hubs">
     <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Trending Tier-1 Official Visa Hubs (2026)</h2>
     <ul style="padding-left:20px;margin:0 0 22px 0;">${trendingHtml}</ul>
   </section>
-  <section aria-label="Complete 242-Country Region-Grouped Visa Directory">
-    <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Complete 242-Country Official Visa Directory by Region (2026)</h2>
+  <section aria-label="Complete 249 Countries &amp; Territories Region-Grouped Visa Directory">
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Complete 249 Countries &amp; Territories Official Visa Directory by Region (2026)</h2>
     ${regionsHtml}
   </section>`;
 }
@@ -3002,7 +3180,7 @@ function buildCountrySlugDirectorySsrHtml(params: {
 
   return `<main class="ssr-country-directory" data-country-directory="true" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
   <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;">
-    <a href="/">Home</a> &rsaquo; <span>All ${totalCount} Countries</span>
+    <a href="/">Home</a> &rsaquo; <span>All 249 Countries &amp; Territories (${totalCount} Active Hubs)</span>
   </nav>
   <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(title)}</h1>
   <p style="font-size:16px;color:#334155;margin:0 0 20px 0;">${escapeHtml(description)}</p>
@@ -3039,7 +3217,7 @@ function buildStaticDirectorySsrHtml(params: {
   return `<header style="max-width:1120px;margin:0 auto;padding:16px 16px 0;font-family:system-ui,sans-serif;">
   <nav aria-label="Primary navigation" style="display:flex;flex-wrap:wrap;gap:14px;font-size:13px;font-weight:700;padding-bottom:12px;border-bottom:1px solid #e2e8f0;">
     <a href="/">Home</a>
-    <a href="/country">All 242 Countries Directory</a>
+    <a href="/country">All 249 Countries Directory</a>
     <a href="/immigration">Global Immigration Hub</a>
     <a href="/routes">61,752 Visa Routes</a>
     <a href="/golden-visa">Golden Visa</a>
@@ -3056,7 +3234,7 @@ function buildStaticDirectorySsrHtml(params: {
     ${regionDirectoryHtml}
     <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Primary Global Visa &amp; Immigration Directories</h2>
     <ul style="padding-left:20px;margin:0 0 20px 0;">
-      <li><a href="/country">All 242 Countries Directory</a></li>
+      <li><a href="/country">All 249 Countries Directory</a></li>
       <li><a href="/immigration">Global Immigration Hub (${CANONICAL_ACTIVE_COUNTRY_CODES_14.length} Verified Countries)</a></li>
       <li><a href="/routes">All Bilateral Visa Routes Directory</a></li>
       <li><a href="/blogs">Verified Editorial Visa Guides</a></li>
@@ -3107,7 +3285,7 @@ function buildStaticDirectorySsrHtml(params: {
   </nav>
 </main>
 <footer style="max-width:1120px;margin:0 auto;padding:16px;border-top:1px solid #e2e8f0;font-family:system-ui,sans-serif;font-size:13px;color:#475569;">
-  <p style="margin:0 0 6px 0;"><a href="/country">All 242 Countries Directory</a> • <a href="/immigration">Global Immigration Hub</a> • <a href="/sitemap">Complete HTML Sitemap</a> • <a href="/about">About &amp; Editorial Policy</a> • <a href="/contact">Contact</a> • <a href="/privacy">Privacy Policy</a> • <a href="/terms">Terms of Service</a></p>
+  <p style="margin:0 0 6px 0;"><a href="/country">All 249 Countries Directory</a> • <a href="/immigration">Global Immigration Hub</a> • <a href="/sitemap">Complete HTML Sitemap</a> • <a href="/about">About &amp; Editorial Policy</a> • <a href="/contact">Contact</a> • <a href="/privacy">Privacy Policy</a> • <a href="/terms">Terms of Service</a></p>
 </footer>`;
 }
 

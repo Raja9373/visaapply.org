@@ -6,6 +6,7 @@ import {
   isCanonicalVerifiedBilateralRoute,
 } from '../data/canonicalSsrCatalog.js';
 import { getCountryBySlug } from '../data/countrySlugRegistry.js';
+import { getTopCorridorBySlug } from '../data/topCorridors20.js';
 
 export interface SeoMetadataPayload {
   title: string;
@@ -282,9 +283,9 @@ export function resolveValidOgImageUrl(keyOrUrl?: string): string {
 }
 
 const DEFAULT_TITLE =
-  'VisaApply.org — Official Visa Portals & Application Directory for All 242 Countries (2026)';
+  'VisaApply.org — Official Visa Portals & Application Directory for All 249 Countries & Territories (2026)';
 const DEFAULT_DESCRIPTION =
-  'Direct links to verified government visa portals, 6 visa categories, typical processing windows, and core document checklists across all 242 active countries & territories (2026).';
+  'Direct links to verified government visa portals, 6 visa categories, typical processing windows, and core document checklists across all 249 countries & territories (2026).';
 const DEFAULT_OG_IMAGE = 'https://www.visaapply.org/og-image.jpg';
 const DEFAULT_OG_IMAGE_ALT = 'VisaApply.org - 249 Countries, 61,752 Bilateral Routes';
 
@@ -458,9 +459,9 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
     breadcrumbName: 'Scholarship Finder',
   },
   '/country': {
-    title: 'All 242 Countries Official Visa Portals & Directory (2026) – VisaApply.org',
+    title: 'All 249 Countries & Territories Official Visa Portals & Directory (2026) – VisaApply.org',
     description:
-      'Browse all 242 habitable countries and territories grouped by region with verified sovereign government visa portal links, processing windows, and /country/[slug] guides.',
+      'Browse all 249 countries and territories grouped by region with verified sovereign government visa portal links, processing windows, and /country/[slug] guides.',
     breadcrumbName: 'All Countries',
   },
   '/immigration': {
@@ -709,6 +710,10 @@ const KNOWN_DYNAMIC_ROUTE_PATTERNS: ReadonlyArray<{ name: string; regex: RegExp 
     regex: /^\/immigration\/([a-z]{2,3})\/(work|student|study|tourist|visitor|business|investor|family|pr|permanent-residency|citizenship|digital_nomad|digital-nomad)$/i,
   },
   {
+    name: 'Top Searched Visa Corridor (/routes/:slug)',
+    regex: /^\/routes\/([a-z0-9-]+)$/i,
+  },
+  {
     name: 'Canonical Country Hub (/country/:slug)',
     regex: /^\/country\/([^/]+)$/i,
   },
@@ -805,6 +810,11 @@ export function isHreflangEligibleRoute(rawPath: string): boolean {
   if (countryRouteMatch) {
     const resolved = getCountryBySlug(countryRouteMatch[1]);
     return Boolean(resolved && resolved.isActive);
+  }
+
+  const corridorRouteMatch = cleanStripped.match(/^\/routes\/([a-z0-9-]+)$/i);
+  if (corridorRouteMatch) {
+    return Boolean(getTopCorridorBySlug(corridorRouteMatch[1]));
   }
 
   return true;

@@ -184,10 +184,10 @@ test('Phase 9.48 (4): Legacy /countries/:slug and single-segment /visa/:slug 301
 test('Phase 9.48 (5): Every single <loc> URL in public/sitemap.xml resolves HTTP 200 with indexable directives and includes all 242 /country/[slug] URLs with <lastmod>', () => {
   const sitemapXml = fs.readFileSync(path.join(ROOT_DIR, 'public', 'sitemap.xml'), 'utf8');
   const locs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 1987, `Expected 1,987 URLs in public/sitemap.xml, got ${locs.length}`);
+  assert.equal(locs.length, 2007, `Expected 2,007 URLs in public/sitemap.xml, got ${locs.length}`);
 
   const urlBlocks = [...sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
-  assert.equal(urlBlocks.length, 1987);
+  assert.equal(urlBlocks.length, 2007);
   const lastmodByLoc = new Map<string, string>();
   for (const block of urlBlocks) {
     const locM = block.match(/<loc>([^<]+)<\/loc>/);
@@ -234,7 +234,7 @@ test('Phase 9.48 (7): /country and /country/ return HTTP 200 with all 242 countr
       res.body.includes('rel="canonical" href="https://www.visaapply.org/country"'),
       `Expected self-canonical on ${dirPath}`
     );
-    assert.ok(res.body.includes('All 242 Countries Official Visa Portals'), `Expected directory heading on ${dirPath}`);
+    assert.ok(res.body.includes('All 249 Countries &amp; Territories Official Visa Portals'), `Expected directory heading on ${dirPath}`);
 
     const allSlugs = getAllActiveCountrySlugs();
     for (const slug of allSlugs) {
@@ -279,22 +279,22 @@ test('Phase 9.48 (7): /country and /country/ return HTTP 200 with all 242 countr
 test('Phase 9.48 (8): Homepage nav/footer link to /country and every /country/[slug] has 6 Related Country Visa Guides creating multi-incoming link mesh across all 242 nations', () => {
   const appSrc = fs.readFileSync(path.join(ROOT_DIR, 'src', 'App.tsx'), 'utf8');
   assert.ok(
-    /<nav\s+aria-label="Primary navigation"[\s\S]*href="\/country"[\s\S]*All 242 Countries Directory[\s\S]*<\/nav>/i.test(appSrc),
-    'App.tsx desktop navigation must include direct <a href="/country">All 242 Countries Directory</a> link'
+    /<nav\s+aria-label="Primary navigation"[\s\S]*href="\/country"[\s\S]*All 249 Countries Directory[\s\S]*<\/nav>/i.test(appSrc),
+    'App.tsx desktop navigation must include direct <a href="/country">All 249 Countries Directory</a> link'
   );
   assert.ok(
-    /<footer[\s\S]*href="\/country"[\s\S]*All 242 Countries Directory[\s\S]*<\/footer>/i.test(appSrc),
-    'App.tsx footer must include direct <a href="/country">All 242 Countries Directory</a> link'
+    /<footer[\s\S]*href="\/country"[\s\S]*All 249 Countries Directory[\s\S]*<\/footer>/i.test(appSrc),
+    'App.tsx footer must include direct <a href="/country">All 249 Countries Directory</a> link'
   );
 
   const homeSsr = renderRouteSsrPayload('/');
   assert.ok(
-    /<nav\s+aria-label="Primary navigation"[\s\S]*href="\/country"[\s\S]*All 242 Countries Directory[\s\S]*<\/nav>/i.test(homeSsr.ssrBodyHtml),
-    'Homepage SSR navigation must include <a href="/country">All 242 Countries Directory</a>'
+    /<nav\s+aria-label="Primary navigation"[\s\S]*href="\/country"[\s\S]*All 249 Countries Directory[\s\S]*<\/nav>/i.test(homeSsr.ssrBodyHtml),
+    'Homepage SSR navigation must include <a href="/country">All 249 Countries Directory</a>'
   );
   assert.ok(
-    /<footer[\s\S]*href="\/country"[\s\S]*All 242 Countries Directory[\s\S]*<\/footer>/i.test(homeSsr.ssrBodyHtml),
-    'Homepage SSR footer must include <a href="/country">All 242 Countries Directory</a>'
+    /<footer[\s\S]*href="\/country"[\s\S]*All 249 Countries Directory[\s\S]*<\/footer>/i.test(homeSsr.ssrBodyHtml),
+    'Homepage SSR footer must include <a href="/country">All 249 Countries Directory</a>'
   );
 
   const allSlugs = getAllActiveCountrySlugs();

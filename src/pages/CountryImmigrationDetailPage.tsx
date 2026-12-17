@@ -25,6 +25,7 @@ import {
 import { getCountryCardProcessingWindow } from '../data/anyToAnyLight';
 import { getNeighboringActiveCountries, getRelatedCountryGuides } from '../data/regionDirectory';
 import { getCoreDocumentChecklist, getCountryAndCategoryFaqs } from '../data/countrySeoFaqs';
+import { TOP_CORRIDORS_20 } from '../data/topCorridors20';
 import { CountryPAAFaqSection } from '../components/CountryPAAFaqSection';
 import {
   buildCountryImmigrationUrl,
@@ -270,11 +271,23 @@ export function CountryImmigrationDetailPage({
     null;
   const consularPortalUrl = CANONICAL_ACTIVE_COUNTRY_PORTALS[lowerCode]?.consularPortalUrl || null;
   const officialDomain = CANONICAL_ACTIVE_COUNTRY_PORTALS[lowerCode]?.officialDomain || undefined;
+  const activeCategoryMeta = categories.find((c) => c.id === activeCategory) || categories[0];
   const typicalProcessingWindow = getCountryCardProcessingWindow('in', lowerCode);
+  const corridorSpec = TOP_CORRIDORS_20.find((c) => c.toCode.toLowerCase() === lowerCode) || null;
+  const snapshotVisaFee =
+    corridorSpec?.visaFee ||
+    `Pay mandatory statutory government fees directly on ${officialDomain || 'the official government portal'} ($0 VisaApply service fee)`;
+  const snapshotProofOfFunds =
+    corridorSpec?.proofOfFunds ||
+    `Maintain verifiable income, bank statements, or sponsor support per ${officialDomain || `${countryName} official portal`} category criteria`;
+  const snapshotValidity =
+    corridorSpec?.validity ||
+    `Varies by visa subclass & passport expiry (${activeCategoryMeta?.label || 'category-dependent'})`;
+  const snapshotStayDuration =
+    corridorSpec?.stayDuration ||
+    `Authorized by ${countryName} border/immigration officers based on granted visa category`;
   const neighboringCountries = getNeighboringActiveCountries(lowerCode, 8);
   const relatedCountryGuides = getRelatedCountryGuides(lowerCode, 6);
-
-  const activeCategoryMeta = categories.find((c) => c.id === activeCategory) || categories[0];
 
   const staticProgramsInCategory: StaticProgramRecord[] = (countryChunk?.programs || []).filter(
     (p) => {
@@ -346,7 +359,7 @@ export function CountryImmigrationDetailPage({
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
-              {isCanonicalSlugRoute ? 'Back to All 242 Countries' : 'Back to Global Immigration Hub'}
+              {isCanonicalSlugRoute ? 'Back to All 249 Countries & Territories' : 'Back to Global Immigration Hub'}
             </button>
             <nav aria-label="Breadcrumb" className="hidden md:flex items-center gap-1.5 text-xs text-slate-600">
               <a
@@ -511,33 +524,61 @@ export function CountryImmigrationDetailPage({
               )}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div
+              aria-label="2026 Quick Visa Snapshot"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"
+            >
               <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
                 <div className="text-[11px] font-extrabold uppercase tracking-wide text-slate-500">
-                  Sovereign Issuing Authority
+                  Official Portal Link
                 </div>
                 <div className="text-sm font-black text-slate-900">{primaryAuthority}</div>
-                {officialDomain && (
-                  <div className="text-xs font-semibold text-[#0B3D91]">{officialDomain}</div>
+                {primaryPortalUrl ? (
+                  <a
+                    href={primaryPortalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#0B3D91] hover:underline break-all"
+                  >
+                    <span>{officialDomain || primaryPortalUrl}</span>
+                    <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <div className="text-xs font-semibold text-slate-600">{officialDomain || 'Verify via Sovereign Portal'}</div>
                 )}
+              </div>
+              <div className="bg-emerald-50/60 border border-emerald-200 rounded-xl p-4 space-y-1">
+                <div className="text-[11px] font-extrabold uppercase tracking-wide text-emerald-800">
+                  Visa Fee
+                </div>
+                <div className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">{snapshotVisaFee}</div>
               </div>
               <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-1">
                 <div className="text-[11px] font-extrabold uppercase tracking-wide text-amber-800">
-                  Typical Official Processing Window
+                  Processing Time
                 </div>
-                <div className="text-sm font-black text-amber-950">{typicalProcessingWindow}</div>
+                <div className="text-sm font-black text-amber-950">{corridorSpec?.processingTime || typicalProcessingWindow}</div>
                 <p className="text-[11px] text-amber-900">
-                  Typical range only — verify current post wait times directly on the official portal.
+                  Typical range only — verify live post wait times on the official portal.
                 </p>
               </div>
               <div className="bg-blue-50/60 border border-blue-200 rounded-xl p-4 space-y-1">
                 <div className="text-[11px] font-extrabold uppercase tracking-wide text-blue-900">
-                  Filing Fee Policy on VisaApply.org
+                  Proof of Funds
                 </div>
-                <div className="text-sm font-black text-slate-900">$0 Service Fee (Direct Portal Links)</div>
-                <p className="text-[11px] text-slate-600">
-                  Independent guide. Pay mandatory government visa fees only on official sovereign portals.
-                </p>
+                <div className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">{snapshotProofOfFunds}</div>
+              </div>
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
+                <div className="text-[11px] font-extrabold uppercase tracking-wide text-slate-600">
+                  Validity
+                </div>
+                <div className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">{snapshotValidity}</div>
+              </div>
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
+                <div className="text-[11px] font-extrabold uppercase tracking-wide text-slate-600">
+                  Stay Duration
+                </div>
+                <div className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">{snapshotStayDuration}</div>
               </div>
             </div>
 
@@ -965,7 +1006,7 @@ export function CountryImmigrationDetailPage({
                 }}
                 className="text-xs font-bold text-[#0B3D91] hover:underline self-start sm:self-center"
               >
-                All 242 Countries Directory →
+                All 249 Countries Directory →
               </a>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
@@ -1019,7 +1060,7 @@ export function CountryImmigrationDetailPage({
                 }}
                 className="text-xs font-bold text-[#0B3D91] hover:underline self-start sm:self-center"
               >
-                View All 242 Countries →
+                View All 249 Countries &amp; Territories →
               </a>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">

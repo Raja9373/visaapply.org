@@ -6,8 +6,36 @@ const currentDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default function handler(req: any, res: any) {
   try {
-    const reqUrl = String(req?.url || '').toLowerCase();
-    const isIndex = reqUrl.includes('index');
+    const rawReqUrl = String(req?.url || '').toLowerCase();
+    const reqPath = rawReqUrl.split('?')[0];
+    const queryFile = typeof req?.query?.file === 'string' ? req.query.file.toLowerCase() : '';
+    const staticChunkMatch =
+      reqPath.match(/\/?(?:sitemaps-static\/)?(sitemap-static-[a-z0-9-]+\.xml)$/i) ||
+      queryFile.match(/^(sitemap-static-[a-z0-9-]+\.xml)$/i);
+    if (staticChunkMatch) {
+      const safeFile = staticChunkMatch[1].replace(/[^a-zA-Z0-9._-]/g, '');
+      const staticCandidates = [
+        path.join(process.cwd(), 'public', 'sitemaps-static', safeFile),
+        path.join(process.cwd(), 'dist', 'sitemaps-static', safeFile),
+        path.join(currentDir, '..', 'public', 'sitemaps-static', safeFile),
+        path.join(currentDir, '..', 'dist', 'sitemaps-static', safeFile),
+      ];
+      for (const p of staticCandidates) {
+        if (fs.existsSync(p)) {
+          const xml = fs.readFileSync(p, 'utf-8');
+          res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+          res.setHeader('X-Robots-Tag', 'noindex, follow');
+          res.setHeader('X-Content-Type-Options', 'nosniff');
+          res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=3600');
+          return res.status(200).send(xml);
+        }
+      }
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      res.setHeader('X-Robots-Tag', 'noindex, follow');
+      return res.status(404).send('Sitemap not found');
+    }
+
+    const isIndex = rawReqUrl.includes('index');
     const targetFileName = isIndex ? 'sitemap-index.xml' : 'sitemap.xml';
     const altIndexFileName = isIndex ? 'sitemap_index.xml' : targetFileName;
 

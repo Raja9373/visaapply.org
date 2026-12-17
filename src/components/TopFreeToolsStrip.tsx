@@ -14,41 +14,48 @@ export const TopFreeToolsStrip: React.FC<TopFreeToolsStripProps> = ({
 }) => {
   const tools = [
     {
-      title: 'Immigration Intelligence Hub',
-      shortTitle: 'Intelligence Hub',
-      icon: '🧭',
-      path: '/tools/intelligence-hub',
-      badge: 'NEW',
+      title: 'Visa Cost & Fee Calculator',
+      shortTitle: 'Cost Calculator',
+      icon: '💰',
+      path: '/tools/cost-calculator',
+      badge: 'FREE',
       badgeColor: 'bg-emerald-950 text-emerald-100 border-emerald-400/60',
-      subText: 'Unified Discovery Portal'
+      subText: 'Fees + Total Budget'
     },
     {
-      title: 'Public Source Verifier',
-      shortTitle: 'Source Verifier',
-      icon: '🌐',
-      path: '/tools/source-verifier',
-      badge: 'NEW',
+      title: 'Proof of Funds Calculator',
+      shortTitle: 'Funds Calculator',
+      icon: '🏦',
+      path: '/tools/funds-calculator',
+      badge: 'POPULAR',
       badgeColor: 'bg-blue-950 text-blue-100 border-blue-400/60',
-      subText: 'Official Portal Audit'
+      subText: 'Bank Balance Guidance'
     },
     {
-      title: 'Advanced Eligibility Checker',
-      shortTitle: 'Eligibility Checker',
-      icon: '✅',
-      path: '/tools/eligibility-checker',
-      badge: 'NEW',
+      title: 'Visa Document Checklist',
+      shortTitle: 'Doc Checklist',
+      icon: '📋',
+      path: '/tools/document-checklist',
+      badge: 'FREE',
       badgeColor: 'bg-purple-950 text-purple-100 border-purple-400/60',
-      subText: 'Statutory Audit'
+      subText: 'Step-by-Step PDF'
     },
     {
-      title: 'Family Visa Planner',
-      shortTitle: 'Family Planner',
-      icon: '👨‍👩‍👧‍👦',
-      path: '/tools/family-planner',
-      badge: 'NEW',
+      title: 'Stay & Eligibility Tools',
+      shortTitle: 'Stay Calculator',
+      icon: '📅',
+      path: '/tools/stay-calculator',
+      badge: '90/180',
       badgeColor: 'bg-amber-950 text-amber-100 border-amber-400/60',
-      subText: 'Dependants & Fee Caps'
+      subText: 'Schengen & Validity Days'
     }
+  ];
+
+  const secondaryTools = [
+    { label: 'Eligibility Checker', path: '/tools/eligibility-checker' },
+    { label: 'Official Source Verifier', path: '/tools/source-verifier' },
+    { label: 'Family Planner', path: '/tools/family-planner' },
+    { label: 'Intelligence Hub', path: '/tools/intelligence-hub' },
   ];
 
   const isDark = theme === 'dark';
@@ -65,7 +72,7 @@ export const TopFreeToolsStrip: React.FC<TopFreeToolsStripProps> = ({
         </div>
         <div className="flex items-center gap-1.5">
           <span className="text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-            ✨ Real Visa Names - No Duplicates
+            ✨ Direct Official Portal Guides
           </span>
           <span className={`text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-full ${
             isDark ? 'bg-white/10 text-blue-200 border border-white/15' : 'bg-slate-100 text-slate-600 border border-slate-200'
@@ -78,10 +85,15 @@ export const TopFreeToolsStrip: React.FC<TopFreeToolsStripProps> = ({
       {/* 4 Compact Cards: 2x2 grid on mobile, 1 row (4 cols) on desktop */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
         {tools.map((t) => (
-          <button
+          <a
             key={t.path}
-            type="button"
-            onClick={() => onNavigate(t.path)}
+            href={t.path}
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                e.preventDefault();
+                onNavigate(t.path);
+              }
+            }}
             className={`group text-left p-2.5 sm:p-3 rounded-xl border transition-all duration-200 cursor-pointer flex flex-col justify-between hover:-translate-y-0.5 ${
               isDark
                 ? 'bg-white/10 hover:bg-white/15 border-white/20 hover:border-amber-400/50 shadow-sm backdrop-blur-sm'
@@ -106,7 +118,26 @@ export const TopFreeToolsStrip: React.FC<TopFreeToolsStripProps> = ({
                 <span className="group-hover:translate-x-0.5 transition-transform">→</span>
               </span>
             </div>
-          </button>
+          </a>
+        ))}
+      </div>
+
+      {/* Quick Discovery Links to Companion Free Tools */}
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 mt-2.5 text-[11px] font-semibold">
+        {secondaryTools.map((st) => (
+          <a
+            key={st.path}
+            href={st.path}
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                e.preventDefault();
+                onNavigate(st.path);
+              }
+            }}
+            className={`${isDark ? 'text-blue-200 hover:text-amber-300' : 'text-[#0B3D91] hover:underline'}`}
+          >
+            {st.label} &rarr;
+          </a>
         ))}
       </div>
     </div>

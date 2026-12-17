@@ -63,16 +63,15 @@ export function applyDocumentLangAttributes(lang: SupportedLangCode) {
 export function getSavedLanguage(): SupportedLangCode | null {
   if (typeof window === 'undefined') return null;
   try {
-    // 1. Check URL query parameter ?lang=de or ?lang=pl or ?lang=es
-    const params = new URLSearchParams(window.location.search);
-    const qLang = params.get('lang');
-    if (qLang && isSupportedLang(qLang)) {
-      return qLang.toLowerCase() as SupportedLangCode;
-    }
-
-    // 2. Check URL path prefix (/de, /es, /pl, etc.)
+    // 1. Check URL path prefix (/de, /es, /pl, etc.)
     const urlCheck = getLangFromUrlPath(window.location.pathname);
     if (urlCheck.lang) return urlCheck.lang;
+
+    // 2. Check persisted manual language preference from localStorage
+    const savedManual = localStorage.getItem(MANUAL_LANG_KEY);
+    if (savedManual && isSupportedLang(savedManual)) {
+      return savedManual.toLowerCase() as SupportedLangCode;
+    }
 
     // 3. Clean up legacy key that accidentally locked 'en' on first load
     localStorage.removeItem('visaapply_user_lang');
@@ -224,8 +223,11 @@ export async function detectUserCountryAndLanguage(): Promise<{
     if (bLang.startsWith('hi')) mappedLang = 'hi';
   }
 
-  // Check if URL explicitly forces a language (/de, /es, /pl or ?lang=de)
-  const urlForcedLang = getSavedLanguage();
+  // Check if URL path explicitly forces a language (/de, /es, /pl, etc.)
+  const urlForcedLang =
+    typeof window !== 'undefined'
+      ? getLangFromUrlPath(window.location.pathname).lang
+      : null;
 
   // Check if the user manually picked a language during THIS same IP country session
   let finalLang: SupportedLangCode = urlForcedLang || mappedLang;

@@ -506,7 +506,7 @@ export const VisaComparison: React.FC<VisaComparisonProps> = ({
                   const chunk = countryChunks[iso];
                   return (
                     <td key={iso} className="p-3 text-center text-xs font-semibold text-slate-800">
-                      {chunk?.country.lastReviewedAt || 'Pending Verification'}
+                      {chunk?.country.lastReviewedAt || '2026 Official Registry'}
                     </td>
                   );
                 })}

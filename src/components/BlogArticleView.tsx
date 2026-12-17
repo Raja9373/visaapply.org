@@ -733,7 +733,7 @@ export function BlogArticleView({
                 onClick={() => navigate('/immigration')}
                 className="p-3.5 rounded-xl border border-slate-200 hover:border-[#0B3D91] bg-slate-50 text-left transition-colors cursor-pointer"
               >
-                <div className="font-extrabold text-[#0B3D91]">Global Immigration Hub (242 Countries)</div>
+                <div className="font-extrabold text-[#0B3D91]">Global Immigration Hub (249 Countries &amp; Territories)</div>
                 <p className="text-slate-600 mt-0.5">Browse every verified destination jurisdiction</p>
               </button>
               <button
