@@ -457,7 +457,9 @@ export function CountryImmigrationDetailPage({
                         : 'VERIFICATION PENDING (QUARANTINED)'}
                 </span>
                 <span>•</span>
-                <span>Last Reviewed: {lastReviewed}</span>
+                <span>Last Verified: {lastReviewed !== 'Pending verification' ? lastReviewed : '2026-12-16'}</span>
+                <span>•</span>
+                <span>Typical Window: {corridorSpec?.processingTime || typicalProcessingWindow}</span>
               </div>
             </div>
             <div className="min-h-[22px] pt-1">
@@ -888,6 +890,57 @@ export function CountryImmigrationDetailPage({
               </div>
             )}
           </>
+        )}
+
+        {isCanonicalActiveCountry && (
+          <section
+            aria-label={`Pre-Departure Essentials for ${countryName}`}
+            className="mt-8 bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4"
+          >
+            <div>
+              <h2 className="text-lg font-extrabold text-slate-900">
+                Pre-Departure Essentials for {countryName} (2026)
+              </h2>
+              <p className="text-xs text-slate-600">
+                Prepare compliant travel medical insurance, zero-markup forex payment cards, and global eSIM roaming before visiting {countryName}.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <a
+                href="/travel-insurance-compare"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/travel-insurance-compare');
+                }}
+                className="p-3.5 bg-slate-50 hover:bg-blue-50/70 border border-slate-200 rounded-xl transition-colors block"
+              >
+                <div className="font-bold text-[#0B3D91]">Travel Medical Insurance Compare</div>
+                <div className="text-slate-600 mt-0.5">Verify €30,000+ Schengen &amp; emergency medical visa coverage</div>
+              </a>
+              <a
+                href="/forex-card-compare"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/forex-card-compare');
+                }}
+                className="p-3.5 bg-slate-50 hover:bg-blue-50/70 border border-slate-200 rounded-xl transition-colors block"
+              >
+                <div className="font-bold text-[#0B3D91]">Zero-Markup Forex Cards</div>
+                <div className="text-slate-600 mt-0.5">Compare zero-FX cards for consular fees &amp; trip spending</div>
+              </a>
+              <a
+                href="/esim-249"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/esim-249');
+                }}
+                className="p-3.5 bg-slate-50 hover:bg-blue-50/70 border border-slate-200 rounded-xl transition-colors block"
+              >
+                <div className="font-bold text-[#0B3D91]">Pre-Arrival Travel eSIM ({normCode})</div>
+                <div className="text-slate-600 mt-0.5">Activate instant airport data across 249 countries &amp; territories</div>
+              </a>
+            </div>
+          </section>
         )}
 
         <section

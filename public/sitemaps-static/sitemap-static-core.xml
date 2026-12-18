@@ -349,6 +349,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/intelligence-hub" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/tools/visa-cover-letter-generator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/tools/visa-cover-letter-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/visa-cover-letter-generator" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/tools/visa-photo-resizer-300-dpi</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/tools/visa-photo-resizer-300-dpi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/visa-photo-resizer-300-dpi" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/tools/schengen-bank-statement-calculator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/tools/schengen-bank-statement-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/schengen-bank-statement-calculator" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/tools/visa-form-autofill</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/tools/visa-form-autofill" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/visa-form-autofill" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/about</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>

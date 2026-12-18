@@ -1,5 +1,5 @@
-import { getContinentForCountry } from './continentMap';
-import { NAME_MAP_249 } from './countryLightRegistry';
+import { getContinentForCountry } from './continentMap.js';
+import { NAME_MAP_249 } from './countryLightRegistry.js';
 
 export interface CountryMeta {
   capital: string;

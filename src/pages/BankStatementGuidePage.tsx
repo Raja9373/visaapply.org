@@ -18,7 +18,26 @@ import { PageBackBar, PageBottomBack } from '../components/PageBackBar';
 
 interface BankStatementGuidePageProps {
   onNavigate?: (path: string) => void;
+  initialToolMode?: 'default' | 'schengen';
 }
+
+interface SchengenMemberBenchmark {
+  id: string;
+  country: string;
+  currency: 'EUR' | 'CHF';
+  dailyRate: number;
+  note: string;
+}
+
+const SCHENGEN_DAILY_BENCHMARKS: SchengenMemberBenchmark[] = [
+  { id: 'france-hotel', country: 'France (Pre-booked Hotel)', currency: 'EUR', dailyRate: 65, note: '€65/day with confirmed hotel reservation (€120/day without hotel booking)' },
+  { id: 'france-nohotel', country: 'France (No Pre-booked Hotel)', currency: 'EUR', dailyRate: 120, note: '€120/day statutory fallback when hotel confirmation is absent' },
+  { id: 'germany', country: 'Germany (Schengen Type C)', currency: 'EUR', dailyRate: 45, note: '€45/day baseline daily subsistence benchmark (verify mission guidelines)' },
+  { id: 'spain', country: 'Spain (10% SMI Benchmark)', currency: 'EUR', dailyRate: 113.4, note: '€113.40/day (with €1,020.60 minimum floor for stays up to 9 days)' },
+  { id: 'netherlands', country: 'Netherlands', currency: 'EUR', dailyRate: 55, note: '€55/day sufficient means benchmark per person' },
+  { id: 'italy', country: 'Italy (Average Multi-Day Tier)', currency: 'EUR', dailyRate: 50, note: 'Indicative daily subsistence average (~€37–€52/day tiered scale + fixed quota)' },
+  { id: 'switzerland', country: 'Switzerland', currency: 'CHF', dailyRate: 100, note: 'CHF 100/day general benchmark for tourists (CHF 30/day students)' },
+];
 
 type SupportedCountry = 'Schengen' | 'USA' | 'UK' | 'Canada';
 type SupportedVisaType = 'Tourist' | 'Student';
@@ -220,7 +239,8 @@ export const BankStatementGuidePage: React.FC<BankStatementGuidePageProps> = ({
   onNavigate = (p) => {
     window.history.pushState({}, '', p);
     window.scrollTo(0, 0);
-  }
+  },
+  initialToolMode = 'default',
 }) => {
   const [selectedCountry, setSelectedCountry] = useState<SupportedCountry>('Schengen');
   const [selectedVisaType, setSelectedVisaType] = useState<SupportedVisaType>('Tourist');
@@ -229,6 +249,20 @@ export const BankStatementGuidePage: React.FC<BankStatementGuidePageProps> = ({
     calculateBalanceRequirement('Schengen', 'Tourist', '15')
   );
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [schengenStateId, setSchengenStateId] = useState<string>('france-hotel');
+  const [schengenDays, setSchengenDays] = useState<number>(14);
+  const [includeBuffer, setIncludeBuffer] = useState<boolean>(true);
+
+  const activeSchengenBenchmark =
+    SCHENGEN_DAILY_BENCHMARKS.find((s) => s.id === schengenStateId) || SCHENGEN_DAILY_BENCHMARKS[0];
+  const baseSchengenRequired = Math.round(activeSchengenBenchmark.dailyRate * Math.max(1, Math.min(90, schengenDays)) * 100) / 100;
+  const spainFloorApplied =
+    activeSchengenBenchmark.id === 'spain' && baseSchengenRequired < 1020.6
+      ? 1020.6
+      : baseSchengenRequired;
+  const recommendedSchengenTotal = includeBuffer
+    ? Math.round(spainFloorApplied * 1.2 * 100) / 100
+    : spainFloorApplied;
 
   const handleCheckBalance = (e: React.FormEvent) => {
     e.preventDefault();
@@ -416,10 +450,14 @@ export const BankStatementGuidePage: React.FC<BankStatementGuidePageProps> = ({
             <span>100% FREE CONSULAR FINANCIAL CALCULATOR &amp; SAMPLE GUIDE</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
-            Bank Statement Guide for Visa - How Much Balance Do You Need?
+            {initialToolMode === 'schengen'
+              ? 'Schengen Visa Bank Statement & Daily Funds Calculator (2026)'
+              : 'Bank Statement Guide for Visa - How Much Balance Do You Need?'}
           </h1>
           <p className="text-sm sm:text-lg text-blue-100 max-w-3xl mx-auto leading-relaxed">
-            Explore illustrative savings planning benchmarks for USA, Schengen, UK, and Canada Tourist or Student visas. View an illustrative 6-month bank statement example and download our free preparation checklist PDF.
+            {initialToolMode === 'schengen'
+              ? 'Calculate EU member-state daily subsistence benchmarks (France, Germany, Spain, Netherlands, Italy, Switzerland) plus a 20% recommended liquidity buffer and bank stamp formatting guide.'
+              : 'Explore illustrative savings planning benchmarks for USA, Schengen, UK, and Canada Tourist or Student visas. View an illustrative 6-month bank statement example and download our free preparation checklist PDF.'}
           </p>
         </div>
       </div>
@@ -651,6 +689,104 @@ export const BankStatementGuidePage: React.FC<BankStatementGuidePageProps> = ({
             ))}
           </div>
         </div>
+
+        {/* Dedicated Schengen Daily Maintenance Calculator & Attestation Guide */}
+        <section
+          aria-labelledby="schengen-maintenance-calc-heading"
+          className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border-2 border-blue-200 space-y-5"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4">
+            <div>
+              <span className="text-xs font-black uppercase tracking-wider text-[#0B3D91] bg-blue-50 px-3 py-1 rounded-full">
+                Schengen Daily Subsistence Calculator (2026)
+              </span>
+              <h2 id="schengen-maintenance-calc-heading" className="text-xl sm:text-2xl font-black text-slate-900 mt-2">
+                Schengen Daily Maintenance Funds &amp; 20% Buffer Estimator
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div>
+              <label htmlFor="schengen-state-select" className="block font-extrabold text-slate-700 mb-1.5">
+                Schengen Member State
+              </label>
+              <select
+                id="schengen-state-select"
+                value={schengenStateId}
+                onChange={(e) => setSchengenStateId(e.target.value)}
+                className="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-bold text-slate-900"
+              >
+                {SCHENGEN_DAILY_BENCHMARKS.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.country} ({item.currency} {item.dailyRate}/day)
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="schengen-trip-days" className="block font-extrabold text-slate-700 mb-1.5">
+                Trip Duration (1–90 Days)
+              </label>
+              <input
+                id="schengen-trip-days"
+                type="number"
+                min={1}
+                max={90}
+                value={schengenDays}
+                onChange={(e) => setSchengenDays(Math.max(1, Math.min(90, Number(e.target.value) || 1)))}
+                className="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl font-bold text-slate-900"
+              />
+            </div>
+            <div className="flex items-end pb-1">
+              <label className="inline-flex items-center gap-2 font-bold text-slate-800 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={includeBuffer}
+                  onChange={(e) => setIncludeBuffer(e.target.checked)}
+                  className="w-4 h-4 accent-[#0B3D91]"
+                />
+                <span>Include +20% Recommended Safety Buffer</span>
+              </label>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-blue-50/70 border border-blue-200 rounded-xl p-4">
+            <div>
+              <div className="text-[11px] font-extrabold uppercase text-blue-900">Base Statutory Estimate</div>
+              <div className="text-2xl font-black text-slate-900 mt-1">
+                {activeSchengenBenchmark.currency} {spainFloorApplied.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              </div>
+              <div className="text-xs text-slate-600 mt-0.5">{activeSchengenBenchmark.note}</div>
+            </div>
+            <div>
+              <div className="text-[11px] font-extrabold uppercase text-emerald-900">
+                {includeBuffer ? 'Recommended Closing Balance (With +20% Buffer)' : 'Closing Balance Estimate'}
+              </div>
+              <div className="text-2xl font-black text-emerald-800 mt-1">
+                {activeSchengenBenchmark.currency} {recommendedSchengenTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              </div>
+              <div className="text-xs text-slate-600 mt-0.5">
+                Plus pre-booked round-trip flight itinerary, paid/confirmed lodging, and €30,000 travel medical policy.
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-2 space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <h3 className="text-base sm:text-lg font-black text-slate-900">
+              How Consulates Audit Bank Statements &amp; Closing Balances in 2026
+            </h3>
+            <p>
+              European Schengen missions, UKVI, and Canadian IRCC officers do not simply glance at your final day closing balance—they read 3 to 6 months of chronological transaction lines to distinguish genuine disposable savings from temporary borrowed funds. Under Schengen Visa Code Article 21 verification standards, applicants must demonstrate sufficient means of subsistence covering both intended stay days and onward travel home without unauthorized local employment.
+            </p>
+            <p>
+              Each member state publishes its own indicative daily reference amount: France uses <strong>€65/day</strong> when you attach confirmed hotel reservations (rising to <strong>€120/day</strong> if unbooked), Germany uses a baseline of <strong>€45/day</strong> (or formal <em>Verpflichtungserklärung</em> sponsorship), Spain indexes at <strong>10% of the national SMI (€113.40/day</strong> with a €1,020.60 minimum trip floor), and Switzerland generally asks for <strong>CHF 100/day</strong>. Remember these statutory figures assume airfare and lodging are separate or already confirmed—maintaining an extra <strong>20%–35% liquidity cushion</strong> in your primary salary or savings account protects against currency swings and unexpected review thresholds.
+            </p>
+            <p>
+              Always request an original printout spanning at least 3–6 full months issued within 7 days of your VFS or TLS appointment, bearing your full legal name matching your passport, bank branch seal, and authorized officer signature on every page. Supplement your savings ledger with 2–3 years of filed Tax Returns (ITR-V), 3–6 months of employer payslips, and Fixed Deposit or Mutual Fund holding certificates—keeping unliquidated retirement accounts as secondary ties rather than primary trip cash.
+            </p>
+          </div>
+        </section>
 
         {/* FAQs */}
         <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">

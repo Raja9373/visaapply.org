@@ -165,8 +165,8 @@ test('Phase 8 Sitemap & Safety: every candidate sitemap URL resolves cleanly, le
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     allUrls.push(...locs);
   }
-  assert.equal(allUrls.length, 2007);
-  assert.equal(new Set(allUrls).size, 2007);
+  assert.equal(allUrls.length, 2034);
+  assert.equal(new Set(allUrls).size, 2034);
 
   // Every single URL in the candidate sitemaps must resolve via SSR route renderer to HTTP 200 & indexable
   for (const fullUrl of allUrls) {

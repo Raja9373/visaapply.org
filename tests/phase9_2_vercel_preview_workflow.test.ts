@@ -115,7 +115,7 @@ test('4. vercel.json preserves existing production configuration, adds static ca
 
   // Ensure vercel.json never applies noindex to HTML/global routes, while XML sitemaps emit noindex, follow (prevents GSC "Crawled - currently not indexed" on sitemap XML files)
   for (const rule of parsed.headers) {
-    const isXmlSitemapRule = /sitemap/i.test(String(rule.source || ''));
+    const isXmlSitemapRule = /sitemap|\.xml$/i.test(String(rule.source || ''));
     const xRobots = (rule.headers || []).find((h: any) => String(h.key).toLowerCase() === 'x-robots-tag');
     const canonicalLink = (rule.headers || []).find((h: any) => String(h.key).toLowerCase() === 'link');
     if (isXmlSitemapRule && String(rule.source).endsWith('.xml')) {

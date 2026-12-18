@@ -52,6 +52,7 @@ export const TopFreeToolsStrip: React.FC<TopFreeToolsStripProps> = ({
   ];
 
   const secondaryTools = [
+    { label: 'Form Auto-Fill', path: '/tools/visa-form-autofill' },
     { label: 'Eligibility Checker', path: '/tools/eligibility-checker' },
     { label: 'Official Source Verifier', path: '/tools/source-verifier' },
     { label: 'Family Planner', path: '/tools/family-planner' },

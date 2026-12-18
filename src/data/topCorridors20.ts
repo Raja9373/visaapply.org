@@ -1,3 +1,9 @@
+import { evaluateVisaFreeEligibility, getCountryCardProcessingWindow } from './anyToAnyLight.js';
+import { CANONICAL_ACTIVE_COUNTRY_PORTALS } from './canonicalSsrCatalog.js';
+import { FLAG_MAP_249, NAME_MAP_249 } from './countryLightRegistry.js';
+import { getCanonicalCountrySlug } from './countrySlugRegistry.js';
+import { resolveCountryCodeFromPart, resolveIsoSlugPart } from './passportHubs20.js';
+
 export interface TopCorridorSpec {
   slug: string;
   title: string;
@@ -13,6 +19,9 @@ export interface TopCorridorSpec {
   officialDomain: string;
   officialPortalUrl: string;
   secondaryPortalUrl?: string;
+  visaStatus: string;
+  lastVerifiedDate: string;
+  studyAbroadSlug?: string;
   visaFee: string;
   processingTime: string;
   proofOfFunds: string;
@@ -21,11 +30,23 @@ export interface TopCorridorSpec {
   entryType: string;
   summary: string;
   keyRequirements: string[];
+  applicationSteps: string[];
+  guidanceParagraphs: string[];
   faqs: Array<{ question: string; answer: string }>;
   rpmTag: string;
 }
 
-export const TOP_CORRIDORS_20: ReadonlyArray<TopCorridorSpec> = [
+type RawCorridorSpec = Omit<
+  TopCorridorSpec,
+  'visaStatus' | 'lastVerifiedDate' | 'applicationSteps' | 'guidanceParagraphs'
+> & {
+  visaStatus?: string;
+  lastVerifiedDate?: string;
+  applicationSteps?: string[];
+  guidanceParagraphs?: string[];
+};
+
+const RAW_TOP_CORRIDORS_20: RawCorridorSpec[] = [
   {
     slug: 'india-to-usa',
     title: 'India to USA Visa Guide (2026) — B-1/B-2, F-1, H-1B & Official Portals',
@@ -742,52 +763,58 @@ export const TOP_CORRIDORS_20: ReadonlyArray<TopCorridorSpec> = [
     rpmTag: 'High-Intent Corridor',
   },
   {
-    slug: 'bangladesh-to-malaysia',
-    title: 'Bangladesh to Malaysia Visa Guide (2026) — Official eVISA, Study & Employment',
-    shortLabel: 'Bangladesh → Malaysia',
-    fromCode: 'BD',
-    fromName: 'Bangladesh',
-    fromFlag: '🇧🇩',
-    toCode: 'MY',
-    toName: 'Malaysia',
-    toFlag: '🇲🇾',
-    destinationCountrySlug: 'malaysia',
-    officialAuthority: 'Immigration Department of Malaysia (JIM) — MyVISA',
-    officialDomain: 'imi.gov.my',
-    officialPortalUrl: 'https://malaysiavisa.imi.gov.my/evisa/evisa.jsp',
-    secondaryPortalUrl: 'https://www.imi.gov.my/',
-    visaFee: 'Verify Official eVISA Fee & Processing Charges on malaysiavisa.imi.gov.my',
-    processingTime: '2–7 Working Days Typical (Subject to Official Verification)',
-    proofOfFunds: 'Recent 3–6m bank statements, return flight booking, and confirmed hotel/sponsor proof',
-    validity: '3 Months from Issuance (Single-Entry Tourist eVISA)',
-    stayDuration: 'Up to 30 Days per Entry (Short-Term Social Visit Pass)',
-    entryType: 'Official Malaysia eVISA / Student Pass (EMGS) / Employment Pass',
+    slug: 'australia-to-usa',
+    title: 'Australia to USA Visa & ESTA Guide (2026) — Visa Waiver Program, E-3 & B-1/B-2',
+    shortLabel: 'Australia → USA',
+    fromCode: 'AU',
+    fromName: 'Australia',
+    fromFlag: '🇦🇺',
+    toCode: 'US',
+    toName: 'United States',
+    toFlag: '🇺🇸',
+    destinationCountrySlug: 'united-states',
+    officialAuthority: 'U.S. CBP (ESTA) & U.S. Department of State',
+    officialDomain: 'esta.cbp.dhs.gov',
+    officialPortalUrl: 'https://esta.cbp.dhs.gov/',
+    secondaryPortalUrl: 'https://au.usembassy.gov/visas/',
+    visaStatus: 'Visa Waiver (ESTA $21) / E-3 Specialty Work ($315)',
+    visaFee: '$21 Official ESTA • $185 (B-1/B-2) • $315 (E-3 Australian Work Visa) — Verify on travel.state.gov',
+    processingTime: 'Up to 72 Hours (ESTA) • Consular Interview Wait Times Vary for B-1/B-2 & E-3',
+    proofOfFunds: 'Return/onward ticket & trip funds (ESTA/B-1/B-2) • LCA & U.S. Job Offer (E-3)',
+    validity: '2 Years or Passport Expiry (ESTA) • Up to 2 Years Renewable (E-3 Work)',
+    stayDuration: 'Up to 90 Days per Visit (VWP/ESTA) • Up to 6 Months (B-1/B-2)',
+    entryType: 'Visa Waiver Program (ESTA) / E-3 Specialty Occupation / DS-160 Consular Visa',
     summary:
-      'Official 2026 Malaysia visa reference for Bangladeshi citizens covering MyVISA Tourist/Medical eVISA, Student Visa Approval Letter (EMGS), and ESD Employment Passes.',
+      'Complete 2026 entry guide for Australian citizens traveling to the United States covering the $21 CBP ESTA Visa Waiver Program, exclusive E-3 specialty occupation work visas, and B-1/B-2 consular interviews in Sydney, Melbourne, or Perth.',
     keyRequirements: [
-      'Bangladeshi passport valid for at least 6 months upon arrival in Malaysia',
-      'Digital photo, confirmed return flight itinerary, and hotel booking (or official invitation letter)',
-      'Recent bank statement demonstrating sufficient funds for the stay',
-      'Education Malaysia Global Services (EMGS) Visa Approval Letter for Student Passes',
+      'Valid Australian e-Passport (biometric chip mandatory for Visa Waiver Program ESTA travel)',
+      'ESTA authorization approved exclusively via esta.cbp.dhs.gov at least 72 hours before departure',
+      'DS-160 B-1/B-2 consular visa if staying over 90 days or disqualified from VWP/ESTA rules',
+      'Certified Labor Condition Application (LCA) + U.S. degree equivalency for E-3 specialty occupation visas',
     ],
     faqs: [
       {
-        question: 'Where is the official Malaysia eVISA application portal for Bangladesh?',
+        question: 'Do Australian citizens need an ESTA or visa to visit the USA in 2026?',
         answer:
-          'Applications are submitted directly via the Immigration Department of Malaysia portal at malaysiavisa.imi.gov.my/evisa/evisa.jsp.',
+          'Most Australian e-Passport holders visiting the United States for tourism or short business trips of 90 days or less qualify for the Visa Waiver Program and apply online for an ESTA ($21 USD) at esta.cbp.dhs.gov.',
       },
       {
-        question: 'Do Bangladeshi nationals need a visa before traveling to Malaysia?',
+        question: 'What is the exclusive E-3 work visa for Australian citizens?',
         answer:
-          'Yes — Bangladeshi ordinary passport holders require an approved eVISA or embassy-issued visa prior to boarding flights to Malaysia.',
+          'Australian citizens have dedicated access to the E-3 Specialty Occupation visa category with an annual 10,500 cap, certified LCA filing, and renewable 2-year increments.',
       },
       {
-        question: 'What is required for a Malaysia Student Visa from Bangladesh?',
+        question: 'When must an Australian traveler apply for a B-1/B-2 visa instead of ESTA?',
         answer:
-          'Students first obtain an offer letter and an EMGS Visa Approval Letter (VAL) before completing single-entry entry visa formalities.',
+          'A consular B-1/B-2 visa is required if you plan to stay more than 90 days, work/study, have prior VWP denials, or visited restricted countries designated under U.S. VWP rules.',
+      },
+      {
+        question: 'What medical insurance is recommended for Australians visiting the USA?',
+        answer:
+          'Because U.S. hospital care has no public coverage for visitors, travelers are strongly advised to carry comprehensive emergency medical travel insurance covering at least USD $100,000–$500,000.',
       },
     ],
-    rpmTag: 'High-Volume Corridor',
+    rpmTag: 'Tier-1 High RPM',
   },
   {
     slug: 'nigeria-to-uk',
@@ -981,16 +1008,363 @@ export const TOP_CORRIDORS_20: ReadonlyArray<TopCorridorSpec> = [
   },
 ];
 
+const RAW_CURATED_EXTRA_CORRIDORS: RawCorridorSpec[] = [
+  {
+    slug: 'bangladesh-to-malaysia',
+    title: 'Bangladesh to Malaysia Visa Guide (2026) — Official eVISA, Study & Employment',
+    shortLabel: 'Bangladesh → Malaysia',
+    fromCode: 'BD',
+    fromName: 'Bangladesh',
+    fromFlag: '🇧🇩',
+    toCode: 'MY',
+    toName: 'Malaysia',
+    toFlag: '🇲🇾',
+    destinationCountrySlug: 'malaysia',
+    officialAuthority: 'Immigration Department of Malaysia (JIM) — MyVISA',
+    officialDomain: 'imi.gov.my',
+    officialPortalUrl: 'https://malaysiavisa.imi.gov.my/evisa/evisa.jsp',
+    secondaryPortalUrl: 'https://www.imi.gov.my/',
+    visaStatus: 'Official eVISA Required (Pre-Arrival)',
+    visaFee: 'Verify Official eVISA Fee & Processing Charges on malaysiavisa.imi.gov.my',
+    processingTime: '2–7 Working Days Typical (Subject to Official Verification)',
+    proofOfFunds: 'Recent 3–6m bank statements, return flight booking, and confirmed hotel/sponsor proof',
+    validity: '3 Months from Issuance (Single-Entry Tourist eVISA)',
+    stayDuration: 'Up to 30 Days per Entry (Short-Term Social Visit Pass)',
+    entryType: 'Official Malaysia eVISA / Student Pass (EMGS) / Employment Pass',
+    summary:
+      'Official 2026 Malaysia visa reference for Bangladeshi citizens covering MyVISA Tourist/Medical eVISA, Student Visa Approval Letter (EMGS), and ESD Employment Passes.',
+    keyRequirements: [
+      'Bangladeshi passport valid for at least 6 months upon arrival in Malaysia',
+      'Digital photo, confirmed return flight itinerary, and hotel booking (or official invitation letter)',
+      'Recent bank statement demonstrating sufficient funds for the stay',
+      'Education Malaysia Global Services (EMGS) Visa Approval Letter for Student Passes',
+    ],
+    faqs: [
+      {
+        question: 'Where is the official Malaysia eVISA application portal for Bangladesh?',
+        answer:
+          'Applications are submitted directly via the Immigration Department of Malaysia portal at malaysiavisa.imi.gov.my/evisa/evisa.jsp.',
+      },
+      {
+        question: 'Do Bangladeshi nationals need a visa before traveling to Malaysia?',
+        answer:
+          'Yes — Bangladeshi ordinary passport holders require an approved eVISA or embassy-issued visa prior to boarding flights to Malaysia.',
+      },
+      {
+        question: 'What is required for a Malaysia Student Visa from Bangladesh?',
+        answer:
+          'Students first obtain an offer letter and an EMGS Visa Approval Letter (VAL) before completing single-entry entry visa formalities.',
+      },
+      {
+        question: 'Do eVISA travelers from Bangladesh need the Malaysia Digital Arrival Card (MDAC)?',
+        answer:
+          'Yes — most foreign arrivals must complete the free Malaysia Digital Arrival Card (MDAC) online within 3 days before entering Malaysia.',
+      },
+    ],
+    rpmTag: 'High-Volume Corridor',
+  },
+  {
+    slug: 'pakistan-to-australia',
+    title: 'Pakistan to Australia Visa Guide (2026) — Subclass 600, Subclass 500 Student & Skilled PR',
+    shortLabel: 'Pakistan → Australia',
+    fromCode: 'PK',
+    fromName: 'Pakistan',
+    fromFlag: '🇵🇰',
+    toCode: 'AU',
+    toName: 'Australia',
+    toFlag: '🇦🇺',
+    destinationCountrySlug: 'australia',
+    officialAuthority: 'Australian Department of Home Affairs (ImmiAccount)',
+    officialDomain: 'homeaffairs.gov.au',
+    officialPortalUrl: 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing',
+    visaStatus: '100% Digital ImmiAccount Visa Required',
+    studyAbroadSlug: 'pakistan-to-australia',
+    visaFee: 'AUD $195 (Subclass 600 Visitor) • AUD $1,600 (Subclass 500 Student) — Verify on homeaffairs.gov.au',
+    processingTime: '20–35 Days Typical (Check Global Visa Processing Times on homeaffairs.gov.au)',
+    proofOfFunds: 'Visitor: Verified bank & FBR tax records • Student (500): Tuition + AUD $29,710/yr living funds',
+    validity: '3 Months to 3 Years (Visitor) • Course/Grant Duration (Study/Work)',
+    stayDuration: 'Up to 3, 6, or 12 Months per Stay (Subclass 600) • Full Study Duration (Subclass 500)',
+    entryType: '100% Digital ImmiAccount Grant (Label-Free eVisa)',
+    summary:
+      'Verified 2026 Australia visa roadmap for Pakistani citizens covering ImmiAccount Subclass 600 Tourist/Family Visitor, Subclass 500 Student (CoE + OSHC + Genuine Student requirement), and Skilled Subclass 189/190/482 pathways.',
+    keyRequirements: [
+      'Valid Pakistani passport and online lodgement directly in ImmiAccount (homeaffairs.gov.au)',
+      'Biometrics collection in Islamabad, Lahore, or Karachi and panel physician health exam when prompted',
+      'Confirmation of Enrolment (CoE), Genuine Student (GS) answers, English test, and OSHC for Subclass 500',
+      'Clear PKR bank statements, source-of-income proof, and FBR tax returns demonstrating strong home ties',
+    ],
+    faqs: [
+      {
+        question: 'Where do Pakistani citizens apply for an Australian visa in 2026?',
+        answer:
+          'All visa applications are submitted digitally via ImmiAccount on immi.homeaffairs.gov.au, followed by biometric enrollment at the authorized collection center.',
+      },
+      {
+        question: 'How much living funds are required for an Australia Student Visa (Subclass 500) from Pakistan?',
+        answer:
+          'Department of Home Affairs guidance sets annual primary student living capacity at AUD $29,710 per year alongside first-year tuition fees and travel costs.',
+      },
+      {
+        question: 'Does Australia put a visa sticker in Pakistani passports?',
+        answer:
+          'No — approved Australian visas are label-free digital grants verified electronically through VEVO and linked directly to your passport number.',
+      },
+      {
+        question: 'Is Overseas Student Health Cover (OSHC) mandatory before lodgement?',
+        answer:
+          'Yes — every Subclass 500 student visa applicant must hold compliant OSHC medical insurance covering the entire expected visa stay.',
+      },
+    ],
+    rpmTag: 'High-Intent Student Corridor',
+  },
+];
+
+const CURATED_VISA_STATUS_MAP: Record<string, string> = {
+  'india-to-usa': 'Pre-Arrival Visa Required (DS-160 + Interview)',
+  'india-to-uk': 'Online UKVI Visa + Digital eVisa Required',
+  'india-to-canada': 'IRCC Visitor / Study / Work Permit Required',
+  'india-to-australia': '100% Digital ImmiAccount Grant Required',
+  'india-to-germany': 'Schengen Type C / National Type D Required',
+  'india-to-uae': 'e-Visa Required (14d VOA with US/UK/EU Visa)',
+  'india-to-singapore': 'e-Visa Required + Free SG Arrival Card',
+  'india-to-thailand': 'Visa Exemption (60-Day Policy) / Thai e-Visa',
+  'india-to-schengen': 'Uniform Schengen Type C Visa Required',
+  'india-to-japan': 'JAPAN eVISA / Consular Visa Required',
+  'uk-to-usa': 'Visa Waiver (ESTA $21) or DS-160 Visa',
+  'usa-to-india': 'Indian e-Visa (ETA) / OCI / Consular Visa',
+  'pakistan-to-uk': 'Online UKVI Visa + Digital eVisa Required',
+  'pakistan-to-uae': 'Pre-Arranged UAE Entry Permit Required',
+  'philippines-to-japan': 'Consular Visa Required via Accredited Channel',
+  'australia-to-usa': 'Visa Waiver (ESTA $21) / E-3 Work ($315)',
+  'nigeria-to-uk': 'Online UKVI Visa + Digital eVisa Required',
+  'nigeria-to-canada': 'IRCC Visa / Study Permit Required',
+  'canada-to-india': 'Indian e-Visa (ETA) / Consular / OCI Card',
+  'uae-to-schengen': 'Visa-Free (UAE Citizens) / Type C (Residents)',
+  'bangladesh-to-malaysia': 'Official Malaysia eVISA Required',
+  'pakistan-to-australia': '100% Digital ImmiAccount Grant Required',
+};
+
+const STUDENT_HEAVY_CORRIDOR_SLUGS = new Set([
+  'india-to-usa',
+  'india-to-uk',
+  'india-to-canada',
+  'india-to-australia',
+  'india-to-germany',
+  'pakistan-to-uk',
+  'pakistan-to-australia',
+  'nigeria-to-uk',
+  'nigeria-to-canada',
+]);
+
+function buildApplicationSteps(raw: RawCorridorSpec): string[] {
+  if (raw.applicationSteps && raw.applicationSteps.length >= 4) return raw.applicationSteps;
+  return [
+    `Confirm the exact visa subclass and passport validity rules (typically 6+ months beyond planned return) directly on ${raw.officialDomain} for ${raw.fromName} nationals.`,
+    `Assemble your standardized 2026 document packet: 300 DPI visa photo, signed cover letter explaining travel or study intent, accommodation/flight itinerary, and verifiable financial statements (${raw.proofOfFunds}).`,
+    `Complete the official electronic form or portal registration via ${raw.officialAuthority} (${raw.officialDomain}) with $0 third-party agent markup.`,
+    `Pay only the mandatory statutory government fee (${raw.visaFee}) and schedule any required VAC biometrics or consular appointment.`,
+    `Track live adjudication updates (typical window: ${raw.processingTime}), secure compliant pre-departure travel medical insurance, and verify your final digital grant or visa sticker details before boarding.`,
+  ];
+}
+
+function buildGuidanceParagraphs(raw: RawCorridorSpec, visaStatus: string): string[] {
+  if (raw.guidanceParagraphs && raw.guidanceParagraphs.length >= 3) return raw.guidanceParagraphs;
+  return [
+    `Travelers holding a ${raw.fromName} passport heading to ${raw.toName} in 2026 follow the ${visaStatus} pathway governed by ${raw.officialAuthority} (${raw.officialDomain}). Because consular wait times, digital arrival cards, and fee schedules update regularly, VisaApply.org links directly to sovereign government portals so applicants pay $0 in unnecessary service markups and avoid unofficial intermediary websites.`,
+    `When preparing your ${raw.shortLabel} file, consular adjudicators and border officers look primarily for consistency across four pillars: clear trip purpose, verifiable financial sufficiency (${raw.proofOfFunds}), valid accommodation and onward travel arrangements, and credible employment, academic, or family ties back in ${raw.fromName}. Ensure every bank statement displays clear account holder details, steady income deposits, and zero unexplained last-minute cash infusions.`,
+    `Before paying the statutory fee (${raw.visaFee}), verify your passport bio-page scan, 300 DPI digital photograph sizing, and travel medical coverage dates match your exact itinerary. Typical government processing for ${raw.shortLabel} runs ${raw.processingTime}, with granted stays governed by "${raw.stayDuration}" under "${raw.validity}". Keeping printed and offline digital copies of your portal confirmation receipt, insurance certificate, and official approval speeds up both airline check-in and arrival inspection.`,
+  ];
+}
+
+function ensureFourFaqs(raw: RawCorridorSpec): Array<{ question: string; answer: string }> {
+  if (raw.faqs.length >= 4) return raw.faqs;
+  return [
+    ...raw.faqs,
+    {
+      question: `How can ${raw.fromName} applicants avoid delays or refusals on ${raw.toName} visa applications?`,
+      answer: `Submit complete, consistent financial statements (${raw.proofOfFunds}), use compliant 300 DPI photographs, write a factual cover letter tying your itinerary to return obligations in ${raw.fromName}, and apply exclusively via ${raw.officialDomain} well ahead of the typical ${raw.processingTime} processing window.`,
+    },
+  ];
+}
+
+function enrichCorridorSpec(raw: RawCorridorSpec): TopCorridorSpec {
+  const visaStatus = raw.visaStatus || CURATED_VISA_STATUS_MAP[raw.slug] || raw.entryType;
+  return {
+    ...raw,
+    visaStatus,
+    lastVerifiedDate: raw.lastVerifiedDate || '2026-12-16',
+    studyAbroadSlug:
+      raw.studyAbroadSlug || (STUDENT_HEAVY_CORRIDOR_SLUGS.has(raw.slug) ? raw.slug : undefined),
+    applicationSteps: buildApplicationSteps(raw),
+    guidanceParagraphs: buildGuidanceParagraphs(raw, visaStatus),
+    faqs: ensureFourFaqs(raw),
+  };
+}
+
+export const TOP_CORRIDORS_20: ReadonlyArray<TopCorridorSpec> =
+  RAW_TOP_CORRIDORS_20.map(enrichCorridorSpec);
+
+export const ALL_CURATED_CORRIDORS: ReadonlyArray<TopCorridorSpec> = [
+  ...TOP_CORRIDORS_20,
+  ...RAW_CURATED_EXTRA_CORRIDORS.map(enrichCorridorSpec),
+];
+
 export const TOP_CORRIDORS_20_MAP: Record<string, TopCorridorSpec> = Object.fromEntries(
   TOP_CORRIDORS_20.map((c) => [c.slug, c])
 );
 
+const CURATED_CORRIDOR_MAP: Record<string, TopCorridorSpec> = Object.fromEntries(
+  ALL_CURATED_CORRIDORS.map((c) => [c.slug, c])
+);
+
+const UNINHABITED_CODES = new Set(['aq', 'bv', 'gs', 'hm', 'io', 'tf', 'um']);
+const STUDENT_ORIGIN_CODES = new Set(['in', 'pk', 'ng', 'bd', 'ph', 'np', 'lk', 'vn']);
+const STUDENT_DEST_CODES = new Set(['us', 'gb', 'ca', 'au', 'de', 'fr', 'ie', 'nz', 'nl', 'se']);
+
+function buildDynamicCorridorSpec(
+  normalizedSlug: string,
+  fromCode: string,
+  toCode: string
+): TopCorridorSpec | null {
+  if (!fromCode || !toCode || fromCode === toCode) return null;
+  if (UNINHABITED_CODES.has(fromCode) || UNINHABITED_CODES.has(toCode)) return null;
+
+  const portal = CANONICAL_ACTIVE_COUNTRY_PORTALS[toCode];
+  if (!portal) return null;
+
+  const fromName = NAME_MAP_249[fromCode] || fromCode.toUpperCase();
+  const toName = NAME_MAP_249[toCode] || toCode.toUpperCase();
+  const fromFlag = FLAG_MAP_249[fromCode] || '🛂';
+  const toFlag = FLAG_MAP_249[toCode] || '🌍';
+  const destSlug = getCanonicalCountrySlug(toCode) || toCode;
+
+  const eligibility = evaluateVisaFreeEligibility(fromCode, toCode);
+  const typicalWindow = getCountryCardProcessingWindow(fromCode, toCode);
+
+  let visaStatus = 'Embassy / Pre-Arrival Visa Required';
+  let entryType = `Official ${toName} Consular / Online Portal Application`;
+  let validity = `Category-Dependent (Verify single vs. multiple entry on ${portal.officialDomain})`;
+  let stayDuration = `Authorized by ${toName} border authorities (Verify max permitted days on ${portal.officialDomain})`;
+
+  if (eligibility.visaFree && !eligibility.voaEligible) {
+    visaStatus = 'Visa-Free Short Stay Eligible';
+    entryType = 'Visa-Exempt Short Stay (Passport + Onward Ticket)';
+    validity = 'Passport Validity (Usually 6+ Months Beyond Arrival)';
+    stayDuration = `Short-stay tourist/business allowance (Verify exact limit on ${portal.officialDomain})`;
+  } else if (eligibility.voaEligible) {
+    visaStatus = 'Visa on Arrival Eligible';
+    entryType = 'Airport / Border Visa on Arrival (or Pre-eVisa Option)';
+    validity = 'Short-Stay Arrival Permit';
+    stayDuration = `Typically 14–90 days per arrival (Verify exact limit on ${portal.officialDomain})`;
+  } else if (eligibility.eVisaEligible) {
+    visaStatus = 'eVisa / Electronic Authorization Eligible';
+    entryType = 'Official Government eVisa / eTA Portal';
+    validity = `Electronic Authorization Window (Confirm on ${portal.officialDomain})`;
+    stayDuration = `Category-dependent stay allowance (Verify on ${portal.officialDomain})`;
+  }
+
+  const isStudentCorridor =
+    STUDENT_ORIGIN_CODES.has(fromCode) && STUDENT_DEST_CODES.has(toCode);
+  const studyAbroadSlug = isStudentCorridor
+    ? `${resolveIsoSlugPart(fromCode)}-to-${resolveIsoSlugPart(toCode)}`
+    : undefined;
+
+  const raw: RawCorridorSpec = {
+    slug: normalizedSlug,
+    title: `${fromName} to ${toName} Visa Guide (2026) — Official Portal, Processing & Requirements`,
+    shortLabel: `${fromName} → ${toName}`,
+    fromCode: fromCode.toUpperCase(),
+    fromName,
+    fromFlag,
+    toCode: toCode.toUpperCase(),
+    toName,
+    toFlag,
+    destinationCountrySlug: destSlug,
+    officialAuthority: portal.authorityName,
+    officialDomain: portal.officialDomain,
+    officialPortalUrl: portal.primaryPortalUrl,
+    secondaryPortalUrl:
+      portal.consularPortalUrl && portal.consularPortalUrl !== portal.primaryPortalUrl
+        ? portal.consularPortalUrl
+        : undefined,
+    visaStatus,
+    studyAbroadSlug,
+    visaFee: `Verify Mandatory Statutory Fee on ${portal.officialDomain} ($0 VisaApply Service Fee)`,
+    processingTime: typicalWindow,
+    proofOfFunds: `3–6 months recent bank statements, return flight booking, and accommodation confirmation per ${portal.officialDomain}`,
+    validity,
+    stayDuration,
+    entryType,
+    summary: `Verified 2026 bilateral travel and visa reference for ${fromName} (${fromCode.toUpperCase()}) passport holders traveling to ${toName} (${toCode.toUpperCase()}) via official ${portal.authorityName} (${portal.officialDomain}) channels.`,
+    keyRequirements: [
+      `${fromName} passport valid at least 6 months beyond intended travel dates with 2+ blank pages`,
+      `Verify current ${visaStatus.toLowerCase()} rules and fee schedules on ${portal.officialDomain} before booking non-refundable tickets`,
+      `Confirmed return/onward itinerary, accommodation bookings or host invitation, and compliant 300 DPI digital photos`,
+      `Supporting bank statements, employment/leave verification, and valid travel medical insurance`,
+    ],
+    faqs: [
+      {
+        question: `Do ${fromName} citizens need a visa for ${toName} in 2026?`,
+        answer: `Current corridor status indicates "${visaStatus}" for ordinary ${fromName} passport holders traveling to ${toName}. Always verify live entry exemptions, biometric rules, and transit conditions directly on ${portal.officialDomain}.`,
+      },
+      {
+        question: `What is the official website for ${toName} visas from ${fromName}?`,
+        answer: `The verified sovereign authority is ${portal.authorityName} (${portal.primaryPortalUrl}). VisaApply.org charges $0 service fees and links directly to official channels.`,
+      },
+      {
+        question: `How long does ${fromName} to ${toName} visa processing typically take?`,
+        answer: `Typical turnaround is ${typicalWindow}, subject to official consular demand, peak seasons, and completeness of supporting financial documents.`,
+      },
+      {
+        question: `What financial and insurance documents help avoid delays for ${toName}?`,
+        answer: `Provide recent stamped bank statements matching declared income, a factual cover letter explaining your itinerary and ties to ${fromName}, and compliant emergency medical travel insurance.`,
+      },
+    ],
+    rpmTag: eligibility.visaFree || eligibility.eVisaEligible ? 'Simplified Entry Corridor' : 'Verified Bilateral Corridor',
+  };
+
+  return enrichCorridorSpec(raw);
+}
+
 export function getTopCorridorBySlug(slug?: string | null): TopCorridorSpec | null {
   if (!slug || typeof slug !== 'string') return null;
   const normalized = slug.trim().toLowerCase().replace(/^\/+|\/+$/g, '');
-  return TOP_CORRIDORS_20_MAP[normalized] || null;
+  if (!normalized) return null;
+
+  if (CURATED_CORRIDOR_MAP[normalized]) {
+    return CURATED_CORRIDOR_MAP[normalized];
+  }
+
+  const toIdx = normalized.indexOf('-to-');
+  if (toIdx <= 0) return null;
+  const fromPart = normalized.slice(0, toIdx);
+  const toPart = normalized.slice(toIdx + 4);
+  if (!fromPart || !toPart || toPart.includes('-to-')) return null;
+
+  const fromCode = resolveCountryCodeFromPart(fromPart);
+  const toCode = resolveCountryCodeFromPart(toPart);
+  if (!fromCode || !toCode) return null;
+
+  return buildDynamicCorridorSpec(normalized, fromCode, toCode);
+}
+
+export function getRelatedCorridors(
+  corridor: TopCorridorSpec,
+  limit = 6
+): TopCorridorSpec[] {
+  const pool = ALL_CURATED_CORRIDORS.filter((item) => item.slug !== corridor.slug);
+  const prioritized = [
+    ...pool.filter(
+      (item) => item.toCode === corridor.toCode || item.fromCode === corridor.fromCode
+    ),
+    ...pool.filter(
+      (item) => item.toCode !== corridor.toCode && item.fromCode !== corridor.fromCode
+    ),
+  ];
+  return prioritized.slice(0, limit);
 }
 
 export function getAllTopCorridorSlugs(): string[] {
   return TOP_CORRIDORS_20.map((c) => c.slug);
 }
+

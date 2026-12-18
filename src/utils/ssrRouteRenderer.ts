@@ -35,7 +35,21 @@ import {
   type CountrySeoFaqItem,
 } from '../data/countrySeoFaqs.js';
 import { getCanonicalCountrySlug, getCountryBySlug } from '../data/countrySlugRegistry.js';
-import { TOP_CORRIDORS_20, getTopCorridorBySlug } from '../data/topCorridors20.js';
+import { TOP_CORRIDORS_20, getRelatedCorridors, getTopCorridorBySlug } from '../data/topCorridors20.js';
+import {
+  ALL_PROGRAMMATIC_HUBS,
+  SCHENGEN_29_MEMBER_CODES,
+  getHubCounts,
+  getHubDestinationRows,
+  getProgrammaticHubByPath,
+  type PassportHubSpec,
+} from '../data/passportHubs20.js';
+import {
+  VISA_AUTOFILL_FAQS,
+  VISA_AUTOFILL_PRIVACY_BADGE,
+  VISA_AUTOFILL_ROUTE_PATH,
+  VISA_AUTOFILL_TITLE,
+} from '../data/visaAutofillConfig.js';
 
 export interface SsrRouteRenderResult {
   statusCode: number;
@@ -1738,10 +1752,19 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
     };
 
     const reqItemsHtml = corridor.keyRequirements.map((req) => `<li>${escapeHtml(req)}</li>`).join('\n');
-    const relatedCorridorLinksHtml = TOP_CORRIDORS_20.filter((c) => c.slug !== corridor.slug)
-      .slice(0, 8)
+    const guidanceHtml = corridor.guidanceParagraphs.map((p) => `<p style="font-size:15px;color:#334155;margin:0 0 12px 0;">${escapeHtml(p)}</p>`).join('\n');
+    const stepsHtml = corridor.applicationSteps.map((s) => `<li>${escapeHtml(s)}</li>`).join('\n');
+    const relatedCorridorLinksHtml = getRelatedCorridors(corridor, 6)
       .map((c) => `<li><a href="/routes/${escapeHtml(c.slug)}">${escapeHtml(c.shortLabel)} Visa Guide (${escapeHtml(c.officialDomain)})</a></li>`)
       .join('\n');
+    const studyCompanionHtml = corridor.studyAbroadSlug
+      ? `<aside aria-label="StudyAbroadFinder.com Companion Resource" style="border:1px solid #c7d2fe;background:#eef2ff;border-radius:12px;padding:16px;margin:0 0 24px 0;">
+    <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#4338ca;margin:0 0 6px 0;">Companion Student Resource</p>
+    <h2 style="font-size:18px;font-weight:700;margin:0 0 6px 0;">Planning Higher Education on ${escapeHtml(corridor.shortLabel)}?</h2>
+    <p style="font-size:14px;color:#334155;margin:0 0 8px 0;">Compare accredited universities, annual tuition ranges, language waivers, and international scholarships for ${escapeHtml(corridor.toName)} on StudyAbroadFinder.com.</p>
+    <a href="https://www.studyabroadfinder.com/routes/${escapeHtml(corridor.studyAbroadSlug)}" target="_blank" rel="noopener">Explore ${escapeHtml(corridor.toName)} Universities &amp; Scholarships on StudyAbroadFinder.com &rarr;</a>
+  </aside>`
+      : '';
     const faqHtml = buildFaqSectionSsrHtml(`Frequently Asked Questions — ${corridor.shortLabel} Visa Guide`, corridor.faqs);
 
     const corridorBodyHtml = `<main class="ssr-corridor-guide" data-top-corridor="true" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,-apple-system,sans-serif;color:#0f172a;line-height:1.6;">
@@ -1751,14 +1774,18 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
   <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#047857;margin:0 0 8px 0;">
     Verified Official Sovereign Portal &bull; ${escapeHtml(corridor.officialDomain)} &bull; ${escapeHtml(corridor.fromCode)} &rarr; ${escapeHtml(corridor.toCode)}
   </p>
-  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(corridor.title)}</h1>
+  <h1 style="font-size:28px;font-weight:800;margin:0 0 10px 0;">${escapeHtml(corridor.title)}</h1>
+  <p data-live-freshness="true" style="display:inline-block;font-size:12px;font-weight:700;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:6px 12px;border-radius:8px;margin:0 0 14px 0;">
+    Last Verified: ${escapeHtml(corridor.lastVerifiedDate)} &bull; Typical Window: ${escapeHtml(corridor.processingTime)}
+  </p>
   <p style="font-size:16px;color:#334155;margin:0 0 14px 0;">${escapeHtml(corridor.summary)}</p>
   <p style="font-size:12px;color:#475569;margin:0 0 18px 0;">Independent Information Portal: VisaApply.org is not affiliated with ${escapeHtml(corridor.officialAuthority)} or any government agency.</p>
   <section aria-label="2026 Quick Visa Snapshot" style="border:1px solid #bfdbfe;background:#f8fafc;border-radius:12px;padding:18px;margin:0 0 24px 0;">
     <h2 style="font-size:18px;font-weight:800;margin:0 0 12px 0;">2026 Quick Visa Snapshot (${escapeHtml(corridor.shortLabel)})</h2>
     <table style="width:100%;border-collapse:collapse;border:1px solid #cbd5e1;font-size:14px;background:#fff;">
       <tbody>
-        <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left;padding:10px 12px;background:#f8fafc;width:30%;">Official Portal Link</th><td style="padding:10px 12px;"><a href="${escapeHtml(corridor.officialPortalUrl)}" rel="noopener noreferrer">${escapeHtml(corridor.officialPortalUrl)}</a> (${escapeHtml(corridor.officialAuthority)})</td></tr>
+        <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left;padding:10px 12px;background:#f8fafc;width:30%;">Visa Status</th><td style="padding:10px 12px;font-weight:700;">${escapeHtml(corridor.visaStatus)}</td></tr>
+        <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left;padding:10px 12px;background:#f8fafc;">Official Portal Link</th><td style="padding:10px 12px;"><a href="${escapeHtml(corridor.officialPortalUrl)}" rel="noopener noreferrer">${escapeHtml(corridor.officialPortalUrl)}</a> (${escapeHtml(corridor.officialAuthority)})</td></tr>
         <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left;padding:10px 12px;background:#f8fafc;">Visa Fee</th><td style="padding:10px 12px;">${escapeHtml(corridor.visaFee)}</td></tr>
         <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left;padding:10px 12px;background:#f8fafc;">Processing Time</th><td style="padding:10px 12px;">${escapeHtml(corridor.processingTime)}</td></tr>
         <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left;padding:10px 12px;background:#f8fafc;">Proof of Funds</th><td style="padding:10px 12px;">${escapeHtml(corridor.proofOfFunds)}</td></tr>
@@ -1767,10 +1794,30 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       </tbody>
     </table>
   </section>
+  <section aria-label="2026 Bilateral Guidance and Application Steps" style="margin:0 0 24px 0;">
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">${escapeHtml(corridor.shortLabel)} Application Overview &amp; Consular Guidance (2026)</h2>
+    ${guidanceHtml}
+    <h3 style="font-size:17px;font-weight:700;margin:14px 0 8px 0;">Step-by-Step Official Filing Sequence</h3>
+    <ol style="padding-left:20px;margin:0;">${stepsHtml}</ol>
+  </section>
   <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Core Document &amp; Entry Requirements</h2>
   <ul style="padding-left:20px;margin:0 0 24px 0;">${reqItemsHtml}</ul>
-  <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Free Visa Cost, Funds &amp; Checklist Tools</h2>
+  ${studyCompanionHtml}
+  <section aria-label="Pre-Departure Essentials" data-pre-departure-essentials="true" style="border:1px solid #e2e8f0;background:#f8fafc;border-radius:12px;padding:16px;margin:0 0 24px 0;">
+    <h2 style="font-size:18px;font-weight:700;margin:0 0 8px 0;">Pre-Departure Essentials for ${escapeHtml(corridor.toName)}</h2>
+    <p style="font-size:14px;color:#334155;margin:0 0 8px 0;">Verify mandatory travel medical coverage, zero-markup forex cards, and international connectivity before departure.</p>
+    <ul style="padding-left:20px;margin:0;">
+      <li><a href="/travel-insurance-compare">Compare Visa-Compliant Travel Medical Insurance</a></li>
+      <li><a href="/forex-card-compare">Compare Multi-Currency Forex Cards</a></li>
+      <li><a href="/esim-249">Compare Travel eSIM Plans for ${escapeHtml(corridor.toName)}</a></li>
+    </ul>
+  </section>
+  <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Free Visa Tools &amp; Document Builders</h2>
   <ul style="padding-left:20px;margin:0 0 24px 0;">
+    <li><a href="/tools/visa-form-autofill">Smart Visa Form Auto-Fill Assistant (Private Local Drafts &amp; Summary PDF)</a></li>
+    <li><a href="/tools/visa-cover-letter-generator">Free Visa Cover Letter Generator (PDF)</a></li>
+    <li><a href="/tools/visa-photo-resizer-300-dpi">300 DPI Biometric Visa Photo Resizer</a></li>
+    <li><a href="/tools/schengen-bank-statement-calculator">Schengen Bank Statement &amp; Funds Calculator</a></li>
     <li><a href="/tools/cost-calculator">Visa Cost &amp; Fee Calculator</a></li>
     <li><a href="/tools/funds-calculator">Proof of Funds Calculator</a></li>
     <li><a href="/tools/document-checklist">Document Checklist Builder</a></li>
@@ -1779,7 +1826,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
     <li><a href="/${escapeHtml(corridor.fromCode.toLowerCase())}-to-${escapeHtml(corridor.toCode.toLowerCase())}">${escapeHtml(corridor.shortLabel)} Bilateral Matrix</a></li>
   </ul>
   ${faqHtml}
-  <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Related Top Searched Visa Corridors (2026)</h2>
+  <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Related Visa Corridors (2026)</h2>
   <ul style="padding-left:20px;margin:0 0 24px 0;">${relatedCorridorLinksHtml}</ul>
   <p><a href="/routes">All 61,752 Visa Routes</a> • <a href="/country">All 249 Countries Directory</a> • <a href="/sitemap">Full HTML Sitemap</a></p>
 </main>`;
@@ -1800,6 +1847,61 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       isEnglishFallback: langCtx.isEnglishFallback,
       jsonLdGraph,
       ssrBodyHtml: prependLanguageContextBanner(corridorBodyHtml, langCtx, canonicalCorridorPath),
+    };
+  }
+
+  // 4d. Check 23 Programmatic Passport Power & Filter Hubs (/passport/* + 3 high-intent hubs)
+  const matchedProgrammaticHub = getProgrammaticHubByPath(cleanPath);
+  if (cleanPath.startsWith('/passport/') && !matchedProgrammaticHub) {
+    return {
+      statusCode: 404,
+      canonicalUrl: '',
+      cleanPath,
+      title: '404 – Passport Visa Hub Not Found | VisaApply.org',
+      description: 'The requested passport hub could not be found on VisaApply.org.',
+      ogImage: 'https://www.visaapply.org/og-image.jpg',
+      ogType: 'website',
+      robots: 'noindex, nofollow',
+      htmlLang: 'en',
+      htmlDir: 'ltr',
+      ogLocale: 'en_US',
+      requestedLang: langCtx.requestedLang,
+      isEnglishFallback: false,
+      jsonLdGraph: {},
+      ssrBodyHtml: buildNotFoundSsrHtml(rawRequestPath),
+    };
+  }
+
+  if (matchedProgrammaticHub) {
+    const hubCanonicalUrl = `https://www.visaapply.org${matchedProgrammaticHub.routePath}`;
+    const hubTitle = `${matchedProgrammaticHub.title} | VisaApply.org`;
+    const hubDescription = matchedProgrammaticHub.description;
+    const hubOgImage = resolveValidOgImageUrl(matchedProgrammaticHub.passportCode);
+    const hubJsonLd = buildProgrammaticHubJsonLd({
+      canonicalUrl: hubCanonicalUrl,
+      title: hubTitle,
+      description: hubDescription,
+      hub: matchedProgrammaticHub,
+      inLanguage: langCtx.htmlLang,
+    });
+    const hubHtml = buildProgrammaticHubSsrHtml(matchedProgrammaticHub);
+
+    return {
+      statusCode: 200,
+      canonicalUrl: hubCanonicalUrl,
+      cleanPath: matchedProgrammaticHub.routePath,
+      title: hubTitle,
+      description: hubDescription,
+      ogImage: hubOgImage,
+      ogType: 'website',
+      robots: indexableRobots,
+      htmlLang: langCtx.htmlLang,
+      htmlDir: langCtx.htmlDir,
+      ogLocale: langCtx.ogLocale,
+      requestedLang: langCtx.requestedLang,
+      isEnglishFallback: langCtx.isEnglishFallback,
+      jsonLdGraph: hubJsonLd,
+      ssrBodyHtml: prependLanguageContextBanner(hubHtml, langCtx, matchedProgrammaticHub.routePath),
     };
   }
 
@@ -2328,9 +2430,14 @@ const TOOL_SCHEMA_PATHS = new Set<string>([
   '/tools/family-planner',
   '/tools/source-verifier',
   '/tools/intelligence-hub',
+  '/tools/visa-cover-letter-generator',
+  '/tools/visa-photo-resizer-300-dpi',
+  '/tools/schengen-bank-statement-calculator',
+  '/tools/visa-form-autofill',
   '/immigration-hub',
   '/photo-resizer',
   '/cover-letter-generator',
+  '/bank-statement-guide',
   '/sop-generator',
   '/visa-map',
   '/multi-country-planner',
@@ -2408,10 +2515,11 @@ function buildStaticRouteJsonLd(params: {
   }
 
   if (!noindex && TOOL_SCHEMA_PATHS.has(cleanPath)) {
+    const isAutofillRoute = cleanPath === VISA_AUTOFILL_ROUTE_PATH;
     graph.push({
-      '@type': 'WebApplication',
+      '@type': isAutofillRoute ? 'SoftwareApplication' : 'WebApplication',
       '@id': `${canonicalUrl}#webapp`,
-      name: breadcrumbName,
+      name: isAutofillRoute ? VISA_AUTOFILL_TITLE : breadcrumbName,
       description,
       url: canonicalUrl,
       inLanguage,
@@ -2425,6 +2533,9 @@ function buildStaticRouteJsonLd(params: {
       },
       publisher: { '@id': 'https://www.visaapply.org/#organization' },
     });
+    if (isAutofillRoute) {
+      graph.push(buildFaqPageSchemaNode(canonicalUrl, [...VISA_AUTOFILL_FAQS]));
+    }
   } else if (!noindex && COLLECTION_SCHEMA_PATHS.has(cleanPath)) {
     graph.push({
       '@type': 'CollectionPage',
@@ -2830,6 +2941,9 @@ function buildPortalSnapshotSsrHtml(params: {
     .join('\n');
 
   return `<section aria-label="Official Government Portal and Processing Snapshot" style="border:1px solid #bfdbfe;background:#f8fafc;border-radius:12px;padding:18px;margin:0 0 22px 0;">
+    <p data-live-freshness="true" style="display:inline-block;font-size:12px;font-weight:700;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:4px 10px;border-radius:6px;margin:0 0 10px 0;">
+      Last Verified: 2026-12-16 &bull; Typical Window: ${escapeHtml(corridorSpec?.processingTime || processingWindow)}
+    </p>
     <h2 style="font-size:18px;font-weight:800;margin:0 0 10px 0;color:#0f172a;">2026 Quick Visa Snapshot (${escapeHtml(countryName)}${categoryLabel ? ` — ${escapeHtml(categoryLabel)}` : ''})</h2>
     <p style="font-size:14px;margin:0 0 8px 0;"><strong>Issuing Authority:</strong> ${escapeHtml(portal?.authorityName || `${countryName} Official Immigration Authority`)}${portal?.officialDomain ? ` (${escapeHtml(portal.officialDomain)})` : ''}</p>
     <table aria-label="2026 Quick Visa Snapshot Table" style="width:100%;border-collapse:collapse;border:1px solid #cbd5e1;font-size:14px;background:#fff;margin:0 0 14px 0;">
@@ -2843,7 +2957,13 @@ function buildPortalSnapshotSsrHtml(params: {
       </tbody>
     </table>
     <h3 style="font-size:15px;font-weight:700;margin:0 0 6px 0;color:#1e293b;">Core Required Documents Checklist</h3>
-    <ul style="padding-left:20px;margin:0;font-size:14px;color:#334155;">${checklistItems}</ul>
+    <ul style="padding-left:20px;margin:0 0 12px 0;font-size:14px;color:#334155;">${checklistItems}</ul>
+    <div data-pre-departure-essentials="true" style="border-top:1px solid #cbd5e1;padding-top:10px;font-size:13px;color:#334155;">
+      <strong>Pre-Departure Essentials:</strong>
+      <a href="/travel-insurance-compare">Travel Medical Insurance</a> &bull;
+      <a href="/forex-card-compare">Zero-Markup Forex Cards</a> &bull;
+      <a href="/esim-249">Travel eSIM (249 Countries)</a>
+    </div>
   </section>`;
 }
 
@@ -3190,6 +3310,199 @@ function buildCountrySlugDirectorySsrHtml(params: {
 </main>`;
 }
 
+function buildProgrammaticHubJsonLd(params: {
+  canonicalUrl: string;
+  title: string;
+  description: string;
+  hub: PassportHubSpec;
+  inLanguage?: string;
+}): Record<string, unknown> {
+  const { canonicalUrl, title, description, hub, inLanguage = 'en' } = params;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: title,
+        description,
+        inLanguage,
+        dateModified: '2026-12-16',
+        isPartOf: { '@id': 'https://www.visaapply.org/#website' },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.visaapply.org/' },
+          { '@type': 'ListItem', position: 2, name: 'All 249 Countries Directory', item: 'https://www.visaapply.org/country' },
+          { '@type': 'ListItem', position: 3, name: hub.shortLabel, item: canonicalUrl },
+        ],
+      },
+      {
+        '@type': 'CollectionPage',
+        '@id': `${canonicalUrl}#collection`,
+        name: hub.h1,
+        description,
+        url: canonicalUrl,
+        inLanguage,
+        dateModified: '2026-12-16',
+        publisher: { '@id': 'https://www.visaapply.org/#organization' },
+      },
+      buildFaqPageSchemaNode(canonicalUrl, hub.faqs),
+    ],
+  };
+}
+
+function buildProgrammaticHubSsrHtml(hub: PassportHubSpec): string {
+  const counts = getHubCounts(hub);
+  const rows = getHubDestinationRows(hub);
+  const rowsHtml = rows
+    .slice(0, 120)
+    .map(
+      (r) =>
+        `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 10px;"><a href="/country/${escapeHtml(r.toCountrySlug)}">${escapeHtml(r.toName)} (${escapeHtml(r.toCode.toUpperCase())})</a></td><td style="padding:8px 10px;font-weight:700;">${escapeHtml(r.entryStatus)}</td><td style="padding:8px 10px;">${escapeHtml(r.typicalWindow)}</td><td style="padding:8px 10px;">${escapeHtml(r.maxStayNote)}</td><td style="padding:8px 10px;"><a href="${escapeHtml(r.officialPortalUrl)}" rel="noopener noreferrer">${escapeHtml(r.officialDomain)}</a> • <a href="/routes/${escapeHtml(r.corridorSlug)}">Route Guide</a></td></tr>`
+    )
+    .join('\n');
+
+  const schengenChecklistHtml =
+    hub.kind === 'schengen'
+      ? `<section aria-label="29-State Schengen Checklist 2026" style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;padding:16px;margin:0 0 22px 0;">
+    <h2 style="font-size:19px;font-weight:800;margin:0 0 8px 0;">Complete 29-State Schengen Type C Visa Checklist (2026)</h2>
+    <p style="font-size:14px;color:#334155;margin:0 0 8px 0;">Covers all ${SCHENGEN_29_MEMBER_CODES.length} Schengen member states (including Romania and Bulgaria air/sea/land integration). File through the consulate or VFS/TLS/BLS center of your main destination.</p>
+    <ul style="padding-left:20px;margin:0;font-size:14px;color:#1e293b;">
+      <li>Passport valid 3+ months beyond departure with 2 blank pages (issued within last 10 years)</li>
+      <li>Two 35x45mm biometric photos at 300 DPI (<a href="/tools/visa-photo-resizer-300-dpi">Resize free</a>)</li>
+      <li>€30,000 minimum Schengen travel medical insurance covering all 29 states (<a href="/travel-insurance-compare">Compare criteria</a>)</li>
+      <li>Signed cover letter (<a href="/tools/visa-cover-letter-generator">Generate free PDF</a>) &amp; 6-month bank statement meeting member daily EUR benchmarks (<a href="/tools/schengen-bank-statement-calculator">Calculate EUR/CHF funds</a>)</li>
+    </ul>
+  </section>`
+      : '';
+
+  const siblingHubsHtml = ALL_PROGRAMMATIC_HUBS.filter((h) => h.routePath !== hub.routePath)
+    .slice(0, 10)
+    .map((h) => `<li><a href="${escapeHtml(h.routePath)}">${escapeHtml(h.shortLabel)} (${escapeHtml(h.passportName)})</a></li>`)
+    .join('\n');
+
+  const faqHtml = buildFaqSectionSsrHtml(`Frequently Asked Questions — ${hub.shortLabel}`, hub.faqs);
+
+  return `<main class="ssr-programmatic-hub" data-programmatic-hub="true" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,-apple-system,sans-serif;color:#0f172a;line-height:1.6;">
+  <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;color:#475569;">
+    <a href="/">Home</a> &rsaquo; <a href="/country">All 249 Countries Directory</a> &rsaquo; <span>${escapeHtml(hub.shortLabel)}</span>
+  </nav>
+  <p data-live-freshness="true" style="display:inline-block;font-size:12px;font-weight:700;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:5px 12px;border-radius:8px;margin:0 0 12px 0;">
+    Last Verified: 2026-12-16 &bull; ${escapeHtml(hub.passportName)} (${escapeHtml(hub.passportCode.toUpperCase())}) &bull; ${rows.length} Official Destinations
+  </p>
+  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(hub.h1)}</h1>
+  <p style="font-size:16px;color:#334155;margin:0 0 18px 0;">${escapeHtml(hub.introSummary)}</p>
+  <section aria-label="Passport Access Summary" style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 22px 0;">
+    <div style="border:1px solid #cbd5e1;background:#f8fafc;border-radius:10px;padding:10px 14px;"><strong>Visa-Free:</strong> ${counts.visaFree}</div>
+    <div style="border:1px solid #cbd5e1;background:#f8fafc;border-radius:10px;padding:10px 14px;"><strong>Visa on Arrival:</strong> ${counts.voa}</div>
+    <div style="border:1px solid #cbd5e1;background:#f8fafc;border-radius:10px;padding:10px 14px;"><strong>eVisa:</strong> ${counts.eVisa}</div>
+    <div style="border:1px solid #cbd5e1;background:#f8fafc;border-radius:10px;padding:10px 14px;"><strong>Embassy / Pre-Visa:</strong> ${counts.preVisa}</div>
+  </section>
+  ${schengenChecklistHtml}
+  <section aria-label="Destination Entry Matrix" style="margin:0 0 24px 0;">
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Official Destination Matrix (${rows.length} Countries &amp; Territories)</h2>
+    <table style="width:100%;border-collapse:collapse;border:1px solid #cbd5e1;font-size:13px;background:#fff;">
+      <thead>
+        <tr style="background:#f1f5f9;border-bottom:1px solid #cbd5e1;">
+          <th style="text-align:left;padding:8px 10px;">Destination</th>
+          <th style="text-align:left;padding:8px 10px;">Entry Status</th>
+          <th style="text-align:left;padding:8px 10px;">Typical Window</th>
+          <th style="text-align:left;padding:8px 10px;">Stay / Allowance</th>
+          <th style="text-align:left;padding:8px 10px;">Official Portal &amp; Route</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+  </section>
+  <section aria-label="Free Tools and Pre-Departure Essentials" data-pre-departure-essentials="true" style="border:1px solid #e2e8f0;background:#f8fafc;border-radius:12px;padding:16px;margin:0 0 24px 0;">
+    <h2 style="font-size:18px;font-weight:700;margin:0 0 8px 0;">Free Visa Preparation Tools &amp; Pre-Departure Essentials</h2>
+    <ul style="padding-left:20px;margin:0;">
+      <li><a href="/tools/visa-cover-letter-generator">Free Visa Cover Letter Generator PDF</a></li>
+      <li><a href="/tools/visa-photo-resizer-300-dpi">300 DPI Biometric Visa Photo Resizer (35x45mm, 2x2&quot;, Canada 50x70mm)</a></li>
+      <li><a href="/tools/schengen-bank-statement-calculator">Schengen Bank Statement &amp; Daily Subsistence Calculator</a></li>
+      <li><a href="/travel-insurance-compare">Compare Visa-Compliant Travel Medical Insurance</a></li>
+      <li><a href="/forex-card-compare">Compare Zero-Markup Travel Forex Cards</a></li>
+      <li><a href="/esim-249">Compare Instant Travel eSIM Plans</a></li>
+    </ul>
+  </section>
+  ${faqHtml}
+  <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Related Passport Power &amp; Visa Filter Hubs (2026)</h2>
+  <ul style="padding-left:20px;margin:0 0 20px 0;">${siblingHubsHtml}</ul>
+  <p><a href="/country">All 249 Countries Directory</a> &bull; <a href="/routes">All 61,752 Visa Routes</a> &bull; <a href="/sitemap">Full HTML Sitemap</a></p>
+</main>`;
+}
+
+function buildStandaloneToolSsrSection(cleanPath: string): string {
+  if (cleanPath === '/tools/visa-cover-letter-generator' || cleanPath === '/cover-letter-generator') {
+    return `<section aria-label="Visa Cover Letter Generator Benchmarks" data-standalone-tool="cover-letter" style="border:1px solid #cbd5e1;background:#f8fafc;border-radius:12px;padding:18px;margin:0 0 22px 0;">
+    <h2 style="font-size:20px;font-weight:800;margin:0 0 10px 0;">2026 Consular Visa Cover Letter Standards &amp; 1-Click Presets</h2>
+    <p style="font-size:15px;color:#334155;margin:0 0 10px 0;">Use our free interactive Visa Cover Letter Generator to create structured embassy cover letters with one-click presets tailored for Schengen Type C tourist filings, UK Standard Visitor applications, USA B-1/B-2 interview folders, and Canada Temporary Resident Visa (TRV) submissions. Every template includes your travel dates, day-by-day itinerary summary, sponsorship or self-funding breakdown, and documented home-country employment or property ties.</p>
+    <p style="font-size:15px;color:#334155;margin:0 0 10px 0;">Consular officers at VFS Global, TLScontact, BLS International, and IRCC use the cover letter as an executive index to verify why your stated trip purpose matches your financial capacity and booked flights. Keep your tone concise and factual, cite exact passport numbers, attach NOC leave approvals for salaried travelers, and verify any mission-specific formatting rules directly on the destination government portal before uploading.</p>
+    <ul style="padding-left:20px;margin:0;font-size:14px;color:#1e293b;">
+      <li><strong>Schengen Tourist Preset:</strong> References main-destination consulate, confirmed round-trip flights, €30,000 travel medical insurance, and 6-month stamped bank statements.</li>
+      <li><strong>UK Standard Visitor Preset:</strong> Explains personal funding capacity, ties to employer/family, and compliance with Immigration Rules Appendix V.</li>
+      <li><strong>USA B-1/B-2 &amp; Canada TRV Presets:</strong> Summarizes DS-160 / IMM 5257 travel purpose, clear return timeline, and zero-overstay intent.</li>
+    </ul>
+  </section>`;
+  }
+
+  if (cleanPath === '/tools/visa-photo-resizer-300-dpi' || cleanPath === '/photo-resizer') {
+    return `<section aria-label="300 DPI Biometric Photo Specifications" data-standalone-tool="photo-resizer" style="border:1px solid #cbd5e1;background:#f8fafc;border-radius:12px;padding:18px;margin:0 0 22px 0;">
+    <h2 style="font-size:20px;font-weight:800;margin:0 0 10px 0;">2026 Biometric Visa Photo Dimensions at 300 DPI</h2>
+    <p style="font-size:15px;color:#334155;margin:0 0 10px 0;">Embassy portals and visa centers reject blurred, shadowed, or improperly cropped portraits before substantive review even begins. Our 100% browser-based 300 DPI visa photo resizer processes every crop locally inside your device without uploading identity photographs to external servers, producing print-ready JPEG downloads matching Schengen, US DS-160, UK, Canada IRCC, UAE, and Indian OCI/Passport standards.</p>
+    <p style="font-size:15px;color:#334155;margin:0 0 12px 0;">Ensure even studio-style front lighting with a plain white or light neutral background, neutral facial expression, closed mouth, eyes open directly toward the lens, and no eyeglasses glare. Head coverings are strictly limited to documented religious attire that leaves the full face from chin bottom to hairline completely visible.</p>
+    <table style="width:100%;border-collapse:collapse;border:1px solid #cbd5e1;font-size:13px;background:#fff;">
+      <thead><tr style="background:#f1f5f9;border-bottom:1px solid #cbd5e1;"><th style="text-align:left;padding:8px 10px;">Preset</th><th style="text-align:left;padding:8px 10px;">Physical Size</th><th style="text-align:left;padding:8px 10px;">Exact Pixels @ 300 DPI</th><th style="text-align:left;padding:8px 10px;">Consular Standard</th></tr></thead>
+      <tbody>
+        <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 10px;">Schengen / UK / Australia</td><td style="padding:8px 10px;">35 x 45 mm</td><td style="padding:8px 10px;">413 x 531 px</td><td style="padding:8px 10px;">70–80% face height coverage</td></tr>
+        <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 10px;">USA DS-160 / OCI / Indian Passport</td><td style="padding:8px 10px;">2 x 2 inch (51 x 51 mm)</td><td style="padding:8px 10px;">600 x 600 px</td><td style="padding:8px 10px;">Square white background, 1–1.375 inch head height</td></tr>
+        <tr><td style="padding:8px 10px;">Canada IRCC Visa / PR</td><td style="padding:8px 10px;">50 x 70 mm</td><td style="padding:8px 10px;">591 x 827 px</td><td style="padding:8px 10px;">Crown to chin 31–36 mm on neutral white background</td></tr>
+      </tbody>
+    </table>
+  </section>`;
+  }
+
+  if (cleanPath === '/tools/schengen-bank-statement-calculator' || cleanPath === '/bank-statement-guide') {
+    return `<section aria-label="Schengen Daily Subsistence Benchmarks" data-standalone-tool="schengen-bank-calculator" style="border:1px solid #cbd5e1;background:#f8fafc;border-radius:12px;padding:18px;margin:0 0 22px 0;">
+    <h2 style="font-size:20px;font-weight:800;margin:0 0 10px 0;">2026 Schengen Daily Means of Subsistence &amp; Bank Audit Guide</h2>
+    <p style="font-size:15px;color:#334155;margin:0 0 10px 0;">Under Article 21 of the Schengen Visa Code, each member state sets statutory daily subsistence thresholds that applicants must prove through six months of personal bank statements alongside paid or confirmed accommodation. Our calculator multiplies official daily EUR or CHF requirements by traveler count and trip duration, then applies a practical 20% safety buffer so minor exchange-rate swings never leave your liquid balance borderline.</p>
+    <p style="font-size:15px;color:#334155;margin:0 0 12px 0;">Consular reviewers examine transaction consistency rather than end-day balances alone: regular salary credits matching ITR filings and payslips demonstrate genuine financial stability, whereas sudden unexplained lump-sum cash deposits immediately trigger Article 32 refusals. Download color bank statements carrying bank branch stamps or verifiable digital verification seals shortly before your VFS/TLS/BLS appointment.</p>
+    <table style="width:100%;border-collapse:collapse;border:1px solid #cbd5e1;font-size:13px;background:#fff;">
+      <thead><tr style="background:#f1f5f9;border-bottom:1px solid #cbd5e1;"><th style="text-align:left;padding:8px 10px;">Schengen Member State</th><th style="text-align:left;padding:8px 10px;">Indicative Daily Benchmark</th><th style="text-align:left;padding:8px 10px;">Key Consular Condition</th></tr></thead>
+      <tbody>
+        <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 10px;">France</td><td style="padding:8px 10px;">€65/day (with hotel) / €120/day (no hotel)</td><td style="padding:8px 10px;">Verified via confirmed hotel booking or attestation d&apos;accueil</td></tr>
+        <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 10px;">Germany</td><td style="padding:8px 10px;">€45/day</td><td style="padding:8px 10px;">Baseline daily subsistence (higher if hotel unpaid)</td></tr>
+        <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 10px;">Spain</td><td style="padding:8px 10px;">€113.40/day</td><td style="padding:8px 10px;">10% of SMI statutory benchmark (€1,020.60 minimum floor)</td></tr>
+        <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 10px;">Netherlands &amp; Italy</td><td style="padding:8px 10px;">€55/day (NL) / ~€50/day (IT)</td><td style="padding:8px 10px;">Liquid accessible funds in savings/checking account</td></tr>
+        <tr><td style="padding:8px 10px;">Switzerland</td><td style="padding:8px 10px;">CHF 100/day</td><td style="padding:8px 10px;">Tourists (CHF 30/day for enrolled students)</td></tr>
+      </tbody>
+    </table>
+  </section>`;
+  }
+
+  if (cleanPath === VISA_AUTOFILL_ROUTE_PATH) {
+    const faqSsr = buildFaqSectionSsrHtml(
+      'Frequently Asked Questions — Smart Visa Form Auto-Fill',
+      [...VISA_AUTOFILL_FAQS]
+    );
+    return `<section aria-label="Privacy Notice &amp; Practical Guide" data-standalone-tool="visa-form-autofill" style="border:1px solid #cbd5e1;background:#f8fafc;border-radius:12px;padding:18px;margin:0 0 22px 0;">
+    <p data-privacy-trust-badge="true" style="background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:10px 14px;border-radius:8px;font-weight:700;font-size:14px;margin:0 0 14px 0;">${escapeHtml(VISA_AUTOFILL_PRIVACY_BADGE)}</p>
+    <h2 style="font-size:20px;font-weight:800;margin:0 0 10px 0;">How to Prevent Rejection Errors Using Local Visa Form Pre-Filling (2026 Guide)</h2>
+    <p style="font-size:15px;color:#334155;margin:0 0 10px 0;">Most avoidable administrative visa delays on US DS-160 (CEAC), Canadian IRCC, UK GOV.UK, and Schengen VFS/TLScontact portals stem from inconsistent spelling, swapped date formats, or mismatched hotel and salary details across forms. When applicants re-type their passport number, employer address, and intended arrival dates separately across portal forms, cover letters, and flight bookings, even a single-character discrepancy can trigger manual verification or delays.</p>
+    <p style="font-size:15px;color:#334155;margin:0 0 10px 0;">Entering your profile once in our privacy-first Smart Visa Form Auto-Fill Assistant solves cross-document consistency without exposing sensitive passport identifiers to third-party servers. Because every computation runs strictly inside browser memory and optional draft storage uses only your local browser storage, your passport number, date of birth, phone number, and income figures never cross the network. Whenever you finish preparing your application on a shared or personal device, click the Clear All Saved Data button to purge localStorage immediately.</p>
+    <p style="font-size:15px;color:#334155;margin:0 0 10px 0;">Before pasting fields into sovereign government websites, verify three critical rules. First, match your Full Name and Passport Number to the exact Machine Readable Zone (MRZ) at the bottom of your passport bio page, omitting titles such as Mr. or Dr. Second, watch portal date ordering carefully: European Schengen and UKVI forms use day-first DD/MM/YYYY formatting, whereas US DS-160 and Canadian IRCC fields specify month-day or ISO YYYY-MM-DD formats. Our cheat sheet displays both formats side by side so you never invert day and month values.</p>
+    <p style="font-size:15px;color:#334155;margin:0 0 14px 0;">Finally, ensure the hotel address, trip dates, and annual income in your cover letter align word-for-word with your refundable accommodation confirmation, approved employer leave letter, and six-month bank statements. Pair this assistant with our <a href="/tools/visa-photo-resizer-300-dpi">300 DPI Biometric Visa Photo Resizer</a> and <a href="/tools/schengen-bank-statement-calculator">Schengen Bank Statement Calculator</a> before submitting directly on official government portals.</p>
+    ${faqSsr}
+  </section>`;
+  }
+
+  return '';
+}
+
 function buildStaticDirectorySsrHtml(params: {
   cleanPath: string;
   canonicalUrl: string;
@@ -3204,6 +3517,10 @@ function buildStaticDirectorySsrHtml(params: {
   const regionDirectoryHtml = isFullDirectoryPage ? buildTrendingAndRegionalDirectorySsrHtml() : '';
   const verifiedRouteLinks = buildVerifiedBilateralDirectoryLinksHtml();
   const editorialGuideLinks = buildEditorialGuideLinksHtml();
+  const standaloneToolSectionHtml = buildStandaloneToolSsrSection(cleanPath);
+  const passportHubLinksHtml = ALL_PROGRAMMATIC_HUBS.slice(0, 12)
+    .map((h) => `<li><a href="${escapeHtml(h.routePath)}">${escapeHtml(h.shortLabel)} (${escapeHtml(h.passportName)})</a></li>`)
+    .join('\n');
   const isStudentToolRoute =
     cleanPath === '/student-visa-university' || cleanPath === '/scholarship-finder';
   const studentToolCompanionHtml = isStudentToolRoute
@@ -3220,6 +3537,7 @@ function buildStaticDirectorySsrHtml(params: {
     <a href="/country">All 249 Countries Directory</a>
     <a href="/immigration">Global Immigration Hub</a>
     <a href="/routes">61,752 Visa Routes</a>
+    <a href="/tools/visa-cover-letter-generator">Free Visa Tools</a>
     <a href="/golden-visa">Golden Visa</a>
     <a href="/blogs">Visa Blogs</a>
     <a href="/sitemap">HTML Sitemap</a>
@@ -3229,9 +3547,17 @@ function buildStaticDirectorySsrHtml(params: {
   ${cleanPath !== '/' ? `<nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:14px;color:#475569;"><a href="/">Home</a> &rsaquo; <span>${escapeHtml(title.replace(/\s*[–—|]\s*VisaApply\.org.*$/i, ''))}</span></nav>` : ''}
   <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(title)}</h1>
   <p style="font-size:16px;color:#334155;margin:0 0 20px 0;">${escapeHtml(description)}</p>
+  ${standaloneToolSectionHtml}
   ${studentToolCompanionHtml}
   <nav aria-label="Core Visa Directories">
     ${regionDirectoryHtml}
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Passport Power &amp; Visa-Free Hubs (2026)</h2>
+    <ul style="padding-left:20px;margin:0 0 20px 0;">
+      ${passportHubLinksHtml}
+      <li><a href="/evisa-countries-for-indians">eVisa Countries for Indians (2026)</a></li>
+      <li><a href="/visa-on-arrival-countries-for-indians">Visa on Arrival Countries for Indians (2026)</a></li>
+      <li><a href="/schengen-visa-checklist-2026">Schengen 29-State Visa Checklist (2026)</a></li>
+    </ul>
     <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Primary Global Visa &amp; Immigration Directories</h2>
     <ul style="padding-left:20px;margin:0 0 20px 0;">
       <li><a href="/country">All 249 Countries Directory</a></li>
@@ -3249,6 +3575,10 @@ function buildStaticDirectorySsrHtml(params: {
     </ul>
     <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Free Visa Calculators, Document Builders &amp; Planning Tools</h2>
     <ul style="padding-left:20px;margin:0 0 20px 0;">
+      <li><a href="/tools/visa-form-autofill">Smart Visa Form Auto-Fill Assistant (100% Private Local Drafts)</a></li>
+      <li><a href="/tools/visa-cover-letter-generator">Free Visa Cover Letter Generator (2026 Presets)</a></li>
+      <li><a href="/tools/visa-photo-resizer-300-dpi">Visa Photo Resizer 300 DPI (35x45mm, 2x2&quot;, Canada 50x70mm)</a></li>
+      <li><a href="/tools/schengen-bank-statement-calculator">Schengen Bank Statement &amp; Daily Subsistence Calculator</a></li>
       <li><a href="/tools/visa-comparison">Visa Comparison Tool</a></li>
       <li><a href="/tools/cost-calculator">Visa &amp; Relocation Cost Calculator</a></li>
       <li><a href="/tools/funds-calculator">Proof of Funds Calculator</a></li>
@@ -3285,7 +3615,7 @@ function buildStaticDirectorySsrHtml(params: {
   </nav>
 </main>
 <footer style="max-width:1120px;margin:0 auto;padding:16px;border-top:1px solid #e2e8f0;font-family:system-ui,sans-serif;font-size:13px;color:#475569;">
-  <p style="margin:0 0 6px 0;"><a href="/country">All 249 Countries Directory</a> • <a href="/immigration">Global Immigration Hub</a> • <a href="/sitemap">Complete HTML Sitemap</a> • <a href="/about">About &amp; Editorial Policy</a> • <a href="/contact">Contact</a> • <a href="/privacy">Privacy Policy</a> • <a href="/terms">Terms of Service</a></p>
+  <p style="margin:0 0 6px 0;"><a href="/country">All 249 Countries Directory</a> • <a href="/immigration">Global Immigration Hub</a> • <a href="/tools/visa-cover-letter-generator">Free Visa Tools</a> • <a href="/sitemap">Complete HTML Sitemap</a> • <a href="/about">About &amp; Editorial Policy</a> • <a href="/contact">Contact</a> • <a href="/privacy">Privacy Policy</a> • <a href="/terms">Terms of Service</a></p>
 </footer>`;
 }
 

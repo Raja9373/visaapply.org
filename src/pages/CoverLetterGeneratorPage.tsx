@@ -279,6 +279,61 @@ Contact: ${formData.homeAddress ? `${formData.homeAddress} • ` : ''}India
             </div>
           </div>
 
+          <div className="mb-5 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div className="text-xs font-extrabold uppercase tracking-wide text-slate-700">
+              Quick Consular Template Presets (1-Click Fill)
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {[
+                {
+                  label: 'Schengen Tourist (Type C)',
+                  destinationCountry: 'France (Schengen)',
+                  visaType: 'Tourist',
+                  embassyCity: 'New Delhi',
+                  tiesToHome: 'Permanent full-time corporate employment with approved paid leave (NOC), ongoing salary income, and immediate family in India',
+                },
+                {
+                  label: 'UK Standard Visitor',
+                  destinationCountry: 'United Kingdom (UK)',
+                  visaType: 'Tourist',
+                  embassyCity: 'Mumbai',
+                  tiesToHome: 'Stable employment, property lease/ownership obligations, and confirmed return to full-time role after short UK visit',
+                },
+                {
+                  label: 'USA B-1/B-2 Visitor',
+                  destinationCountry: 'United States (USA)',
+                  visaType: 'Tourist',
+                  embassyCity: 'Hyderabad',
+                  tiesToHome: 'Long-term employment contract, annual tax filings (ITR-V), and close family responsibilities requiring timely return under INA § 214(b)',
+                },
+                {
+                  label: 'Canada TRV / Study',
+                  destinationCountry: 'Canada',
+                  visaType: 'Tourist',
+                  embassyCity: 'Bengaluru',
+                  tiesToHome: 'Established career progression, savings/FD reserves, and binding family & financial commitments in home country',
+                },
+              ].map((preset) => (
+                <button
+                  key={preset.label}
+                  type="button"
+                  onClick={() =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      destinationCountry: preset.destinationCountry,
+                      visaType: preset.visaType,
+                      embassyCity: preset.embassyCity,
+                      tiesToHome: preset.tiesToHome,
+                    }))
+                  }
+                  className="px-3 py-1.5 bg-white hover:bg-blue-50 border border-slate-300 hover:border-[#0B3D91] rounded-lg text-xs font-bold text-[#0B3D91] cursor-pointer transition-colors"
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <form onSubmit={handleGenerate} noValidate className="space-y-5">
             {validationErrors.length > 0 && (
               <div
@@ -650,6 +705,21 @@ Contact: ${formData.homeAddress ? `${formData.homeAddress} • ` : ''}India
                 End with an unambiguous promise to abide by visa validity periods and depart on time. Conclude with an organized checklist of all attached supporting papers so the consular reviewer can cross-check quickly.
               </p>
             </div>
+          </div>
+
+          <div className="mt-6 pt-6 border-t border-slate-200 space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <h3 className="text-base sm:text-lg font-black text-slate-900">
+              Country-Specific Cover Letter Benchmarks: Schengen, UK, USA B-1/B-2 &amp; Canada TRV
+            </h3>
+            <p>
+              While no two immigration missions review applications identically, a disciplined 1-page cover letter bridges the gap between raw financial numbers and human credibility. For <strong>Schengen Type C applications</strong> (France, Germany, Italy, Spain, Switzerland), caseworkers check immediately that you are filing at the correct mission under EU Visa Code main-destination rules, that daily hotel nights add up continuously without missing dates, and that your attached €30,000 travel medical policy covers every single day inside the zone.
+            </p>
+            <p>
+              When filing a <strong>UK Standard Visitor application</strong>, focus explicitly on Appendix V financial reconciliation: state your exact gross monthly income, point to the exact credit dates on your bank statements, and briefly clarify any legitimate bonus or savings maturity so an automated audit never misreads a deposit as unexplained funds. For <strong>Canada Visitor Visas (TRV)</strong>, use your cover letter (or Letter of Explanation) to pair travel history with strong employment leave letters, property/family obligations, and clear return dates.
+            </p>
+            <p>
+              For <strong>U.S. B-1/B-2 interviews</strong>, consular decisions happen rapidly in person under INA Section 214(b), and officers rarely read long essays—however, bringing a concise 1-page summary sheet reinforces calm clarity around who is paying for the trip, which conferences or tourist cities you plan to visit, and why your career or business requires you back home on a firm return date. Keep tone strictly factual, limit length to one clean A4 page, and cross-verify every date against your passport, NOC letter, and DS-160 / VFS forms.
+            </p>
           </div>
         </div>
 

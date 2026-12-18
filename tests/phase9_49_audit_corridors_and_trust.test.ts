@@ -79,7 +79,7 @@ test('Phase 9.49 (1): Top 20 /routes/[slug] corridors render HTTP 200 with self-
   );
   const rootSitemapXml = fs.readFileSync(path.join(ROOT_DIR, 'public', 'sitemap.xml'), 'utf8');
   const rootLocs = [...rootSitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(rootLocs.length, 2007);
+  assert.equal(rootLocs.length, 2034);
 
   for (const slug of slugs) {
     const corridor = getTopCorridorBySlug(slug);

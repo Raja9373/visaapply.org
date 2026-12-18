@@ -184,7 +184,7 @@ test('Workstream A4: Generated XML sitemaps and robots.txt contain zero syntheti
     }
   }
 
-  assert.equal(flatVerifiedUrls, 2007, `Expected 2007 verified, published URLs in public/sitemap.xml, got ${flatVerifiedUrls}`);
+  assert.equal(flatVerifiedUrls, 2034, `Expected 2034 verified, published URLs in public/sitemap.xml, got ${flatVerifiedUrls}`);
 });
 
 // ---------------------------------------------------------------------------

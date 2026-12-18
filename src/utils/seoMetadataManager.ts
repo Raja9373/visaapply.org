@@ -7,6 +7,12 @@ import {
 } from '../data/canonicalSsrCatalog.js';
 import { getCountryBySlug } from '../data/countrySlugRegistry.js';
 import { getTopCorridorBySlug } from '../data/topCorridors20.js';
+import { ALL_PROGRAMMATIC_HUBS, getProgrammaticHubByPath } from '../data/passportHubs20.js';
+import {
+  VISA_AUTOFILL_DESCRIPTION,
+  VISA_AUTOFILL_ROUTE_PATH,
+  VISA_AUTOFILL_TITLE,
+} from '../data/visaAutofillConfig.js';
 
 export interface SeoMetadataPayload {
   title: string;
@@ -660,6 +666,39 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
       'Explore official immigration pathways, country directories, and free planning calculators backed by verified sovereign government sources on VisaApply.org.',
     breadcrumbName: 'Immigration Intelligence Hub',
   },
+  '/tools/visa-cover-letter-generator': {
+    title: 'Free Visa Cover Letter Generator PDF (Schengen, UK, USA, Canada 2026) – VisaApply.org',
+    description:
+      'Generate a formal embassy visa cover letter in English with 1-click Schengen, UK Standard Visitor, USA B-1/B-2, and Canada TRV presets. Free instant copy and PDF download.',
+    breadcrumbName: 'Visa Cover Letter Generator',
+  },
+  '/tools/visa-photo-resizer-300-dpi': {
+    title: 'Visa Photo Resizer 300 DPI Free Online (35x45mm, 2x2", Canada 50x70mm) – VisaApply.org',
+    description:
+      'Free 300 DPI biometric visa photo cropper for Schengen 35x45mm, USA 2x2 inch (600x600 px), and Canada 50x70mm (591x827 px). 100% private client-side browser processing.',
+    breadcrumbName: 'Visa Photo Resizer (300 DPI)',
+  },
+  '/tools/schengen-bank-statement-calculator': {
+    title: 'Schengen Bank Statement & Daily Subsistence Calculator 2026 (EUR/CHF + 20% Buffer) – VisaApply.org',
+    description:
+      'Calculate official Schengen embassy bank balance benchmarks for France, Germany, Spain, Netherlands, Italy, and Switzerland with a 20% safety buffer and 6-month audit guide.',
+    breadcrumbName: 'Schengen Bank Statement Calculator',
+  },
+  [VISA_AUTOFILL_ROUTE_PATH]: {
+    title: VISA_AUTOFILL_TITLE,
+    description: VISA_AUTOFILL_DESCRIPTION,
+    breadcrumbName: 'Smart Visa Form Auto-Fill',
+  },
+  ...Object.fromEntries(
+    ALL_PROGRAMMATIC_HUBS.map((hub) => [
+      hub.routePath,
+      {
+        title: `${hub.title} | VisaApply.org`,
+        description: hub.description,
+        breadcrumbName: hub.shortLabel,
+      },
+    ])
+  ),
 };
 
 export const OG_LOCALE_BY_LANG: Record<string, string> = {
@@ -815,6 +854,10 @@ export function isHreflangEligibleRoute(rawPath: string): boolean {
   const corridorRouteMatch = cleanStripped.match(/^\/routes\/([a-z0-9-]+)$/i);
   if (corridorRouteMatch) {
     return Boolean(getTopCorridorBySlug(corridorRouteMatch[1]));
+  }
+
+  if (cleanStripped.startsWith('/passport/')) {
+    return Boolean(getProgrammaticHubByPath(cleanStripped));
   }
 
   return true;

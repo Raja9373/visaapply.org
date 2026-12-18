@@ -62,6 +62,15 @@ const PHOTO_PRESETS: PhotoPreset[] = [
     usage: 'Israel, Malaysia, Turkey, Vietnam Consular applications'
   },
   {
+    id: '50x70',
+    name: 'Canada 50x70 mm (PR, Citizenship & IRCC Visa)',
+    widthMm: 50,
+    heightMm: 70,
+    widthPx300Dpi: 591,
+    heightPx300Dpi: 827,
+    usage: 'Canada Permanent Resident Card, Citizenship & IRCC Visas'
+  },
+  {
     id: '35x35',
     name: '35x35 mm (Square Format)',
     widthMm: 35,
@@ -517,6 +526,21 @@ export const PhotoResizerPage: React.FC<PhotoResizerPageProps> = ({ onNavigate =
                 Photograph must reflect your current physical appearance, taken within the last 6 months with neutral facial expression.
               </p>
             </div>
+          </div>
+
+          <div className="mt-6 pt-6 border-t border-slate-200 space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <h3 className="text-base sm:text-lg font-black text-slate-900">
+              300 DPI Digital &amp; Print Photo Compliance Guide (USA, Schengen, Canada &amp; UK 2026)
+            </h3>
+            <p>
+              Consular biometric scanners and automated eVisa portals reject thousands of applications each week solely due to improper pixel ratios, off-center head framing, or studio retouching filters. Selecting true <strong>300 DPI (dots per inch)</strong> output ensures physical prints and digital uploads match ICAO biometric facial-recognition distances between eye pupils, chin-to-crown height, and shoulder alignment.
+            </p>
+            <p>
+              For <strong>U.S. DS-160 &amp; Indian OCI/eVisa</strong> portals, upload an exact square <strong>2x2 inch (51x51 mm / 600x600 px)</strong> JPEG image without borders, shadows, or digital skin smoothing. For all <strong>29 Schengen Area countries</strong> (France, Germany, Italy, Spain, Switzerland, Netherlands), embassies and VFS Global counters enforce the narrower European <strong>35x45 mm (413x531 px)</strong> portrait aspect ratio with 70%–80% vertical head coverage (31 mm to 36 mm from chin to top of hair).
+            </p>
+            <p>
+              Applicants filing <strong>Canada IRCC Permanent Resident, Citizenship, or Paper TRV</strong> packages require the taller <strong>50x70 mm (591x827 px at 300 DPI)</strong> specification where the measured head height sits strictly between 31 mm and 36 mm. When saving for online portals, keep JPEG compression high enough to preserve sharp iris detail while respecting portal upload size caps (typically 240 KB for U.S. DS-160 and 10 KB–1 MB for Indian/Canadian portals). Remove glasses completely, tuck hair behind ears so both eyebrows remain unobstructed, and verify uniform overhead lighting before exporting.
+            </p>
           </div>
         </div>
 

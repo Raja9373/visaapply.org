@@ -49,6 +49,12 @@ import {
 } from './data/regionDirectory';
 import { getCountryBySlug } from './data/countrySlugRegistry';
 import { TOP_CORRIDORS_20, getTopCorridorBySlug } from './data/topCorridors20';
+import { ALL_PROGRAMMATIC_HUBS, getProgrammaticHubByPath } from './data/passportHubs20';
+import {
+  VISA_AUTOFILL_DESCRIPTION,
+  VISA_AUTOFILL_FAQS,
+  VISA_AUTOFILL_TITLE,
+} from './data/visaAutofillConfig';
 import { getCountryAndCategoryFaqs, getCountryProcessingSummary } from './data/countrySeoFaqs';
 const VerificationView = React.lazy(() => import('./components/VerificationView').then(m => ({ default: m.VerificationView })));
 const BlogArticleView = React.lazy(() => import('./components/BlogArticleView').then(m => ({ default: m.BlogArticleView })));
@@ -66,11 +72,13 @@ const SitemapPage = React.lazy(() => import('./pages/SitemapPage').then(m => ({ 
 const FlightsPage = React.lazy(() => import('./pages/FlightsPage').then(m => ({ default: m.FlightsPage })));
 const RoutesPage = React.lazy(() => import('./pages/RoutesPage').then(m => ({ default: m.RoutesPage })));
 const CorridorRoutePage = React.lazy(() => import('./pages/CorridorRoutePage').then(m => ({ default: m.CorridorRoutePage })));
+const PassportPowerHubPage = React.lazy(() => import('./pages/PassportPowerHubPage').then(m => ({ default: m.PassportPowerHubPage })));
 const ImmigrationUpdatesPage = React.lazy(() => import('./pages/ImmigrationUpdatesPage').then(m => ({ default: m.ImmigrationUpdatesPage })));
 const AtlysVsVisaApplyPage = React.lazy(() => import('./pages/AtlysVsVisaApplyPage').then(m => ({ default: m.AtlysVsVisaApplyPage })));
 const GoldenVisaPage = React.lazy(() => import('./pages/GoldenVisaPage').then(m => ({ default: m.GoldenVisaPage })));
 const DummyTicketPage = React.lazy(() => import('./pages/DummyTicketPage').then(m => ({ default: m.DummyTicketPage })));
 const CoverLetterGeneratorPage = React.lazy(() => import('./pages/CoverLetterGeneratorPage').then(m => ({ default: m.CoverLetterGeneratorPage })));
+const VisaFormAutofillPage = React.lazy(() => import('./pages/VisaFormAutofillPage').then(m => ({ default: m.VisaFormAutofillPage })));
 const EmbassySlotAlertPage = React.lazy(() => import('./pages/EmbassySlotAlertPage').then(m => ({ default: m.EmbassySlotAlertPage })));
 const PhotoResizerPage = React.lazy(() => import('./pages/PhotoResizerPage').then(m => ({ default: m.PhotoResizerPage })));
 const VisaRejectionAppealPage = React.lazy(() => import('./pages/VisaRejectionAppealPage').then(m => ({ default: m.VisaRejectionAppealPage })));
@@ -537,15 +545,19 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
   const isAtlysVsVisaApply = path === '/atlys-vs-visaapply' || path === '/atlys-vs-visaapply/';
   const isGoldenVisa = path === '/golden-visa' || path === '/golden-visa/';
   const isDummyTicket = path === '/dummy-ticket' || path === '/dummy-ticket/';
-  const isCoverLetter = path === '/cover-letter-generator' || path === '/cover-letter-generator/';
+  const isCoverLetter =
+    cleanNoQueryPath === '/cover-letter-generator' || cleanNoQueryPath === '/tools/visa-cover-letter-generator';
+  const isVisaFormAutofill = cleanNoQueryPath === '/tools/visa-form-autofill';
   const isSlotAlert = path === '/embassy-slot-alert' || path === '/embassy-slot-alert/';
-  const isPhotoResizer = path === '/photo-resizer' || path === '/photo-resizer/';
+  const isPhotoResizer =
+    cleanNoQueryPath === '/photo-resizer' || cleanNoQueryPath === '/tools/visa-photo-resizer-300-dpi';
   const isRejectionAppeal = path === '/visa-rejection-appeal' || path === '/visa-rejection-appeal/';
   const isSopGenerator = path === '/sop-generator' || path === '/sop-generator/';
   const isVisaTracking = path === '/visa-tracking' || path === '/visa-tracking/';
   const isVisaMap = path === '/visa-map' || path === '/visa-map/' || path.startsWith('/visa-map?');
   const isMultiCountryPlanner = path === '/multi-country-planner' || path === '/multi-country-planner/' || path.startsWith('/multi-country-planner?');
-  const isBankStatementGuide = path === '/bank-statement-guide' || path === '/bank-statement-guide/';
+  const isBankStatementGuide =
+    cleanNoQueryPath === '/bank-statement-guide' || cleanNoQueryPath === '/tools/schengen-bank-statement-calculator';
   const isTravelInsuranceCompare = path === '/travel-insurance-compare' || path === '/travel-insurance-compare/';
   const isEsim249 = path === '/esim-249' || path === '/esim-249/';
   const isForexCardCompare = path === '/forex-card-compare' || path === '/forex-card-compare/';
@@ -580,6 +592,8 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
   const isRoutes = path === '/routes' || path === '/routes/';
   const corridorRouteMatch = cleanNoQueryPath.match(/^\/routes\/([a-z0-9-]+)$/i);
   const matchedTopCorridor = corridorRouteMatch ? getTopCorridorBySlug(corridorRouteMatch[1]) : null;
+  const matchedProgrammaticHub = getProgrammaticHubByPath(cleanNoQueryPath);
+  const isUnknownPassportHub = cleanNoQueryPath.startsWith('/passport/') && !matchedProgrammaticHub;
   const isSitemap = path === '/sitemap';
   const isAbout = path === '/about' || path === '/backlink-widget';
   const isContact = path === '/contact';
@@ -647,7 +661,12 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
   const UNINHABITED_TERRITORY_CODES_LOCAL = new Set(['aq', 'bv', 'gs', 'hm', 'io', 'tf', 'um']);
   let isNoindexFollowImmigration = false;
 
-  if (staticRouteEntry) {
+  if (matchedProgrammaticHub) {
+    title = `${matchedProgrammaticHub.title} | VisaApply.org`;
+    description = matchedProgrammaticHub.description;
+    ogImageUrl = resolveValidOgImageUrl(matchedProgrammaticHub.passportCode);
+    ogImageAlt = matchedProgrammaticHub.title;
+  } else if (staticRouteEntry) {
     title = staticRouteEntry.title;
     description = staticRouteEntry.description;
     if (cleanNoQueryPath === '/' && routeLang && routeLang !== 'en') {
@@ -766,6 +785,9 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
   } else if (isDummyTicket) {
     title = 'Flight & Hotel Reservation Guide for Visa – VisaApply.org';
     description = 'Independent guide to refundable flight itineraries and hotel reservations for visa applications. Verify current embassy requirements before booking travel.';
+  } else if (isVisaFormAutofill) {
+    title = VISA_AUTOFILL_TITLE;
+    description = VISA_AUTOFILL_DESCRIPTION;
   } else if (isCoverLetter) {
     title = 'Free Cover Letter Generator for Visa – VisaApply.org';
     description = 'Auto-generate a proper formal visa cover letter in English for Schengen, USA, UK, Canada, and 249 nations. Free instant PDF download with ties to home country.';
@@ -941,11 +963,13 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
   const isUnregisteredUnknownRoute =
     Boolean(rawCountrySlugMetaMatch && !validCountrySlugMeta) ||
     Boolean(corridorRouteMatch && !matchedTopCorridor) ||
+    isUnknownPassportHub ||
     (path !== '/' &&
       !article &&
       !publishedEditorialEntry &&
       !validCountrySlugMeta &&
       !matchedTopCorridor &&
+      !matchedProgrammaticHub &&
       !isStaticProgramPath &&
       !isCanonicalPathwayPath &&
       !isRouteRegisteredInSeoManager(rawPath).registered);
@@ -1054,6 +1078,8 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "Cover Letter Generator", "item": `${baseUrl}/cover-letter-generator` });
   } else if (isSlotAlert) {
     breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "Embassy Slot Alert", "item": `${baseUrl}/embassy-slot-alert` });
+  } else if (isVisaFormAutofill) {
+    breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "Smart Visa Form Auto-Fill", "item": `${baseUrl}/tools/visa-form-autofill` });
   } else if (isPhotoResizer) {
     breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "Visa Photo Resizer", "item": `${baseUrl}/photo-resizer` });
   } else if (isRejectionAppeal) {
@@ -1091,6 +1117,9 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
   } else if (matchedTopCorridor) {
     breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "61,752 Visa Routes", "item": `${baseUrl}/routes` });
     breadcrumbItems.push({ "@type": "ListItem", "position": 3, "name": matchedTopCorridor.shortLabel, "item": canonicalHref });
+  } else if (matchedProgrammaticHub) {
+    breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "All 249 Countries Directory", "item": `${baseUrl}/country` });
+    breadcrumbItems.push({ "@type": "ListItem", "position": 3, "name": matchedProgrammaticHub.shortLabel, "item": canonicalHref });
   } else if (isAbout) {
     breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "About Us & Editorial Policy", "item": `${baseUrl}/about` });
   } else if (isFlights) {
@@ -1376,6 +1405,20 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
           }
         }))
       });
+    } else if (matchedProgrammaticHub) {
+      schemas.push({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${canonicalHref}#faq`,
+        "mainEntity": matchedProgrammaticHub.faqs.map((f) => ({
+          "@type": "Question",
+          "name": f.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": f.answer
+          }
+        }))
+      });
     } else if (
       !isNoindexFollowImmigration &&
       (validCountrySlugMeta ||
@@ -1416,6 +1459,38 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
           }))
         });
       }
+    } else if (isVisaFormAutofill) {
+      schemas.push(
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "@id": `${canonicalHref}#webapp`,
+          "name": VISA_AUTOFILL_TITLE,
+          "description": VISA_AUTOFILL_DESCRIPTION,
+          "url": canonicalHref,
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Web Browser",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "@id": `${canonicalHref}#faq`,
+          "mainEntity": VISA_AUTOFILL_FAQS.map((f) => ({
+            "@type": "Question",
+            "name": f.question,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": f.answer
+            }
+          }))
+        }
+      );
     }
   }
   ldScript.textContent = JSON.stringify(schemas);
@@ -3696,15 +3771,20 @@ export default function App() {
   const isAtlysVsVisaApply = routePath === '/atlys-vs-visaapply' || routePath === '/atlys-vs-visaapply/';
   const isGoldenVisa = routePath === '/golden-visa' || routePath === '/golden-visa/';
   const isDummyTicket = routePath === '/dummy-ticket' || routePath === '/dummy-ticket/';
-  const isCoverLetter = routePath === '/cover-letter-generator' || routePath === '/cover-letter-generator/';
+  const cleanRoutePathname = routePath.replace(/\/+$/, '') || '/';
+  const isCoverLetter =
+    cleanRoutePathname === '/cover-letter-generator' || cleanRoutePathname === '/tools/visa-cover-letter-generator';
+  const isVisaFormAutofill = cleanRoutePathname === '/tools/visa-form-autofill';
   const isSlotAlert = routePath === '/embassy-slot-alert' || routePath === '/embassy-slot-alert/';
-  const isPhotoResizer = routePath === '/photo-resizer' || routePath === '/photo-resizer/';
+  const isPhotoResizer =
+    cleanRoutePathname === '/photo-resizer' || cleanRoutePathname === '/tools/visa-photo-resizer-300-dpi';
   const isRejectionAppeal = routePath === '/visa-rejection-appeal' || routePath === '/visa-rejection-appeal/';
   const isSopGenerator = routePath === '/sop-generator' || routePath === '/sop-generator/';
   const isVisaTracking = routePath === '/visa-tracking' || routePath === '/visa-tracking/';
   const isVisaMap = routePath === '/visa-map' || routePath === '/visa-map/' || routePath.startsWith('/visa-map?');
   const isMultiCountryPlanner = routePath === '/multi-country-planner' || routePath === '/multi-country-planner/' || routePath.startsWith('/multi-country-planner?');
-  const isBankStatementGuide = routePath === '/bank-statement-guide' || routePath === '/bank-statement-guide/';
+  const isSchengenBankCalculator = cleanRoutePathname === '/tools/schengen-bank-statement-calculator';
+  const isBankStatementGuide = cleanRoutePathname === '/bank-statement-guide' || isSchengenBankCalculator;
   const isTravelInsuranceCompare = routePath === '/travel-insurance-compare' || routePath === '/travel-insurance-compare/';
   const isEsim249 = routePath === '/esim-249' || routePath === '/esim-249/';
   const isForexCardCompare = routePath === '/forex-card-compare' || routePath === '/forex-card-compare/';
@@ -3727,7 +3807,6 @@ export default function App() {
     rawImmigrationDetailMatch && isValidIso2Code(rawImmigrationDetailMatch[1])
       ? rawImmigrationDetailMatch
       : null;
-  const cleanRoutePathname = routePath.replace(/\/+$/, '') || '/';
   const isCountryDirectory = cleanRoutePathname === '/country';
   const rawCountrySlugMatch = cleanRoutePathname.match(/^\/country\/([^/]+)(?:\/([a-z0-9_-]+))?$/i);
   const rawLegacyCountriesMatch = cleanRoutePathname.match(/^\/countries\/([^/]+)(?:\/([a-z0-9_-]+))?$/i);
@@ -3761,6 +3840,7 @@ export default function App() {
   }, [countrySlugMatch, cleanRoutePathname, currentPath, routeSearch]);
   const isRoutes = routePath === '/routes' || routePath === '/routes/';
   const corridorRouteMatch = cleanRoutePathname.match(/^\/routes\/([a-z0-9-]+)$/i);
+  const matchedProgrammaticHub = getProgrammaticHubByPath(cleanRoutePathname);
   const isAbout = routePath === '/about' || routePath === '/backlink-widget';
   const isFlights = routePath === '/flights' || routePath === '/flights/' || routePath.startsWith('/flights?');
   const isBlogs = routePath === '/blogs' || routePath === '/blogs/';
@@ -3856,7 +3936,7 @@ export default function App() {
     cleanPathSlug
   );
 
-  const isBlogMatch = !isHome && !isAnyAdminRoute && !isCanonicalPathway && !staticProgramRouteMatch && !isAtlysVsVisaApply && !isGoldenVisa && !isDummyTicket && !isCoverLetter && !isSlotAlert && !isPhotoResizer && !isRejectionAppeal && !isSopGenerator && !isVisaTracking && !isVisaMap && !isMultiCountryPlanner && !isBankStatementGuide && !isTravelInsuranceCompare && !isEsim249 && !isForexCardCompare && !isSponsorshipFinder && !isWorkPermitGuide && !isStudentVisaUniversity && !isPassportSevaGuide && !isOciPioGuide && !isScholarshipFinder && !isImmigrationHub && !isCountryDirectory && !immigrationDetailMatch && !countrySlugMatch && !rawCountrySlugMatch && !isRoutes && !corridorRouteMatch && !isAbout && !isFlights && !isBlogs && !interviewMatch && !isAudit && !isContact && !isPrivacy && !isTerms && !isSitemap && !isVerification && !isCostCalculator && !isFundsCalculator && !isTimelinePlanner && !isDocumentChecklist && !isStayCalculator && !isReadinessChecker && !isEligibilityChecker && !isFamilyPlanner && !isVisaComparison && !isSourceVerifier && !isIntelligenceHub && !isGlobalDataCoverage && !isGlobalVerificationPilot && !isEvidenceTraceability && !isOfficialSourceMonitoring && !isGlobalVisaCoverageAudit &&
+  const isBlogMatch = !isHome && !isAnyAdminRoute && !isCanonicalPathway && !staticProgramRouteMatch && !isAtlysVsVisaApply && !isGoldenVisa && !isDummyTicket && !isCoverLetter && !isVisaFormAutofill && !isSlotAlert && !isPhotoResizer && !isRejectionAppeal && !isSopGenerator && !isVisaTracking && !isVisaMap && !isMultiCountryPlanner && !isBankStatementGuide && !isTravelInsuranceCompare && !isEsim249 && !isForexCardCompare && !isSponsorshipFinder && !isWorkPermitGuide && !isStudentVisaUniversity && !isPassportSevaGuide && !isOciPioGuide && !isScholarshipFinder && !isImmigrationHub && !isCountryDirectory && !immigrationDetailMatch && !countrySlugMatch && !rawCountrySlugMatch && !isRoutes && !corridorRouteMatch && !matchedProgrammaticHub && !cleanRoutePathname.startsWith('/passport/') && !isAbout && !isFlights && !isBlogs && !interviewMatch && !isAudit && !isContact && !isPrivacy && !isTerms && !isSitemap && !isVerification && !isCostCalculator && !isFundsCalculator && !isTimelinePlanner && !isDocumentChecklist && !isStayCalculator && !isReadinessChecker && !isEligibilityChecker && !isFamilyPlanner && !isVisaComparison && !isSourceVerifier && !isIntelligenceHub && !isGlobalDataCoverage && !isGlobalVerificationPilot && !isEvidenceTraceability && !isOfficialSourceMonitoring && !isGlobalVisaCoverageAudit &&
     !isLevel1Match && !isLevel2Match && !isLevel3Match && (
       isCanonicalPublishedEditorialSlug || Boolean(blogSlugMatch) || Boolean(matchedBlogArticle) || (
         !cleanPathSlug.includes('/') && (cleanPathSlug.includes('guide') || cleanPathSlug.includes('blog') || cleanPathSlug.includes('visa'))
@@ -3937,6 +4017,23 @@ export default function App() {
               <span aria-hidden="true">✨</span>
               <span>Golden Visa</span>
             </button>
+            <a
+              href="/tools/visa-cover-letter-generator"
+              aria-label="Free Visa Tools & Calculators"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                  e.preventDefault();
+                  navigate('/tools/visa-cover-letter-generator');
+                }
+              }}
+              className={`min-h-[32px] inline-flex items-center px-2 xl:px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                isCoverLetter || isVisaFormAutofill || isPhotoResizer || isBankStatementGuide
+                  ? 'text-emerald-300 font-bold'
+                  : 'text-emerald-200 hover:text-white font-semibold'
+              }`}
+            >
+              Free Visa Tools
+            </a>
 
             {/* Services Dropdown */}
             <div 
@@ -3951,7 +4048,7 @@ export default function App() {
                 aria-controls={servicesDropdownOpen ? 'desktop-services-menu' : undefined}
                 onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
                 className={`min-h-[32px] flex items-center gap-0.5 xl:gap-1 transition-colors cursor-pointer px-1 xl:px-1.5 py-1.5 rounded-lg whitespace-nowrap ${
-                  isDummyTicket || isCoverLetter || isSlotAlert || isPhotoResizer || isRejectionAppeal || isSopGenerator || isVisaTracking || isVisaMap || isMultiCountryPlanner || isBankStatementGuide || isTravelInsuranceCompare || isEsim249 || isForexCardCompare || isSponsorshipFinder || isWorkPermitGuide || isStudentVisaUniversity || isPassportSevaGuide || isOciPioGuide || isScholarshipFinder
+                  isDummyTicket || isCoverLetter || isVisaFormAutofill || isSlotAlert || isPhotoResizer || isRejectionAppeal || isSopGenerator || isVisaTracking || isVisaMap || isMultiCountryPlanner || isBankStatementGuide || isTravelInsuranceCompare || isEsim249 || isForexCardCompare || isSponsorshipFinder || isWorkPermitGuide || isStudentVisaUniversity || isPassportSevaGuide || isOciPioGuide || isScholarshipFinder
                     ? 'text-amber-300 font-bold' 
                     : 'text-blue-100 hover:text-white'
                 }`}
@@ -4137,9 +4234,43 @@ export default function App() {
                       <div className="text-[10px] text-emerald-300 font-medium">Free Guide &amp; Sample PDF</div>
                     </div>
                   </button>
+                  <a
+                    href="/tools/schengen-bank-statement-calculator"
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        navigate('/tools/schengen-bank-statement-calculator');
+                        setServicesDropdownOpen(false);
+                      }
+                    }}
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold"
+                  >
+                    <Landmark className="w-4 h-4 text-emerald-300 shrink-0" />
+                    <div>
+                      <div className="text-white">Schengen Bank Calculator</div>
+                      <div className="text-[10px] text-emerald-300 font-medium">EUR/CHF Daily Rate + 20% Buffer</div>
+                    </div>
+                  </a>
+                  <a
+                    href="/tools/visa-form-autofill"
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        navigate('/tools/visa-form-autofill');
+                        setServicesDropdownOpen(false);
+                      }
+                    }}
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold"
+                  >
+                    <FileText className="w-4 h-4 text-cyan-300 shrink-0" />
+                    <div>
+                      <div className="text-white">Smart Visa Form Auto-Fill</div>
+                      <div className="text-[10px] text-emerald-300 font-medium">100% Browser-Side Drafts &amp; PDF</div>
+                    </div>
+                  </a>
                   <button
                     type="button"
-                    onClick={() => { navigate('/cover-letter-generator'); setServicesDropdownOpen(false); }}
+                    onClick={() => { navigate('/tools/visa-cover-letter-generator'); setServicesDropdownOpen(false); }}
                     className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <FileText className="w-4 h-4 text-emerald-300 shrink-0" />
@@ -4161,13 +4292,13 @@ export default function App() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => { navigate('/photo-resizer'); setServicesDropdownOpen(false); }}
+                    onClick={() => { navigate('/tools/visa-photo-resizer-300-dpi'); setServicesDropdownOpen(false); }}
                     className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <Camera className="w-4 h-4 text-purple-300 shrink-0" />
                     <div>
-                      <div className="text-white">Visa Photo Resizer</div>
-                      <div className="text-[10px] text-blue-200 font-normal">35x45mm / 2x2" (300 DPI)</div>
+                      <div className="text-white">Visa Photo Resizer (300 DPI)</div>
+                      <div className="text-[10px] text-blue-200 font-normal">35x45mm / 2x2&quot; / Canada 50x70mm</div>
                     </div>
                   </button>
                   <div className="my-1 border-t border-blue-800/70" />
@@ -4386,8 +4517,8 @@ export default function App() {
                 <button onClick={() => { navigate('/visa-map'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-emerald-300 hover:text-white font-bold transition-colors">
                   🗺️ Global Visa Map (249 Passports)
                 </button>
-                <button onClick={() => { navigate('/bank-statement-guide'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-emerald-300 hover:text-white font-semibold transition-colors">
-                  🏦 Bank Statement Guide for Visa (PDF)
+                <button onClick={() => { navigate('/tools/schengen-bank-statement-calculator'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-emerald-300 hover:text-white font-semibold transition-colors">
+                  🏦 Schengen Bank Statement Calculator
                 </button>
                 <button onClick={() => { navigate('/travel-insurance-compare'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
                   🛡️ Travel Insurance Compare
@@ -4401,13 +4532,16 @@ export default function App() {
                 <button onClick={() => { navigate('/dummy-ticket'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
                   ✈️ Dummy Ticket (Flight &amp; Hotel)
                 </button>
-                <button onClick={() => { navigate('/cover-letter-generator'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
-                  📄 Cover Letter Generator (PDF)
+                <button onClick={() => { navigate('/tools/visa-form-autofill'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-emerald-200 hover:text-white font-semibold transition-colors">
+                  📝 Smart Visa Form Auto-Fill Assistant
+                </button>
+                <button onClick={() => { navigate('/tools/visa-cover-letter-generator'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
+                  📄 Free Visa Cover Letter Generator (PDF)
                 </button>
                 <button onClick={() => { navigate('/embassy-slot-alert'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
                   🔔 Embassy Slot Alert (USA / Schengen)
                 </button>
-                <button onClick={() => { navigate('/photo-resizer'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
+                <button onClick={() => { navigate('/tools/visa-photo-resizer-300-dpi'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
                   📷 Visa Photo Resizer (300 DPI)
                 </button>
                 <button onClick={() => { navigate('/visa-rejection-appeal'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
@@ -4512,6 +4646,8 @@ export default function App() {
           )
         ) : isDummyTicket ? (
           <DummyTicketPage onNavigate={navigate} />
+        ) : isVisaFormAutofill ? (
+          <VisaFormAutofillPage onNavigate={navigate} />
         ) : isCoverLetter ? (
           <CoverLetterGeneratorPage onNavigate={navigate} />
         ) : isSlotAlert ? (
@@ -4529,7 +4665,10 @@ export default function App() {
         ) : isMultiCountryPlanner ? (
           <MultiCountryPlannerPage onNavigate={navigate} />
         ) : isBankStatementGuide ? (
-          <BankStatementGuidePage onNavigate={navigate} />
+          <BankStatementGuidePage
+            onNavigate={navigate}
+            initialToolMode={isSchengenBankCalculator ? 'schengen' : 'default'}
+          />
         ) : isTravelInsuranceCompare ? (
           <TravelInsuranceComparePage onNavigate={navigate} />
         ) : isEsim249 ? (
@@ -4575,6 +4714,8 @@ export default function App() {
           <GoldenVisaPage onNavigate={navigate} />
         ) : corridorRouteMatch ? (
           <CorridorRoutePage slug={corridorRouteMatch[1]} navigate={navigate} />
+        ) : matchedProgrammaticHub ? (
+          <PassportPowerHubPage hub={matchedProgrammaticHub} navigate={navigate} />
         ) : isRoutes ? (
           <RoutesPage onNavigate={navigate} />
         ) : isAbout ? (
@@ -4805,10 +4946,49 @@ export default function App() {
                 </button>
               </li>
               <li>
-                <button onClick={() => navigate('/bank-statement-guide')} className="text-emerald-300 hover:text-white font-semibold transition-colors cursor-pointer flex items-center gap-1.5">
+                <a
+                  href="/schengen-visa-checklist-2026"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      navigate('/schengen-visa-checklist-2026');
+                    }
+                  }}
+                  className="text-blue-200 hover:text-white font-semibold transition-colors inline-flex items-center gap-1.5"
+                >
+                  <span>🇪🇺</span>
+                  <span>Schengen Visa Checklist (2026)</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/passport/indian-passport-visa-free-countries-2026"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      navigate('/passport/indian-passport-visa-free-countries-2026');
+                    }
+                  }}
+                  className="text-amber-200 hover:text-white font-semibold transition-colors inline-flex items-center gap-1.5"
+                >
+                  <span>🛂</span>
+                  <span>Indian Passport Visa-Free Hubs</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/tools/schengen-bank-statement-calculator"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      navigate('/tools/schengen-bank-statement-calculator');
+                    }
+                  }}
+                  className="text-emerald-300 hover:text-white font-semibold transition-colors flex items-center gap-1.5"
+                >
                   <span>🏦</span>
-                  <span>Bank Statement Guide for Visa</span>
-                </button>
+                  <span>Schengen Bank Statement Calculator</span>
+                </a>
               </li>
               <li>
                 <button onClick={() => navigate('/travel-insurance-compare')} className="text-rose-300 hover:text-white font-semibold transition-colors cursor-pointer flex items-center gap-1.5">
@@ -4835,10 +5015,34 @@ export default function App() {
                 </button>
               </li>
               <li>
-                <button onClick={() => navigate('/cover-letter-generator')} className="text-emerald-300 hover:text-white font-semibold transition-colors cursor-pointer flex items-center gap-1.5">
+                <a
+                  href="/tools/visa-form-autofill"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      navigate('/tools/visa-form-autofill');
+                    }
+                  }}
+                  className="text-emerald-300 hover:text-white font-semibold transition-colors flex items-center gap-1.5"
+                >
+                  <span>📝</span>
+                  <span>Smart Visa Form Auto-Fill</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/tools/visa-cover-letter-generator"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      navigate('/tools/visa-cover-letter-generator');
+                    }
+                  }}
+                  className="text-emerald-300 hover:text-white font-semibold transition-colors flex items-center gap-1.5"
+                >
                   <span>📄</span>
-                  <span>Cover Letter Generator</span>
-                </button>
+                  <span>Visa Cover Letter Generator</span>
+                </a>
               </li>
               <li>
                 <button onClick={() => navigate('/embassy-slot-alert')} className="text-yellow-300 hover:text-white font-semibold transition-colors cursor-pointer flex items-center gap-1.5">
@@ -4847,10 +5051,19 @@ export default function App() {
                 </button>
               </li>
               <li>
-                <button onClick={() => navigate('/photo-resizer')} className="text-blue-300 hover:text-white font-semibold transition-colors cursor-pointer flex items-center gap-1.5">
+                <a
+                  href="/tools/visa-photo-resizer-300-dpi"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      navigate('/tools/visa-photo-resizer-300-dpi');
+                    }
+                  }}
+                  className="text-blue-300 hover:text-white font-semibold transition-colors flex items-center gap-1.5"
+                >
                   <span>📷</span>
                   <span>Visa Photo Resizer (300 DPI)</span>
-                </button>
+                </a>
               </li>
               <li>
                 <button onClick={() => navigate('/visa-rejection-appeal')} className="text-rose-300 hover:text-white font-semibold transition-colors cursor-pointer flex items-center gap-1.5">
@@ -5405,6 +5618,97 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
                 </div>
               );
             })}
+          </div>
+        </section>
+
+        {/* 2026 Passport Power Hubs & Free Biometric / Document Tools */}
+        <section
+          aria-labelledby="passport-power-hubs-heading"
+          className="mb-10 bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+            <div>
+              <span className="inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-800 border border-indigo-200 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide">
+                23 Programmatic Passport Hubs &bull; Zero Login Required
+              </span>
+              <h2 id="passport-power-hubs-heading" className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+                2026 Passport Power, eVisa &amp; Schengen Hubs
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                Filter all 242 active countries by passport visa-free access, Indian eVisa &amp; Visa on Arrival eligibility, or launch free consular tools.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 text-xs font-extrabold">
+              <a
+                href="/tools/visa-form-autofill"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate('/tools/visa-form-autofill');
+                  }
+                }}
+                className="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-900 border border-indigo-200 hover:bg-indigo-100"
+              >
+                Smart Form Auto-Fill
+              </a>
+              <a
+                href="/tools/visa-cover-letter-generator"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate('/tools/visa-cover-letter-generator');
+                  }
+                }}
+                className="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100"
+              >
+                Cover Letter Generator
+              </a>
+              <a
+                href="/tools/visa-photo-resizer-300-dpi"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate('/tools/visa-photo-resizer-300-dpi');
+                  }
+                }}
+                className="px-3 py-1.5 rounded-lg bg-blue-50 text-[#0B3D91] border border-blue-200 hover:bg-blue-100"
+              >
+                300 DPI Photo Resizer
+              </a>
+              <a
+                href="/tools/schengen-bank-statement-calculator"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate('/tools/schengen-bank-statement-calculator');
+                  }
+                }}
+                className="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100"
+              >
+                Schengen Bank Calculator
+              </a>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            {ALL_PROGRAMMATIC_HUBS.map((hub) => (
+              <a
+                key={hub.routePath}
+                href={hub.routePath}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate(hub.routePath);
+                  }
+                }}
+                className="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0B3D91] transition-all flex items-center justify-between gap-2 text-xs font-bold text-slate-800 hover:text-[#0B3D91]"
+              >
+                <span className="flex items-center gap-2 min-w-0 truncate">
+                  <span aria-hidden="true">{hub.passportFlag}</span>
+                  <span className="truncate">{hub.shortLabel}</span>
+                </span>
+                <span className="shrink-0">→</span>
+              </a>
+            ))}
           </div>
         </section>
 

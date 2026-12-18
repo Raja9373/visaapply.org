@@ -98,7 +98,7 @@ test('Phase 9.47 (4): Static tools & pillar hubs emit WebApplication/CollectionP
     'utf8'
   );
   const coreLocs = [...coreXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(coreLocs.length, 44, `Expected 44 core/pillar/tool URLs in sitemap-static-core.xml, got ${coreLocs.length}`);
+  assert.equal(coreLocs.length, 48, `Expected 48 core/pillar/tool URLs in sitemap-static-core.xml, got ${coreLocs.length}`);
   assert.ok(coreLocs.includes('https://www.visaapply.org/country'), 'Missing /country in core sitemap');
 
   for (const toolPath of ['/tools/cost-calculator', '/photo-resizer', '/cover-letter-generator', '/visa-map']) {

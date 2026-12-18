@@ -349,6 +349,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/intelligence-hub" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/tools/visa-cover-letter-generator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/tools/visa-cover-letter-generator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/visa-cover-letter-generator" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/tools/visa-photo-resizer-300-dpi</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/tools/visa-photo-resizer-300-dpi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/visa-photo-resizer-300-dpi" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/tools/schengen-bank-statement-calculator</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/tools/schengen-bank-statement-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/schengen-bank-statement-calculator" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/tools/visa-form-autofill</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/tools/visa-form-autofill" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/visa-form-autofill" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/about</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -4251,6 +4283,190 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/immigration/zw" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/immigration/zw" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport/indian-passport-visa-free-countries-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport/indian-passport-visa-free-countries-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport/indian-passport-visa-free-countries-2026" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport/us-passport-visa-free-countries-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport/us-passport-visa-free-countries-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport/us-passport-visa-free-countries-2026" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport/uk-passport-visa-free-countries-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport/uk-passport-visa-free-countries-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport/uk-passport-visa-free-countries-2026" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport/canadian-passport-visa-free-countries-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport/canadian-passport-visa-free-countries-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport/canadian-passport-visa-free-countries-2026" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport/australian-passport-visa-free-countries-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport/australian-passport-visa-free-countries-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport/australian-passport-visa-free-countries-2026" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport/pakistan-passport-visa-free-countries-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport/pakistan-passport-visa-free-countries-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport/pakistan-passport-visa-free-countries-2026" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport/philippines-passport-visa-free-countries-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport/philippines-passport-visa-free-countries-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport/philippines-passport-visa-free-countries-2026" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport/nigeria-passport-visa-free-countries-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport/nigeria-passport-visa-free-countries-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport/nigeria-passport-visa-free-countries-2026" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport/uae-passport-visa-free-countries-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport/uae-passport-visa-free-countries-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport/uae-passport-visa-free-countries-2026" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport/singapore-passport-visa-free-countries-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport/singapore-passport-visa-free-countries-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport/singapore-passport-visa-free-countries-2026" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport/germany-passport-visa-free-countries-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport/germany-passport-visa-free-countries-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport/germany-passport-visa-free-countries-2026" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport/france-passport-visa-free-countries-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport/france-passport-visa-free-countries-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport/france-passport-visa-free-countries-2026" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport/japan-passport-visa-free-countries-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport/japan-passport-visa-free-countries-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport/japan-passport-visa-free-countries-2026" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport/bangladesh-passport-visa-free-countries-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport/bangladesh-passport-visa-free-countries-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport/bangladesh-passport-visa-free-countries-2026" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport/south-africa-passport-visa-free-countries-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport/south-africa-passport-visa-free-countries-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport/south-africa-passport-visa-free-countries-2026" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport/malaysia-passport-visa-free-countries-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport/malaysia-passport-visa-free-countries-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport/malaysia-passport-visa-free-countries-2026" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport/indonesia-passport-visa-free-countries-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport/indonesia-passport-visa-free-countries-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport/indonesia-passport-visa-free-countries-2026" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport/saudi-arabia-passport-visa-free-countries-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport/saudi-arabia-passport-visa-free-countries-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport/saudi-arabia-passport-visa-free-countries-2026" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport/brazil-passport-visa-free-countries-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport/brazil-passport-visa-free-countries-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport/brazil-passport-visa-free-countries-2026" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/passport/egypt-passport-visa-free-countries-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/passport/egypt-passport-visa-free-countries-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/passport/egypt-passport-visa-free-countries-2026" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/evisa-countries-for-indians</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/evisa-countries-for-indians" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/evisa-countries-for-indians" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/visa-on-arrival-countries-for-indians</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/visa-on-arrival-countries-for-indians" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/visa-on-arrival-countries-for-indians" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/schengen-visa-checklist-2026</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/schengen-visa-checklist-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/schengen-visa-checklist-2026" />
   </url>
   <url>
     <loc>https://www.visaapply.org/visa/ad/ad-active-work-residence-permit</loc>
@@ -16751,12 +16967,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/routes/philippines-to-japan" />
   </url>
   <url>
-    <loc>https://www.visaapply.org/routes/bangladesh-to-malaysia</loc>
+    <loc>https://www.visaapply.org/routes/australia-to-usa</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/routes/bangladesh-to-malaysia" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/routes/bangladesh-to-malaysia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/routes/australia-to-usa" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/routes/australia-to-usa" />
   </url>
   <url>
     <loc>https://www.visaapply.org/routes/nigeria-to-uk</loc>

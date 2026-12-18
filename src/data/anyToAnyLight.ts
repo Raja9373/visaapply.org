@@ -1,9 +1,9 @@
-import { NAME_MAP_249, FLAG_MAP_249, getLiveVisaCount } from './countryLightRegistry';
-import { getCountryMeta } from './countryMetaData';
+import { NAME_MAP_249, FLAG_MAP_249, getLiveVisaCount } from './countryLightRegistry.js';
+import { getCountryMeta } from './countryMetaData.js';
 import {
   getCanonicalBilateralRouteOverride,
   isCanonicalVerifiedBilateralRoute,
-} from './canonicalSsrCatalog';
+} from './canonicalSsrCatalog.js';
 
 export type BilateralEligibilityStatus =
   | 'VERIFIED'

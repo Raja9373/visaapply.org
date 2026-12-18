@@ -21,6 +21,7 @@ import {
 import { UNINHABITED_TERRITORY_CODES } from '../src/utils/ssrRouteRenderer';
 import { getCanonicalCountrySlug } from '../src/data/countrySlugRegistry';
 import { getAllTopCorridorSlugs } from '../src/data/topCorridors20';
+import { getAllProgrammaticHubPaths } from '../src/data/passportHubs20';
 import { validateStaticCatalog } from './validateStaticCatalog';
 
 const BASE_ORIGIN = 'https://www.visaapply.org';
@@ -182,7 +183,7 @@ export function generateStaticSitemaps(options: GenerateStaticSitemapsOptions = 
     entries.push({ loc: canonical, lastmod: lastmod.slice(0, 10), changefreq, priority, alternates, bucket });
   };
 
-  // 1. Core substantive platform pages, verified pillar guides, and free consular planning tools (44 URLs)
+  // 1. Core substantive platform pages, verified pillar guides, and free consular planning tools (48 URLs)
   const corePages: Array<{ path: string; priority: string; freq: 'daily' | 'weekly' | 'monthly' }> = [
     { path: '/', priority: '1.0', freq: 'daily' },
     { path: '/country', priority: '0.95', freq: 'daily' },
@@ -224,6 +225,10 @@ export function generateStaticSitemaps(options: GenerateStaticSitemapsOptions = 
     { path: '/tools/family-planner', priority: '0.8', freq: 'weekly' },
     { path: '/tools/source-verifier', priority: '0.85', freq: 'weekly' },
     { path: '/tools/intelligence-hub', priority: '0.8', freq: 'weekly' },
+    { path: '/tools/visa-cover-letter-generator', priority: '0.85', freq: 'weekly' },
+    { path: '/tools/visa-photo-resizer-300-dpi', priority: '0.85', freq: 'weekly' },
+    { path: '/tools/schengen-bank-statement-calculator', priority: '0.85', freq: 'weekly' },
+    { path: '/tools/visa-form-autofill', priority: '0.85', freq: 'weekly' },
     { path: '/about', priority: '0.6', freq: 'monthly' },
     { path: '/contact', priority: '0.5', freq: 'monthly' },
     { path: '/privacy', priority: '0.4', freq: 'monthly' },
@@ -233,7 +238,7 @@ export function generateStaticSitemaps(options: GenerateStaticSitemapsOptions = 
     pushEntry(cp.path, '2026-12-09', cp.freq, cp.priority, 'core');
   }
 
-  // 2. Verified ACTIVE country hubs ONLY (excludes uninhabited territories and quarantined/pending countries)
+  // 2. Verified ACTIVE country hubs + 23 programmatic passport & filter hubs (excludes uninhabited territories)
   let quarantinedCountriesExcluded = 0;
   let uninhabitedTerritoriesExcluded = 0;
   for (const c of countries) {
@@ -247,6 +252,9 @@ export function generateStaticSitemaps(options: GenerateStaticSitemapsOptions = 
     }
     pushEntry(`/country/${getCanonicalCountrySlug(c.slug)}`, c.lastReviewedAt, 'weekly', '0.95', 'countries');
     pushEntry(`/immigration/${c.slug}`, c.lastReviewedAt, 'weekly', '0.9', 'countries');
+  }
+  for (const hubPath of getAllProgrammaticHubPaths()) {
+    pushEntry(hubPath, '2026-12-16', 'weekly', '0.9', 'countries');
   }
 
   // 3. Strictly eligible published immigration programs ONLY

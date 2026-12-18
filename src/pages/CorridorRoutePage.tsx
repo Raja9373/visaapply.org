@@ -8,10 +8,12 @@ import {
   ExternalLink,
   FileCheck2,
   Globe,
+  GraduationCap,
   Shield,
+  Sparkles,
   Wallet,
 } from 'lucide-react';
-import { TOP_CORRIDORS_20, getTopCorridorBySlug } from '../data/topCorridors20';
+import { getRelatedCorridors, getTopCorridorBySlug } from '../data/topCorridors20';
 import { TopFreeToolsStrip } from '../components/TopFreeToolsStrip';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -29,7 +31,7 @@ export function CorridorRoutePage({ slug, navigate }: CorridorRoutePageProps) {
 
   const destHubPath = `/country/${corridor.destinationCountrySlug}`;
   const matrixPath = `/${corridor.fromCode.toLowerCase()}-to-${corridor.toCode.toLowerCase()}`;
-  const relatedCorridors = TOP_CORRIDORS_20.filter((item) => item.slug !== corridor.slug).slice(0, 6);
+  const relatedCorridors = getRelatedCorridors(corridor, 6);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 pb-16">
@@ -79,7 +81,7 @@ export function CorridorRoutePage({ slug, navigate }: CorridorRoutePageProps) {
               <span>Verified Official Sovereign Portal &bull; {corridor.officialDomain}</span>
             </span>
             <span className="inline-flex items-center gap-1 bg-white/10 border border-white/20 text-blue-100 px-3 py-1 rounded-full">
-              {corridor.entryType}
+              Last Verified: {corridor.lastVerifiedDate} &bull; Typical Window: {corridor.processingTime}
             </span>
           </div>
 
@@ -140,7 +142,7 @@ export function CorridorRoutePage({ slug, navigate }: CorridorRoutePageProps) {
       </section>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        {/* Above-the-Fold 2026 Quick Visa Snapshot (6 Required Fields) */}
+        {/* Above-the-Fold 2026 Quick Visa Snapshot (7 Fields including Visa Status) */}
         <section
           aria-labelledby="quick-visa-snapshot-heading"
           className="bg-white rounded-2xl border-2 border-blue-200 shadow-sm p-5 sm:p-7 space-y-5"
@@ -160,6 +162,17 @@ export function CorridorRoutePage({ slug, navigate }: CorridorRoutePageProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
+              <div className="text-[11px] font-extrabold uppercase tracking-wide text-slate-500 flex items-center gap-1.5">
+                <Shield className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+                <span>Visa Status</span>
+              </div>
+              <div className="text-sm font-black text-slate-900 leading-snug">{corridor.visaStatus}</div>
+              <p className="text-[11px] text-slate-600">
+                {corridor.entryType} &bull; Verified {corridor.lastVerifiedDate}
+              </p>
+            </div>
+
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
               <div className="text-[11px] font-extrabold uppercase tracking-wide text-slate-500 flex items-center gap-1.5">
                 <Building2 className="w-3.5 h-3.5 text-[#0B3D91]" aria-hidden="true" />
@@ -228,7 +241,7 @@ export function CorridorRoutePage({ slug, navigate }: CorridorRoutePageProps) {
               <div className="text-sm font-black text-slate-900 leading-snug">{corridor.validity}</div>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5 md:col-span-2 lg:col-span-3">
               <div className="text-[11px] font-extrabold uppercase tracking-wide text-slate-500 flex items-center gap-1.5">
                 <Globe className="w-3.5 h-3.5 text-[#0B3D91]" aria-hidden="true" />
                 <span>Stay Duration</span>
@@ -273,12 +286,119 @@ export function CorridorRoutePage({ slug, navigate }: CorridorRoutePageProps) {
           </ul>
         </section>
 
+        {/* Detailed Practical Guide & Step-by-Step Filing Process */}
+        <section
+          aria-labelledby="corridor-step-guide-heading"
+          className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-7 space-y-5"
+        >
+          <div>
+            <h2 id="corridor-step-guide-heading" className="text-lg sm:text-xl font-extrabold text-slate-900">
+              How to Apply for {corridor.fromName} to {corridor.toName} Visa (2026 Step-by-Step Guide)
+            </h2>
+            <p className="text-xs text-slate-600 mt-1">
+              Practical consular submission guidance compiled strictly from official {corridor.officialAuthority} criteria.
+            </p>
+          </div>
+          <div className="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            {corridor.guidanceParagraphs.map((para) => (
+              <p key={para}>{para}</p>
+            ))}
+          </div>
+          <ol className="space-y-2.5 text-xs sm:text-sm text-slate-800 pt-1">
+            {corridor.applicationSteps.map((step, index) => (
+              <li
+                key={step}
+                className="flex items-start gap-3 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3"
+              >
+                <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#0B3D91] text-white text-xs font-black shrink-0">
+                  {index + 1}
+                </span>
+                <span className="leading-relaxed">{step}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* Contextual Student Companion Card on Student-Heavy Corridors */}
+        {corridor.studyAbroadSlug && (
+          <section
+            aria-label="StudyAbroadFinder companion corridor"
+            className="bg-gradient-to-r from-indigo-50 to-blue-50 border border-indigo-200 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-indigo-800 uppercase tracking-wide">
+                <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>International Student Companion</span>
+              </div>
+              <h2 className="text-base sm:text-lg font-black text-slate-900">
+                Applying for University Admission Alongside Your {corridor.shortLabel} Student Visa?
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-700">
+                Compare verified university deadlines, tuition budgets, and scholarship timelines on StudyAbroadFinder.com for this corridor.
+              </p>
+            </div>
+            <a
+              href={`https://www.studyabroadfinder.com/routes/${corridor.studyAbroadSlug}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold text-xs rounded-xl shrink-0 transition-colors"
+            >
+              <span>StudyAbroadFinder {corridor.shortLabel}</span>
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </a>
+          </section>
+        )}
+
+        {/* Pre-Departure Essentials & Standalone High-RPM Tools */}
+        <section
+          aria-labelledby="pre-departure-essentials-heading"
+          className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-7 space-y-4"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 id="pre-departure-essentials-heading" className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-amber-500" aria-hidden="true" />
+                <span>Pre-Departure Essentials &amp; Free Filing Tools ({corridor.shortLabel})</span>
+              </h2>
+              <p className="text-xs text-slate-600">
+                Prepare compliant supporting documents, travel medical coverage, and international connectivity before appointment day.
+              </p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+            {[
+              { href: '/tools/visa-form-autofill', title: 'Smart Visa Form Auto-Fill Assistant', desc: '100% private local DS-160 / IRCC / UKVI / Schengen drafts & summary PDF' },
+              { href: '/tools/visa-cover-letter-generator', title: 'Visa Cover Letter Generator', desc: 'Generate Schengen, UK, USA B1/B2 & Canada invitation/cover letters' },
+              { href: '/tools/visa-photo-resizer-300-dpi', title: '300 DPI Visa Photo Resizer', desc: 'Exact US 2x2", Schengen 35x45mm & Canada 50x70mm crops' },
+              { href: '/tools/schengen-bank-statement-calculator', title: 'Schengen Bank Statement Calculator', desc: 'Compute statutory daily funds + 20% recommended buffer' },
+              { href: '/travel-insurance-compare', title: 'Travel Medical Insurance Compare', desc: '€30,000 Schengen & US/UK/Canada emergency coverage policies' },
+              { href: '/forex-card-compare', title: 'Zero-Markup Forex Card Compare', desc: 'Minimize currency conversion markups on visa fees & flights' },
+              { href: '/esim-249', title: 'Global eSIM Plans (249 Territories)', desc: `Instant mobile data upon landing in ${corridor.toName}` },
+            ].map((tool) => (
+              <a
+                key={tool.href}
+                href={tool.href}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate(tool.href);
+                  }
+                }}
+                className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50/70 hover:border-[#0B3D91] transition-colors block"
+              >
+                <div className="font-extrabold text-[#0B3D91]">{tool.title}</div>
+                <div className="text-slate-600 mt-0.5">{tool.desc}</div>
+              </a>
+            ))}
+          </div>
+        </section>
+
         {/* Free Calculators & Checklists Strip */}
         <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-2 sm:p-4">
           <TopFreeToolsStrip onNavigate={navigate} theme="light" />
         </div>
 
-        {/* Corridor FAQs */}
+        {/* Corridor FAQs (4 Visible FAQs matching JSON-LD) */}
         <section
           aria-labelledby="corridor-faq-heading"
           className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-7 space-y-4"
@@ -299,7 +419,7 @@ export function CorridorRoutePage({ slug, navigate }: CorridorRoutePageProps) {
           </div>
         </section>
 
-        {/* Related Top 20 Visa Corridors */}
+        {/* Related Visa Corridors */}
         <section
           aria-labelledby="related-top-corridors-heading"
           className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-7 space-y-4"
