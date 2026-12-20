@@ -55,6 +55,13 @@ import {
   VISA_AUTOFILL_FAQS,
   VISA_AUTOFILL_TITLE,
 } from './data/visaAutofillConfig';
+import {
+  HOMEPAGE_FAQ_HEADING,
+  HOMEPAGE_FAQS,
+  HOMEPAGE_QUICK_ANSWER_TEXT,
+  HOMEPAGE_TRENDING_HEADING,
+  HOMEPAGE_TRENDING_LINKS,
+} from './data/homepageSeoConfig';
 import { getCountryAndCategoryFaqs, getCountryProcessingSummary } from './data/countrySeoFaqs';
 const VerificationView = React.lazy(() => import('./components/VerificationView').then(m => ({ default: m.VerificationView })));
 const BlogArticleView = React.lazy(() => import('./components/BlogArticleView').then(m => ({ default: m.BlogArticleView })));
@@ -1491,6 +1498,20 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
           }))
         }
       );
+    } else if (cleanNoQueryPath === '/') {
+      schemas.push({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${canonicalHref}#faq`,
+        "mainEntity": HOMEPAGE_FAQS.map((f) => ({
+          "@type": "Question",
+          "name": f.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": f.answer
+          }
+        }))
+      });
     }
   }
   ldScript.textContent = JSON.stringify(schemas);
@@ -5366,6 +5387,13 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white balance">
             {getUIString(uiLang).heroTitle}
           </h1>
+          <aside
+            aria-label="Quick Answer"
+            data-homepage-quick-answer="true"
+            className="max-w-3xl mx-auto text-left bg-white/10 border border-blue-200/35 backdrop-blur-sm rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 text-sm sm:text-[15px] text-blue-50 leading-relaxed shadow-sm"
+          >
+            <p className="m-0">{HOMEPAGE_QUICK_ANSWER_TEXT}</p>
+          </aside>
           <div className="max-w-2xl mx-auto flex flex-col items-center gap-1.5">
             <p className="text-blue-100 text-base sm:text-lg font-normal leading-relaxed">
               Select your origin passport/country and destination across all 249 countries.
@@ -5471,6 +5499,47 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
 
       {/* Main Homepage Sections */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        {/* Trending Visa Guides & Tools (2026) — High-Intent Canonical Internal Links */}
+        <section
+          aria-labelledby="homepage-trending-guides-heading"
+          data-homepage-trending="true"
+          className="mb-8 bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <h2 id="homepage-trending-guides-heading" className="text-lg sm:text-xl font-extrabold text-slate-900">
+              {HOMEPAGE_TRENDING_HEADING}
+            </h2>
+            <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wide">
+              Direct Canonical Guides &amp; Free Tools
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            {HOMEPAGE_TRENDING_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate(item.href);
+                  }
+                }}
+                className="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#0B3D91] hover:shadow-sm transition-all flex items-center justify-between gap-2 group"
+              >
+                <span className="min-w-0">
+                  <span className="block text-[10px] font-bold uppercase tracking-wide text-[#0B3D91]">
+                    {item.tag}
+                  </span>
+                  <span className="block text-xs sm:text-[13px] font-bold text-slate-900 group-hover:text-[#0B3D91] truncate">
+                    {item.label}
+                  </span>
+                </span>
+                <span aria-hidden="true" className="text-xs font-bold text-[#0B3D91] shrink-0">→</span>
+              </a>
+            ))}
+          </div>
+        </section>
+
         {/* Top 20 Most Searched Visa Corridors (2026) — Static <a href="/routes/[slug]"> Hub */}
         <section
           aria-labelledby="top-20-corridors-heading"
@@ -6319,6 +6388,35 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
                   ))}
                 </ul>
               </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Homepage FAQ Section (Matches FAQPage JSON-LD Schema) */}
+        <section
+          id="homepage-faq"
+          aria-labelledby="homepage-faq-heading"
+          data-homepage-faq="true"
+          className="mt-10 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8"
+        >
+          <h2 id="homepage-faq-heading" className="text-xl sm:text-2xl font-extrabold text-slate-900 mb-5">
+            {HOMEPAGE_FAQ_HEADING}
+          </h2>
+          <div className="space-y-3">
+            {HOMEPAGE_FAQS.map((faq, idx) => (
+              <details
+                key={faq.question}
+                open={idx === 0}
+                className="group rounded-2xl border border-slate-200 bg-slate-50/70 open:bg-white transition-colors"
+              >
+                <summary className="cursor-pointer list-none px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 font-bold text-sm sm:text-base text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D91] rounded-2xl">
+                  <span>{faq.question}</span>
+                  <span aria-hidden="true" className="text-[#0B3D91] font-extrabold text-lg leading-none shrink-0 transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <div className="px-4 sm:px-5 pb-4 text-sm text-slate-700 leading-relaxed border-t border-slate-200/70 pt-3">
+                  {faq.answer}
+                </div>
+              </details>
             ))}
           </div>
         </section>

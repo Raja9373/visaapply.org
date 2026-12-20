@@ -50,6 +50,15 @@ import {
   VISA_AUTOFILL_ROUTE_PATH,
   VISA_AUTOFILL_TITLE,
 } from '../data/visaAutofillConfig.js';
+import {
+  HOMEPAGE_FAQ_HEADING,
+  HOMEPAGE_FAQS,
+  HOMEPAGE_QUICK_ANSWER_TEXT,
+  HOMEPAGE_SEO_DESCRIPTION,
+  HOMEPAGE_SEO_TITLE,
+  HOMEPAGE_TRENDING_HEADING,
+  HOMEPAGE_TRENDING_LINKS,
+} from '../data/homepageSeoConfig.js';
 
 export interface SsrRouteRenderResult {
   statusCode: number;
@@ -1908,8 +1917,8 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
   // 5. Check Static Route Registry (including localized homepage metadata for /:lang)
   const staticEntry = resolveStaticRouteSeoMetadata(cleanPath);
   if (staticEntry) {
-    let title = staticEntry.title;
-    let description = staticEntry.description;
+    let title = cleanPath === '/' ? HOMEPAGE_SEO_TITLE : staticEntry.title;
+    let description = cleanPath === '/' ? HOMEPAGE_SEO_DESCRIPTION : staticEntry.description;
 
     // P2-2: Localized Homepage SEO Metadata using verified UI_TRANSLATIONS_15 strings
     if (cleanPath === '/' && langCtx.requestedLang !== 'en' && !langCtx.isEnglishFallback) {
@@ -2482,7 +2491,9 @@ function buildStaticRouteJsonLd(params: {
     },
   ];
 
-  if (!noindex && cleanPath !== '/') {
+  if (!noindex && cleanPath === '/') {
+    graph.push(buildFaqPageSchemaNode(canonicalUrl, [...HOMEPAGE_FAQS]));
+  } else if (!noindex && cleanPath !== '/') {
     const breadcrumbItems: Array<Record<string, unknown>> = [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.visaapply.org/' },
     ];
@@ -3531,6 +3542,24 @@ function buildStaticDirectorySsrHtml(params: {
   </aside>`
     : '';
 
+  const isRootHomepage = cleanPath === '/';
+  const homepageQuickAnswerHtml = isRootHomepage
+    ? `<aside aria-label="Quick Answer" data-homepage-quick-answer="true" style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;padding:14px 18px;margin:0 0 18px 0;font-size:15px;color:#0f172a;line-height:1.6;">
+    <p style="margin:0;">${escapeHtml(HOMEPAGE_QUICK_ANSWER_TEXT)}</p>
+  </aside>`
+    : '';
+  const homepageTrendingHtml = isRootHomepage
+    ? `<section aria-label="${escapeHtml(HOMEPAGE_TRENDING_HEADING)}" data-homepage-trending="true" style="border:1px solid #e2e8f0;background:#f8fafc;border-radius:12px;padding:18px;margin:0 0 22px 0;">
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">${escapeHtml(HOMEPAGE_TRENDING_HEADING)}</h2>
+    <ul style="padding-left:20px;margin:0;">
+      ${HOMEPAGE_TRENDING_LINKS.map((item) => `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a></li>`).join('\n      ')}
+    </ul>
+  </section>`
+    : '';
+  const homepageFaqHtml = isRootHomepage
+    ? buildFaqSectionSsrHtml(HOMEPAGE_FAQ_HEADING, [...HOMEPAGE_FAQS])
+    : '';
+
   return `<header style="max-width:1120px;margin:0 auto;padding:16px 16px 0;font-family:system-ui,sans-serif;">
   <nav aria-label="Primary navigation" style="display:flex;flex-wrap:wrap;gap:14px;font-size:13px;font-weight:700;padding-bottom:12px;border-bottom:1px solid #e2e8f0;">
     <a href="/">Home</a>
@@ -3546,7 +3575,9 @@ function buildStaticDirectorySsrHtml(params: {
 <main style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
   ${cleanPath !== '/' ? `<nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:14px;color:#475569;"><a href="/">Home</a> &rsaquo; <span>${escapeHtml(title.replace(/\s*[–—|]\s*VisaApply\.org.*$/i, ''))}</span></nav>` : ''}
   <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(title)}</h1>
+  ${homepageQuickAnswerHtml}
   <p style="font-size:16px;color:#334155;margin:0 0 20px 0;">${escapeHtml(description)}</p>
+  ${homepageTrendingHtml}
   ${standaloneToolSectionHtml}
   ${studentToolCompanionHtml}
   <nav aria-label="Core Visa Directories">
@@ -3613,6 +3644,7 @@ function buildStaticDirectorySsrHtml(params: {
     <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Bilateral Routes (${VERIFIED_BILATERAL_ROUTE_LINKS.length} Overrides)</h2>
     <ul style="padding-left:20px;margin:0 0 20px 0;">${verifiedRouteLinks}</ul>
   </nav>
+  ${homepageFaqHtml}
 </main>
 <footer style="max-width:1120px;margin:0 auto;padding:16px;border-top:1px solid #e2e8f0;font-family:system-ui,sans-serif;font-size:13px;color:#475569;">
   <p style="margin:0 0 6px 0;"><a href="/country">All 249 Countries Directory</a> • <a href="/immigration">Global Immigration Hub</a> • <a href="/tools/visa-cover-letter-generator">Free Visa Tools</a> • <a href="/sitemap">Complete HTML Sitemap</a> • <a href="/about">About &amp; Editorial Policy</a> • <a href="/contact">Contact</a> • <a href="/privacy">Privacy Policy</a> • <a href="/terms">Terms of Service</a></p>

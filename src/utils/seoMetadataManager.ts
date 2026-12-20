@@ -13,6 +13,10 @@ import {
   VISA_AUTOFILL_ROUTE_PATH,
   VISA_AUTOFILL_TITLE,
 } from '../data/visaAutofillConfig.js';
+import {
+  HOMEPAGE_SEO_DESCRIPTION,
+  HOMEPAGE_SEO_TITLE,
+} from '../data/homepageSeoConfig.js';
 
 export interface SeoMetadataPayload {
   title: string;
@@ -288,10 +292,8 @@ export function resolveValidOgImageUrl(keyOrUrl?: string): string {
   return `${base}/og-image.jpg`;
 }
 
-const DEFAULT_TITLE =
-  'VisaApply.org — Official Visa Portals & Application Directory for All 249 Countries & Territories (2026)';
-const DEFAULT_DESCRIPTION =
-  'Direct links to verified government visa portals, 6 visa categories, typical processing windows, and core document checklists across all 249 countries & territories (2026).';
+const DEFAULT_TITLE = HOMEPAGE_SEO_TITLE;
+const DEFAULT_DESCRIPTION = HOMEPAGE_SEO_DESCRIPTION;
 const DEFAULT_OG_IMAGE = 'https://www.visaapply.org/og-image.jpg';
 const DEFAULT_OG_IMAGE_ALT = 'VisaApply.org - 249 Countries, 61,752 Bilateral Routes';
 
