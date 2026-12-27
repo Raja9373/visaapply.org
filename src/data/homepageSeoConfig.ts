@@ -37,6 +37,7 @@ export const HOMEPAGE_TRENDING_LINKS: ReadonlyArray<{
   label: string;
   tag: string;
 }> = [
+  { href: '/country/united-states', label: 'United States Visa Apply Guide', tag: 'USA' },
   { href: '/immigration', label: 'Browse All 242 Countries', tag: 'Directory' },
   { href: '/routes', label: 'Bilateral Passport Routes', tag: 'Routes' },
   { href: '/schengen-90-180-ees-etias-guide', label: 'Schengen 90/180 & ETIAS 2026 Guide', tag: 'Schengen' },

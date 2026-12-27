@@ -62,6 +62,11 @@ import {
   HOMEPAGE_TRENDING_HEADING,
   HOMEPAGE_TRENDING_LINKS,
 } from './data/homepageSeoConfig';
+import {
+  US_COUNTRY_FAQS,
+  US_COUNTRY_SEO_DESCRIPTION,
+  US_COUNTRY_SEO_TITLE,
+} from './data/usCountrySeoConfig';
 import { getCountryAndCategoryFaqs, getCountryProcessingSummary } from './data/countrySeoFaqs';
 const VerificationView = React.lazy(() => import('./components/VerificationView').then(m => ({ default: m.VerificationView })));
 const BlogArticleView = React.lazy(() => import('./components/BlogArticleView').then(m => ({ default: m.BlogArticleView })));
@@ -757,6 +762,9 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     } else if (catLabel) {
       title = `${cName} ${catLabel} (2026 Official Guide) – VisaApply.org`;
       description = `Verified 2026 ${cName} ${catLabel.toLowerCase()} backed by official ${cName} government HTTPS portals on VisaApply.org.`;
+    } else if (immCode === 'us') {
+      title = US_COUNTRY_SEO_TITLE;
+      description = US_COUNTRY_SEO_DESCRIPTION;
     } else {
       title = `${cName} Official Visa Portal & Immigration Pathways (2026 Guide) – VisaApply.org`;
       description = `Explore official 2026 ${cName} visa categories, work permits, student visas, permanent residency pathways, and verified government links on VisaApply.org.`;
@@ -1441,16 +1449,23 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
       const faqPortal = CANONICAL_ACTIVE_COUNTRY_PORTALS[faqCode];
       const faqCatKey = validCountrySlugMeta?.catMeta?.canonicalKey || immigrationDetailMatch?.[2]?.toLowerCase() || undefined;
       const faqCatLabel = validCountrySlugMeta?.catMeta?.label || undefined;
-      const countryFaqs = getCountryAndCategoryFaqs({
-        code: faqCode,
-        countryName: faqCountryName,
-        authorityName: faqPortal?.authorityName,
-        officialDomain: faqPortal?.officialDomain,
-        primaryPortalUrl: faqPortal?.primaryPortalUrl,
-        categoryKey: faqCatKey,
-        categoryLabel: faqCatLabel,
-        processingWindow: getCountryProcessingSummary(faqCode),
-      });
+      const isUsCountrySlugHub = Boolean(
+        validCountrySlugMeta &&
+        validCountrySlugMeta.country.code === 'us' &&
+        !validCountrySlugMeta.catMeta
+      );
+      const countryFaqs = isUsCountrySlugHub
+        ? [...US_COUNTRY_FAQS]
+        : getCountryAndCategoryFaqs({
+            code: faqCode,
+            countryName: faqCountryName,
+            authorityName: faqPortal?.authorityName,
+            officialDomain: faqPortal?.officialDomain,
+            primaryPortalUrl: faqPortal?.primaryPortalUrl,
+            categoryKey: faqCatKey,
+            categoryLabel: faqCatLabel,
+            processingWindow: getCountryProcessingSummary(faqCode),
+          });
       if (countryFaqs.length > 0) {
         schemas.push({
           "@context": "https://schema.org",

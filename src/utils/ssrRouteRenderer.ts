@@ -59,6 +59,14 @@ import {
   HOMEPAGE_TRENDING_HEADING,
   HOMEPAGE_TRENDING_LINKS,
 } from '../data/homepageSeoConfig.js';
+import {
+  US_COUNTRY_FAQ_HEADING,
+  US_COUNTRY_FAQS,
+  US_COUNTRY_HUB_PATH,
+  US_COUNTRY_QUICK_ANSWER_TEXT,
+  US_COUNTRY_SEO_DESCRIPTION,
+  US_COUNTRY_SEO_TITLE,
+} from '../data/usCountrySeoConfig.js';
 
 export interface SsrRouteRenderResult {
   statusCode: number;
@@ -1465,8 +1473,13 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       };
     }
 
-    const title = `${countryName} Official Visa Portal & Immigration Pathways (2026 Guide) – VisaApply.org`;
-    const description = `Explore official 2026 ${countryName} visa categories, work permits, student visas, permanent residency pathways, and verified government links on VisaApply.org.`;
+    const isUsCountrySlugHub = canonicalBasePath === US_COUNTRY_HUB_PATH;
+    const title = isUsCountrySlugHub
+      ? US_COUNTRY_SEO_TITLE
+      : `${countryName} Official Visa Portal & Immigration Pathways (2026 Guide) – VisaApply.org`;
+    const description = isUsCountrySlugHub
+      ? US_COUNTRY_SEO_DESCRIPTION
+      : `Explore official 2026 ${countryName} visa categories, work permits, student visas, permanent residency pathways, and verified government links on VisaApply.org.`;
     const verifiedCountryPrograms = Object.values(CANONICAL_VERIFIED_SSR_PROGRAMS).filter(
       (p) => p.code === code && p.sourceType === 'STATIC_CATALOG'
     );
@@ -2293,17 +2306,20 @@ function buildCountryHubJsonLd(params: {
 }): Record<string, unknown> {
   const { canonicalUrl, title, description, code, countryName, portal, programs, inLanguage = 'en', canonicalBasePath } = params;
   const isCountrySlugHub = Boolean(canonicalBasePath?.startsWith('/country/'));
+  const isUsCountrySlugHub = canonicalBasePath === US_COUNTRY_HUB_PATH;
   const citations = portal
     ? Array.from(new Set([portal.primaryPortalUrl, portal.consularPortalUrl].filter(Boolean)))
     : [];
-  const faqs = getCountryAndCategoryFaqs({
-    code,
-    countryName,
-    authorityName: portal?.authorityName,
-    officialDomain: portal?.officialDomain,
-    primaryPortalUrl: portal?.primaryPortalUrl,
-    processingWindow: getCountryProcessingSummary(code),
-  });
+  const faqs = isUsCountrySlugHub
+    ? [...US_COUNTRY_FAQS]
+    : getCountryAndCategoryFaqs({
+        code,
+        countryName,
+        authorityName: portal?.authorityName,
+        officialDomain: portal?.officialDomain,
+        primaryPortalUrl: portal?.primaryPortalUrl,
+        processingWindow: getCountryProcessingSummary(code),
+      });
 
   return {
     '@context': 'https://schema.org',
@@ -3062,22 +3078,32 @@ function buildCountryHubSsrHtml(params: {
     : '';
 
   const isCountrySlugHub = Boolean(canonicalBasePath?.startsWith('/country/'));
+  const isUsCountrySlugHub = canonicalBasePath === US_COUNTRY_HUB_PATH;
   const snapshotHtml = buildPortalSnapshotSsrHtml({ code, countryName, portal });
   const neighborLinksHtml = isCountrySlugHub
     ? buildRelatedCountryVisaGuidesSsrHtml(code, countryName)
     : buildNeighboringCountriesSsrHtml(code, countryName);
-  const faqs = getCountryAndCategoryFaqs({
-    code,
-    countryName,
-    authorityName: portal?.authorityName,
-    officialDomain: portal?.officialDomain,
-    primaryPortalUrl: portal?.primaryPortalUrl,
-    processingWindow: getCountryProcessingSummary(code),
-  });
+  const faqs = isUsCountrySlugHub
+    ? [...US_COUNTRY_FAQS]
+    : getCountryAndCategoryFaqs({
+        code,
+        countryName,
+        authorityName: portal?.authorityName,
+        officialDomain: portal?.officialDomain,
+        primaryPortalUrl: portal?.primaryPortalUrl,
+        processingWindow: getCountryProcessingSummary(code),
+      });
   const faqHtml = buildFaqSectionSsrHtml(
-    `Frequently Asked Questions — ${countryName} Official Visa Portals`,
+    isUsCountrySlugHub
+      ? US_COUNTRY_FAQ_HEADING
+      : `Frequently Asked Questions — ${countryName} Official Visa Portals`,
     faqs
   );
+  const usQuickAnswerHtml = isUsCountrySlugHub
+    ? `<aside aria-label="Quick Answer" data-country-quick-answer="true" style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;padding:14px 18px;margin:0 0 18px 0;font-size:15px;color:#0f172a;line-height:1.6;">
+    <p style="margin:0;">${escapeHtml(US_COUNTRY_QUICK_ANSWER_TEXT)}</p>
+  </aside>`
+    : '';
 
   return `<main class="ssr-active-country" data-active-country="true" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
   <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;">
@@ -3091,6 +3117,7 @@ function buildCountryHubSsrHtml(params: {
     Verified Active Country Record • Tier-1 Sovereign Government Sources (${escapeHtml(code.toUpperCase())})
   </p>
   <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(countryName)} Official Visa Portal &amp; Immigration Guide (2026)</h1>
+  ${usQuickAnswerHtml}
   <p style="font-size:16px;color:#334155;margin:0 0 12px 0;">
     Verified 2026 immigration pathway directory for ${escapeHtml(countryName)} (${escapeHtml(code.toUpperCase())}).${portal ? ` Official Immigration Authority: ${escapeHtml(portal.authorityName)} (${escapeHtml(portal.officialDomain)}).` : ''}
   </p>

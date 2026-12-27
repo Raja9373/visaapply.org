@@ -25,6 +25,12 @@ import {
 import { getCountryCardProcessingWindow } from '../data/anyToAnyLight';
 import { getNeighboringActiveCountries, getRelatedCountryGuides } from '../data/regionDirectory';
 import { getCoreDocumentChecklist, getCountryAndCategoryFaqs } from '../data/countrySeoFaqs';
+import {
+  US_COUNTRY_FAQ_HEADING,
+  US_COUNTRY_FAQS,
+  US_COUNTRY_HUB_PATH,
+  US_COUNTRY_QUICK_ANSWER_TEXT,
+} from '../data/usCountrySeoConfig';
 import { TOP_CORRIDORS_20 } from '../data/topCorridors20';
 import { CountryPAAFaqSection } from '../components/CountryPAAFaqSection';
 import {
@@ -429,6 +435,15 @@ export function CountryImmigrationDetailPage({
                 ? `${countryName} ${activeCategoryMeta.label} — Official Visa Portal & Requirements (2026)`
                 : `${countryName} Official Visa Portal & Immigration Guide (2026)`}
           </h1>
+          {lowerCode === 'us' && !initialCategory && !focusedProgram && normalizedCanonicalBase === US_COUNTRY_HUB_PATH && (
+            <aside
+              aria-label="Quick Answer"
+              data-country-quick-answer="true"
+              className="max-w-3xl mx-auto text-left bg-white/10 border border-blue-200/35 backdrop-blur-sm rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 text-sm sm:text-[15px] text-blue-50 leading-relaxed shadow-sm"
+            >
+              <p className="m-0">{US_COUNTRY_QUICK_ANSWER_TEXT}</p>
+            </aside>
+          )}
           <p className="text-blue-100 text-base sm:text-lg max-w-2xl mx-auto font-normal">
             Verified sovereign government portals, typical processing windows, and document checklists for {countryName} ({normCode}) across all visa categories.
           </p>
@@ -1142,17 +1157,16 @@ export function CountryImmigrationDetailPage({
           </section>
         )}
 
-        {/* Canonical 4 Country/Category FAQs Matching FAQPage Schema */}
-        {isCanonicalActiveCountry && (
-          <section
-            aria-label="Frequently Asked Questions"
-            className="mt-8 bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4"
-          >
-            <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
-              Frequently Asked Questions — {countryName} {initialCategory ? activeCategoryMeta.label : 'Official Visa Portals'}
-            </h2>
-            <div className="space-y-3">
-              {getCountryAndCategoryFaqs({
+        {/* Canonical Country/Category FAQs Matching FAQPage Schema */}
+        {isCanonicalActiveCountry && (() => {
+          const isUsCountrySlugHub =
+            lowerCode === 'us' &&
+            !initialCategory &&
+            !focusedProgram &&
+            normalizedCanonicalBase === US_COUNTRY_HUB_PATH;
+          const renderedFaqs = isUsCountrySlugHub
+            ? [...US_COUNTRY_FAQS]
+            : getCountryAndCategoryFaqs({
                 code: lowerCode,
                 countryName,
                 authorityName: primaryAuthority,
@@ -1162,23 +1176,36 @@ export function CountryImmigrationDetailPage({
                 categoryLabel: initialCategory ? activeCategoryMeta.label : undefined,
                 programName: focusedProgram?.programName,
                 processingWindow: typicalProcessingWindow,
-              }).map((faq) => (
-                <details
-                  key={faq.question}
-                  open
-                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-4"
-                >
-                  <summary className="font-bold text-sm text-slate-900 cursor-pointer">
-                    {faq.question}
-                  </summary>
-                  <p className="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                    {faq.answer}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </section>
-        )}
+              });
+          return (
+            <section
+              aria-label="Frequently Asked Questions"
+              className="mt-8 bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4"
+            >
+              <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+                {isUsCountrySlugHub
+                  ? US_COUNTRY_FAQ_HEADING
+                  : `Frequently Asked Questions — ${countryName} ${initialCategory ? activeCategoryMeta.label : 'Official Visa Portals'}`}
+              </h2>
+              <div className="space-y-3">
+                {renderedFaqs.map((faq) => (
+                  <details
+                    key={faq.question}
+                    open
+                    className="rounded-xl border border-slate-200 bg-slate-50/70 p-4"
+                  >
+                    <summary className="font-bold text-sm text-slate-900 cursor-pointer">
+                      {faq.question}
+                    </summary>
+                    <p className="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      {faq.answer}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          );
+        })()}
 
         <div className="mt-10 pt-8 border-t border-slate-200">
           <CountryPAAFaqSection

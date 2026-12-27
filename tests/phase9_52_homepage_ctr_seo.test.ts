@@ -13,6 +13,15 @@ import {
   HOMEPAGE_TRENDING_HEADING,
   HOMEPAGE_TRENDING_LINKS,
 } from '../src/data/homepageSeoConfig.ts';
+import {
+  US_COUNTRY_FAQ_HEADING,
+  US_COUNTRY_FAQS,
+  US_COUNTRY_HUB_CANONICAL_URL,
+  US_COUNTRY_HUB_PATH,
+  US_COUNTRY_QUICK_ANSWER_TEXT,
+  US_COUNTRY_SEO_DESCRIPTION,
+  US_COUNTRY_SEO_TITLE,
+} from '../src/data/usCountrySeoConfig.ts';
 import { resolveStaticRouteSeoMetadata } from '../src/utils/seoMetadataManager.ts';
 import { injectSsrPayloadIntoHtml, renderRouteSsrPayload } from '../src/utils/ssrRouteRenderer.ts';
 
@@ -115,13 +124,14 @@ test('Phase 9.52 (3): Homepage emits H2 + 3 visible FAQs, matching FAQPage JSON-
   assert.ok(appSrc.includes("cleanNoQueryPath === '/'"));
 });
 
-test('Phase 9.52 (4): Trending Visa Guides & Tools (2026) links all 8 canonical HTTP 200 routes in SSR and React', () => {
+test('Phase 9.52 (4): Trending Visa Guides & Tools (2026) links all 9 canonical HTTP 200 routes in SSR and React', () => {
   const ssr = renderRouteSsrPayload('/');
   assert.ok(ssr.ssrBodyHtml.includes(escapeHtmlText(HOMEPAGE_TRENDING_HEADING)));
-  assert.equal(HOMEPAGE_TRENDING_LINKS.length, 8);
+  assert.equal(HOMEPAGE_TRENDING_LINKS.length, 9);
 
   const expectedHrefs = [
     '/immigration',
+    '/country/united-states',
     '/routes',
     '/schengen-90-180-ees-etias-guide',
     '/student-visa-university',
@@ -144,4 +154,69 @@ test('Phase 9.52 (4): Trending Visa Guides & Tools (2026) links all 8 canonical 
   const appSrc = fs.readFileSync(path.join(ROOT_DIR, 'src', 'App.tsx'), 'utf8');
   assert.ok(appSrc.includes('data-homepage-trending="true"'));
   assert.ok(appSrc.includes('{HOMEPAGE_TRENDING_HEADING}'));
+});
+
+test('Phase 9.52 (5): /country/united-states high-CTR SEO title, Quick Answer (40-60w), H2 + 3 FAQs, matching FAQPage JSON-LD, and self-referencing canonical', () => {
+  const indexHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+  const ssr = renderRouteSsrPayload(US_COUNTRY_HUB_PATH);
+  const fullHtml = injectSsrPayloadIntoHtml(indexHtml, ssr);
+
+  assert.equal(ssr.statusCode, 200);
+  assert.equal(ssr.canonicalUrl, US_COUNTRY_HUB_CANONICAL_URL);
+  assert.equal(ssr.title, US_COUNTRY_SEO_TITLE);
+  assert.equal(ssr.description, US_COUNTRY_SEO_DESCRIPTION);
+
+  assert.ok(fullHtml.includes(`<title>${escapeHtmlAttr(US_COUNTRY_SEO_TITLE)}</title>`));
+  assert.ok(fullHtml.includes(`name="description" content="${escapeHtmlAttr(US_COUNTRY_SEO_DESCRIPTION)}"`));
+  assert.ok(fullHtml.includes(`<link rel="canonical" href="${US_COUNTRY_HUB_CANONICAL_URL}" />`));
+
+  const qaWords = countWords(US_COUNTRY_QUICK_ANSWER_TEXT);
+  assert.ok(qaWords >= 40 && qaWords <= 60, `Expected 40–60 words in US Quick Answer box, got ${qaWords}`);
+
+  const h1CloseIdx = ssr.ssrBodyHtml.indexOf('</h1>');
+  const qaIdx = ssr.ssrBodyHtml.indexOf('data-country-quick-answer="true"');
+  assert.ok(h1CloseIdx > -1 && qaIdx > h1CloseIdx, 'Quick Answer must follow <h1> in /country/united-states SSR HTML');
+  assert.ok(qaIdx - h1CloseIdx < 200, 'Quick Answer must appear immediately beneath <h1> in SSR HTML');
+  assert.ok(
+    ssr.ssrBodyHtml.includes(escapeHtmlText(US_COUNTRY_QUICK_ANSWER_TEXT)),
+    'SSR HTML must render exact US Quick Answer text'
+  );
+
+  assert.ok(ssr.ssrBodyHtml.includes(escapeHtmlText(US_COUNTRY_FAQ_HEADING)), 'Missing exact US FAQ H2 heading in SSR');
+  assert.equal(US_COUNTRY_FAQS.length, 3);
+  for (const faq of US_COUNTRY_FAQS) {
+    assert.ok(ssr.ssrBodyHtml.includes(escapeHtmlText(faq.question)), `Missing US FAQ question in SSR: ${faq.question}`);
+    assert.ok(ssr.ssrBodyHtml.includes(escapeHtmlText(faq.answer)), `Missing US FAQ answer in SSR: ${faq.question}`);
+  }
+
+  const ldBlocks = Array.from(
+    fullHtml.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)
+  ).map((m) => JSON.parse(m[1]));
+  const allNodes = ldBlocks.flatMap((block: any) =>
+    Array.isArray(block) ? block : Array.isArray(block['@graph']) ? block['@graph'] : [block]
+  );
+
+  const faqNodes = allNodes.filter((n: any) => n && n['@type'] === 'FAQPage');
+  const breadcrumbNodes = allNodes.filter((n: any) => n && n['@type'] === 'BreadcrumbList');
+  const collectionNodes = allNodes.filter((n: any) => n && n['@type'] === 'CollectionPage');
+
+  assert.equal(faqNodes.length, 1, 'Must emit strictly 1 FAQPage node on /country/united-states');
+  assert.equal(faqNodes[0].mainEntity.length, 3, 'US FAQPage schema must contain all 3 FAQs');
+  for (let i = 0; i < US_COUNTRY_FAQS.length; i++) {
+    assert.equal(faqNodes[0].mainEntity[i].name, US_COUNTRY_FAQS[i].question);
+    assert.equal(faqNodes[0].mainEntity[i].acceptedAnswer.text, US_COUNTRY_FAQS[i].answer);
+  }
+  assert.ok(breadcrumbNodes.length >= 1, 'BreadcrumbList must remain intact on /country/united-states');
+  assert.ok(collectionNodes.length >= 1, 'CollectionPage must remain intact on /country/united-states');
+
+  const appSrc = fs.readFileSync(path.join(ROOT_DIR, 'src', 'App.tsx'), 'utf8');
+  assert.ok(appSrc.includes('US_COUNTRY_SEO_TITLE'));
+  assert.ok(appSrc.includes('US_COUNTRY_SEO_DESCRIPTION'));
+  assert.ok(appSrc.includes('US_COUNTRY_FAQS'));
+
+  const detailSrc = fs.readFileSync(path.join(ROOT_DIR, 'src', 'pages', 'CountryImmigrationDetailPage.tsx'), 'utf8');
+  assert.ok(detailSrc.includes('data-country-quick-answer="true"'));
+  assert.ok(detailSrc.includes('US_COUNTRY_QUICK_ANSWER_TEXT'));
+  assert.ok(detailSrc.includes('US_COUNTRY_FAQ_HEADING'));
+  assert.ok(detailSrc.includes('US_COUNTRY_FAQS'));
 });
