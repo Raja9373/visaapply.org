@@ -678,14 +678,14 @@ export function CountryImmigrationDetailPage({
                 onClick={() => navigate(parentHubHref)}
                 className="px-4 py-2.5 bg-[#0B3D91] hover:bg-blue-900 text-white rounded-xl text-xs font-bold cursor-pointer"
               >
-                Browse 14 Verified Country Hubs
+                Browse 242 Verified Country Hubs
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/tools/source-verifier')}
                 className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold cursor-pointer"
               >
-                View 61 Verified Official Sources
+                View 549 Verified Official Sources
               </button>
             </div>
           </div>
@@ -1216,6 +1216,29 @@ export function CountryImmigrationDetailPage({
             onNavigate={navigate}
           />
         </div>
+
+        <aside className="mt-8 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 text-xs text-slate-700 space-y-1.5">
+          <div className="font-bold text-slate-900">
+            Editorial Methodology &amp; Sovereign Verification Notice
+          </div>
+          <p>
+            Every program entry, official portal URL, and processing window shown for {countryName} is cross-referenced against primary sovereign government domains by the VisaApply.org Editorial Verification Team. VisaApply.org is an independent informational publication and is not affiliated with any government ministry, embassy, or VFS Global.
+          </p>
+          <p>
+            <a
+              href="/about"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                  e.preventDefault();
+                  navigate('/about');
+                }
+              }}
+              className="text-[#0B3D91] font-bold hover:underline"
+            >
+              Review Editorial Policy &amp; Verification Standards &rarr;
+            </a>
+          </p>
+        </aside>
       </div>
     </div>
   );

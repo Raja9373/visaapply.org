@@ -4,9 +4,8 @@ slug: schengen-90-180-ees-etias-guide
 language: en
 title: Schengen 90/180-Day Rule & EES/ETIAS Border Compliance Guide (Official EU Rules)
 description: >-
-  Comprehensive guide to the Schengen Borders Code 90/180-day rolling stay rule,
-  the EU Entry/Exit System (EES) biometric border controls, and ETIAS travel
-  authorisation, citing official European Union sovereign portals.
+  Official EU guide to the Schengen 90/180-day stay rule, Entry/Exit System
+  (EES) biometrics, and ETIAS travel authorisation rules.
 officialReferences:
   - 'https://travel-europe.europa.eu/ees_en'
   - 'https://travel-europe.europa.eu/etias_en'

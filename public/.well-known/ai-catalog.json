@@ -3,7 +3,7 @@
   "version": "1.0",
   "title": "VisaApply.org Global Visa Intelligence Catalog",
   "name": "VisaApply.org",
-  "description": "Independent global visa and immigration reference portal tracking 249 ISO countries and territories, featuring 14 active countries with 61 official HTTPS government sources, 28 verified statutory immigration programs across 9 of 14 active countries, 3 verified bilateral route overrides (us-to-ae, us-to-in, ae-to-us), and 2 published editorial guides (228 countries quarantined awaiting primary official source verification; 7 uninhabited territories). Not affiliated with any government agency.",
+  "description": "Independent global visa and immigration reference portal tracking 249 ISO countries and territories, featuring 242 active verified countries backed by 549 official HTTPS government sources, 1,396 verified statutory immigration programs, 55 verified bilateral route overrides, and 8 published editorial guides (0 quarantined; 7 uninhabited territories). Not affiliated with any government agency.",
   "url": "https://www.visaapply.org/",
   "publisher": {
     "name": "VisaApply.org Editorial Board",
@@ -11,35 +11,35 @@
     "email": "contact@visaapply.org"
   },
   "documentation": "https://www.visaapply.org/llms.txt",
-  "sitemap": "https://www.visaapply.org/sitemap.xml",
+  "sitemap": "https://www.visaapply.org/sitemap-index.xml",
   "resources": [
     {
       "id": "global-visa-directory",
       "name": "249-Country Global Visa Directory",
       "type": "web",
-      "url": "https://www.visaapply.org/",
-      "description": "Directory of 249 ISO countries and territories distinguishing 14 active verified country records (backed by 61 official HTTPS government sources), 228 countries awaiting primary official source verification, and 7 uninhabited territories."
+      "url": "https://www.visaapply.org/country",
+      "description": "Directory of 249 ISO countries and territories distinguishing 242 active verified habitable jurisdictions (backed by 549 official HTTPS government sources and 1,396 verified programs) and 7 uninhabited territories (0 countries awaiting verification)."
     },
     {
       "id": "any-to-any-routes",
       "name": "61,752 Bilateral Visa Routes Matrix",
       "type": "web",
       "url": "https://www.visaapply.org/routes",
-      "description": "249 x 248 bilateral route matrix highlighting 3 verified bilateral route overrides (us-to-ae, us-to-in, ae-to-us) and explicit verification status indicators."
+      "description": "249 x 248 bilateral route matrix highlighting 55 verified bilateral route overrides (including us-to-ae, us-to-in, ae-to-us, in-to-nl) and Top 20 high-demand corridors."
     },
     {
       "id": "llms-documentation",
       "name": "LLMs.txt Markdown Guide",
       "type": "documentation",
       "url": "https://www.visaapply.org/llms.txt",
-      "description": "Structured Markdown overview of VisaApply.org canonical verification metrics, 14 active verified country hubs, 28 verified statutory programs across 9 countries, 3 verified bilateral route overrides, and 2 published editorial guides."
+      "description": "Structured Markdown overview of VisaApply.org canonical verification metrics: 242 active verified countries, 1,396 verified statutory programs, 549 official HTTPS sources, 55 verified bilateral route overrides, and 8 published editorial guides."
     },
     {
       "id": "countries-api",
       "name": "Curated Countries Directory API",
       "type": "api",
       "url": "https://www.visaapply.org/api/countries",
-      "description": "JSON list of 86 curated ISO country records with flags and country codes."
+      "description": "JSON list of curated ISO country records with flags and country codes."
     }
   ]
 }

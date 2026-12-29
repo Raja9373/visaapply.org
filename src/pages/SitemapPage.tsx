@@ -21,14 +21,16 @@ import type {
   StaticRouteOverrideRecord,
   VerificationSummaryIndexPayload,
 } from '../types/staticCatalog';
+import { getAnalyticsAndGscReadiness } from '../utils/analytics';
 
 const CORE_PLATFORM_PAGES: ReadonlyArray<{ url: string; label: string; desc: string }> = [
   { url: '/', label: 'VisaApply.org Home', desc: 'Global visa & immigration intelligence entry point' },
-  { url: '/immigration', label: 'Global Immigration & Residency Hub', desc: '249-jurisdiction registry with 6 verified category filters' },
+  { url: '/country', label: 'All 249 Countries & Territories Directory', desc: 'Region-grouped directory of 242 habitable countries and verified government portals' },
+  { url: '/immigration', label: 'Global Immigration & Residency Hub', desc: '242 active verified jurisdictions with 6 verified category filters' },
   { url: '/routes', label: 'Bilateral Visa Routes Checker', desc: 'Compact rule lookup across 61,752 potential passport corridors' },
   { url: '/blogs', label: 'Verified Editorial Guides', desc: 'Published, officially sourced visa guides (drafts excluded)' },
   { url: '/verification', label: 'Verification & Evidence Registry', desc: 'Live verification ledger distinguishing verified, awaiting, and expired records' },
-  { url: '/sitemap', label: 'Verified HTML Sitemap Directory', desc: 'Navigable directory of all 1,744 indexable URLs' },
+  { url: '/sitemap', label: 'Verified HTML Sitemap Directory', desc: 'Navigable directory of all verified indexable URLs' },
   { url: '/golden-visa', label: 'Golden Visa & Residency by Investment', desc: 'Sovereign investment residency rules and statutory thresholds' },
   { url: '/work-permit-guide', label: 'Global Work Permits Guide', desc: 'Work authorization and employer sponsorship frameworks' },
   { url: '/student-visa-university', label: 'Student Visas & University Finder', desc: 'Study permits and international admissions pathways' },
@@ -44,6 +46,10 @@ const CORE_PLATFORM_PAGES: ReadonlyArray<{ url: string; label: string; desc: str
 ];
 
 const PUBLIC_CONSULAR_TOOLS: ReadonlyArray<{ url: string; label: string; sub: string }> = [
+  { url: '/tools/visa-form-autofill', label: 'Smart Visa Form Auto-Fill Assistant', sub: '100% browser-side DS-160, Schengen, UK & IRCC draft preparation' },
+  { url: '/tools/visa-cover-letter-generator', label: 'Free Visa Cover Letter Generator PDF', sub: 'Embassy presets for Schengen, UK, US & Canada filings' },
+  { url: '/tools/visa-photo-resizer-300-dpi', label: 'Visa Photo Resizer 300 DPI', sub: 'Client-side 35x45mm, 2x2 inch & 50x70mm biometric cropper' },
+  { url: '/tools/schengen-bank-statement-calculator', label: 'Schengen Bank Statement Calculator', sub: '2026 daily subsistence EUR/CHF balance planner' },
   { url: '/tools/visa-comparison', label: 'Verified Visa Comparison Tool', sub: 'Compare verified immigration pathways side by side' },
   { url: '/tools/source-verifier', label: 'Official Source Verifier', sub: 'Direct HTTPS government immigration portals registry' },
   { url: '/tools/cost-calculator', label: 'Visa Cost Calculator', sub: 'Estimate visa fees & trip expenses' },
@@ -181,18 +187,21 @@ export function SitemapPage({ navigate }: { navigate?: (path: string) => void })
     verifiedRoutes.length +
     publishedArticles.length;
 
+  const readiness = useMemo(() => getAnalyticsAndGscReadiness(), []);
+  const catalogUpdatedDate = publishedArticles[0]?.updatedDate || '2026-12-28';
+
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-8 font-sans">
       {/* Header & Breadcrumb */}
       <div className="space-y-2">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-600 font-medium">
-          <button
-            type="button"
-            onClick={() => navigate?.('/')}
-            className="hover:underline text-[#0B3D91] font-semibold cursor-pointer"
+          <a
+            href="/"
+            onClick={(e) => handleLinkClick(e, '/')}
+            className="hover:underline text-[#0B3D91] font-semibold"
           >
             Home
-          </button>
+          </a>
           <span aria-hidden="true">&gt;</span>
           <span className="text-slate-900 font-bold">Valid-Only Static Sitemap Directory</span>
         </nav>
@@ -201,9 +210,8 @@ export function SitemapPage({ navigate }: { navigate?: (path: string) => void })
           VisaApply.org — Verified Public Sitemap Directory
         </h1>
         <p className="text-slate-700 text-sm max-w-3xl leading-relaxed">
-          Navigable HTML directory backed by validated static catalog artifacts. Excludes quarantined
-          countries awaiting verification, uninhabited territories, draft editorial articles, expired
-          statutory schemes, and thin placeholder routes.
+          Navigable HTML directory backed by validated static catalog artifacts. Excludes uninhabited
+          territories, draft editorial articles, expired statutory schemes, and thin placeholder routes.
         </p>
       </div>
 
@@ -214,34 +222,36 @@ export function SitemapPage({ navigate }: { navigate?: (path: string) => void })
             <div className="flex items-center gap-2 flex-wrap">
               <span className="inline-flex items-center gap-1 bg-emerald-700 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full">
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Candidate Valid-Only XML Sitemap Prepared ({totalSubstantiveUrls} Substantive URLs)</span>
+                <span>Verified Valid-Only XML Sitemap Active ({totalSubstantiveUrls} Substantive URLs)</span>
               </span>
             </div>
             <p className="text-xs text-emerald-950 leading-relaxed">
-              Candidate valid-only index:{' '}
+              Primary sitemap index:{' '}
               <code className="bg-white px-2 py-0.5 rounded border border-emerald-200 font-mono font-bold">
-                /sitemaps-static/sitemap-static-index.xml
+                /sitemap-index.xml
               </code>{' '}
-              (legacy <code className="bg-white px-1.5 py-0.5 rounded border border-emerald-200 font-mono">/sitemap-index.xml</code> remains preserved until production cutover).
+              and static buckets{' '}
+              <code className="bg-white px-1.5 py-0.5 rounded border border-emerald-200 font-mono">/sitemaps-static/sitemap-static-index.xml</code>{' '}
+              (2,034 canonical URLs with <code className="bg-white px-1 py-0.5 rounded border border-emerald-200 font-mono">X-Robots-Tag: noindex, follow</code>).
             </p>
           </div>
           <div className="flex items-center gap-2 flex-wrap shrink-0">
             <a
-              href="/sitemaps-static/sitemap-static-index.xml"
+              href="/sitemap-index.xml"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl transition-colors"
             >
-              <span>Candidate Static Sitemap XML</span>
+              <span>/sitemap-index.xml</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <a
-              href="/sitemap-index.xml"
+              href="/sitemaps-static/sitemap-static-index.xml"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 px-3.5 py-2 bg-white hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold rounded-xl transition-colors"
             >
-              <span>Legacy /sitemap-index.xml</span>
+              <span>Static Sitemap Index</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <a
@@ -283,6 +293,47 @@ export function SitemapPage({ navigate }: { navigate?: (path: string) => void })
             </div>
           </div>
         )}
+
+        {/* Honest SEO, Crawlability & Analytics Readiness Card */}
+        <div
+          data-analytics-readiness="true"
+          className="bg-white border border-emerald-200 rounded-xl p-4 space-y-2.5 text-xs"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-extrabold text-slate-900">
+              SEO, Crawlability &amp; Analytics Readiness
+            </h2>
+            <span className="font-mono text-[11px] text-slate-600 tabular-nums">
+              Catalog Snapshot: {catalogUpdatedDate}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <div className="text-slate-500 font-semibold">GA4 Telemetry</div>
+              <div className={`font-bold mt-0.5 ${readiness.ga4Configured ? 'text-emerald-800' : 'text-amber-800'}`}>
+                {readiness.ga4Configured ? `Configured (${readiness.ga4MeasurementIdStatus})` : readiness.ga4MeasurementIdStatus}
+              </div>
+            </div>
+            <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <div className="text-slate-500 font-semibold">Google Search Console</div>
+              <div className={`font-bold mt-0.5 ${readiness.gscVerificationConfigured ? 'text-emerald-800' : 'text-amber-800'}`}>
+                {readiness.gscVerificationConfigured ? 'Meta Verification Active' : 'Pending VITE_GSC_VERIFICATION'}
+              </div>
+            </div>
+            <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <div className="text-slate-500 font-semibold">AdSense Client</div>
+              <div className="font-bold mt-0.5 text-emerald-800">
+                {readiness.adsenseClientConfigured ? 'Configured in ads.txt & head' : 'Not Configured'}
+              </div>
+            </div>
+            <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <div className="text-slate-500 font-semibold">XML Sitemap Policy</div>
+              <div className="font-bold mt-0.5 text-emerald-800">
+                noindex, follow &bull; 2,034 Canonical URLs
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Loading State */}

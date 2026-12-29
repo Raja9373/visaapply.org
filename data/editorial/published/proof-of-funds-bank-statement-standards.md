@@ -6,10 +6,8 @@ title: >-
   Proof of Funds & Bank Statement Standards Across Top Study & Work Destinations
   (UK, Canada, Germany, Australia, Netherlands)
 description: >-
-  Fact-checked comparison of official sovereign financial proof standards,
-  28-day holding rules, blocked accounts (Sperrkonto), GIC thresholds, and
-  acceptable bank documentation across the UK, Canada, Germany, Australia, and
-  the Netherlands.
+  Compare official proof-of-funds rules, 28-day UK holding checks, German
+  Sperrkonto, Canadian GICs, and bank statement rules across top 2026 visa hubs.
 officialReferences:
   - 'https://www.gov.uk/student-visa/money'
   - 'https://www.gov.uk/skilled-worker-visa/how-much-it-costs'

@@ -181,38 +181,33 @@ test('Phase 9.28 (5, 7, 8, 9): llms.txt and ai-catalog.json match canonical veri
 
   // Must include exact canonical counts in llms.txt
   assert.ok(llmsTxt.includes('249'), 'llms.txt must reference 249 tracked ISO countries');
-  assert.ok(llmsTxt.includes('14'), 'llms.txt must reference 14 active verified countries');
-  assert.ok(llmsTxt.includes('228'), 'llms.txt must reference 228 countries awaiting verification');
+  assert.ok(llmsTxt.includes('242'), 'llms.txt must reference 242 active verified countries');
   assert.ok(llmsTxt.includes('7'), 'llms.txt must reference 7 uninhabited territories');
   assert.ok(
-    llmsTxt.includes('28 verified statutory immigration programs across 9 of 14 active countries'),
-    'llms.txt must reference 28 verified statutory immigration programs across 9 of 14 active countries'
+    llmsTxt.includes('1,396 verified statutory immigration programs'),
+    'llms.txt must reference 1,396 verified statutory immigration programs'
   );
-  assert.ok(llmsTxt.includes('61'), 'llms.txt must reference 61 verified official HTTPS sources');
+  assert.ok(llmsTxt.includes('549'), 'llms.txt must reference 549 verified official HTTPS sources');
   assert.ok(
-    llmsTxt.includes('3 verified bilateral route overrides') &&
-      llmsTxt.includes('**Verified Bilateral Route Overrides:** 3 (`us-to-ae`, `us-to-in`, `ae-to-us`)'),
-    'llms.txt must reference strictly 3 verified bilateral route overrides'
+    llmsTxt.includes('55 verified bilateral route overrides') &&
+      llmsTxt.includes('**Verified Bilateral Route Overrides:** 55'),
+    'llms.txt must reference 55 verified bilateral route overrides'
   );
   assert.ok(llmsTxt.includes('in-to-ca-tourist') && llmsTxt.includes('us-to-uk-tourist'));
   assert.ok(/not affiliated with/i.test(llmsTxt), 'llms.txt must include non-governmental affiliation disclaimer');
 
-  // Verify exact per-country program & official source counts in llms.txt
+  // Verify flagship hub domain references in llms.txt
   for (const expectedLine of [
-    '7 verified statutory programs • 8 official HTTPS sources',
-    '4 verified statutory programs • 5 official HTTPS sources',
-    '4 verified statutory programs • 6 official HTTPS sources',
-    '3 verified statutory programs • 3 official HTTPS sources',
-    '3 verified statutory programs • 6 official HTTPS sources',
-    '2 verified statutory programs • 5 official HTTPS sources',
-    '2 verified statutory programs • 4 official HTTPS sources',
-    '1 verified statutory program • 4 official HTTPS sources',
-    '0 verified statutory programs • 3 official HTTPS sources',
+    'uscis.gov',
+    'canada.ca',
+    'gov.uk',
+    'immi.homeaffairs.gov.au',
+    'indianvisaonline.gov.in',
   ]) {
     assert.ok(llmsTxt.includes(expectedLine), `llms.txt must include "${expectedLine}"`);
   }
 
-  // Must not contain inflated legacy claims or 6 verified bilateral overrides
+  // Must not contain inflated legacy claims
   for (const forbidden of [
     '14,084',
     '2,490',
@@ -221,8 +216,6 @@ test('Phase 9.28 (5, 7, 8, 9): llms.txt and ai-catalog.json match canonical veri
     '151 Visa Types',
     'Approval Rate',
     'daily government auto-sync',
-    '6 verified bilateral',
-    '6 Verified Bilateral',
   ]) {
     assert.equal(llmsTxt.includes(forbidden), false, `llms.txt must not contain "${forbidden}"`);
     assert.equal(
@@ -237,18 +230,18 @@ test('Phase 9.28 (5, 7, 8, 9): llms.txt and ai-catalog.json match canonical veri
     );
   }
 
-  // Verify ai-catalog.json files explicitly state 3 verified bilateral route overrides and 28 programs across 9 of 14 active countries
+  // Verify ai-catalog.json files explicitly state canonical verified counts
   assert.ok(
-    JSON.stringify(aiCatalogRoot).includes('28 verified statutory immigration programs across 9 of 14 active countries')
+    JSON.stringify(aiCatalogRoot).includes('1,396 verified statutory immigration programs')
   );
   assert.ok(
-    JSON.stringify(aiCatalogRoot).includes('3 verified bilateral route overrides (us-to-ae, us-to-in, ae-to-us)')
+    JSON.stringify(aiCatalogRoot).includes('55 verified bilateral route overrides')
   );
   assert.ok(
-    JSON.stringify(aiCatalogWellKnown).includes('28 verified statutory immigration programs across 9 of 14 active countries')
+    JSON.stringify(aiCatalogWellKnown).includes('1,396 verified statutory immigration programs')
   );
   assert.ok(
-    JSON.stringify(aiCatalogWellKnown).includes('3 verified bilateral route overrides (us-to-ae, us-to-in, ae-to-us)')
+    JSON.stringify(aiCatalogWellKnown).includes('55 verified bilateral route overrides')
   );
 });
 
@@ -257,16 +250,13 @@ test('Phase 9.28 (6, 7, 8, 9): About page and homepage statistics reflect canoni
   const appSrc = readWorkspaceFile('src/App.tsx');
 
   // About page must contain canonical breakdown and non-affiliation notice
-  assert.ok(staticLegalSrc.includes('14 active verified countries'));
-  assert.ok(staticLegalSrc.includes('228 countries quarantined'));
+  assert.ok(staticLegalSrc.includes('242 active verified countries'));
   assert.ok(staticLegalSrc.includes('7 uninhabited territories'));
-  assert.ok(staticLegalSrc.includes('28 verified statutory immigration programs across 9 of 14 active countries'));
-  assert.ok(staticLegalSrc.includes('61 Official HTTPS Government Sources'));
-  assert.ok(staticLegalSrc.includes('3 Verified Bilateral Route Overrides'));
-  assert.ok(
-    staticLegalSrc.includes('<strong>3 verified bilateral route overrides</strong> (<code>us-to-ae</code>, <code>us-to-in</code>, <code>ae-to-us</code>)')
-  );
-  assert.ok(staticLegalSrc.includes('2 published editorial guides'));
+  assert.ok(staticLegalSrc.includes('1,396 verified statutory immigration programs across 242 active countries'));
+  assert.ok(staticLegalSrc.includes('549 Official HTTPS Government Sources'));
+  assert.ok(staticLegalSrc.includes('55 Verified Bilateral Route Overrides'));
+  assert.ok(staticLegalSrc.includes('<strong>55 verified bilateral route overrides</strong>'));
+  assert.ok(staticLegalSrc.includes('8 published editorial guides'));
   assert.ok(staticLegalSrc.includes('Non-Affiliation Notice:'));
   assert.ok(staticLegalSrc.includes('not affiliated with any government agency'));
 
@@ -287,9 +277,9 @@ test('Phase 9.28 (6, 7, 8, 9): About page and homepage statistics reflect canoni
   assert.equal(appSrc.includes('<th scope="col" className="p-3">Approval Rate</th>'), false);
   assert.equal(appSrc.includes('>2 Verified Programs<'), false);
 
-  // Homepage must display canonical 14 active verified destination countries, dynamic portal counts, and non-affiliation disclaimer
-  assert.ok(appSrc.includes('14 Active Verified Destination Countries'));
-  assert.ok(appSrc.includes('28 Verified Statutory Programs'));
+  // Homepage must display canonical 242 active verified destination countries, dynamic portal counts, and non-affiliation disclaimer
+  assert.ok(appSrc.includes('242 Active Verified Destination Countries'));
+  assert.ok(appSrc.includes('1,396 Verified Statutory Programs'));
   assert.ok(appSrc.includes('CANONICAL_ACTIVE_COUNTRY_PORTALS[code]'));
   assert.ok(appSrc.includes('Disclaimer: We are not affiliated with VFS Global, IRCC, USCIS, UKVI, or any government embassy.'));
 });

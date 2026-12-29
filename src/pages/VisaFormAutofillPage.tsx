@@ -16,6 +16,7 @@ import {
   VISA_AUTOFILL_PRIVACY_BADGE,
   VISA_AUTOFILL_TITLE,
 } from '../data/visaAutofillConfig';
+import { trackSeoEvent } from '../utils/analytics';
 
 interface VisaFormAutofillPageProps {
   onNavigate?: (path: string) => void;
@@ -486,6 +487,7 @@ Contact: ${contactLine}
     const formatted = cheatSheetRows
       .map((row) => `${row.portalLabel}: ${row.value}`)
       .join('\n');
+    trackSeoEvent('tool_calculation', { tool: 'visa_form_autofill', action: 'copy_cheat_sheet' });
     void handleCopyText('__all__', formatted);
   };
 
@@ -594,6 +596,7 @@ Contact: ${contactLine}
 
       const slug = (profile.fullName || 'Traveler').trim().replace(/[^a-zA-Z0-9]+/g, '_');
       doc.save(`Visa_Summary_Sheet_${slug}.pdf`);
+      trackSeoEvent('tool_calculation', { tool: 'visa_form_autofill', action: 'download_summary_pdf' });
       setStatusNote('Downloaded pre-filled A4 Visa Summary PDF directly from your browser.');
     } catch {
       setStatusNote('PDF export failed in this browser environment. Try Tab 2 Copy-Paste or Print.');
@@ -619,6 +622,7 @@ Contact: ${contactLine}
       }
       const slug = (profile.fullName || 'Applicant').trim().replace(/[^a-zA-Z0-9]+/g, '_');
       doc.save(`AutoFilled_Visa_Cover_Letter_${slug}.pdf`);
+      trackSeoEvent('tool_calculation', { tool: 'visa_form_autofill', action: 'download_cover_letter_pdf' });
       setStatusNote('Downloaded auto-filled Visa Cover Letter PDF.');
     } catch {
       setStatusNote('PDF export failed in this browser environment. Please use Copy Cover Letter.');
@@ -1075,7 +1079,13 @@ Contact: ${contactLine}
                   </button>
                   <button
                     type="button"
-                    onClick={() => window.print()}
+                    onClick={() => {
+                      trackSeoEvent('tool_calculation', {
+                        tool: 'visa_form_autofill',
+                        action: 'print_summary_sheet',
+                      });
+                      window.print();
+                    }}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <Printer className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -1215,7 +1225,13 @@ Contact: ${contactLine}
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
-                    onClick={() => void handleCopyText('cover-letter-text', generatedCoverLetter)}
+                    onClick={() => {
+                      trackSeoEvent('tool_calculation', {
+                        tool: 'visa_form_autofill',
+                        action: 'copy_cover_letter',
+                      });
+                      void handleCopyText('cover-letter-text', generatedCoverLetter);
+                    }}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {copiedKey === 'cover-letter-text' ? (

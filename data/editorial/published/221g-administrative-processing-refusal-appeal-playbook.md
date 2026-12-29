@@ -6,10 +6,8 @@ title: >-
   221(g) Administrative Processing & Visa Refusal Appeal Playbook (Official
   Consular Procedures)
 description: >-
-  Evidence-based procedural playbook explaining U.S. INA Section 221(g)
-  administrative processing, INA 214(b) refusals, UKVI Administrative Review,
-  Schengen Visa Code Article 32 appeals, and IRCC GCMS notes via official
-  government portals.
+  Official consular playbook for U.S. INA 221(g) administrative processing,
+  214(b) refusals, UKVI review, Schengen Art. 32 appeals, and IRCC GCMS notes.
 officialReferences:
   - 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/administrative-processing-information.html'
   - 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-denials.html'

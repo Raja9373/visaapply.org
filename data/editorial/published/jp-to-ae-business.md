@@ -4,9 +4,8 @@ slug: jp-to-ae-business
 language: en
 title: Japan to UAE Business Visa & Short-Term Entry Guide (Official ICP & GDRFA Rules)
 description: >-
-  Fact-checked guide for Japanese citizens traveling to the United Arab Emirates
-  for business meetings, trade delegations, or business setup, citing official
-  UAE ICP, u.ae, GDRFA Dubai, and MOFA Japan sovereign portals.
+  2026 Japan to UAE business entry guide covering Visa on Arrival and Business
+  Exploration Permits via official ICP, u.ae, and GDRFA portals.
 officialReferences:
   - 'https://icp.gov.ae/en/'
   - 'https://u.ae/en/information-and-services/visa-and-emirates-id/visit-visas/business-exploration-visa'

@@ -388,7 +388,7 @@ export function GlobalImmigrationHubPage({
           <div className="inline-flex items-center gap-2 bg-blue-500/20 border border-blue-400/30 px-3 py-1.5 rounded-full text-xs text-blue-200">
             <Globe className="w-3.5 h-3.5" />
             <span>
-              Global Immigration Catalog • 249 ISO Countries Tracked • {activeCount || 14} Verified Hubs
+              Global Immigration Catalog • 249 ISO Countries Tracked • {activeCount || 242} Verified Hubs
             </span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
@@ -492,7 +492,7 @@ export function GlobalImmigrationHubPage({
             <Shield className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" />
             <div>
               <div className="font-extrabold text-slate-900">
-                Honest Catalog Coverage: {activeCount || 14} Verified Hubs • {quarantinedCount || 228} Verification Pending • {uninhabitedCount || 7} Uninhabited Territories
+                Honest Catalog Coverage: {activeCount || 242} Verified Hubs • {quarantinedCount} Verification Pending • {uninhabitedCount || 7} Uninhabited Territories
               </div>
               <div className="text-slate-600 text-xs mt-0.5">
                 Only records backed by verified official HTTPS government portals appear as published programs. Pending countries are transparently marked and never padded with fabricated rules.

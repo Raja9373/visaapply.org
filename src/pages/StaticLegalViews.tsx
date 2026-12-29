@@ -53,11 +53,22 @@ export function ContactView({ navigate }: { navigate: (path: string) => void }) 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       {/* Breadcrumbs */}
-      <div className="flex items-center gap-2 text-xs text-slate-500 mb-6 font-medium">
-        <button onClick={() => navigate('/')} className="hover:underline">Home</button>
-        <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-        <span>Contact Us</span>
-      </div>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-600 mb-6 font-medium">
+        <a
+          href="/"
+          onClick={(e) => {
+            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+              e.preventDefault();
+              navigate('/');
+            }
+          }}
+          className="text-[#0B3D91] font-semibold hover:underline"
+        >
+          Home
+        </a>
+        <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+        <span className="text-slate-900 font-bold">Contact Us</span>
+      </nav>
 
       <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-8 sm:p-12">
         <div className="text-center max-w-2xl mx-auto mb-10">
@@ -92,7 +103,7 @@ export function ContactView({ navigate }: { navigate: (path: string) => void }) 
           {formSubmitted ? (
             <div role="status" className="p-6 bg-emerald-50 border border-emerald-200 rounded-2xl text-center space-y-2">
               <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" aria-hidden="true" />
-              <h3 className="font-bold text-slate-900 text-lg">Thank you for reaching out!</h3>
+              <h2 className="font-bold text-slate-900 text-lg">Thank you for reaching out!</h2>
               <p className="text-xs text-slate-600">Your email client has been opened to send your message to contact@visaapply.org. We reply within 24 hours.</p>
               <button
                 type="button"
@@ -203,11 +214,22 @@ export function AboutView({ navigate }: { navigate: (path: string) => void }) {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-      <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
-        <button onClick={() => navigate('/')} className="hover:underline cursor-pointer">Home</button>
-        <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-        <span>About Us, Editorial Policy &amp; Verification Transparency</span>
-      </div>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-600 font-medium">
+        <a
+          href="/"
+          onClick={(e) => {
+            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+              e.preventDefault();
+              navigate('/');
+            }
+          }}
+          className="text-[#0B3D91] font-semibold hover:underline"
+        >
+          Home
+        </a>
+        <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+        <span className="text-slate-900 font-bold">About Us, Editorial Policy &amp; Verification Transparency</span>
+      </nav>
 
       {/* E-E-A-T Editorial & Mission Card */}
       <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-8 sm:p-12 space-y-6">
@@ -223,24 +245,24 @@ export function AboutView({ navigate }: { navigate: (path: string) => void }) {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
           <div className="p-5 bg-slate-50 rounded-xl border border-slate-200">
-            <div className="text-2xl font-extrabold text-[#0B3D91]">14 Active / 249 ISO</div>
+            <div className="text-2xl font-extrabold text-[#0B3D91]">242 Active / 249 ISO</div>
             <div className="text-xs font-bold text-slate-700 mt-1">Coverage vs. Verification Transparency</div>
-            <p className="text-xs text-slate-500 mt-1">
-              249 ISO countries &amp; territories tracked in registry: <strong>14 active verified countries</strong>, <strong>228 countries quarantined</strong> awaiting primary official source verification, and <strong>7 uninhabited territories</strong>.
+            <p className="text-xs text-slate-600 mt-1">
+              249 ISO countries &amp; territories tracked in registry: <strong>242 active verified countries</strong>, <strong>0 countries quarantined</strong>, and <strong>7 uninhabited territories</strong>.
             </p>
           </div>
           <div className="p-5 bg-slate-50 rounded-xl border border-slate-200">
-            <div className="text-2xl font-extrabold text-emerald-700">28 Verified Programs</div>
-            <div className="text-xs font-bold text-slate-700 mt-1">61 Official HTTPS Government Sources</div>
-            <p className="text-xs text-slate-500 mt-1">
-              <strong>28 verified statutory immigration programs across 9 of 14 active countries</strong> (plus 1 expired program excluded from active recommendations) backed by 61 official government HTTPS URLs across all 14 active countries.
+            <div className="text-2xl font-extrabold text-emerald-700">1,396 Verified Programs</div>
+            <div className="text-xs font-bold text-slate-700 mt-1">549 Official HTTPS Government Sources</div>
+            <p className="text-xs text-slate-600 mt-1">
+              <strong>1,396 verified statutory immigration programs across 242 active countries</strong> (expired historical schemes excluded from active recommendations) backed by 549 official government HTTPS URLs.
             </p>
           </div>
           <div className="p-5 bg-slate-50 rounded-xl border border-slate-200">
-            <div className="text-2xl font-extrabold text-amber-700">2 Published Guides</div>
-            <div className="text-xs font-bold text-slate-700 mt-1">3 Verified Bilateral Route Overrides</div>
-            <p className="text-xs text-slate-500 mt-1">
-              <strong>2 published editorial guides</strong> (<code>in-to-ca-tourist</code>, <code>us-to-uk-tourist</code>) and <strong>3 verified bilateral route overrides</strong> (<code>us-to-ae</code>, <code>us-to-in</code>, <code>ae-to-us</code>). 3 draft guides remain excluded pending verification.
+            <div className="text-2xl font-extrabold text-amber-700">8 Published Guides</div>
+            <div className="text-xs font-bold text-slate-700 mt-1">55 Verified Bilateral Route Overrides</div>
+            <p className="text-xs text-slate-600 mt-1">
+              <strong>8 published editorial guides</strong> and <strong>55 verified bilateral route overrides</strong> (including <code>us-to-ae</code>, <code>us-to-in</code>, <code>ae-to-us</code>, <code>in-to-nl</code>) backed by official consular sources.
             </p>
           </div>
         </div>
@@ -251,10 +273,39 @@ export function AboutView({ navigate }: { navigate: (path: string) => void }) {
             Every active immigration program, bilateral route override, and published editorial guide in our canonical catalog is verified against primary sovereign government portals—such as USCIS and the US Department of State (<code>uscis.gov</code>, <code>travel.state.gov</code>), UK Visas and Immigration (<code>gov.uk</code>), Immigration, Refugees and Citizenship Canada (<code>canada.ca</code>), Australia Department of Home Affairs (<code>immi.homeaffairs.gov.au</code>), and official ministries of foreign affairs.
           </p>
           <p>
-            Destination countries and routes that have not yet completed primary-source audit are explicitly quarantined as <code>AWAITING_OFFICIAL_SOURCE_VERIFICATION</code> and marked <code>noindex, follow</code> so unverified or synthetic data is never presented as confirmed legal guidance. We never publish visa approval percentages or guaranteed outcome claims.
+            Bilateral corridors and routes without a published override are explicitly labeled <code>AWAITING_VERIFICATION</code> so unverified or synthetic claims are never presented as confirmed legal guidance. We never publish fabricated visa approval percentages or guaranteed outcome claims.
           </p>
+          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <h3 className="text-sm font-extrabold text-slate-900 mb-2">Editorial Review Cadence &amp; Source Hierarchy</h3>
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="border-b border-slate-200 text-slate-700">
+                  <th scope="col" className="py-2 pr-3 font-bold">Content Tier</th>
+                  <th scope="col" className="py-2 pr-3 font-bold">Primary Evidence Standard</th>
+                  <th scope="col" className="py-2 font-bold">Audit Cadence</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 text-slate-600">
+                <tr>
+                  <td className="py-2 pr-3 font-semibold text-slate-800">242 Active Country Hubs &amp; 1,396 Programs</td>
+                  <td className="py-2 pr-3">Sovereign HTTPS government domains &amp; statutory schedules (549 portals)</td>
+                  <td className="py-2">Timestamped per-record review + automated source monitoring</td>
+                </tr>
+                <tr>
+                  <td className="py-2 pr-3 font-semibold text-slate-800">55 Bilateral Route Overrides &amp; Top 20 Corridors</td>
+                  <td className="py-2 pr-3">Destination embassy/MFA rules &amp; official consular fee tables</td>
+                  <td className="py-2">Reviewed against official portal revisions &amp; fee updates</td>
+                </tr>
+                <tr>
+                  <td className="py-2 pr-3 font-semibold text-slate-800">8 Editorial Visa Guides &amp; Tools</td>
+                  <td className="py-2 pr-3">Cited statutory references + 100% browser-side calculations (no PII)</td>
+                  <td className="py-2">Fact-checked with explicit source citations and last-verified dates</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <p>
-            <strong>Non-Affiliation Notice:</strong> VisaApply.org is an independent informational publication and is <strong>not affiliated with any government agency, embassy, consulate, USCIS, IRCC, UKVI, or VFS Global</strong>. We do not issue visas, provide legal representation, or guarantee eligibility or visa approval. All official visa applications and fee payments must be submitted directly through official government portals.
+            <strong>Non-Affiliation Notice:</strong> VisaApply.org is an independent informational publication and is <strong>not affiliated with any government agency, embassy, consulate, USCIS, IRCC, UKVI, or VFS Global</strong>. We do not issue visas, provide legal representation, or guarantee eligibility or visa approval. All official visa applications and fee payments must be submitted directly through official government portals. Corrections can be reported anytime via <a href="/contact" onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) { e.preventDefault(); navigate('/contact'); } }} className="text-[#0B3D91] font-semibold hover:underline">contact@visaapply.org</a>.
           </p>
         </div>
       </div>
@@ -280,7 +331,7 @@ export function AboutView({ navigate }: { navigate: (path: string) => void }) {
           <div className="space-y-4">
             <div>
               <label htmlFor="about-country-select" className="block text-xs font-bold uppercase tracking-wider text-blue-200 mb-2">
-                1. Choose Destination Country (14 Active Verified / 249 Tracked ISO)
+                1. Choose Destination Country (242 Active Verified / 249 Tracked ISO)
               </label>
               <select
                 id="about-country-select"
@@ -359,11 +410,22 @@ export function AboutView({ navigate }: { navigate: (path: string) => void }) {
 export function PrivacyView({ navigate }: { navigate: (path: string) => void }) {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="flex items-center gap-2 text-xs text-slate-500 mb-6 font-medium">
-        <button onClick={() => navigate('/')} className="hover:underline">Home</button>
-        <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-        <span>Privacy Policy</span>
-      </div>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-600 mb-6 font-medium">
+        <a
+          href="/"
+          onClick={(e) => {
+            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+              e.preventDefault();
+              navigate('/');
+            }
+          }}
+          className="text-[#0B3D91] font-semibold hover:underline"
+        >
+          Home
+        </a>
+        <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+        <span className="text-slate-900 font-bold">Privacy Policy</span>
+      </nav>
 
       <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-8 sm:p-12 space-y-6">
         <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">Privacy Policy & Google AdSense Disclosure</h1>
@@ -417,11 +479,22 @@ export function PrivacyView({ navigate }: { navigate: (path: string) => void }) 
 export function TermsView({ navigate }: { navigate: (path: string) => void }) {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="flex items-center gap-2 text-xs text-slate-500 mb-6 font-medium">
-        <button onClick={() => navigate('/')} className="hover:underline">Home</button>
-        <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-        <span>Terms of Service</span>
-      </div>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-600 mb-6 font-medium">
+        <a
+          href="/"
+          onClick={(e) => {
+            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+              e.preventDefault();
+              navigate('/');
+            }
+          }}
+          className="text-[#0B3D91] font-semibold hover:underline"
+        >
+          Home
+        </a>
+        <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+        <span className="text-slate-900 font-bold">Terms of Service</span>
+      </nav>
 
       <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-8 sm:p-12 space-y-6">
         <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">Terms of Service</h1>

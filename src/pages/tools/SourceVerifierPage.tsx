@@ -146,7 +146,7 @@ export const SourceVerifierPage: React.FC<SourceVerifierPageProps> = ({ onNaviga
   }, [flatSources, searchTerm, selectedCountry]);
 
   const quarantinedCountriesCount = useMemo(
-    () => (countriesIndex?.countries || []).filter((c) => c.status === 'QUARANTINED').length || 228,
+    () => (countriesIndex?.countries ? countriesIndex.countries.filter((c) => c.status === 'QUARANTINED').length : 0),
     [countriesIndex]
   );
 

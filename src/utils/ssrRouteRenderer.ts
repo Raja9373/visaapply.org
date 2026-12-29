@@ -1095,7 +1095,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
       }
 
       const activePortal = CANONICAL_ACTIVE_COUNTRY_PORTALS[code];
-      const title = `${countryName} ${catMeta.label} (2026 Official Guide) – VisaApply.org`;
+      const title = `${countryName} ${catMeta.label} (2026) | VisaApply.org`;
       const description = `Verified 2026 ${countryName} ${catMeta.label.toLowerCase()} backed by official ${activePortal ? activePortal.authorityName : `${countryName} government`} HTTPS portals on VisaApply.org.`;
       const matchingPrograms = Object.values(CANONICAL_VERIFIED_SSR_PROGRAMS).filter(
         (p) => p.code === code && p.category.toLowerCase() === catMeta.canonicalKey && p.sourceType === 'STATIC_CATALOG'
@@ -1122,7 +1122,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
             name: title,
             description,
             inLanguage: langCtx.htmlLang,
-            dateModified: '2026-12-09',
+            dateModified: '2026-12-28',
             isPartOf: { '@id': 'https://www.visaapply.org/#website' },
           },
           {
@@ -1142,7 +1142,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
             about: `${countryName} ${catMeta.label}`,
             url: canonicalCatUrl,
             inLanguage: langCtx.htmlLang,
-            dateModified: '2026-12-09',
+            dateModified: '2026-12-28',
             publisher: { '@id': 'https://www.visaapply.org/#organization' },
             ...(activePortal?.primaryPortalUrl ? { citation: activePortal.primaryPortalUrl } : {}),
           },
@@ -1476,7 +1476,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
     const isUsCountrySlugHub = canonicalBasePath === US_COUNTRY_HUB_PATH;
     const title = isUsCountrySlugHub
       ? US_COUNTRY_SEO_TITLE
-      : `${countryName} Official Visa Portal & Immigration Pathways (2026 Guide) – VisaApply.org`;
+      : `${countryName} Visa Portal & Guide (2026) | VisaApply.org`;
     const description = isUsCountrySlugHub
       ? US_COUNTRY_SEO_DESCRIPTION
       : `Explore official 2026 ${countryName} visa categories, work permits, student visas, permanent residency pathways, and verified government links on VisaApply.org.`;
@@ -1657,7 +1657,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
     const code = verifiedProgram.code || resolvedProgIso;
     const countryName = ISO2_COUNTRY_NAMES[code] || code.toUpperCase();
     const readableProgram = verifiedProgram.name || humanizeSlug(progSlug, code);
-    const title = `${countryName} ${readableProgram} – Verified Official Pathway Guide | VisaApply.org`;
+    const title = `${countryName} ${readableProgram} Guide (2026) | VisaApply.org`;
     const description = `Verified official ${countryName} immigration pathway (${readableProgram}) backed by sovereign HTTPS government sources on VisaApply.org.`;
     const ogImage = resolveValidOgImageUrl(code);
     const activePortal = CANONICAL_ACTIVE_COUNTRY_PORTALS[code];
@@ -2502,7 +2502,7 @@ function buildStaticRouteJsonLd(params: {
       name: title,
       description,
       inLanguage,
-      dateModified: '2026-12-09',
+      dateModified: '2026-12-28',
       isPartOf: { '@id': 'https://www.visaapply.org/#website' },
     },
   ];
@@ -2571,7 +2571,7 @@ function buildStaticRouteJsonLd(params: {
       description,
       url: canonicalUrl,
       inLanguage,
-      dateModified: '2026-12-09',
+      dateModified: '2026-12-28',
       publisher: { '@id': 'https://www.visaapply.org/#organization' },
     });
   }
@@ -2604,7 +2604,37 @@ function buildActiveCountryHubDirectoryLinksHtml(
     .join('\n');
 }
 
-function buildVerifiedBilateralDirectoryLinksHtml(): string {
+function buildVerifiedBilateralDirectoryLinksHtml(
+  options: { countryCode?: string; includeAll?: boolean } = {}
+): string {
+  if (options.includeAll) {
+    return Object.values(CANONICAL_BILATERAL_ROUTE_OVERRIDES)
+      .map((item) => {
+        const fromName = ISO2_COUNTRY_NAMES[item.originIso] || item.originIso.toUpperCase();
+        const toName = ISO2_COUNTRY_NAMES[item.destinationIso] || item.destinationIso.toUpperCase();
+        const label = `${toName} Visa for ${fromName} Citizens (${item.originIso.toUpperCase()} to ${item.destinationIso.toUpperCase()})`;
+        return `<li><a href="/${escapeHtml(item.corridorKey)}">${escapeHtml(label)}</a></li>`;
+      })
+      .join('\n');
+  }
+
+  if (options.countryCode) {
+    const code = options.countryCode.toLowerCase();
+    const matching = Object.values(CANONICAL_BILATERAL_ROUTE_OVERRIDES).filter(
+      (item) => item.originIso === code || item.destinationIso === code
+    );
+    if (matching.length > 0) {
+      return matching
+        .map((item) => {
+          const fromName = ISO2_COUNTRY_NAMES[item.originIso] || item.originIso.toUpperCase();
+          const toName = ISO2_COUNTRY_NAMES[item.destinationIso] || item.destinationIso.toUpperCase();
+          const label = `${toName} Visa for ${fromName} Citizens (${item.originIso.toUpperCase()} to ${item.destinationIso.toUpperCase()})`;
+          return `<li><a href="/${escapeHtml(item.corridorKey)}">${escapeHtml(label)}</a></li>`;
+        })
+        .join('\n');
+    }
+  }
+
   return VERIFIED_BILATERAL_ROUTE_LINKS.map(
     (item) => `<li><a href="${item.href}">${escapeHtml(item.label)}</a></li>`
   ).join('\n');
@@ -3062,7 +3092,7 @@ function buildCountryHubSsrHtml(params: {
   ).join('\n');
 
   const otherActiveHubs = buildActiveCountryHubDirectoryLinksHtml(code);
-  const verifiedBilateralLinks = buildVerifiedBilateralDirectoryLinksHtml();
+  const verifiedBilateralLinks = buildVerifiedBilateralDirectoryLinksHtml({ countryCode: code });
   const isCountryStudyRoute = /\/immigration\/[a-z]{2,3}\/(?:study|student)\/?$/i.test(params.cleanPath);
   const studyCountrySlug = countryName
     .trim()
@@ -3419,7 +3449,6 @@ function buildProgrammaticHubSsrHtml(hub: PassportHubSpec): string {
       : '';
 
   const siblingHubsHtml = ALL_PROGRAMMATIC_HUBS.filter((h) => h.routePath !== hub.routePath)
-    .slice(0, 10)
     .map((h) => `<li><a href="${escapeHtml(h.routePath)}">${escapeHtml(h.shortLabel)} (${escapeHtml(h.passportName)})</a></li>`)
     .join('\n');
 
@@ -3459,6 +3488,7 @@ function buildProgrammaticHubSsrHtml(hub: PassportHubSpec): string {
   <section aria-label="Free Tools and Pre-Departure Essentials" data-pre-departure-essentials="true" style="border:1px solid #e2e8f0;background:#f8fafc;border-radius:12px;padding:16px;margin:0 0 24px 0;">
     <h2 style="font-size:18px;font-weight:700;margin:0 0 8px 0;">Free Visa Preparation Tools &amp; Pre-Departure Essentials</h2>
     <ul style="padding-left:20px;margin:0;">
+      <li><a href="/tools/visa-form-autofill">Smart Visa Form Auto-Fill Assistant (100% Private Local Drafts)</a></li>
       <li><a href="/tools/visa-cover-letter-generator">Free Visa Cover Letter Generator PDF</a></li>
       <li><a href="/tools/visa-photo-resizer-300-dpi">300 DPI Biometric Visa Photo Resizer (35x45mm, 2x2&quot;, Canada 50x70mm)</a></li>
       <li><a href="/tools/schengen-bank-statement-calculator">Schengen Bank Statement &amp; Daily Subsistence Calculator</a></li>
@@ -3553,10 +3583,17 @@ function buildStaticDirectorySsrHtml(params: {
     ? ''
     : buildActiveCountryHubDirectoryLinksHtml(undefined, { fullDirectory: false });
   const regionDirectoryHtml = isFullDirectoryPage ? buildTrendingAndRegionalDirectorySsrHtml() : '';
-  const verifiedRouteLinks = buildVerifiedBilateralDirectoryLinksHtml();
+  const includeAllVerifiedRoutes =
+    cleanPath === '/routes' || cleanPath === '/sitemap' || cleanPath === '/immigration';
+  const verifiedRouteLinks = buildVerifiedBilateralDirectoryLinksHtml({
+    includeAll: includeAllVerifiedRoutes,
+  });
+  const verifiedRouteCount = includeAllVerifiedRoutes
+    ? Object.keys(CANONICAL_BILATERAL_ROUTE_OVERRIDES).length
+    : VERIFIED_BILATERAL_ROUTE_LINKS.length;
   const editorialGuideLinks = buildEditorialGuideLinksHtml();
   const standaloneToolSectionHtml = buildStandaloneToolSsrSection(cleanPath);
-  const passportHubLinksHtml = ALL_PROGRAMMATIC_HUBS.slice(0, 12)
+  const passportHubLinksHtml = ALL_PROGRAMMATIC_HUBS.filter((h) => h.kind === 'passport')
     .map((h) => `<li><a href="${escapeHtml(h.routePath)}">${escapeHtml(h.shortLabel)} (${escapeHtml(h.passportName)})</a></li>`)
     .join('\n');
   const isStudentToolRoute =
@@ -3668,7 +3705,7 @@ function buildStaticDirectorySsrHtml(params: {
     <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Published Editorial Guides</h2>
     <ul style="padding-left:20px;margin:0 0 20px 0;">${editorialGuideLinks}</ul>
     ${hubLinks ? `<h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Active Country Immigration Hubs (${CANONICAL_ACTIVE_COUNTRY_CODES_14.length} Countries)</h2>\n    <ul style="padding-left:20px;margin:0 0 20px 0;">${hubLinks}</ul>` : ''}
-    <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Bilateral Routes (${VERIFIED_BILATERAL_ROUTE_LINKS.length} Overrides)</h2>
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Bilateral Routes (${verifiedRouteCount} Overrides)</h2>
     <ul style="padding-left:20px;margin:0 0 20px 0;">${verifiedRouteLinks}</ul>
   </nav>
   ${homepageFaqHtml}

@@ -257,7 +257,7 @@ function buildPassportHubSpecs(): PassportHubSpec[] {
       shortLabel: `${entry.countryNoun} Passport (2026)`,
       title: `${entry.demonym} Passport Visa-Free, VOA & eVisa Countries (2026): ${easyAccessCount > 0 ? `${easyAccessCount} Easy-Entry` : '241 Verified'} Destinations`,
       h1: `${flag} ${entry.demonym} Passport Visa-Free & eVisa Countries (2026 Directory)`,
-      description: `Compare 2026 entry rules for ${entry.demonym} passport holders across 241 active destinations (${vf} Visa-Free, ${voa} Visa-on-Arrival, ${ev} eVisa verified entries) with direct official embassy links.`,
+      description: `2026 ${entry.demonym} passport entry rules for 241 active countries (${vf} Visa-Free, ${voa} VOA, ${ev} eVisa) with official embassy links.`,
       introSummary: `Explore the verified 2026 global travel access directory for ${entry.countryNoun} (${entry.code.toUpperCase()}) ordinary passport holders. Filter destinations by Visa-Free, Visa on Arrival (VOA), eVisa, or Embassy application and jump straight into sovereign portal checklists.`,
       faqs: [
         {
@@ -301,7 +301,7 @@ export const SPECIAL_FILTER_HUBS_3: ReadonlyArray<PassportHubSpec> = [
     shortLabel: 'eVisa Countries for Indians',
     title: `eVisa Countries for Indians (2026): ${EVISA_FOR_INDIANS_PREVIEW.length} Official Online Visa & VOA Portals`,
     h1: `🇮🇳 eVisa Countries for Indians (2026) — ${EVISA_FOR_INDIANS_PREVIEW.length} Official Electronic Visa Destinations`,
-    description: `Complete 2026 list of ${EVISA_FOR_INDIANS_PREVIEW.length} countries offering official online eVisa or eTA / VOA access for Indian passport holders with typical processing times and sovereign portal links.`,
+    description: `2026 directory of ${EVISA_FOR_INDIANS_PREVIEW.length} countries offering official eVisa or VOA access for Indian passports with processing windows and portal links.`,
     introSummary:
       'Skip embassy queues: browse every country offering verified electronic visas (eVisa / eTA / Electronic Entry Permit) or online-assisted Visa on Arrival for Indian ordinary passport holders in 2026.',
     faqs: [
@@ -337,7 +337,7 @@ export const SPECIAL_FILTER_HUBS_3: ReadonlyArray<PassportHubSpec> = [
     shortLabel: 'Visa on Arrival for Indians',
     title: `Visa on Arrival & Visa-Free Countries for Indians (2026): ${VOA_FOR_INDIANS_PREVIEW.length} Destinations`,
     h1: `🇮🇳 Visa on Arrival & Visa-Free Countries for Indians (2026) — ${VOA_FOR_INDIANS_PREVIEW.length} Destinations`,
-    description: `Browse ${VOA_FOR_INDIANS_PREVIEW.length} verified Visa-Free and Visa on Arrival (VOA) countries for Indian passport holders in 2026 with cash/card requirements, stay durations, and official entry links.`,
+    description: `Browse ${VOA_FOR_INDIANS_PREVIEW.length} Visa-Free and Visa on Arrival (VOA) countries for Indian passports in 2026 with stay limits and official entry portals.`,
     introSummary:
       'Verified 2026 Visa on Arrival (VOA) and Visa-Free travel directory for Indian passport holders. Review arrival counter requirements, hotel/return ticket checks, and border cash guidelines before boarding.',
     faqs: [
@@ -373,7 +373,7 @@ export const SPECIAL_FILTER_HUBS_3: ReadonlyArray<PassportHubSpec> = [
     title: 'Schengen Visa Checklist & 29 Member States Official Portals (2026): €90 Fee & Rules',
     h1: '🇪🇺 Schengen Visa Checklist & All 29 European Member States (2026)',
     description:
-      'Complete 2026 Schengen Type C visa checklist covering all 29 European member states, €90 adult fee, €30,000 travel insurance rule, daily bank balance calculation, and official embassy portals.',
+      '2026 Schengen Type C visa checklist covering all 29 European states, €90 adult fee, €30,000 travel insurance, daily bank balance, and embassy portals.',
     introSummary:
       'Plan a compliant Schengen Type C short-stay visa filing across all 29 European Union & EFTA Schengen countries. Confirm the right main-destination embassy, mandatory €30,000 medical insurance, and statutory daily funds.',
     faqs: [

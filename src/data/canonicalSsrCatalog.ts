@@ -3271,7 +3271,7 @@ export const CANONICAL_PUBLISHED_EDITORIAL_GUIDES: Record<string, CanonicalPubli
     slug: 'ga-to-fj-student',
     title: 'Gabon to Fiji Student Permit Complete Guide (Official Fiji Immigration Rules)',
     description:
-      'Fact-checked guide for Gabonese passport holders applying for a Fiji Student Permit, covering official Fiji Department of Immigration eligibility rules, required clearances, fee verification, and permit conditions.',
+      '2026 guide for Gabonese students applying for a Fiji Student Permit covering eligibility rules, clearances, translations, and official fees.',
     originIso: 'ga',
     destinationIso: 'fj',
     category: 'student',
@@ -3309,7 +3309,7 @@ export const CANONICAL_PUBLISHED_EDITORIAL_GUIDES: Record<string, CanonicalPubli
     slug: 'ga-to-fj-work',
     title: 'Gabon to Fiji Work Permit Complete Guide (Official Fiji Immigration Rules)',
     description:
-      'Fact-checked guide for Gabonese professionals applying for a Fiji Short-Term or Long-Term Work Permit, detailing employer sponsorship, local labor market rules, clearances, and official Fiji Department of Immigration portals.',
+      '2026 guide for Gabonese professionals applying for a Fiji Work Permit covering employer sponsorship, clearances, and immigration.gov.fj portals.',
     originIso: 'ga',
     destinationIso: 'fj',
     category: 'work',
@@ -3347,7 +3347,7 @@ export const CANONICAL_PUBLISHED_EDITORIAL_GUIDES: Record<string, CanonicalPubli
     slug: 'jp-to-ae-business',
     title: 'Japan to UAE Business Visa & Short-Term Entry Guide (Official ICP & GDRFA Rules)',
     description:
-      'Fact-checked guide for Japanese citizens traveling to the United Arab Emirates for business meetings, trade delegations, or business setup, citing official UAE ICP, u.ae, GDRFA Dubai, and MOFA Japan sovereign portals.',
+      '2026 Japan to UAE business entry guide covering Visa on Arrival and Business Exploration Permits via official ICP, u.ae, and GDRFA portals.',
     originIso: 'jp',
     destinationIso: 'ae',
     category: 'business',
@@ -3386,7 +3386,7 @@ export const CANONICAL_PUBLISHED_EDITORIAL_GUIDES: Record<string, CanonicalPubli
     slug: 'schengen-90-180-ees-etias-guide',
     title: 'Schengen 90/180-Day Rule & EES/ETIAS Border Compliance Guide (Official EU Rules)',
     description:
-      'Comprehensive guide to the Schengen Borders Code 90/180-day rolling stay rule, the EU Entry/Exit System (EES) biometric border controls, and ETIAS travel authorisation, citing official European Union sovereign portals.',
+      'Official EU guide to the Schengen 90/180-day stay rule, Entry/Exit System (EES) biometrics, and ETIAS travel authorisation rules.',
     originIso: 'global',
     destinationIso: 'global',
     category: 'tourist',
@@ -3428,7 +3428,7 @@ export const CANONICAL_PUBLISHED_EDITORIAL_GUIDES: Record<string, CanonicalPubli
     title:
       'Proof of Funds & Bank Statement Standards Across Top Study & Work Destinations (UK, Canada, Germany, Australia, Netherlands)',
     description:
-      'Fact-checked comparison of official sovereign financial proof standards, 28-day holding rules, blocked accounts (Sperrkonto), GIC thresholds, and acceptable bank documentation across the UK, Canada, Germany, Australia, and the Netherlands.',
+      'Compare official proof-of-funds rules, 28-day UK holding checks, German Sperrkonto, Canadian GICs, and bank statement rules across top 2026 visa hubs.',
     originIso: 'global',
     destinationIso: 'global',
     category: 'student',
@@ -3471,7 +3471,7 @@ export const CANONICAL_PUBLISHED_EDITORIAL_GUIDES: Record<string, CanonicalPubli
     slug: '221g-administrative-processing-refusal-appeal-playbook',
     title: '221(g) Administrative Processing & Visa Refusal Appeal Playbook (Official Consular Procedures)',
     description:
-      'Evidence-based procedural playbook explaining U.S. INA Section 221(g) administrative processing, INA 214(b) refusals, UKVI Administrative Review, Schengen Visa Code Article 32 appeals, and IRCC GCMS notes via official government portals.',
+      'Official consular playbook for U.S. INA 221(g) administrative processing, 214(b) refusals, UKVI review, Schengen Art. 32 appeals, and IRCC GCMS notes.',
     originIso: 'global',
     destinationIso: 'global',
     category: 'tourist',

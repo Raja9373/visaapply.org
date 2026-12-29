@@ -4,9 +4,8 @@ slug: ga-to-fj-work
 language: en
 title: Gabon to Fiji Work Permit Complete Guide (Official Fiji Immigration Rules)
 description: >-
-  Fact-checked guide for Gabonese professionals applying for a Fiji Short-Term
-  or Long-Term Work Permit, detailing employer sponsorship, local labor market
-  rules, clearances, and official Fiji Department of Immigration portals.
+  2026 guide for Gabonese professionals applying for a Fiji Work Permit covering
+  employer sponsorship, clearances, and immigration.gov.fj portals.
 officialReferences:
   - 'https://www.immigration.gov.fj/'
   - 'https://www.immigration.gov.fj/work-permit/'

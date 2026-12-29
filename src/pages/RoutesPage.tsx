@@ -10,6 +10,9 @@ import {
   isStaticCatalogEnabled,
   staticCatalogClient,
 } from '../services/staticCatalogClient';
+import { CANONICAL_BILATERAL_ROUTE_OVERRIDES } from '../data/canonicalSsrCatalog';
+import { ALL_PROGRAMMATIC_HUBS } from '../data/passportHubs20';
+import { trackSeoEvent } from '../utils/analytics';
 import type { ResolvedCompactRoute } from '../types/staticCatalog';
 
 interface RoutesPageProps {
@@ -126,6 +129,12 @@ export const RoutesPage: React.FC<RoutesPageProps> = ({ onNavigate }) => {
       });
   }, [compactRoutes, toFilter, badgeFilter]);
 
+  const verifiedOverridesList = useMemo(
+    () => Object.values(CANONICAL_BILATERAL_ROUTE_OVERRIDES),
+    []
+  );
+  const verifiedOverridesGlobalCount = verifiedOverridesList.length;
+
   const verifiedOverrideCountForOrigin = useMemo(
     () => compactRoutes.filter((r) => r.ruleSpecificity === 'VERIFIED_COUNTRY_OVERRIDE').length,
     [compactRoutes]
@@ -187,7 +196,7 @@ export const RoutesPage: React.FC<RoutesPageProps> = ({ onNavigate }) => {
             <Info className="w-4 h-4 text-[#0B3D91] shrink-0 mt-0.5" />
             <div>
               <strong>Rule Specificity Notice (Not Official Legal Advice):</strong> Corridors marked{' '}
-              <span className="font-bold text-emerald-800">Verified Corridor Override</span> (currently 3 curated pairs globally; {verifiedOverrideCountForOrigin} for {NAME_MAP_249[fromCode] || fromCode.toUpperCase()}) carry verified sovereign source metadata. Entries marked{' '}
+              <span className="font-bold text-emerald-800">Verified Corridor Override</span> (currently {verifiedOverridesGlobalCount} curated pairs globally; {verifiedOverrideCountForOrigin} for {NAME_MAP_249[fromCode] || fromCode.toUpperCase()}) carry verified sovereign source metadata. Entries marked{' '}
               <span className="font-bold text-blue-900">Generic Treaty / Matrix Classification</span> are general indicators only, and{' '}
               <span className="font-bold text-slate-800">Bilateral Verification Pending</span> pairs do not invent country-specific visa rules.
             </div>
@@ -202,7 +211,11 @@ export const RoutesPage: React.FC<RoutesPageProps> = ({ onNavigate }) => {
                 id="routes-origin-select"
                 aria-label="Select Origin Passport or Residence Country"
                 value={fromCode}
-                onChange={(e) => setFromCode(e.target.value)}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setFromCode(next);
+                  trackSeoEvent('corridor_lookup', { tool: 'routes_explorer', origin_iso: next });
+                }}
                 className="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 font-bold text-slate-900 text-sm focus:outline-none focus:border-[#0B3D91] cursor-pointer"
               >
                 {allIsoCodes.map((c) => (
@@ -402,6 +415,66 @@ export const RoutesPage: React.FC<RoutesPageProps> = ({ onNavigate }) => {
             )}
           </div>
         )}
+
+        {/* Crawlable Verified Bilateral Overrides & Passport Hubs */}
+        <section className="mt-10 bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
+          <div>
+            <h2 className="text-lg font-extrabold text-slate-900">
+              All {verifiedOverridesGlobalCount} Verified Bilateral Route Overrides (Official Government Portals)
+            </h2>
+            <p className="text-xs text-slate-600 mt-1">
+              Direct static corridor links backed by verified bilateral rules and primary government immigration portals.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+            {verifiedOverridesList.map((ov) => {
+              const fromName = NAME_MAP_249[ov.originIso] || ov.originIso.toUpperCase();
+              const toName = NAME_MAP_249[ov.destinationIso] || ov.destinationIso.toUpperCase();
+              const href = `/${ov.corridorKey}`;
+              return (
+                <a
+                  key={ov.corridorKey}
+                  href={href}
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      onNavigate(href);
+                    }
+                  }}
+                  className="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50/70 hover:border-blue-300 font-bold text-[#0B3D91] transition-colors flex items-center justify-between gap-2"
+                >
+                  <span className="truncate">{fromName} &rarr; {toName}</span>
+                  <span className="text-[10px] font-mono text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded shrink-0">
+                    /{ov.corridorKey}
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+
+          <div className="pt-4 border-t border-slate-200 space-y-3">
+            <h3 className="text-sm font-extrabold text-slate-900">
+              Passport Power &amp; Visa-Free Hubs ({ALL_PROGRAMMATIC_HUBS.length} Hubs)
+            </h3>
+            <div className="flex flex-wrap gap-2 text-xs">
+              {ALL_PROGRAMMATIC_HUBS.map((hub) => (
+                <a
+                  key={hub.routePath}
+                  href={hub.routePath}
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      onNavigate(hub.routePath);
+                    }
+                  }}
+                  className="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50 text-[#0B3D91] font-semibold transition-colors"
+                >
+                  {hub.shortLabel}
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );

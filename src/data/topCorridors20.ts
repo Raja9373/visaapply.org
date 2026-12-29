@@ -69,7 +69,7 @@ const RAW_TOP_CORRIDORS_20: RawCorridorSpec[] = [
     stayDuration: 'Up to 6 Months per entry (determined by CBP Officer on Form I-94)',
     entryType: 'DS-160 Consular Visa & Petition-Based Nonimmigrant Pathways',
     summary:
-      'Complete 2026 reference for Indian citizens applying for U.S. B-1/B-2 tourist/business, F-1 student, and H-1B/L-1 work visas via official CEAC DS-160 and U.S. Mission India appointment channels.',
+      '2026 India to USA visa guide for B-1/B-2, F-1, and H-1B/L-1 pathways via official CEAC DS-160 and U.S. Mission India channels.',
     keyRequirements: [
       'Valid Indian passport (6+ months beyond intended stay unless exempt)',
       'Completed DS-160 online confirmation page with barcode (ceac.state.gov)',
@@ -163,7 +163,7 @@ const RAW_TOP_CORRIDORS_20: RawCorridorSpec[] = [
     stayDuration: 'Up to 6 Months per entry unless restricted by CBSA at port of entry',
     entryType: 'IRCC Portal Online Application + VAC Biometrics',
     summary:
-      'Verified 2026 Canada visa reference for Indian passport holders covering Temporary Resident Visas (TRV), Study Permits, PGWP, LMIA Work Permits, and Express Entry PR.',
+      '2026 Canada visa guide for Indian passports covering Visitor TRV, Study Permits, PGWP, LMIA Work Permits, and Express Entry PR.',
     keyRequirements: [
       'Valid passport and IRCC GCKey / IRCC Portal online application',
       'Biometrics fee & VAC enrollment (valid for 10 years if previously recorded for temporary permits)',
@@ -210,7 +210,7 @@ const RAW_TOP_CORRIDORS_20: RawCorridorSpec[] = [
     stayDuration: 'Up to 3, 6, or 12 Months per stay depending on Subclass 600 grant conditions',
     entryType: '100% Digital ImmiAccount Grant (Label-Free eVisa)',
     summary:
-      'Complete 2026 Australia visa roadmap for Indian travelers, students, and skilled workers covering ImmiAccount Subclass 600 Tourist, Subclass 500 Student, Subclass 482/485, and SkillSelect PR.',
+      '2026 Australia visa roadmap from India covering ImmiAccount Subclass 600 Tourist, Subclass 500 Student, Subclass 482/485, and SkillSelect PR.',
     keyRequirements: [
       'ImmiAccount online lodgement at immi.homeaffairs.gov.au',
       'Valid Indian passport, employment/ITR records, and genuine temporary entrant intent',
@@ -258,7 +258,7 @@ const RAW_TOP_CORRIDORS_20: RawCorridorSpec[] = [
     stayDuration: 'Up to 90 Days in any 180-day period (Schengen C) • Residence Permit duration (Type D)',
     entryType: 'Consular Services Portal / VIDEX + Authorized VAC',
     summary:
-      '2026 Germany visa reference for Indian applicants covering Schengen Type C tourist/business visas, Student Blocked Accounts, Opportunity Card (Chancenkarte), and EU Blue Card.',
+      '2026 Germany visa guide from India covering Schengen Type C, Student Blocked Accounts, Opportunity Card (Chancenkarte), and EU Blue Card.',
     keyRequirements: [
       'Valid passport issued within last 10 years with 2+ blank pages',
       'VIDEX / Consular Services Portal (digital.diplo.de) online form + APS certificate (for Indian university students)',
@@ -306,7 +306,7 @@ const RAW_TOP_CORRIDORS_20: RawCorridorSpec[] = [
     stayDuration: '14 Days (VoA for eligible US/UK/EU visa holders) or 30 / 60 Days (Pre-Arranged Visit Visa)',
     entryType: 'Electronic Entry Permit (e-Visa) / Eligible VoA',
     summary:
-      'Verified 2026 UAE visa pathways for Indian citizens: 14-day VoA eligibility with valid US/UK/EU residence visas, 30/60-day tourist e-Visas, Employment Visas, and 10-Year UAE Golden Visa.',
+      '2026 UAE visa pathways for Indian passports: 14-day VoA eligibility, 30/60-day tourist e-Visas, Employment Visas, and UAE Golden Visa.',
     keyRequirements: [
       'Indian passport valid for at least 6 months from arrival date',
       'Passport-size color photograph & confirmed return ticket + hotel reservation',
@@ -354,7 +354,7 @@ const RAW_TOP_CORRIDORS_20: RawCorridorSpec[] = [
     stayDuration: 'Up to 30 Days per Visit (Visit Pass granted by ICA at arrival)',
     entryType: 'Electronic Visa (e-Visa via ICA Authorized Agent / Local Sponsor) + SG Arrival Card',
     summary:
-      'Complete 2026 Singapore entry and work guide for Indian travelers covering ICA Form 14A tourist e-Visas, mandatory free SG Arrival Card (3 days before travel), and MOM Employment Passes.',
+      '2026 Singapore visa guide for Indian travelers covering ICA Form 14A e-Visas, free SG Arrival Card (SGAC), and MOM Employment Passes.',
     keyRequirements: [
       'Passport valid for at least 6 months from date of entry into Singapore',
       'Completed Form 14A + recent matte-finish color photograph per ICA specs',
@@ -401,7 +401,7 @@ const RAW_TOP_CORRIDORS_20: RawCorridorSpec[] = [
     stayDuration: 'Up to 60 Days (Short-Stay Tourism) • Up to 180 Days per entry (DTV)',
     entryType: 'Visa Exemption Policy / Official Thai e-Visa + Thailand Digital Arrival Card (TDAC)',
     summary:
-      '2026 Thailand entry guide for Indian citizens covering tourist stay rules, the official Thai e-Visa portal (thaievisa.go.th), Digital Arrival Card updates, and Destination Thailand Visa (DTV).',
+      '2026 Thailand entry guide for Indian citizens covering tourist exemption rules, thaievisa.go.th, TDAC Digital Arrival Card, and DTV.',
     keyRequirements: [
       'Indian passport valid for at least 6 months upon arrival',
       'Confirmed return/onward flight and verifiable accommodation booking in Thailand',
@@ -449,7 +449,7 @@ const RAW_TOP_CORRIDORS_20: RawCorridorSpec[] = [
     stayDuration: 'Maximum 90 Days in any rolling 180-day period across all Schengen states',
     entryType: 'Uniform Schengen Type C Short-Stay Visa',
     summary:
-      'Comprehensive 2026 Schengen Type C visa guide for Indian passport holders applying across France, Germany, Italy, Spain, Switzerland, Netherlands, and all 29 Schengen member states.',
+      '2026 Schengen Type C visa guide for Indian applicants across France, Germany, Italy, Spain, Switzerland, and all 29 European states.',
     keyRequirements: [
       'Apply to the embassy of the country of MAIN destination (most nights) or first entry (equal nights)',
       'Valid passport (issued within 10 years, valid 3+ months beyond planned Schengen departure)',
@@ -497,7 +497,7 @@ const RAW_TOP_CORRIDORS_20: RawCorridorSpec[] = [
     stayDuration: '15, 30, or 90 Days per Visit (Short-Stay Tourism)',
     entryType: 'JAPAN eVISA (Eligible Short-Stay Tourism) / Embassy Visa Sticker / COE',
     summary:
-      'Official 2026 Japan visa roadmap for Indian nationals covering JAPAN eVISA short-stay tourism, multiple-entry tourist visas, Engineer/Specialist work visas (COE), and MEXT/Student routes.',
+      '2026 Japan visa roadmap for Indian nationals covering JAPAN eVISA short-stay tourism, multiple-entry visas, Work COE, and Student routes.',
     keyRequirements: [
       'Valid passport, completed Japan visa application form, and 45mm x 35mm / 2x2" compliant photo',
       'Detailed day-by-day travel schedule in Japan + flight & hotel itinerary',
@@ -545,7 +545,7 @@ const RAW_TOP_CORRIDORS_20: RawCorridorSpec[] = [
     stayDuration: 'Up to 90 Days per Visit (VWP/ESTA) • Up to 6 Months (B-1/B-2)',
     entryType: 'Visa Waiver Program (ESTA) / DS-160 Embassy Visa (E-2, L-1, O-1, B-1/B-2)',
     summary:
-      'Essential 2026 entry guide for British citizens traveling to the United States: official $21 CBP ESTA rules, disqualifying travel histories requiring a B-1/B-2 visa, and U.S. work/investor visas in London.',
+      '2026 UK to USA entry guide covering the $21 CBP ESTA Visa Waiver, B-1/B-2 interview exemptions, and U.S. work or investor visas.',
     keyRequirements: [
       'Valid UK e-Passport (biometric chip required for Visa Waiver Program ESTA)',
       'ESTA authorization submitted exclusively at esta.cbp.dhs.gov at least 72 hours prior to boarding',
@@ -593,7 +593,7 @@ const RAW_TOP_CORRIDORS_20: RawCorridorSpec[] = [
     stayDuration: 'Up to 30 Days (30-Day e-Tourist) or 180 Days per calendar year (1-Yr/5-Yr US Citizens)',
     entryType: 'Indian e-Visa (ETA) / Consular Paper Visa / OCI Card',
     summary:
-      'Verified 2026 India visa guide for U.S. passport holders covering official indianvisaonline.gov.in e-Tourist (30-day, 1-year, 5-year), e-Business, Employment visas, and OCI Cards.',
+      '2026 India visa guide for U.S. citizens covering indianvisaonline.gov.in e-Tourist (30-day, 1-year, 5-year), e-Business, and OCI Cards.',
     keyRequirements: [
       'U.S. passport valid for at least 6 months from arrival date in India with 2 blank pages',
       'Digital photo (white background) and passport bio-page scan uploaded to indianvisaonline.gov.in',
@@ -640,7 +640,7 @@ const RAW_TOP_CORRIDORS_20: RawCorridorSpec[] = [
     stayDuration: 'Up to 6 Months per Visit (Standard Visitor)',
     entryType: 'Online GOV.UK UKVI Application + Biometrics / eVisa',
     summary:
-      'Complete 2026 UK visa reference for Pakistani citizens applying for UK Standard Visitor, Student Route (CAS + TB Certificate), Health & Care / Skilled Worker, and Family visas.',
+      '2026 UK visa guide for Pakistani citizens covering Standard Visitor, Student Route (CAS + TB check), Skilled Worker, and Family visas.',
     keyRequirements: [
       'Valid Pakistani passport and online UKVI application completed on gov.uk',
       'Clear income reconciliation: bank statements matching salary slips/business revenue & FBR tax filings',
@@ -688,7 +688,7 @@ const RAW_TOP_CORRIDORS_20: RawCorridorSpec[] = [
     stayDuration: '30 Days or 60 Days (Pre-Arranged Visit Permit) • 2–10 Years (Employment / Golden)',
     entryType: 'Pre-Arranged Electronic Entry Permit (e-Visa)',
     summary:
-      'Official 2026 UAE visa reference for Pakistani nationals covering pre-arranged 30/60-day tourist entry permits, UAE employment work visas, and ICP/GDRFA status checks.',
+      '2026 UAE visa guide for Pakistani nationals covering pre-arranged 30/60-day tourist permits, work visas, and ICP/GDRFA verification.',
     keyRequirements: [
       'Pakistani passport valid for at least 6 months from travel date & clear CNIC/photo',
       'Confirmed return flight booking and verifiable UAE hotel or host Emirates ID/tenancy contract',
@@ -736,7 +736,7 @@ const RAW_TOP_CORRIDORS_20: RawCorridorSpec[] = [
     stayDuration: '15, 30, or 90 Days per Visit (Temporary Visitor)',
     entryType: 'Consular Visa Sticker via Accredited Travel Agencies / Japan Visa Application Centre',
     summary:
-      '2026 Japan visa checklist for Filipino passport holders applying for Temporary Visitor Tourism, Visiting Relatives/Friends, Multiple-Entry visas, and Specified Skilled Worker (SSW) / Work COE visas.',
+      '2026 Japan visa checklist for Filipino passports covering Temporary Visitor Tourism, Visiting Relatives, Multiple-Entry, and Work COE.',
     keyRequirements: [
       'Valid Philippine passport, PSA Birth Certificate (for first-time applicants), and compliant 4.5x3.5cm photo',
       'Completed Japan visa application form & daily itinerary schedule in Japan',
@@ -785,7 +785,7 @@ const RAW_TOP_CORRIDORS_20: RawCorridorSpec[] = [
     stayDuration: 'Up to 90 Days per Visit (VWP/ESTA) • Up to 6 Months (B-1/B-2)',
     entryType: 'Visa Waiver Program (ESTA) / E-3 Specialty Occupation / DS-160 Consular Visa',
     summary:
-      'Complete 2026 entry guide for Australian citizens traveling to the United States covering the $21 CBP ESTA Visa Waiver Program, exclusive E-3 specialty occupation work visas, and B-1/B-2 consular interviews in Sydney, Melbourne, or Perth.',
+      '2026 entry guide for Australian citizens visiting the USA covering the $21 CBP ESTA Visa Waiver, E-3 work visas, and B-1/B-2 interviews in Sydney & Melbourne.',
     keyRequirements: [
       'Valid Australian e-Passport (biometric chip mandatory for Visa Waiver Program ESTA travel)',
       'ESTA authorization approved exclusively via esta.cbp.dhs.gov at least 72 hours before departure',
@@ -884,7 +884,7 @@ const RAW_TOP_CORRIDORS_20: RawCorridorSpec[] = [
     stayDuration: 'Up to 6 Months per Visit (Subject to CBSA Determination)',
     entryType: 'IRCC Online Portal Application + VAC Biometrics (Lagos / Abuja)',
     summary:
-      'Verified 2026 Canada visa reference for Nigerian citizens applying for Temporary Resident Visas, Study Permits (with Provincial Attestation Letter), LMIA Work Permits, and Express Entry PR.',
+      '2026 Canada visa guide for Nigerian citizens covering Visitor TRVs, Study Permits (with PAL), LMIA Work Permits, and Express Entry PR.',
     keyRequirements: [
       'Valid Nigerian passport and completed IRCC online portal application (canada.ca)',
       'Clear MyBankStatement / verified bank statements with provenance of funds and employment/business ties',
@@ -932,7 +932,7 @@ const RAW_TOP_CORRIDORS_20: RawCorridorSpec[] = [
     stayDuration: 'Per Granted e-Visa / Entry Visa Category (Confirm Current Rules on indianvisaonline.gov.in)',
     entryType: 'Indian e-Visa (ETA) / Consular Paper Visa / OCI Card',
     summary:
-      '2026 India entry guide for Canadian passport holders covering official Government of India e-Visa portals (indianvisaonline.gov.in), Entry (X-1) visas, and OCI Card eligibility.',
+      '2026 India entry guide for Canadian citizens covering indianvisaonline.gov.in e-Visa portals, Entry (X-1) visas, and OCI eligibility.',
     keyRequirements: [
       'Canadian passport valid for at least 6 months from arrival in India with 2 blank pages',
       'Check live e-Visa availability & fee table directly on indianvisaonline.gov.in before departure',
@@ -980,7 +980,7 @@ const RAW_TOP_CORRIDORS_20: RawCorridorSpec[] = [
     stayDuration: 'Maximum 90 Days within any rolling 180-day period across the Schengen Zone',
     entryType: 'Visa-Free Short Stay (UAE Nationals) / Uniform Schengen Type C (Expat Residents)',
     summary:
-      'Essential 2026 Europe travel guide from the UAE: visa-free Schengen access for Emirati citizens (with upcoming ETIAS awareness) plus step-by-step Schengen Type C rules for UAE expat residents.',
+      '2026 Europe travel guide from UAE: visa-free Schengen entry for Emirati citizens plus Type C checklists for UAE expat residents.',
     keyRequirements: [
       'UAE Citizens: Valid Emirati passport (3+ months beyond departure) — visa-exempt up to 90/180 days',
       'UAE Expat Residents: Valid passport + UAE Residence Visa & Emirates ID (typically 3+ months validity after return)',
@@ -1086,7 +1086,7 @@ const RAW_CURATED_EXTRA_CORRIDORS: RawCorridorSpec[] = [
     stayDuration: 'Up to 3, 6, or 12 Months per Stay (Subclass 600) • Full Study Duration (Subclass 500)',
     entryType: '100% Digital ImmiAccount Grant (Label-Free eVisa)',
     summary:
-      'Verified 2026 Australia visa roadmap for Pakistani citizens covering ImmiAccount Subclass 600 Tourist/Family Visitor, Subclass 500 Student (CoE + OSHC + Genuine Student requirement), and Skilled Subclass 189/190/482 pathways.',
+      '2026 Australia visa roadmap for Pakistani citizens covering ImmiAccount Subclass 600 Tourist, Subclass 500 Student, and Skilled PR.',
     keyRequirements: [
       'Valid Pakistani passport and online lodgement directly in ImmiAccount (homeaffairs.gov.au)',
       'Biometrics collection in Islamabad, Lahore, or Karachi and panel physician health exam when prompted',

@@ -4,9 +4,8 @@ slug: ga-to-fj-student
 language: en
 title: Gabon to Fiji Student Permit Complete Guide (Official Fiji Immigration Rules)
 description: >-
-  Fact-checked guide for Gabonese passport holders applying for a Fiji Student
-  Permit, covering official Fiji Department of Immigration eligibility rules,
-  required clearances, fee verification, and permit conditions.
+  2026 guide for Gabonese students applying for a Fiji Student Permit covering
+  eligibility rules, clearances, translations, and official fees.
 officialReferences:
   - 'https://www.immigration.gov.fj/'
   - 'https://www.immigration.gov.fj/student-permit/'

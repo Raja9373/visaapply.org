@@ -760,13 +760,13 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
       description = `${cName} (${immCode.toUpperCase()}) immigration records are currently quarantined pending primary sovereign government HTTPS portal verification on VisaApply.org.`;
       isNoindexFollowImmigration = true;
     } else if (catLabel) {
-      title = `${cName} ${catLabel} (2026 Official Guide) – VisaApply.org`;
+      title = `${cName} ${catLabel} (2026) | VisaApply.org`;
       description = `Verified 2026 ${cName} ${catLabel.toLowerCase()} backed by official ${cName} government HTTPS portals on VisaApply.org.`;
     } else if (immCode === 'us') {
       title = US_COUNTRY_SEO_TITLE;
       description = US_COUNTRY_SEO_DESCRIPTION;
     } else {
-      title = `${cName} Official Visa Portal & Immigration Pathways (2026 Guide) – VisaApply.org`;
+      title = `${cName} Visa Portal & Guide (2026) | VisaApply.org`;
       description = `Explore official 2026 ${cName} visa categories, work permits, student visas, permanent residency pathways, and verified government links on VisaApply.org.`;
     }
   } else if (publishedEditorialEntry) {
@@ -790,10 +790,10 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     title = 'Admin Portal – VisaApply.org';
     description = 'Restricted administrator portal for VisaApply.org.';
   } else if (isAtlysVsVisaApply) {
-    title = 'Atlys vs VisaApply.org (2026 Breakdown) – Free Official Guides vs Agency Markup';
+    title = 'Atlys vs VisaApply.org (2026): Fees & Privacy Compared';
     description = 'Independent comparison between Atlys and VisaApply.org. Compare 249 countries vs ~80, $0 service fees vs agency markup, zero-document storage privacy, and all 6 official visa categories.';
   } else if (isGoldenVisa) {
-    title = 'Golden Visa & Residency by Investment (2026 Sovereign Directory) – VisaApply.org';
+    title = 'Golden Visa & Residency by Investment (2026) – VisaApply.org';
     description = 'Independent 2026 guide to sovereign Golden Visas & Residency by Investment: UAE, Portugal, Greece, Italy, Malta, Cyprus, US EB-5, Caribbean CBI. Requirements, minimum capital, and statutory rules.';
     ogImageUrl = resolveValidOgImageUrl('golden-visa');
     ogImageAlt = 'Golden Visa & Residency by Investment 2026 - VisaApply.org';
@@ -858,10 +858,10 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     title = 'Scholarship Finder (USA, UK, Canada, Australia, Germany) – VisaApply.org';
     description = '100% Free Scholarship Finder: Compare Fully Funded, Partial, and Merit scholarships (Fulbright, Chevening, DAAD, Vanier, Gates Cambridge) and verify current deadlines on official portals.';
   } else if (isCountryDirectory) {
-    title = 'All 249 Countries & Territories — Official Visa Portals & Directory (2026) – VisaApply.org';
+    title = '249 Countries & Territories Visa Portals (2026) | VisaApply.org';
     description = 'Browse all 249 countries and territories grouped by region with official government visa portals, typical processing windows, and document checklists.';
   } else if (isRoutes) {
-    title = '61,752 Global Visa Routes (249 × 248 Any-to-Any Country Matrix) – VisaApply.org';
+    title = '61,752 Global Visa Routes (2026 Passport Matrix) – VisaApply.org';
     description = 'Search all 61,752 bilateral visa routes between 249 countries and territories. Check Visa-Free, e-Visa, Visa on Arrival (VOA), and Embassy Visa requirements for any passport.';
   } else if (matchedTopCorridor) {
     title = `${matchedTopCorridor.title} | VisaApply.org`;
@@ -1296,7 +1296,7 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
       "name": "VisaApply.org",
       "url": "https://www.visaapply.org",
       "email": "contact@visaapply.org",
-      "description": "Independent global visa intelligence and immigration pathway reference portal tracking 249 ISO countries and territories (14 active verified countries, 28 verified statutory immigration programs, 61 official HTTPS government sources). Not affiliated with any government agency, embassy, or VFS Global.",
+      "description": "Independent global visa intelligence and immigration pathway reference portal tracking 249 ISO countries and territories (242 active verified countries, 1,396 verified statutory immigration programs, 549 official HTTPS government sources). Not affiliated with any government agency, embassy, or VFS Global.",
       "sameAs": [
         "https://www.visaapply.org/about",
         "https://www.visaapply.org/sitemap"
@@ -6249,13 +6249,13 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
             <div>
               <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide">
-                🏛️ Canonical Static Catalog • 14 Active Verified Countries / 249 Tracked ISO
+                🏛️ Canonical Static Catalog • 242 Active Verified Countries / 249 Tracked ISO
               </span>
               <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
-                14 Active Verified Destination Countries (28 Verified Statutory Programs &amp; 61 Official HTTPS Sources)
+                242 Active Verified Destination Countries (1,396 Verified Statutory Programs &amp; 549 Official HTTPS Sources)
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                249 ISO countries &amp; territories tracked in registry: <strong>14 active countries</strong> with verified immigration records, <strong>228 countries quarantined</strong> awaiting primary official source verification, and <strong>7 uninhabited territories</strong>. Independent portal — not affiliated with any government agency.
+                249 ISO countries &amp; territories tracked in registry: <strong>242 active verified countries</strong> with sovereign immigration portals, <strong>0 countries quarantined</strong>, and <strong>7 uninhabited territories</strong>. Independent portal — not affiliated with any government agency.
               </p>
             </div>
             <button
@@ -6271,7 +6271,7 @@ function HomeView({ countries, detectedCountry, selectedOrigin, setSelectedOrigi
             <span>Verified Destination Matrix</span>
             <span className="text-[#0B3D91]">Swipe horizontally to view all columns →</span>
           </div>
-          <div className="overflow-x-auto rounded-xl border border-slate-200/80" tabIndex={0} aria-label="14 Active Verified Destination Countries comparison table">
+          <div className="overflow-x-auto rounded-xl border border-slate-200/80" tabIndex={0} aria-label="Flagship Verified Destination Countries comparison table">
             <table className="w-full min-w-[640px] text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr className="bg-slate-900 text-white font-bold">

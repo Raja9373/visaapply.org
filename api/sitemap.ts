@@ -26,7 +26,7 @@ export default function handler(req: any, res: any) {
           res.setHeader('Content-Type', 'application/xml; charset=utf-8');
           res.setHeader('X-Robots-Tag', 'noindex, follow');
           res.setHeader('X-Content-Type-Options', 'nosniff');
-          res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=3600');
+          res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400');
           return res.status(200).send(xml);
         }
       }
@@ -61,7 +61,7 @@ export default function handler(req: any, res: any) {
         res.setHeader('Content-Type', 'application/xml; charset=utf-8');
         res.setHeader('X-Robots-Tag', 'noindex, follow');
         res.setHeader('X-Content-Type-Options', 'nosniff');
-        res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=3600');
+        res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400');
         return res.status(200).send(xml);
       }
     }

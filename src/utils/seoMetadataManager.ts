@@ -319,15 +319,15 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
     breadcrumbName: 'Home',
   },
   '/routes': {
-    title: '61,752 Global Visa Routes (249 × 248 Any-to-Any Country Matrix) – VisaApply.org',
+    title: '61,752 Global Visa Routes (2026 Passport Matrix) – VisaApply.org',
     description:
-      'Search all 61,752 bilateral visa corridors between 249 countries and territories. Check Visa-Free, e-Visa, Visa on Arrival (VOA), and Embassy Visa requirements for any passport.',
+      'Search 61,752 bilateral visa corridors across 249 territories. Check Visa-Free, e-Visa, VOA, and Embassy rules for any passport.',
     breadcrumbName: '61,752 Visa Routes',
   },
   '/flights': {
     title: 'International Flight & Hotel Search (249 Countries) – VisaApply.org',
     description:
-      'Search international flights and hotels across 249 countries via external partner search widgets (Aviasales and Booking.com). Check current fares and availability directly on partner sites.',
+      'Search international flights and hotels across 249 territories via Aviasales and Booking.com to check fares directly on partner portals.',
     ogImage: 'https://www.visaapply.org/og/flights.jpg',
     ogImageAlt: 'International Flight & Hotel Search - 249 Countries - VisaApply.org',
     breadcrumbName: 'Flight & Hotel Search (249 Countries)',
@@ -339,17 +339,17 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
     breadcrumbName: 'Visa Blogs',
   },
   '/golden-visa': {
-    title: 'Golden Visa & Residency by Investment (2026 Sovereign Directory) – VisaApply.org',
+    title: 'Golden Visa & Residency by Investment (2026) – VisaApply.org',
     description:
-      'Independent 2026 guide to sovereign Golden Visas & Residency by Investment: UAE, Portugal, Greece, Italy, Malta, Cyprus, US EB-5, Caribbean CBI. Requirements, minimum capital, and statutory rules.',
+      '2026 guide to sovereign Golden Visas in UAE, Portugal, Greece, Italy, Malta, US EB-5, and Caribbean CBI with statutory thresholds.',
     ogImage: 'https://www.visaapply.org/og-image.jpg',
     ogImageAlt: 'Golden Visa & Residency by Investment 2026 - VisaApply.org',
     breadcrumbName: 'Golden Visa',
   },
   '/atlys-vs-visaapply': {
-    title: 'Atlys vs VisaApply.org (2026 Breakdown) – Free Official Guides vs Agency Markup',
+    title: 'Atlys vs VisaApply.org (2026): Fees & Privacy Compared',
     description:
-      'Independent comparison between Atlys and VisaApply.org. Compare 249 countries coverage, $0 service fees vs agency markup, zero-document storage privacy, and official government links.',
+      'Compare Atlys vs VisaApply.org: 249-territory coverage, $0 service fees vs agency markups, zero document storage, and official links.',
     breadcrumbName: 'Atlys vs VisaApply',
   },
   '/dummy-ticket': {
@@ -379,19 +379,19 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
   '/visa-rejection-appeal': {
     title: 'Visa Rejection Appeal Guide - Why Was Your Visa Rejected? – VisaApply.org',
     description:
-      'Check why your USA, Schengen, UK, or Canada visa was rejected. Get a clear step-by-step fix checklist, when to re-apply, and generate a 100% Free Visa Appeal Letter PDF.',
+      'Diagnose USA, Schengen, UK, or Canada visa refusals. Review fix checklists, re-application timing, and generate a free Visa Appeal Letter PDF.',
     breadcrumbName: 'Visa Rejection Appeal Guide',
   },
   '/sop-generator': {
     title: 'Free SOP Generator for Student Visa – VisaApply.org',
     description:
-      'Auto-generate a complete 800-word Statement of Purpose (SOP) for Student Visa (Canada, UK, USA, Australia, Germany). 100% free instant Copy and PDF download with no login.',
+      'Generate a complete Statement of Purpose (SOP) for Canada, UK, USA, Australia, and Germany student visas. Free instant copy and PDF download.',
     breadcrumbName: 'Free SOP Generator',
   },
   '/visa-tracking': {
     title: 'Track Your Visa Application Status – VisaApply.org',
     description:
-      'Track your visa application status on official portals: VFS Global, CGI Federal / CEAC (USA), TLScontact (UK), IRCC (Canada), and ImmiAccount. Free status guide & email reminder.',
+      'Track visa application status directly on VFS Global, CEAC (USA), TLScontact (UK), IRCC (Canada), and ImmiAccount portals.',
     breadcrumbName: 'Visa Application Status Tracker',
   },
   '/visa-map': {
@@ -403,19 +403,19 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
   '/multi-country-planner': {
     title: 'Multi-Country Trip Visa Planner (Check All Visas in 1 Min) – VisaApply.org',
     description:
-      'Free Multi-Country Trip Planner: Select your passport and add 2-5 destination countries. Check all visas, Schengen rules, Dubai transit visa warnings, total cost, and download Full Trip Plan PDF.',
+      'Free Multi-Country Trip Planner: select your passport and 2–5 stops to check all visa rules, Schengen overlap, costs, and export a PDF plan.',
     breadcrumbName: 'Multi-Country Trip Planner',
   },
   '/bank-statement-guide': {
     title: 'Bank Statement Guide for Visa - Financial Preparation Guide – VisaApply.org',
     description:
-      'Learn how consulates evaluate bank statements for tourist and student visas. View 6-month statement formatting examples, key tips, and verify official financial thresholds.',
+      'Learn how consulates evaluate 6-month bank statements for tourist and student visas, formatting checks, and official funds rules.',
     breadcrumbName: 'Bank Statement Guide for Visa',
   },
   '/travel-insurance-compare': {
     title: 'Travel Insurance Compare - Insurance Criteria for Visas – VisaApply.org',
     description:
-      'Free comparison guide for travel medical insurance providers including €30,000 Schengen medical coverage criteria. Verify live premiums directly on insurer portals.',
+      'Compare travel medical insurance criteria including €30,000 Schengen emergency coverage. Verify live quotes directly on insurer portals.',
     breadcrumbName: 'Travel Insurance Compare',
   },
   '/esim-249': {
@@ -427,47 +427,47 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
   '/forex-card-compare': {
     title: 'Forex Card Compare - Compare Travel Cards Abroad – VisaApply.org',
     description:
-      'Compare Niyo Global, Wise, HDFC ForexPlus, and BookMyForex travel cards for international trips. Verify current forex markup schedules and terms directly with issuers.',
+      'Compare Niyo Global, Wise, HDFC ForexPlus, and BookMyForex travel cards and verify current forex markup schedules directly with issuers.',
     breadcrumbName: 'Forex Card Compare',
   },
   '/sponsorship-finder': {
     title: 'Visa Sponsorship Finder (USA, UK, Canada, Australia, Germany) – VisaApply.org',
     description:
-      '100% Free Directory of verified companies sponsoring H1B, UK Skilled Worker, Canada LMIA/GTS, Australia TSS 482, and Germany EU Blue Card across IT, Healthcare, Engineering, and Nursing.',
+      'Free directory of employers sponsoring H1B, UK Skilled Worker, Canada LMIA, Australia TSS 482, and Germany EU Blue Card pathways.',
     breadcrumbName: 'Visa Sponsorship Finder',
   },
   '/work-permit-guide': {
     title: 'Work Permit Guide - Jobs Abroad with Visa Sponsorship – VisaApply.org',
     description:
-      '100% Free Work Permit Guide: Compare visa pathways and official sponsorship rules across Gulf (UAE, Qatar, Saudi), Europe (Germany, Poland, Portugal), Canada, and Australia.',
+      'Free Work Permit Guide comparing official sponsorship rules across UAE, Qatar, Saudi Arabia, Germany, Poland, Canada, and Australia.',
     breadcrumbName: 'Work Permit Guide',
   },
   '/student-visa-university': {
     title: 'Student Visa + University Finder (With & Without IELTS) – VisaApply.org',
     description:
-      'Free Student Visa + University Finder for USA, UK, Canada, Australia, and Germany. Compare universities, admission requirements, and official post-study work rules.',
+      'Free Student Visa and University Finder for USA, UK, Canada, Australia, and Germany with admissions and post-study work rules.',
     breadcrumbName: 'Student Visa + University Finder',
   },
   '/passport-seva-guide': {
     title: 'Passport Seva Guide - New Passport, Renewal, Tatkal – VisaApply.org',
     description:
-      'Independent 5-step Indian Passport Seva guide for New Passport, Re-issue/Renewal, Tatkal, and Lost Passport procedures. Verify current fees and timelines on passportindia.gov.in.',
+      '5-step Indian Passport Seva guide for New Passport, Renewal, Tatkal, and Lost Passport steps. Verify fees on passportindia.gov.in.',
     breadcrumbName: 'Passport Seva Guide',
   },
   '/oci-pio-guide': {
     title: 'OCI / PIO Card Guide for NRI - Eligibility & Checklist – VisaApply.org',
     description:
-      'Independent OCI / PIO Card guide for overseas applicants in USA, UK, Canada, and Australia. Review eligibility criteria, documents, and verify current official fees on government/VFS portals.',
+      'OCI / PIO Card guide for applicants in USA, UK, Canada, and Australia covering eligibility, documents, and official VFS/portal checks.',
     breadcrumbName: 'OCI / PIO Card Guide for NRI',
   },
   '/scholarship-finder': {
     title: 'Scholarship Finder (USA, UK, Canada, Australia, Germany) – VisaApply.org',
     description:
-      '100% Free Scholarship Finder: Compare Fully Funded, Partial, and Merit scholarships (Fulbright, Chevening, DAAD, Vanier, Gates Cambridge) and verify current deadlines on official portals.',
+      'Free Scholarship Finder comparing Fulbright, Chevening, DAAD, Vanier, and Gates Cambridge awards with official portal deadlines.',
     breadcrumbName: 'Scholarship Finder',
   },
   '/country': {
-    title: 'All 249 Countries & Territories Official Visa Portals & Directory (2026) – VisaApply.org',
+    title: 'All 249 Countries & Territories Official Visa Portals | VisaApply.org',
     description:
       'Browse all 249 countries and territories grouped by region with verified sovereign government visa portal links, processing windows, and /country/[slug] guides.',
     breadcrumbName: 'All Countries',
@@ -481,7 +481,7 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
   '/about': {
     title: 'About Us, Editorial Policy & Free Visa Backlink Widget – VisaApply.org',
     description:
-      'Learn about VisaApply.org editorial verification standards, E-E-A-T immigration research methodology, and embed our free 249-country immigration reference badge on your website.',
+      'Learn about VisaApply.org verification standards, E-E-A-T source hierarchy, and embed our free 242-country reference badge.',
     breadcrumbName: 'About Us & Editorial Policy',
   },
   '/backlink-widget': {
@@ -511,7 +511,7 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
   '/sitemap': {
     title: 'Global Visa Guides & 61,752 Routes Directory [2026] | VisaApply.org',
     description:
-      'Explore complete visa requirements, official portal references, and document checklists across 249 tracked ISO countries, 242 active verified country hubs, and 6 visa categories.',
+      'Browse verified visa requirements, official government portals, and checklists across 242 active country hubs and 6 visa categories.',
     breadcrumbName: 'Visa Guides & Routes Directory',
   },
   '/audit': {
@@ -669,21 +669,21 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
     breadcrumbName: 'Immigration Intelligence Hub',
   },
   '/tools/visa-cover-letter-generator': {
-    title: 'Free Visa Cover Letter Generator PDF (Schengen, UK, USA, Canada 2026) – VisaApply.org',
+    title: 'Free Visa Cover Letter Generator PDF (2026) – VisaApply.org',
     description:
-      'Generate a formal embassy visa cover letter in English with 1-click Schengen, UK Standard Visitor, USA B-1/B-2, and Canada TRV presets. Free instant copy and PDF download.',
+      'Generate a formal visa cover letter with 1-click Schengen, UK, USA B-1/B-2, and Canada TRV presets. Free instant copy and PDF download.',
     breadcrumbName: 'Visa Cover Letter Generator',
   },
   '/tools/visa-photo-resizer-300-dpi': {
-    title: 'Visa Photo Resizer 300 DPI Free Online (35x45mm, 2x2", Canada 50x70mm) – VisaApply.org',
+    title: 'Visa Photo Resizer 300 DPI Free Online (2026) – VisaApply.org',
     description:
-      'Free 300 DPI biometric visa photo cropper for Schengen 35x45mm, USA 2x2 inch (600x600 px), and Canada 50x70mm (591x827 px). 100% private client-side browser processing.',
+      'Free 300 DPI visa photo cropper for Schengen 35x45mm, US 2x2 inch, and Canada 50x70mm. 100% private client-side browser processing.',
     breadcrumbName: 'Visa Photo Resizer (300 DPI)',
   },
   '/tools/schengen-bank-statement-calculator': {
-    title: 'Schengen Bank Statement & Daily Subsistence Calculator 2026 (EUR/CHF + 20% Buffer) – VisaApply.org',
+    title: 'Schengen Bank Statement Calculator 2026 (EUR/CHF) – VisaApply.org',
     description:
-      'Calculate official Schengen embassy bank balance benchmarks for France, Germany, Spain, Netherlands, Italy, and Switzerland with a 20% safety buffer and 6-month audit guide.',
+      'Calculate 2026 Schengen bank balance benchmarks for France, Germany, Spain, Netherlands, Italy, and Switzerland with 20% safety buffer.',
     breadcrumbName: 'Schengen Bank Statement Calculator',
   },
   [VISA_AUTOFILL_ROUTE_PATH]: {

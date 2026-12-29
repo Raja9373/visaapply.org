@@ -4,6 +4,8 @@ import { getGroupedActiveCountriesByRegion } from '../data/regionDirectory';
 import { getCanonicalCountrySlug } from '../data/countrySlugRegistry';
 import { CANONICAL_ACTIVE_COUNTRY_PORTALS } from '../data/canonicalSsrCatalog';
 import { getCountryProcessingSummary } from '../data/countrySeoFaqs';
+import { ALL_PROGRAMMATIC_HUBS } from '../data/passportHubs20';
+import { trackSeoEvent } from '../utils/analytics';
 
 interface CountryDirectoryPageProps {
   navigate: (path: string) => void;
@@ -141,7 +143,10 @@ export function CountryDirectoryPage({ navigate }: CountryDirectoryPageProps) {
               <button
                 key={group.key}
                 type="button"
-                onClick={() => setActiveRegion(group.key)}
+                onClick={() => {
+                  setActiveRegion(group.key);
+                  trackSeoEvent('country_hub_filter', { tool: 'country_directory_region', region: group.key });
+                }}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                   activeRegion === group.key
                     ? 'bg-[#0B3D91] text-white'
@@ -262,6 +267,48 @@ export function CountryDirectoryPage({ navigate }: CountryDirectoryPageProps) {
             ))}
           </div>
         )}
+
+        <section className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 className="text-lg font-black text-slate-900">
+                Passport Power &amp; Visa-Free Directories ({ALL_PROGRAMMATIC_HUBS.length} Hubs)
+              </h2>
+              <p className="text-xs text-slate-600">
+                Compare visa-free, Visa on Arrival, and eVisa eligibility by passport nationality or travel filter.
+              </p>
+            </div>
+            <a
+              href="/tools/visa-form-autofill"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                  e.preventDefault();
+                  navigate('/tools/visa-form-autofill');
+                }
+              }}
+              className="text-xs font-extrabold text-[#0B3D91] hover:underline shrink-0"
+            >
+              Open Smart Visa Form Auto-Fill Assistant &rarr;
+            </a>
+          </div>
+          <div className="flex flex-wrap gap-2 text-xs">
+            {ALL_PROGRAMMATIC_HUBS.map((hub) => (
+              <a
+                key={hub.routePath}
+                href={hub.routePath}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate(hub.routePath);
+                  }
+                }}
+                className="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-blue-50 text-[#0B3D91] font-semibold transition-colors"
+              >
+                {hub.shortLabel}
+              </a>
+            ))}
+          </div>
+        </section>
 
         <div className="bg-slate-100 border border-slate-200 rounded-2xl p-4 sm:p-5 text-xs text-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p>

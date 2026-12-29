@@ -4,7 +4,7 @@ export const VISA_AUTOFILL_TITLE =
   'Free Visa Form Auto-Fill Assistant (2026): Schengen, US DS-160 & UK Draft Generator';
 
 export const VISA_AUTOFILL_DESCRIPTION =
-  'Privacy-first 100% browser-side Smart Visa Form Auto-Fill Assistant. Enter passport, employment, and trip details once to generate a Schengen/Universal Visa Summary PDF, DS-160/IRCC/GOV.UK/VFS copy-paste cheat sheet, and auto-filled cover letter with zero server storage.';
+  'Private 100% browser-side Smart Visa Form Auto-Fill Assistant. Generate Schengen, DS-160, UK & IRCC drafts, field sheets, and cover letters with zero uploads.';
 
 export const VISA_AUTOFILL_PRIVACY_BADGE =
   '100% Browser-Side & Private: Your passport and personal details never leave your device.';

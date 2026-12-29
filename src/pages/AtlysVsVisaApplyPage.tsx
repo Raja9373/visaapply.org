@@ -85,7 +85,7 @@ export const AtlysVsVisaApplyPage: React.FC<AtlysVsVisaApplyPageProps> = ({ onNa
     {
       feature: 'Government Source Verification',
       atlys: 'Proprietary manual updates by internal catalog teams',
-      visaapply: 'Primary-source verification tracking 249 ISO countries (14 active verified countries across 61 official HTTPS government portals; unverified countries explicitly quarantined)',
+      visaapply: 'Primary-source verification tracking 249 ISO countries (242 active verified countries across 549 official HTTPS government portals; 7 uninhabited territories excluded)',
       winner: 'visaapply',
       category: 'Intelligence'
     },

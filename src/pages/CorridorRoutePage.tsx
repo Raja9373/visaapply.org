@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { getRelatedCorridors, getTopCorridorBySlug } from '../data/topCorridors20';
 import { TopFreeToolsStrip } from '../components/TopFreeToolsStrip';
+import { trackSeoEvent } from '../utils/analytics';
 import { NotFoundPage } from './NotFoundPage';
 
 interface CorridorRoutePageProps {
@@ -103,6 +104,12 @@ export function CorridorRoutePage({ slug, navigate }: CorridorRoutePageProps) {
               href={corridor.officialPortalUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackSeoEvent('official_portal_outbound', {
+                  slug: corridor.slug,
+                  domain: corridor.officialDomain,
+                })
+              }
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm rounded-xl shadow-md transition-colors"
             >
               <span>Apply on Official {corridor.officialDomain} Portal</span>
@@ -183,6 +190,12 @@ export function CorridorRoutePage({ slug, navigate }: CorridorRoutePageProps) {
                 href={corridor.officialPortalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackSeoEvent('official_portal_outbound', {
+                    slug: corridor.slug,
+                    domain: corridor.officialDomain,
+                  })
+                }
                 className="inline-flex items-center gap-1 text-xs font-bold text-[#0B3D91] hover:underline break-all"
               >
                 <span>{corridor.officialPortalUrl}</span>

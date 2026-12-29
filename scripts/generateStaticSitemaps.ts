@@ -235,7 +235,7 @@ export function generateStaticSitemaps(options: GenerateStaticSitemapsOptions = 
     { path: '/terms', priority: '0.4', freq: 'monthly' },
   ];
   for (const cp of corePages) {
-    pushEntry(cp.path, '2026-12-09', cp.freq, cp.priority, 'core');
+    pushEntry(cp.path, '2026-12-28', cp.freq, cp.priority, 'core');
   }
 
   // 2. Verified ACTIVE country hubs + 23 programmatic passport & filter hubs (excludes uninhabited territories)
@@ -417,7 +417,7 @@ export function generateStaticSitemaps(options: GenerateStaticSitemapsOptions = 
     const loc = urlPrefix ? `${BASE_ORIGIN}/${urlPrefix}/${sf.fileName}` : `${BASE_ORIGIN}/${sf.fileName}`;
     indexLines.push('  <sitemap>');
     indexLines.push(`    <loc>${escapeXml(loc)}</loc>`);
-    indexLines.push('    <lastmod>2026-12-09</lastmod>');
+    indexLines.push('    <lastmod>2026-12-28</lastmod>');
     indexLines.push('  </sitemap>');
   }
   indexLines.push('</sitemapindex>', '');
