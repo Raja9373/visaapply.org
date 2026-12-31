@@ -18,8 +18,8 @@ test('P1-1: Country hub hydration preserves country-specific metadata and never 
     'App.tsx generateMetadata must explicitly handle /immigration/:code routes'
   );
   assert.ok(
-    appSrc.includes('Immigration & Visa Pathways (2026 Official Portal Guide) – VisaApply.org'),
-    'App.tsx must match SSR country hub title format for active countries'
+    appSrc.includes('title = getCountryHubTitle(cName);'),
+    'App.tsx must match SSR country hub title format for active countries via getCountryHubTitle'
   );
   assert.ok(
     appSrc.includes('Uninhabited Territory Status | VisaApply.org'),

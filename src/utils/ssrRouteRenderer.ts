@@ -31,9 +31,15 @@ import {
 import {
   getCoreDocumentChecklist,
   getCountryAndCategoryFaqs,
+  getCountryHubTitle,
   getCountryProcessingSummary,
+  getCountryQuickAnswerText,
   type CountrySeoFaqItem,
 } from '../data/countrySeoFaqs.js';
+import {
+  buildTop30CountryFaqs,
+  getTop30CountryFaqEntry,
+} from '../data/top30CountryFaqs.js';
 import { getCanonicalCountrySlug, getCountryBySlug } from '../data/countrySlugRegistry.js';
 import { TOP_CORRIDORS_20, getRelatedCorridors, getTopCorridorBySlug } from '../data/topCorridors20.js';
 import {
@@ -960,7 +966,7 @@ export function renderRouteSsrPayload(rawRequestPath: string): SsrRouteRenderRes
 
     // 4.3 Canonical Active Verified Country -> index, follow
     const activePortal = CANONICAL_ACTIVE_COUNTRY_PORTALS[code];
-    const title = `${countryName} Immigration & Visa Pathways (2026 Official Portal Guide) – VisaApply.org`;
+    const title = getCountryHubTitle(countryName);
     const description = `Explore official 2026 ${countryName} visa categories, work permits, permanent residency pathways, citizenship rules, and government links on VisaApply.org.`;
     const verifiedCountryPrograms = Object.values(CANONICAL_VERIFIED_SSR_PROGRAMS).filter(
       (p) => p.code === code && p.sourceType === 'STATIC_CATALOG'
@@ -2331,9 +2337,19 @@ function buildCountryHubJsonLd(params: {
   const citations = portal
     ? Array.from(new Set([portal.primaryPortalUrl, portal.consularPortalUrl].filter(Boolean)))
     : [];
+  const top30Faqs = !isCountrySlugHub
+    ? buildTop30CountryFaqs({
+        code,
+        authorityName: portal?.authorityName,
+        officialDomain: portal?.officialDomain,
+        primaryPortalUrl: portal?.primaryPortalUrl,
+        processingWindow: getCountryProcessingSummary(code),
+      })
+    : null;
   const faqs = isUsCountrySlugHub
     ? [...US_COUNTRY_FAQS]
-    : getCountryAndCategoryFaqs({
+    : top30Faqs ||
+      getCountryAndCategoryFaqs({
         code,
         countryName,
         authorityName: portal?.authorityName,
@@ -3139,9 +3155,20 @@ function buildCountryHubSsrHtml(params: {
   const neighborLinksHtml = isCountrySlugHub
     ? buildRelatedCountryVisaGuidesSsrHtml(code, countryName)
     : buildNeighboringCountriesSsrHtml(code, countryName);
+  const top30Entry = !isCountrySlugHub ? getTop30CountryFaqEntry(code) : null;
+  const top30Faqs = top30Entry
+    ? buildTop30CountryFaqs({
+        code,
+        authorityName: portal?.authorityName,
+        officialDomain: portal?.officialDomain,
+        primaryPortalUrl: portal?.primaryPortalUrl,
+        processingWindow: getCountryProcessingSummary(code),
+      })
+    : null;
   const faqs = isUsCountrySlugHub
     ? [...US_COUNTRY_FAQS]
-    : getCountryAndCategoryFaqs({
+    : top30Faqs ||
+      getCountryAndCategoryFaqs({
         code,
         countryName,
         authorityName: portal?.authorityName,
@@ -3149,17 +3176,38 @@ function buildCountryHubSsrHtml(params: {
         primaryPortalUrl: portal?.primaryPortalUrl,
         processingWindow: getCountryProcessingSummary(code),
       });
-  const faqHtml = buildFaqSectionSsrHtml(
-    isUsCountrySlugHub
-      ? US_COUNTRY_FAQ_HEADING
-      : `Frequently Asked Questions — ${countryName} Official Visa Portals`,
-    faqs
-  );
-  const usQuickAnswerHtml = isUsCountrySlugHub
-    ? `<aside aria-label="Quick Answer" data-country-quick-answer="true" style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;padding:14px 18px;margin:0 0 18px 0;font-size:15px;color:#0f172a;line-height:1.6;">
-    <p style="margin:0;">${escapeHtml(US_COUNTRY_QUICK_ANSWER_TEXT)}</p>
-  </aside>`
+  const top30FaqMetaHtml = top30Entry
+    ? `<p data-top30-hinglish-intent="true" style="font-size:13px;color:#475569;margin:0 0 12px 0;"><strong>Popular searches:</strong> ${escapeHtml(top30Entry.hinglishKeywords.join(' · '))}${portal?.primaryPortalUrl ? ` — <a href="${escapeHtml(portal.primaryPortalUrl)}" target="_blank" rel="noopener noreferrer">Official ${escapeHtml(top30Entry.countryName)} Portal</a>` : ''}</p>`
     : '';
+  const faqHeading = isUsCountrySlugHub
+    ? US_COUNTRY_FAQ_HEADING
+    : `Frequently Asked Questions — ${top30Entry ? top30Entry.countryName : countryName} Official Visa Portals`;
+  const faqItemsHtml = faqs
+    .map(
+      (faq) => `<div style="margin-bottom:14px;padding:12px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">
+      <h3 style="font-size:15px;font-weight:700;margin:0 0 6px 0;color:#0f172a;">${escapeHtml(faq.question)}</h3>
+      <p style="font-size:14px;margin:0;color:#334155;">${escapeHtml(faq.answer)}</p>
+    </div>`
+    )
+    .join('\n');
+  const faqHtml = `<section aria-label="Frequently Asked Questions" style="margin:24px 0;">
+    <h2 style="font-size:20px;font-weight:700;margin:0 0 8px 0;">${escapeHtml(faqHeading)}</h2>
+    ${top30FaqMetaHtml}
+    ${faqItemsHtml}
+  </section>`;
+  const quickAnswerText = isUsCountrySlugHub
+    ? US_COUNTRY_QUICK_ANSWER_TEXT
+    : getCountryQuickAnswerText({
+        code,
+        countryName,
+        authorityName: portal?.authorityName,
+        officialDomain: portal?.officialDomain,
+        primaryPortalUrl: portal?.primaryPortalUrl,
+        processingWindow: getCountryProcessingSummary(code),
+      });
+  const usQuickAnswerHtml = `<aside aria-label="Quick Answer" data-country-quick-answer="true" style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;padding:14px 18px;margin:0 0 18px 0;font-size:15px;color:#0f172a;line-height:1.6;">
+    <p style="margin:0;">${escapeHtml(quickAnswerText)}</p>
+  </aside>`;
 
   const petRule = getPetImportRuleByIso2(code);
   const petTravelCardHtml = petRule
@@ -3756,6 +3804,18 @@ function buildStaticDirectorySsrHtml(params: {
   </aside>`
     : '';
 
+  const isRoutesPage = cleanPath === '/routes';
+  const routesIndiaQuickAnswersHtml = isRoutesPage
+    ? `<section aria-label="India Passport Quick Visa Answers (2026)" data-routes-india-intent="true" style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;padding:18px;margin:0 0 22px 0;">
+    <h2 style="font-size:19px;font-weight:800;margin:0 0 10px 0;color:#0f172a;">India Passport Quick Visa Answers (2026) — Indian Citizens Guide (भारत से वीज़ा गाइड)</h2>
+    <ul style="padding-left:20px;margin:0;font-size:14px;color:#1e293b;line-height:1.65;">
+      <li><strong>Do Indians need a visa? (Kya Indians ko visa chahiye?)</strong> Most international destinations require either a visa-free stamp, online e-Visa, Visa on Arrival (VOA), or advance sticker visa for ordinary Indian passport holders. Select <em>India (IN)</em> as your origin above to check each country&apos;s bilateral status.</li>
+      <li><strong>Visa-free / e-Visa / Sticker visa status:</strong> Compare verified destination lists directly at <a href="/evisa-countries-for-indians">eVisa Countries for Indians (2026)</a>, <a href="/visa-on-arrival-countries-for-indians">Visa on Arrival Countries for Indians (2026)</a>, and <a href="/schengen-visa-checklist-2026">Schengen 29-State Checklist</a>.</li>
+      <li><strong>Official fees &amp; application steps (Fees aur apply karne ka tarika):</strong> Always pay statutory government fees directly on official HTTPS embassy or e-Visa portals linked in each corridor guide ($0 VisaApply.org service fee). Estimate budgets with our <a href="/tools/cost-calculator">Visa Cost Calculator</a> and prepare drafts locally with <a href="/tools/visa-form-autofill">Smart Visa Form Auto-Fill</a>.</li>
+    </ul>
+  </section>`
+    : '';
+
   return `<header style="max-width:1120px;margin:0 auto;padding:16px 16px 0;font-family:system-ui,sans-serif;">
   <nav aria-label="Primary navigation" style="display:flex;flex-wrap:wrap;gap:14px;font-size:13px;font-weight:700;padding-bottom:12px;border-bottom:1px solid #e2e8f0;">
     <a href="/">Home</a>
@@ -3774,6 +3834,7 @@ function buildStaticDirectorySsrHtml(params: {
   ${homepageQuickAnswerHtml}${petTravelQuickAnswerHtml}${intakes2027QuickAnswerHtml}
   <p style="font-size:16px;color:#334155;margin:0 0 20px 0;">${escapeHtml(description)}</p>
   ${homepageTrendingHtml}
+  ${routesIndiaQuickAnswersHtml}
   ${standaloneToolSectionHtml}
   ${studentToolCompanionHtml}
   <nav aria-label="Core Visa Directories">

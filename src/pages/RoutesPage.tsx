@@ -286,6 +286,109 @@ export const RoutesPage: React.FC<RoutesPageProps> = ({ onNavigate }) => {
           </div>
         </div>
 
+        {/* India Passport Quick Visa Answers (English + Hindi/Hinglish Search Intent) */}
+        <section
+          aria-label="India Passport Quick Visa Answers (2026)"
+          data-routes-india-intent="true"
+          className="mt-6 bg-blue-50/90 border border-blue-200 rounded-2xl p-5 sm:p-6 space-y-3"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
+                India Passport Quick Visa Answers (2026) — Indian Citizens Guide (भारत से वीज़ा गाइड)
+              </h2>
+              <p className="text-xs text-slate-600 mt-0.5">
+                Direct answers for top Indian traveler questions without fabricated fees or unofficial agent markups.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setFromCode('in');
+                trackSeoEvent('corridor_lookup', { tool: 'routes_india_quick_jump', origin_iso: 'in' });
+              }}
+              className="px-3.5 py-2 rounded-lg bg-[#0B3D91] hover:bg-blue-800 text-white text-xs font-bold cursor-pointer transition-colors shrink-0"
+            >
+              Show India (IN) Routes →
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-700 leading-relaxed">
+            <div className="bg-white border border-blue-100 rounded-xl p-3.5 space-y-1">
+              <h3 className="font-bold text-slate-900">Do Indians need a visa? (Kya Indians ko visa chahiye?)</h3>
+              <p>
+                Depends on your destination: ordinary Indian passport holders get visa-free entry, online e-Visa, Visa on Arrival (VOA), or advance sticker visas. Filter by <strong>India (IN)</strong> above to see every country&apos;s bilateral status.
+              </p>
+            </div>
+            <div className="bg-white border border-blue-100 rounded-xl p-3.5 space-y-1">
+              <h3 className="font-bold text-slate-900">Visa-free / e-Visa / Sticker visa status</h3>
+              <p>
+                Check curated lists:{' '}
+                <a
+                  href="/evisa-countries-for-indians"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/evisa-countries-for-indians');
+                  }}
+                  className="text-[#0B3D91] font-semibold hover:underline"
+                >
+                  e-Visa Countries for Indians
+                </a>
+                ,{' '}
+                <a
+                  href="/visa-on-arrival-countries-for-indians"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/visa-on-arrival-countries-for-indians');
+                  }}
+                  className="text-[#0B3D91] font-semibold hover:underline"
+                >
+                  VOA Countries
+                </a>
+                , and{' '}
+                <a
+                  href="/schengen-visa-checklist-2026"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/schengen-visa-checklist-2026');
+                  }}
+                  className="text-[#0B3D91] font-semibold hover:underline"
+                >
+                  Schengen 2026 Checklist
+                </a>
+                .
+              </p>
+            </div>
+            <div className="bg-white border border-blue-100 rounded-xl p-3.5 space-y-1">
+              <h3 className="font-bold text-slate-900">Official fees &amp; application steps</h3>
+              <p>
+                Fees aur apply karne ka tarika: always pay statutory government fees on the official HTTPS embassy or e-Visa portal linked in each corridor ($0 VisaApply service fee). Plan budgets with{' '}
+                <a
+                  href="/tools/cost-calculator"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/tools/cost-calculator');
+                  }}
+                  className="text-[#0B3D91] font-semibold hover:underline"
+                >
+                  Cost Calculator
+                </a>{' '}
+                and draft forms locally with{' '}
+                <a
+                  href="/tools/visa-form-autofill"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/tools/visa-form-autofill');
+                  }}
+                  className="text-[#0B3D91] font-semibold hover:underline"
+                >
+                  Auto-Fill Assistant
+                </a>
+                .
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Error State with Retry */}
         {errorMsg && (
           <div
@@ -397,6 +500,21 @@ export const RoutesPage: React.FC<RoutesPageProps> = ({ onNavigate }) => {
                       <p className="text-[11px] text-slate-600 leading-relaxed mb-3">
                         {route.scopeNote || route.disclaimer}
                       </p>
+                      {fromLower === 'in' && (
+                        <div className="mb-3 rounded-lg bg-slate-50 border border-slate-200 px-2.5 py-2 text-[11px] text-slate-700 leading-snug">
+                          <span className="font-bold text-slate-900">Do Indians need a visa?</span>{' '}
+                          {route.visaFree
+                            ? 'Visa-free short stay flagged (confirm max days).'
+                            : route.eVisaEligible && route.voaEligible
+                              ? 'e-Visa & VOA flagged.'
+                              : route.eVisaEligible
+                                ? 'Online e-Visa flagged.'
+                                : route.voaEligible
+                                  ? 'Visa on Arrival flagged.'
+                                  : 'Check advance sticker visa / official steps.'}{' '}
+                          <span className="text-[#0B3D91] font-semibold">Official fees &amp; steps inside.</span>
+                        </div>
+                      )}
                     </div>
 
                     <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">

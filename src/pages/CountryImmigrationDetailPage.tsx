@@ -24,7 +24,15 @@ import {
 } from '../data/canonicalSsrCatalog';
 import { getCountryCardProcessingWindow } from '../data/anyToAnyLight';
 import { getNeighboringActiveCountries, getRelatedCountryGuides } from '../data/regionDirectory';
-import { getCoreDocumentChecklist, getCountryAndCategoryFaqs } from '../data/countrySeoFaqs';
+import {
+  getCoreDocumentChecklist,
+  getCountryAndCategoryFaqs,
+  getCountryQuickAnswerText,
+} from '../data/countrySeoFaqs';
+import {
+  buildTop30CountryFaqs,
+  getTop30CountryFaqEntry,
+} from '../data/top30CountryFaqs';
 import {
   US_COUNTRY_FAQ_HEADING,
   US_COUNTRY_FAQS,
@@ -436,13 +444,24 @@ export function CountryImmigrationDetailPage({
                 ? `${countryName} ${activeCategoryMeta.label} — Official Visa Portal & Requirements (2026)`
                 : `${countryName} Official Visa Portal & Immigration Guide (2026)`}
           </h1>
-          {lowerCode === 'us' && !initialCategory && !focusedProgram && normalizedCanonicalBase === US_COUNTRY_HUB_PATH && (
+          {isCanonicalActiveCountry && !initialCategory && !focusedProgram && (
             <aside
               aria-label="Quick Answer"
               data-country-quick-answer="true"
               className="max-w-3xl mx-auto text-left bg-white/10 border border-blue-200/35 backdrop-blur-sm rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 text-sm sm:text-[15px] text-blue-50 leading-relaxed shadow-sm"
             >
-              <p className="m-0">{US_COUNTRY_QUICK_ANSWER_TEXT}</p>
+              <p className="m-0">
+                {lowerCode === 'us' && normalizedCanonicalBase === US_COUNTRY_HUB_PATH
+                  ? US_COUNTRY_QUICK_ANSWER_TEXT
+                  : getCountryQuickAnswerText({
+                      code: lowerCode,
+                      countryName,
+                      authorityName: primaryAuthority,
+                      officialDomain,
+                      primaryPortalUrl: primaryPortalUrl || undefined,
+                      processingWindow: typicalProcessingWindow,
+                    })}
+              </p>
             </aside>
           )}
           <p className="text-blue-100 text-base sm:text-lg max-w-2xl mx-auto font-normal">
@@ -1209,9 +1228,24 @@ export function CountryImmigrationDetailPage({
             !initialCategory &&
             !focusedProgram &&
             normalizedCanonicalBase === US_COUNTRY_HUB_PATH;
+          const isCountrySlugHub = Boolean(normalizedCanonicalBase?.startsWith('/country/'));
+          const top30Entry =
+            !isCountrySlugHub && !initialCategory && !focusedProgram
+              ? getTop30CountryFaqEntry(lowerCode)
+              : null;
+          const top30Faqs = top30Entry
+            ? buildTop30CountryFaqs({
+                code: lowerCode,
+                authorityName: primaryAuthority,
+                officialDomain,
+                primaryPortalUrl: primaryPortalUrl || undefined,
+                processingWindow: typicalProcessingWindow,
+              })
+            : null;
           const renderedFaqs = isUsCountrySlugHub
             ? [...US_COUNTRY_FAQS]
-            : getCountryAndCategoryFaqs({
+            : top30Faqs ||
+              getCountryAndCategoryFaqs({
                 code: lowerCode,
                 countryName,
                 authorityName: primaryAuthority,
@@ -1227,11 +1261,35 @@ export function CountryImmigrationDetailPage({
               aria-label="Frequently Asked Questions"
               className="mt-8 bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4"
             >
-              <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
-                {isUsCountrySlugHub
-                  ? US_COUNTRY_FAQ_HEADING
-                  : `Frequently Asked Questions — ${countryName} ${initialCategory ? activeCategoryMeta.label : 'Official Visa Portals'}`}
-              </h2>
+              <div className="space-y-1.5">
+                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+                  {isUsCountrySlugHub
+                    ? US_COUNTRY_FAQ_HEADING
+                    : `Frequently Asked Questions — ${top30Entry ? top30Entry.countryName : countryName} ${initialCategory ? activeCategoryMeta.label : 'Official Visa Portals'}`}
+                </h2>
+                {top30Entry && (
+                  <p
+                    data-top30-hinglish-intent="true"
+                    className="text-xs text-slate-600 leading-relaxed"
+                  >
+                    <span className="font-semibold text-slate-800">Popular searches:</span>{' '}
+                    {top30Entry.hinglishKeywords.join(' · ')}
+                    {primaryPortalUrl && (
+                      <>
+                        {' — '}
+                        <a
+                          href={primaryPortalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[#0B3D91] font-semibold hover:underline"
+                        >
+                          Official {top30Entry.countryName} Portal
+                        </a>
+                      </>
+                    )}
+                  </p>
+                )}
+              </div>
               <div className="space-y-3">
                 {renderedFaqs.map((faq) => (
                   <details

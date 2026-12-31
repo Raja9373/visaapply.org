@@ -1,3 +1,6 @@
+import { evaluateVisaFreeEligibility } from './anyToAnyLight.js';
+import { TOP_CORRIDORS_20 } from './topCorridors20.js';
+
 export interface CountrySeoFaqItem {
   question: string;
   answer: string;
@@ -129,6 +132,75 @@ export function getCoreDocumentChecklist(categoryKey?: string): string[] {
   return CATEGORY_CORE_DOCUMENTS[alias] || CATEGORY_CORE_DOCUMENTS.general;
 }
 
+/**
+ * Generates a high-CTR `<title>` for canonical country hubs (`/immigration/:iso2`),
+ * trimming cleanly to <= 62 characters where possible while keeping `[Country] Visa 2026`.
+ */
+export function getCountryHubTitle(countryName: string): string {
+  const name = (countryName || '').trim();
+  const full = `${name} Visa 2026 — Apply Online, Requirements & Official Portal`;
+  if (full.length <= 62) return full;
+  const medium = `${name} Visa 2026 — Apply Online & Official Portal`;
+  if (medium.length <= 62) return medium;
+  const compact = `${name} Visa 2026 — Apply Online & Guide`;
+  if (compact.length <= 62) return compact;
+  return `${name} Visa 2026 — Official Guide`;
+}
+
+/**
+ * Builds a concise Quick Answer summary rendered directly below `<h1>` on `/immigration/:iso2` hubs.
+ */
+export function getCountryQuickAnswerText(params: {
+  code: string;
+  countryName: string;
+  authorityName?: string;
+  officialDomain?: string;
+  primaryPortalUrl?: string;
+  processingWindow?: string;
+}): string {
+  const { code, countryName, authorityName, officialDomain, processingWindow } = params;
+  const authority = authorityName || `${countryName} official immigration authority`;
+  const domainNote = officialDomain ? ` (${officialDomain})` : '';
+  const resolvedWindow = processingWindow || getCountryProcessingSummary(code);
+  const windowClause =
+    resolvedWindow && resolvedWindow !== 'Check Official Portal'
+      ? ` Typical published turnaround is ${resolvedWindow}.`
+      : ' Processing times and statutory fees vary by subclass—confirm live figures directly on the sovereign portal.';
+
+  return `To apply for a ${countryName} visa in 2026, submit forms and pay statutory fees directly through ${authority}${domainNote}. Compare tourist, work, student, business, family, and PR requirements below with verified HTTPS links and $0 VisaApply service fee.${windowClause}`;
+}
+
+/**
+ * Builds a factual, zero-fabrication summary for Indian ordinary passport holders
+ * based strictly on existing bilateral catalog classification flags.
+ */
+export function getIndianCitizenVisaAnswer(
+  code: string,
+  countryName: string,
+  portalRef: string
+): string {
+  const lower = (code || '').trim().toLowerCase();
+  if (lower === 'in') {
+    return `Indian citizens do not require a visa to enter India with a valid Indian passport. Foreign nationals and overseas citizens of Indian origin can review official Indian e-Visa categories at ${portalRef} or consult our OCI / PIO Card guide (/oci-pio-guide).`;
+  }
+
+  const evalRes = evaluateVisaFreeEligibility('in', lower);
+  if (evalRes.visaFree) {
+    return `Under current catalog records, ordinary Indian passport holders may qualify for visa-free short-stay entry to ${countryName} subject to passport validity, return ticket, and funds rules. Verify maximum permitted stay days and exact entry conditions at ${portalRef} before departure.`;
+  }
+  if (evalRes.eVisaEligible && evalRes.voaEligible) {
+    return `Indian citizens traveling to ${countryName} are generally flagged as eligible for both online e-Visa and Visa on Arrival (subject to current bilateral rules, entry ports, and passport validity). Confirm live requirements, approved ports, and official fees at ${portalRef} before travel.`;
+  }
+  if (evalRes.eVisaEligible) {
+    return `Ordinary Indian passport holders are generally flagged as e-Visa eligible for ${countryName}. Apply directly online through the official portal at ${portalRef} before departure and verify current fees, photo specs, and stay limits.`;
+  }
+  if (evalRes.voaEligible) {
+    return `Indian citizens traveling to ${countryName} may qualify for Visa on Arrival under qualifying conditions. Always confirm active eligibility, required supporting documents, and payable arrival fees at ${portalRef} prior to flying.`;
+  }
+
+  return `Yes—ordinary Indian passport holders should verify advance consular/sticker visa or electronic travel authorization requirements for ${countryName} before departure. Follow official step-by-step filing instructions, appointment scheduling, and fee schedules directly on ${portalRef}.`;
+}
+
 export function getCountryAndCategoryFaqs(params: {
   code: string;
   countryName: string;
@@ -152,33 +224,52 @@ export function getCountryAndCategoryFaqs(params: {
     processingWindow,
   } = params;
 
-  const isoUpper = (code || '').toUpperCase();
+  const lower = (code || '').trim().toLowerCase();
+  const isoUpper = lower.toUpperCase();
   const subjectLabel = programName
     ? `${countryName} ${programName}`
     : categoryLabel
       ? `${countryName} ${categoryLabel}`
-      : `${countryName} visas`;
+      : `${countryName} visa`;
   const authorityDisplay = authorityName || `${countryName} official immigration authority`;
-  const portalRef = primaryPortalUrl || (officialDomain ? `https://${officialDomain}` : `the official ${countryName} government portal`);
+  const portalRef =
+    primaryPortalUrl ||
+    (officialDomain ? `https://${officialDomain}` : `the official ${countryName} government portal`);
   const windowDisplay =
     processingWindow && processingWindow !== 'Check Official Portal'
       ? `a typical published range of ${processingWindow}`
       : `official processing timelines that vary by visa subclass, post workload, and security checks`;
 
-  const docs = getCoreDocumentChecklist(categoryKey).slice(0, 4).join('; ');
+  const corridorSpec = TOP_CORRIDORS_20.find((c) => c.toCode.toLowerCase() === lower) || null;
+  const feeClause = corridorSpec?.visaFee
+    ? `Reference short-stay/corridor fee benchmark: ${corridorSpec.visaFee}. Work, student, and residence categories carry separate statutory fees—confirm exact live tariffs on ${portalRef}.`
+    : `Exact tourist, work, student, and residence visa fees are set by statute and change periodically; confirm current government fee schedules directly on ${portalRef} ($0 VisaApply.org service fee).`;
+
+  const docs = getCoreDocumentChecklist(categoryKey).slice(0, 5).join('; ');
 
   return [
     {
-      question: `Where is the official government visa application portal for ${subjectLabel}?`,
-      answer: `Official filings and statutory updates for ${countryName} (${isoUpper}) are published by ${authorityDisplay} at ${portalRef}. VisaApply.org is an independent information directory with $0 service fees and links directly to verified sovereign domains.`,
+      question:
+        programName || categoryLabel
+          ? `How to apply for a ${subjectLabel} online in 2026?`
+          : `How to apply for a ${countryName} visa online in 2026?`,
+      answer: `Submit applications directly through ${authorityDisplay} at ${portalRef} (${isoUpper}). Select your category (Tourist, Work, Student, Business, Family, or PR), complete the official online form, upload compliant documents, pay statutory government fees, and book biometrics if required. VisaApply.org charges $0 service fees.`,
     },
     {
-      question: `How long does ${subjectLabel} processing typically take?`,
-      answer: `${countryName} applications generally follow ${windowDisplay}. Embassies do not guarantee fixed turnaround times; always confirm current appointment wait times and official processing notices on ${portalRef} before booking non-refundable travel.`,
+      question: `What are the ${countryName} tourist, work, and student visa fees & processing times?`,
+      answer: `${countryName} applications generally follow ${windowDisplay}. ${feeClause}`,
     },
     {
-      question: `What core documents are required for ${subjectLabel}?`,
+      question: `What documents are required for a ${subjectLabel} application?`,
       answer: `Core supporting documentation typically includes: ${docs}. Exact mandatory forms, translations, and financial thresholds depend on passport nationality and visa subclass—verify the final checklist on ${portalRef}.`,
+    },
+    {
+      question: `Do Indian citizens need a visa for ${countryName}, and how can they apply?`,
+      answer: getIndianCitizenVisaAnswer(lower, countryName, portalRef),
+    },
+    {
+      question: `How can I check ${countryName} visa application status officially?`,
+      answer: `Track your application status only through your official reference number or applicant account on ${portalRef} (or an authorized visa center officially listed by ${authorityDisplay}). You can also browse verified global tracking portals at https://www.visaapply.org/visa-tracking.`,
     },
     {
       question: `How can applicants avoid unauthorized middlemen when applying for ${countryName} visas?`,

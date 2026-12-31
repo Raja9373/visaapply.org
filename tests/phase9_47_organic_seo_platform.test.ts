@@ -218,7 +218,11 @@ test('Phase 9.47 (9): Country hubs, category subpages, and verified programs ren
 
     const nodes = getGraphNodes(ssr);
     const faqNode = nodes.find((n) => n['@type'] === 'FAQPage');
-    assert.ok(faqNode && Array.isArray(faqNode.mainEntity) && faqNode.mainEntity.length === 4, `Expected 4 FAQPage entries on ${route}`);
+    const expectedFaqCount = route === '/immigration/de' ? 5 : 6;
+    assert.ok(
+      faqNode && Array.isArray(faqNode.mainEntity) && faqNode.mainEntity.length === expectedFaqCount,
+      `Expected ${expectedFaqCount} FAQPage entries on ${route}`
+    );
     assert.equal(nodes.some((n) => n['@type'] === 'GovernmentService'), false, `Must never emit GovernmentService on ${route}`);
   }
 

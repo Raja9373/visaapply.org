@@ -81,7 +81,12 @@ import {
   US_COUNTRY_SEO_DESCRIPTION,
   US_COUNTRY_SEO_TITLE,
 } from './data/usCountrySeoConfig';
-import { getCountryAndCategoryFaqs, getCountryProcessingSummary } from './data/countrySeoFaqs';
+import {
+  getCountryAndCategoryFaqs,
+  getCountryHubTitle,
+  getCountryProcessingSummary,
+} from './data/countrySeoFaqs';
+import { buildTop30CountryFaqs } from './data/top30CountryFaqs';
 const VerificationView = React.lazy(() => import('./components/VerificationView').then(m => ({ default: m.VerificationView })));
 const BlogArticleView = React.lazy(() => import('./components/BlogArticleView').then(m => ({ default: m.BlogArticleView })));
 const EligibilityChecker = React.lazy(() => import('./components/EligibilityChecker').then(m => ({ default: m.EligibilityChecker })));
@@ -754,7 +759,7 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
         title = `${cName} ${catLabel} (2026 Official Guide) – VisaApply.org`;
         description = `Verified 2026 ${cName} ${catLabel.toLowerCase()} backed by official ${cName} government HTTPS portals on VisaApply.org.`;
       } else {
-        title = `${cName} Immigration & Visa Pathways (2026 Official Portal Guide) – VisaApply.org`;
+        title = getCountryHubTitle(cName);
         description = `Explore official 2026 ${cName} visa categories, work permits, permanent residency pathways, citizenship rules, and government links on VisaApply.org.`;
       }
     }
@@ -1482,9 +1487,20 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
         validCountrySlugMeta.country.code === 'us' &&
         !validCountrySlugMeta.catMeta
       );
+      const top30Faqs =
+        !validCountrySlugMeta && !faqCatKey
+          ? buildTop30CountryFaqs({
+              code: faqCode,
+              authorityName: faqPortal?.authorityName,
+              officialDomain: faqPortal?.officialDomain,
+              primaryPortalUrl: faqPortal?.primaryPortalUrl,
+              processingWindow: getCountryProcessingSummary(faqCode),
+            })
+          : null;
       const countryFaqs = isUsCountrySlugHub
         ? [...US_COUNTRY_FAQS]
-        : getCountryAndCategoryFaqs({
+        : top30Faqs ||
+          getCountryAndCategoryFaqs({
             code: faqCode,
             countryName: faqCountryName,
             authorityName: faqPortal?.authorityName,
