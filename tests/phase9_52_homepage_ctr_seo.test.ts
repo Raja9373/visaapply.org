@@ -124,10 +124,10 @@ test('Phase 9.52 (3): Homepage emits H2 + 3 visible FAQs, matching FAQPage JSON-
   assert.ok(appSrc.includes("cleanNoQueryPath === '/'"));
 });
 
-test('Phase 9.52 (4): Trending Visa Guides & Tools (2026) links all 9 canonical HTTP 200 routes in SSR and React', () => {
+test('Phase 9.52 (4): Trending Visa Guides & Tools (2026) links all 10 canonical HTTP 200 routes in SSR and React', () => {
   const ssr = renderRouteSsrPayload('/');
   assert.ok(ssr.ssrBodyHtml.includes(escapeHtmlText(HOMEPAGE_TRENDING_HEADING)));
-  assert.equal(HOMEPAGE_TRENDING_LINKS.length, 9);
+  assert.equal(HOMEPAGE_TRENDING_LINKS.length, 10);
 
   const expectedHrefs = [
     '/immigration',
@@ -139,6 +139,7 @@ test('Phase 9.52 (4): Trending Visa Guides & Tools (2026) links all 9 canonical 
     '/golden-visa',
     '/tools/cost-calculator',
     '/visa-rejection-appeal',
+    '/pet-travel',
   ];
 
   for (const href of expectedHrefs) {

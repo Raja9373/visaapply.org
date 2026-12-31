@@ -39,6 +39,7 @@ import {
 } from '../config/immigrationCategories';
 import { VisaDetailRenderer } from '../components/VisaDetailRenderer';
 import { StudyAbroadFinderCompanionCard } from '../components/StudyAbroadFinderCompanionCard';
+import { getPetImportRuleByIso2 } from '../data/petTravelRules';
 import {
   adaptStaticVisaDetailForRenderer,
   isStaticCatalogEnabled,
@@ -1048,6 +1049,50 @@ export function CountryImmigrationDetailPage({
             </a>
           </div>
         </section>
+
+        {/* Contextual Pet Relocation Card (27 Matching Destinations) */}
+        {(() => {
+          const petRule = getPetImportRuleByIso2(lowerCode);
+          if (!petRule) return null;
+          return (
+            <aside
+              aria-label={`Relocating with a Pet to ${countryName}`}
+              data-pet-travel-country-card="true"
+              className="mt-6 bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div className="space-y-1 min-w-0">
+                <h2 className="text-sm sm:text-base font-extrabold text-slate-900">
+                  Relocating with a Pet?
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <strong>{petRule.riskProfile}</strong> · Quarantine: {petRule.quarantineSummary}.
+                  Confirm rules with{' '}
+                  <a
+                    href={petRule.officialPortalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#0B3D91] font-semibold hover:underline"
+                  >
+                    {petRule.officialAuthorityName}
+                  </a>
+                  .
+                </p>
+              </div>
+              <a
+                href="/pet-travel"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate('/pet-travel');
+                  }
+                }}
+                className="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-white hover:bg-blue-50 border border-slate-300 text-xs font-bold text-[#0B3D91] whitespace-nowrap shrink-0 transition-colors"
+              >
+                Pet Travel &amp; RNATT Calculator →
+              </a>
+            </aside>
+          );
+        })()}
 
         {/* Neighboring / Related Country Visa Guides */}
         {isCanonicalSlugRoute && relatedCountryGuides.length > 0 ? (

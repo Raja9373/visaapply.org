@@ -202,3 +202,47 @@ test('Phase 9.54 (6): Phase 2 airline pet policy directory (15 carriers) has val
     assert.ok(ssr.ssrBodyHtml.includes(entry.officialPolicyUrl), `Missing SSR airline URL for ${entry.airline}`);
   }
 });
+
+test('Phase 9.54 (7): Phase 3 cross-linking on all 27 country hubs, homepage Trending block, XML/HTML sitemaps, and rel=noopener noreferrer', () => {
+  // 1. Contextual "Relocating with a Pet?" card on all 27 matching country hubs (SSR)
+  for (const rule of PET_IMPORT_COUNTRY_RULES) {
+    const ssr = renderRouteSsrPayload(`/immigration/${rule.iso2}`);
+    assert.equal(ssr.statusCode, 200);
+    assert.ok(ssr.ssrBodyHtml.includes('data-pet-travel-country-card="true"'), `Missing pet card on /immigration/${rule.iso2}`);
+    assert.ok(ssr.ssrBodyHtml.includes('Relocating with a Pet?'), `Missing pet heading on /immigration/${rule.iso2}`);
+    assert.ok(ssr.ssrBodyHtml.includes('href="/pet-travel"'), `Missing /pet-travel link on /immigration/${rule.iso2}`);
+  }
+
+  // Non-matching country should NOT render the pet card
+  const nonMatching = renderRouteSsrPayload('/immigration/in');
+  assert.ok(!nonMatching.ssrBodyHtml.includes('data-pet-travel-country-card="true"'), 'Non-matching country hub /immigration/in should not show pet rule card');
+
+  // 2. React CountryImmigrationDetailPage wires pet card cleanly
+  const detailSrc = fs.readFileSync('src/pages/CountryImmigrationDetailPage.tsx', 'utf8');
+  assert.ok(detailSrc.includes('getPetImportRuleByIso2'));
+  assert.ok(detailSrc.includes('data-pet-travel-country-card="true"'));
+
+  // 3. Homepage Trending block links to /pet-travel
+  const homeSsr = renderRouteSsrPayload('/');
+  assert.ok(homeSsr.ssrBodyHtml.includes('href="/pet-travel"'), 'Homepage SSR must link to /pet-travel in Trending block');
+
+  // 4. XML sitemaps (root, static core, total = 2,035) and HTML sitemap include /pet-travel
+  const rootXml = fs.readFileSync('public/sitemap.xml', 'utf8');
+  const coreXml = fs.readFileSync('public/sitemaps-static/sitemap-static-core.xml', 'utf8');
+  const locs = [...rootXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+  assert.equal(locs.length, 2035);
+  assert.ok(locs.includes(PET_TRAVEL_CANONICAL_URL), 'public/sitemap.xml must include /pet-travel');
+  assert.ok(coreXml.includes(PET_TRAVEL_CANONICAL_URL), 'sitemap-static-core.xml must include /pet-travel');
+
+  const sitemapPageSrc = fs.readFileSync('src/pages/SitemapPage.tsx', 'utf8');
+  assert.ok(sitemapPageSrc.includes("url: '/pet-travel'"), 'SitemapPage.tsx must list /pet-travel');
+
+  // 5. All external pet portal & airline links on /pet-travel SSR use rel="noopener noreferrer" and HTTPS
+  const petSsr = renderRouteSsrPayload(PET_TRAVEL_ROUTE_PATH);
+  const externalAnchors = [...petSsr.ssrBodyHtml.matchAll(/<a\s+[^>]*target="_blank"[^>]*>/g)].map((m) => m[0]);
+  assert.ok(externalAnchors.length >= 42, `Expected at least 42 external anchors (27 countries + 15 airlines), got ${externalAnchors.length}`);
+  for (const tag of externalAnchors) {
+    assert.ok(tag.includes('href="https://'), `External link must use HTTPS: ${tag}`);
+    assert.ok(tag.includes('rel="noopener noreferrer"'), `External link must include rel="noopener noreferrer": ${tag}`);
+  }
+});

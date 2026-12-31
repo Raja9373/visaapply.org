@@ -46,4 +46,5 @@ export const HOMEPAGE_TRENDING_LINKS: ReadonlyArray<{
   { href: '/golden-visa', label: 'Golden Visa Comparison', tag: 'Residency' },
   { href: '/tools/cost-calculator', label: 'Visa Cost Calculator', tag: 'Tool' },
   { href: '/visa-rejection-appeal', label: 'Refusal & Appeal Guide', tag: 'Appeals' },
+  { href: '/pet-travel', label: 'Pet Travel & Rabies Titer Hub', tag: 'Pets' },
 ];

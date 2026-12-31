@@ -74,6 +74,7 @@ const PUBLIC_CONSULAR_TOOLS: ReadonlyArray<{ url: string; label: string; sub: st
   { url: '/dummy-ticket', label: 'Flight & Hotel Reservation Guide', sub: 'Refundable itinerary & embassy booking standards' },
   { url: '/passport-seva-guide', label: 'Passport Seva Guide', sub: 'New passport, renewal & Tatkal procedures' },
   { url: '/oci-pio-guide', label: 'OCI / PIO Card Guide', sub: 'Eligibility and checklist for overseas applicants' },
+  { url: '/pet-travel', label: 'Pet Travel & Rabies Titer Hub', sub: 'RNATT countdown calculator, 27-country import rules & 15 airline policies' },
   { url: '/flights', label: 'International Flight & Hotel Search', sub: 'Compare international flight and hotel availability' },
 ];
 

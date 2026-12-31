@@ -605,3 +605,12 @@ export function filterAirlinePetPolicies(
     );
   });
 }
+
+const PET_IMPORT_RULES_BY_ISO2 = new Map<string, PetImportCountryRule>(
+  PET_IMPORT_COUNTRY_RULES.map((rule) => [rule.iso2.toLowerCase(), rule])
+);
+
+export function getPetImportRuleByIso2(iso2?: string): PetImportCountryRule | undefined {
+  if (!iso2) return undefined;
+  return PET_IMPORT_RULES_BY_ISO2.get(iso2.trim().toLowerCase());
+}

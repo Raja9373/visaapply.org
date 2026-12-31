@@ -59,6 +59,7 @@ import {
 } from '../data/petTravelConfig.js';
 import {
   AIRLINE_PET_POLICIES,
+  getPetImportRuleByIso2,
   PET_IMPORT_COUNTRY_RULES,
 } from '../data/petTravelRules.js';
 import {
@@ -3149,6 +3150,15 @@ function buildCountryHubSsrHtml(params: {
   </aside>`
     : '';
 
+  const petRule = getPetImportRuleByIso2(code);
+  const petTravelCardHtml = petRule
+    ? `<aside aria-label="Relocating with a Pet to ${escapeHtml(countryName)}" data-pet-travel-country-card="true" style="border:1px solid #cbd5e1;background:#f8fafc;border-radius:12px;padding:14px 18px;margin:0 0 20px 0;">
+    <h2 style="font-size:16px;font-weight:700;margin:0 0 4px 0;">Relocating with a Pet?</h2>
+    <p style="font-size:14px;color:#334155;margin:0 0 8px 0;"><strong>${escapeHtml(petRule.riskProfile)}</strong> &bull; Quarantine: ${escapeHtml(petRule.quarantineSummary)}. Official source: <a href="${escapeHtml(petRule.officialPortalUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(petRule.officialAuthorityName)}</a>.</p>
+    <a href="/pet-travel">Open Pet Travel &amp; RNATT Timeline Calculator &rarr;</a>
+  </aside>`
+    : '';
+
   return `<main class="ssr-active-country" data-active-country="true" style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
   <nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:16px;">
     ${
@@ -3171,6 +3181,7 @@ function buildCountryHubSsrHtml(params: {
   <ul style="padding-left:20px;margin:0 0 24px 0;">${categorySubLinksHtml}</ul>
   ${verifiedProgramsForCountry ? `<h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Statutory Immigration Programs in ${escapeHtml(countryName)}</h2>\n  <ul style="padding-left:20px;margin:0 0 24px 0;">${verifiedProgramsForCountry}</ul>` : ''}
   ${studyCompanionHtml}
+  ${petTravelCardHtml}
   ${neighborLinksHtml}
   <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Free Visa Tools &amp; Planning Guides</h2>
   <ul style="padding-left:20px;margin:0 0 24px 0;">
