@@ -56,6 +56,13 @@ import {
   VISA_AUTOFILL_TITLE,
 } from './data/visaAutofillConfig';
 import {
+  PET_TRAVEL_BREADCRUMB_NAME,
+  PET_TRAVEL_DESCRIPTION,
+  PET_TRAVEL_FAQS,
+  PET_TRAVEL_ROUTE_PATH,
+  PET_TRAVEL_TITLE,
+} from './data/petTravelConfig';
+import {
   HOMEPAGE_FAQ_HEADING,
   HOMEPAGE_FAQS,
   HOMEPAGE_QUICK_ANSWER_TEXT,
@@ -91,6 +98,7 @@ const GoldenVisaPage = React.lazy(() => import('./pages/GoldenVisaPage').then(m 
 const DummyTicketPage = React.lazy(() => import('./pages/DummyTicketPage').then(m => ({ default: m.DummyTicketPage })));
 const CoverLetterGeneratorPage = React.lazy(() => import('./pages/CoverLetterGeneratorPage').then(m => ({ default: m.CoverLetterGeneratorPage })));
 const VisaFormAutofillPage = React.lazy(() => import('./pages/VisaFormAutofillPage').then(m => ({ default: m.VisaFormAutofillPage })));
+const PetTravelHubPage = React.lazy(() => import('./pages/PetTravelHubPage').then(m => ({ default: m.PetTravelHubPage })));
 const EmbassySlotAlertPage = React.lazy(() => import('./pages/EmbassySlotAlertPage').then(m => ({ default: m.EmbassySlotAlertPage })));
 const PhotoResizerPage = React.lazy(() => import('./pages/PhotoResizerPage').then(m => ({ default: m.PhotoResizerPage })));
 const VisaRejectionAppealPage = React.lazy(() => import('./pages/VisaRejectionAppealPage').then(m => ({ default: m.VisaRejectionAppealPage })));
@@ -560,6 +568,7 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
   const isCoverLetter =
     cleanNoQueryPath === '/cover-letter-generator' || cleanNoQueryPath === '/tools/visa-cover-letter-generator';
   const isVisaFormAutofill = cleanNoQueryPath === '/tools/visa-form-autofill';
+  const isPetTravel = cleanNoQueryPath === PET_TRAVEL_ROUTE_PATH;
   const isSlotAlert = path === '/embassy-slot-alert' || path === '/embassy-slot-alert/';
   const isPhotoResizer =
     cleanNoQueryPath === '/photo-resizer' || cleanNoQueryPath === '/tools/visa-photo-resizer-300-dpi';
@@ -803,6 +812,9 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
   } else if (isVisaFormAutofill) {
     title = VISA_AUTOFILL_TITLE;
     description = VISA_AUTOFILL_DESCRIPTION;
+  } else if (isPetTravel) {
+    title = PET_TRAVEL_TITLE;
+    description = PET_TRAVEL_DESCRIPTION;
   } else if (isCoverLetter) {
     title = 'Free Cover Letter Generator for Visa – VisaApply.org';
     description = 'Auto-generate a proper formal visa cover letter in English for Schengen, USA, UK, Canada, and 249 nations. Free instant PDF download with ties to home country.';
@@ -1095,6 +1107,8 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "Embassy Slot Alert", "item": `${baseUrl}/embassy-slot-alert` });
   } else if (isVisaFormAutofill) {
     breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "Smart Visa Form Auto-Fill", "item": `${baseUrl}/tools/visa-form-autofill` });
+  } else if (isPetTravel) {
+    breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": PET_TRAVEL_BREADCRUMB_NAME, "item": `${baseUrl}${PET_TRAVEL_ROUTE_PATH}` });
   } else if (isPhotoResizer) {
     breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "Visa Photo Resizer", "item": `${baseUrl}/photo-resizer` });
   } else if (isRejectionAppeal) {
@@ -1504,6 +1518,38 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
           "@type": "FAQPage",
           "@id": `${canonicalHref}#faq`,
           "mainEntity": VISA_AUTOFILL_FAQS.map((f) => ({
+            "@type": "Question",
+            "name": f.question,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": f.answer
+            }
+          }))
+        }
+      );
+    } else if (isPetTravel) {
+      schemas.push(
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          "@id": `${canonicalHref}#webapp`,
+          "name": PET_TRAVEL_TITLE,
+          "description": PET_TRAVEL_DESCRIPTION,
+          "url": canonicalHref,
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Web Browser",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "@id": `${canonicalHref}#faq`,
+          "mainEntity": PET_TRAVEL_FAQS.map((f) => ({
             "@type": "Question",
             "name": f.question,
             "acceptedAnswer": {
@@ -3811,6 +3857,7 @@ export default function App() {
   const isCoverLetter =
     cleanRoutePathname === '/cover-letter-generator' || cleanRoutePathname === '/tools/visa-cover-letter-generator';
   const isVisaFormAutofill = cleanRoutePathname === '/tools/visa-form-autofill';
+  const isPetTravel = cleanRoutePathname === PET_TRAVEL_ROUTE_PATH;
   const isSlotAlert = routePath === '/embassy-slot-alert' || routePath === '/embassy-slot-alert/';
   const isPhotoResizer =
     cleanRoutePathname === '/photo-resizer' || cleanRoutePathname === '/tools/visa-photo-resizer-300-dpi';
@@ -3972,7 +4019,7 @@ export default function App() {
     cleanPathSlug
   );
 
-  const isBlogMatch = !isHome && !isAnyAdminRoute && !isCanonicalPathway && !staticProgramRouteMatch && !isAtlysVsVisaApply && !isGoldenVisa && !isDummyTicket && !isCoverLetter && !isVisaFormAutofill && !isSlotAlert && !isPhotoResizer && !isRejectionAppeal && !isSopGenerator && !isVisaTracking && !isVisaMap && !isMultiCountryPlanner && !isBankStatementGuide && !isTravelInsuranceCompare && !isEsim249 && !isForexCardCompare && !isSponsorshipFinder && !isWorkPermitGuide && !isStudentVisaUniversity && !isPassportSevaGuide && !isOciPioGuide && !isScholarshipFinder && !isImmigrationHub && !isCountryDirectory && !immigrationDetailMatch && !countrySlugMatch && !rawCountrySlugMatch && !isRoutes && !corridorRouteMatch && !matchedProgrammaticHub && !cleanRoutePathname.startsWith('/passport/') && !isAbout && !isFlights && !isBlogs && !interviewMatch && !isAudit && !isContact && !isPrivacy && !isTerms && !isSitemap && !isVerification && !isCostCalculator && !isFundsCalculator && !isTimelinePlanner && !isDocumentChecklist && !isStayCalculator && !isReadinessChecker && !isEligibilityChecker && !isFamilyPlanner && !isVisaComparison && !isSourceVerifier && !isIntelligenceHub && !isGlobalDataCoverage && !isGlobalVerificationPilot && !isEvidenceTraceability && !isOfficialSourceMonitoring && !isGlobalVisaCoverageAudit &&
+  const isBlogMatch = !isHome && !isAnyAdminRoute && !isCanonicalPathway && !staticProgramRouteMatch && !isAtlysVsVisaApply && !isGoldenVisa && !isDummyTicket && !isCoverLetter && !isVisaFormAutofill && !isPetTravel && !isSlotAlert && !isPhotoResizer && !isRejectionAppeal && !isSopGenerator && !isVisaTracking && !isVisaMap && !isMultiCountryPlanner && !isBankStatementGuide && !isTravelInsuranceCompare && !isEsim249 && !isForexCardCompare && !isSponsorshipFinder && !isWorkPermitGuide && !isStudentVisaUniversity && !isPassportSevaGuide && !isOciPioGuide && !isScholarshipFinder && !isImmigrationHub && !isCountryDirectory && !immigrationDetailMatch && !countrySlugMatch && !rawCountrySlugMatch && !isRoutes && !corridorRouteMatch && !matchedProgrammaticHub && !cleanRoutePathname.startsWith('/passport/') && !isAbout && !isFlights && !isBlogs && !interviewMatch && !isAudit && !isContact && !isPrivacy && !isTerms && !isSitemap && !isVerification && !isCostCalculator && !isFundsCalculator && !isTimelinePlanner && !isDocumentChecklist && !isStayCalculator && !isReadinessChecker && !isEligibilityChecker && !isFamilyPlanner && !isVisaComparison && !isSourceVerifier && !isIntelligenceHub && !isGlobalDataCoverage && !isGlobalVerificationPilot && !isEvidenceTraceability && !isOfficialSourceMonitoring && !isGlobalVisaCoverageAudit &&
     !isLevel1Match && !isLevel2Match && !isLevel3Match && (
       isCanonicalPublishedEditorialSlug || Boolean(blogSlugMatch) || Boolean(matchedBlogArticle) || (
         !cleanPathSlug.includes('/') && (cleanPathSlug.includes('guide') || cleanPathSlug.includes('blog') || cleanPathSlug.includes('visa'))
@@ -4084,7 +4131,7 @@ export default function App() {
                 aria-controls={servicesDropdownOpen ? 'desktop-services-menu' : undefined}
                 onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
                 className={`min-h-[32px] flex items-center gap-0.5 xl:gap-1 transition-colors cursor-pointer px-1 xl:px-1.5 py-1.5 rounded-lg whitespace-nowrap ${
-                  isDummyTicket || isCoverLetter || isVisaFormAutofill || isSlotAlert || isPhotoResizer || isRejectionAppeal || isSopGenerator || isVisaTracking || isVisaMap || isMultiCountryPlanner || isBankStatementGuide || isTravelInsuranceCompare || isEsim249 || isForexCardCompare || isSponsorshipFinder || isWorkPermitGuide || isStudentVisaUniversity || isPassportSevaGuide || isOciPioGuide || isScholarshipFinder
+                  isDummyTicket || isCoverLetter || isVisaFormAutofill || isPetTravel || isSlotAlert || isPhotoResizer || isRejectionAppeal || isSopGenerator || isVisaTracking || isVisaMap || isMultiCountryPlanner || isBankStatementGuide || isTravelInsuranceCompare || isEsim249 || isForexCardCompare || isSponsorshipFinder || isWorkPermitGuide || isStudentVisaUniversity || isPassportSevaGuide || isOciPioGuide || isScholarshipFinder
                     ? 'text-amber-300 font-bold' 
                     : 'text-blue-100 hover:text-white'
                 }`}
@@ -4302,6 +4349,23 @@ export default function App() {
                     <div>
                       <div className="text-white">Smart Visa Form Auto-Fill</div>
                       <div className="text-[10px] text-emerald-300 font-medium">100% Browser-Side Drafts &amp; PDF</div>
+                    </div>
+                  </a>
+                  <a
+                    href="/pet-travel"
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        navigate('/pet-travel');
+                        setServicesDropdownOpen(false);
+                      }
+                    }}
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold"
+                  >
+                    <Globe className="w-4 h-4 text-amber-300 shrink-0" />
+                    <div>
+                      <div className="text-white">Pet Travel &amp; RNATT Hub</div>
+                      <div className="text-[10px] text-blue-200 font-normal">Rabies Titer Timeline Calculator</div>
                     </div>
                   </a>
                   <button
@@ -4571,6 +4635,9 @@ export default function App() {
                 <button onClick={() => { navigate('/tools/visa-form-autofill'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-emerald-200 hover:text-white font-semibold transition-colors">
                   📝 Smart Visa Form Auto-Fill Assistant
                 </button>
+                <button onClick={() => { navigate('/pet-travel'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
+                  🐾 Pet Travel &amp; Rabies Titer Hub
+                </button>
                 <button onClick={() => { navigate('/tools/visa-cover-letter-generator'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
                   📄 Free Visa Cover Letter Generator (PDF)
                 </button>
@@ -4684,6 +4751,8 @@ export default function App() {
           <DummyTicketPage onNavigate={navigate} />
         ) : isVisaFormAutofill ? (
           <VisaFormAutofillPage onNavigate={navigate} />
+        ) : isPetTravel ? (
+          <PetTravelHubPage onNavigate={navigate} />
         ) : isCoverLetter ? (
           <CoverLetterGeneratorPage onNavigate={navigate} />
         ) : isSlotAlert ? (
@@ -5063,6 +5132,21 @@ export default function App() {
                 >
                   <span>📝</span>
                   <span>Smart Visa Form Auto-Fill</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/pet-travel"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      navigate('/pet-travel');
+                    }
+                  }}
+                  className="text-blue-200 hover:text-white font-semibold transition-colors flex items-center gap-1.5"
+                >
+                  <span>🐾</span>
+                  <span>Pet Travel &amp; RNATT Hub</span>
                 </a>
               </li>
               <li>

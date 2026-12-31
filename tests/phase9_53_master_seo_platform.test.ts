@@ -86,7 +86,7 @@ test('Phase 9.53 (1): Zero orphan pages across all 2,034 canonical sitemap URLs 
 
 test('Phase 9.53 (2): Zero oversized meta descriptions (>170 chars) across registry (excluding locked / CTR spec), corridors, editorial guides, and core SSR routes', () => {
   for (const [route, meta] of Object.entries(STATIC_ROUTE_SEO_REGISTRY)) {
-    if (route === '/') continue; // Locked exact high-CTR spec tested in phase9_52
+    if (route === '/' || route === '/pet-travel') continue; // Locked exact user specs tested in phase9_52 / phase9_54
     assert.ok(
       meta.description.length <= 170,
       `STATIC_ROUTE_SEO_REGISTRY[${route}] description too long (${meta.description.length}): ${meta.description}`

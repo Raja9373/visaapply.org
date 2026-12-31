@@ -51,6 +51,15 @@ import {
   VISA_AUTOFILL_TITLE,
 } from '../data/visaAutofillConfig.js';
 import {
+  AIRLINE_POLICY_COMPARISON,
+  OFFICIAL_PET_PORTALS,
+  PET_TRAVEL_FAQ_HEADING,
+  PET_TRAVEL_FAQS,
+  PET_TRAVEL_H1,
+  PET_TRAVEL_QUICK_ANSWER,
+  PET_TRAVEL_ROUTE_PATH,
+} from '../data/petTravelConfig.js';
+import {
   HOMEPAGE_FAQ_HEADING,
   HOMEPAGE_FAQS,
   HOMEPAGE_QUICK_ANSWER_TEXT,
@@ -2459,6 +2468,7 @@ const TOOL_SCHEMA_PATHS = new Set<string>([
   '/tools/visa-photo-resizer-300-dpi',
   '/tools/schengen-bank-statement-calculator',
   '/tools/visa-form-autofill',
+  '/pet-travel',
   '/immigration-hub',
   '/photo-resizer',
   '/cover-letter-generator',
@@ -2562,6 +2572,8 @@ function buildStaticRouteJsonLd(params: {
     });
     if (isAutofillRoute) {
       graph.push(buildFaqPageSchemaNode(canonicalUrl, [...VISA_AUTOFILL_FAQS]));
+    } else if (cleanPath === PET_TRAVEL_ROUTE_PATH) {
+      graph.push(buildFaqPageSchemaNode(canonicalUrl, [...PET_TRAVEL_FAQS]));
     }
   } else if (!noindex && COLLECTION_SCHEMA_PATHS.has(cleanPath)) {
     graph.push({
@@ -3568,6 +3580,45 @@ function buildStandaloneToolSsrSection(cleanPath: string): string {
   </section>`;
   }
 
+  if (cleanPath === PET_TRAVEL_ROUTE_PATH) {
+    const portalRows = OFFICIAL_PET_PORTALS.map(
+      (portal) =>
+        `<li><a href="${escapeHtml(portal.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(portal.region)} — ${escapeHtml(portal.authority)} (${escapeHtml(portal.domain)})</a>: ${escapeHtml(portal.summary)}</li>`
+    ).join('\n      ');
+    const airlineRows = AIRLINE_POLICY_COMPARISON.map(
+      (row) =>
+        `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 10px;"><strong>${escapeHtml(row.mode)}</strong></td><td style="padding:8px 10px;">${escapeHtml(row.typicalLimit)}</td><td style="padding:8px 10px;">${escapeHtml(row.carrierStandard)}</td><td style="padding:8px 10px;">${escapeHtml(row.notes)}</td></tr>`
+    ).join('\n        ');
+    const faqSsr = buildFaqSectionSsrHtml(
+      PET_TRAVEL_FAQ_HEADING,
+      [...PET_TRAVEL_FAQS]
+    );
+    return `<section aria-label="Pet Travel Guide &amp; Official Import Portals" data-standalone-tool="pet-travel" style="border:1px solid #cbd5e1;background:#f8fafc;border-radius:12px;padding:18px;margin:0 0 22px 0;">
+    <h2 style="font-size:20px;font-weight:800;margin:0 0 10px 0;">Rabies Titer (RNATT) &amp; Travel Countdown Calculator (2026)</h2>
+    <p style="font-size:15px;color:#334155;margin:0 0 10px 0;">Use the interactive client-side calculator on this page to work backward from your planned departure date based on origin risk category (High-Risk / Unlisted, Rabies-Free / Listed Low-Risk, or EU/UK/US Domestic-Style Standard), species (dog or cat), and microchip status. Standard frameworks include ISO 11784/11785 15-digit microchipping before vaccination, rabies vaccination, RNATT titer blood draw (typically 30 days after vaccination for unlisted origins), mandatory waiting period (90 days for EU/UK listed rules or 180 days for strict rabies-free destinations like Japan and Australia), and official veterinary health certificate endorsement 5–10 days before departure.</p>
+    <p style="font-size:13px;color:#475569;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:0 0 16px 0;"><strong>Planning Disclaimer:</strong> Timelines are planning estimates based on standard official frameworks. Always verify exact dates, approved laboratories, and permit requirements with an accredited veterinarian and the destination&apos;s official agriculture or veterinary authority.</p>
+    <h2 style="font-size:18px;font-weight:700;margin:0 0 8px 0;">Official Government Pet Import Requirements</h2>
+    <ul style="padding-left:20px;margin:0 0 16px 0;font-size:14px;color:#1e293b;">
+      ${portalRows}
+    </ul>
+    <h2 style="font-size:18px;font-weight:700;margin:0 0 8px 0;">Airline Pet Transport Modes: In-Cabin vs. Checked Baggage vs. Cargo</h2>
+    <table style="width:100%;border-collapse:collapse;border:1px solid #cbd5e1;font-size:13px;background:#fff;margin:0 0 16px 0;">
+      <thead>
+        <tr style="background:#f1f5f9;border-bottom:1px solid #cbd5e1;">
+          <th style="text-align:left;padding:8px 10px;">Transport Mode</th>
+          <th style="text-align:left;padding:8px 10px;">Typical Limit</th>
+          <th style="text-align:left;padding:8px 10px;">Carrier / Crate Standard</th>
+          <th style="text-align:left;padding:8px 10px;">Policy Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${airlineRows}
+      </tbody>
+    </table>
+    ${faqSsr}
+  </section>`;
+  }
+
   return '';
 }
 
@@ -3624,6 +3675,13 @@ function buildStaticDirectorySsrHtml(params: {
     ? buildFaqSectionSsrHtml(HOMEPAGE_FAQ_HEADING, [...HOMEPAGE_FAQS])
     : '';
 
+  const isPetTravelRoute = cleanPath === PET_TRAVEL_ROUTE_PATH;
+  const petTravelQuickAnswerHtml = isPetTravelRoute
+    ? `<aside aria-label="Quick Answer" data-pet-travel-quick-answer="true" style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;padding:14px 18px;margin:0 0 18px 0;font-size:15px;color:#0f172a;line-height:1.6;">
+    <p style="margin:0;">${escapeHtml(PET_TRAVEL_QUICK_ANSWER)}</p>
+  </aside>`
+    : '';
+
   return `<header style="max-width:1120px;margin:0 auto;padding:16px 16px 0;font-family:system-ui,sans-serif;">
   <nav aria-label="Primary navigation" style="display:flex;flex-wrap:wrap;gap:14px;font-size:13px;font-weight:700;padding-bottom:12px;border-bottom:1px solid #e2e8f0;">
     <a href="/">Home</a>
@@ -3637,9 +3695,9 @@ function buildStaticDirectorySsrHtml(params: {
   </nav>
 </header>
 <main style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
-  ${cleanPath !== '/' ? `<nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:14px;color:#475569;"><a href="/">Home</a> &rsaquo; <span>${escapeHtml(title.replace(/\s*[–—|]\s*VisaApply\.org.*$/i, ''))}</span></nav>` : ''}
-  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(title)}</h1>
-  ${homepageQuickAnswerHtml}
+  ${cleanPath !== '/' ? `<nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:14px;color:#475569;"><a href="/">Home</a> &rsaquo; <span>${escapeHtml(isPetTravelRoute ? 'Pet Travel Hub' : title.replace(/\s*[–—|]\s*VisaApply\.org.*$/i, ''))}</span></nav>` : ''}
+  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(isPetTravelRoute ? PET_TRAVEL_H1 : title)}</h1>
+  ${homepageQuickAnswerHtml}${petTravelQuickAnswerHtml}
   <p style="font-size:16px;color:#334155;margin:0 0 20px 0;">${escapeHtml(description)}</p>
   ${homepageTrendingHtml}
   ${standaloneToolSectionHtml}
@@ -3700,6 +3758,7 @@ function buildStaticDirectorySsrHtml(params: {
       <li><a href="/dummy-ticket">Flight &amp; Hotel Reservation Guide</a></li>
       <li><a href="/passport-seva-guide">Passport Seva Guide</a></li>
       <li><a href="/oci-pio-guide">OCI / PIO Card Guide</a></li>
+      <li><a href="/pet-travel">Pet Travel &amp; Rabies Titer Hub (2026)</a></li>
       <li><a href="/flights">International Flight &amp; Hotel Search</a></li>
     </ul>
     <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Published Editorial Guides</h2>

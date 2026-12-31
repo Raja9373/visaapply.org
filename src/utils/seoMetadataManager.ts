@@ -17,6 +17,12 @@ import {
   HOMEPAGE_SEO_DESCRIPTION,
   HOMEPAGE_SEO_TITLE,
 } from '../data/homepageSeoConfig.js';
+import {
+  PET_TRAVEL_BREADCRUMB_NAME,
+  PET_TRAVEL_DESCRIPTION,
+  PET_TRAVEL_ROUTE_PATH,
+  PET_TRAVEL_TITLE,
+} from '../data/petTravelConfig.js';
 
 export interface SeoMetadataPayload {
   title: string;
@@ -690,6 +696,11 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
     title: VISA_AUTOFILL_TITLE,
     description: VISA_AUTOFILL_DESCRIPTION,
     breadcrumbName: 'Smart Visa Form Auto-Fill',
+  },
+  [PET_TRAVEL_ROUTE_PATH]: {
+    title: PET_TRAVEL_TITLE,
+    description: PET_TRAVEL_DESCRIPTION,
+    breadcrumbName: PET_TRAVEL_BREADCRUMB_NAME,
   },
   ...Object.fromEntries(
     ALL_PROGRAMMATIC_HUBS.map((hub) => [
