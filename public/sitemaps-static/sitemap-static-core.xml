@@ -389,6 +389,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/pet-travel" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/2027-pr-work-permit-intakes</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/2027-pr-work-permit-intakes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/2027-pr-work-permit-intakes" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/about</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>

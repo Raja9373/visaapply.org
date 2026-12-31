@@ -226,11 +226,11 @@ test('Phase 9.54 (7): Phase 3 cross-linking on all 27 country hubs, homepage Tre
   const homeSsr = renderRouteSsrPayload('/');
   assert.ok(homeSsr.ssrBodyHtml.includes('href="/pet-travel"'), 'Homepage SSR must link to /pet-travel in Trending block');
 
-  // 4. XML sitemaps (root, static core, total = 2,035) and HTML sitemap include /pet-travel
+  // 4. XML sitemaps (root, static core, total = 2,036) and HTML sitemap include /pet-travel
   const rootXml = fs.readFileSync('public/sitemap.xml', 'utf8');
   const coreXml = fs.readFileSync('public/sitemaps-static/sitemap-static-core.xml', 'utf8');
   const locs = [...rootXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 2035);
+  assert.equal(locs.length, 2036);
   assert.ok(locs.includes(PET_TRAVEL_CANONICAL_URL), 'public/sitemap.xml must include /pet-travel');
   assert.ok(coreXml.includes(PET_TRAVEL_CANONICAL_URL), 'sitemap-static-core.xml must include /pet-travel');
 

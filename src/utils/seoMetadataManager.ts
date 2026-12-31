@@ -23,6 +23,12 @@ import {
   PET_TRAVEL_ROUTE_PATH,
   PET_TRAVEL_TITLE,
 } from '../data/petTravelConfig.js';
+import {
+  INTAKES_2027_BREADCRUMB_NAME,
+  INTAKES_2027_DESCRIPTION,
+  INTAKES_2027_ROUTE_PATH,
+  INTAKES_2027_TITLE,
+} from '../data/intakes2027.js';
 
 export interface SeoMetadataPayload {
   title: string;
@@ -701,6 +707,11 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
     title: PET_TRAVEL_TITLE,
     description: PET_TRAVEL_DESCRIPTION,
     breadcrumbName: PET_TRAVEL_BREADCRUMB_NAME,
+  },
+  [INTAKES_2027_ROUTE_PATH]: {
+    title: INTAKES_2027_TITLE,
+    description: INTAKES_2027_DESCRIPTION,
+    breadcrumbName: INTAKES_2027_BREADCRUMB_NAME,
   },
   ...Object.fromEntries(
     ALL_PROGRAMMATIC_HUBS.map((hub) => [

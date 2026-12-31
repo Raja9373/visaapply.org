@@ -47,4 +47,5 @@ export const HOMEPAGE_TRENDING_LINKS: ReadonlyArray<{
   { href: '/tools/cost-calculator', label: 'Visa Cost Calculator', tag: 'Tool' },
   { href: '/visa-rejection-appeal', label: 'Refusal & Appeal Guide', tag: 'Appeals' },
   { href: '/pet-travel', label: 'Pet Travel & Rabies Titer Hub', tag: 'Pets' },
+  { href: '/2027-pr-work-permit-intakes', label: '2027 PR & Work Permit Intakes', tag: '2027' },
 ];

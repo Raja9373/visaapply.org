@@ -63,6 +63,15 @@ import {
   PET_IMPORT_COUNTRY_RULES,
 } from '../data/petTravelRules.js';
 import {
+  INTAKES_2027_BREADCRUMB_NAME,
+  INTAKES_2027_FAQ_HEADING,
+  INTAKES_2027_FAQS,
+  INTAKES_2027_H1,
+  INTAKES_2027_PATHWAYS,
+  INTAKES_2027_QUICK_ANSWER,
+  INTAKES_2027_ROUTE_PATH,
+} from '../data/intakes2027.js';
+import {
   HOMEPAGE_FAQ_HEADING,
   HOMEPAGE_FAQS,
   HOMEPAGE_QUICK_ANSWER_TEXT,
@@ -2589,6 +2598,8 @@ function buildStaticRouteJsonLd(params: {
       dateModified: '2026-12-28',
       publisher: { '@id': 'https://www.visaapply.org/#organization' },
     });
+  } else if (!noindex && cleanPath === INTAKES_2027_ROUTE_PATH) {
+    graph.push(buildFaqPageSchemaNode(canonicalUrl, [...INTAKES_2027_FAQS]));
   }
 
   return {
@@ -3645,6 +3656,37 @@ function buildStandaloneToolSsrSection(cleanPath: string): string {
   </section>`;
   }
 
+  if (cleanPath === INTAKES_2027_ROUTE_PATH) {
+    const pathwayRows = INTAKES_2027_PATHWAYS.map(
+      (p) =>
+        `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 10px;"><strong>${escapeHtml(p.countryName)}</strong> (${escapeHtml(p.iso2.toUpperCase())})</td><td style="padding:8px 10px;">${escapeHtml(p.programName)}</td><td style="padding:8px 10px;">${escapeHtml(p.category)}</td><td style="padding:8px 10px;">${escapeHtml(p.status)}</td><td style="padding:8px 10px;"><a href="${escapeHtml(p.officialPortalUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.officialAuthorityName)}</a> · <a href="${escapeHtml(p.internalProgramPath)}">Visa Hub</a></td></tr>`
+    ).join('\n        ');
+    const faqSsr = buildFaqSectionSsrHtml(
+      INTAKES_2027_FAQ_HEADING,
+      [...INTAKES_2027_FAQS]
+    );
+    return `<section aria-label="2027 PR &amp; Work Permit Intakes Tracker" data-standalone-tool="intakes-2027" style="border:1px solid #cbd5e1;background:#f8fafc;border-radius:12px;padding:18px;margin:0 0 22px 0;">
+    <h2 style="font-size:20px;font-weight:800;margin:0 0 10px 0;">Tracked 2027 PR, Work Permit &amp; Post-Study Pathways (${INTAKES_2027_PATHWAYS.length})</h2>
+    <p style="font-size:15px;color:#334155;margin:0 0 10px 0;">Compare open, rolling, draw-based, and upcoming January 2027 pathways across Canada, Australia, the United Kingdom, Germany, New Zealand, Ireland, the Netherlands, Portugal, and Japan. Use the interactive search and filter buttons to narrow by intake status or pathway category.</p>
+    <p style="font-size:13px;color:#475569;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:0 0 16px 0;"><strong>Official-Source Notice:</strong> VisaApply.org does not publish unverified draw dates, annual quotas, or future statutory salary figures. Always confirm live eligibility rules, caps, and filing fees directly on the linked official government immigration portals.</p>
+    <table style="width:100%;border-collapse:collapse;border:1px solid #cbd5e1;font-size:13px;background:#fff;margin:0 0 16px 0;">
+      <thead>
+        <tr style="background:#f1f5f9;border-bottom:1px solid #cbd5e1;">
+          <th style="text-align:left;padding:8px 10px;">Country</th>
+          <th style="text-align:left;padding:8px 10px;">Program</th>
+          <th style="text-align:left;padding:8px 10px;">Category</th>
+          <th style="text-align:left;padding:8px 10px;">Status</th>
+          <th style="text-align:left;padding:8px 10px;">Official Portal &amp; Hub</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${pathwayRows}
+      </tbody>
+    </table>
+    ${faqSsr}
+  </section>`;
+  }
+
   return '';
 }
 
@@ -3707,6 +3749,12 @@ function buildStaticDirectorySsrHtml(params: {
     <p style="margin:0;">${escapeHtml(PET_TRAVEL_QUICK_ANSWER)}</p>
   </aside>`
     : '';
+  const isIntakes2027Route = cleanPath === INTAKES_2027_ROUTE_PATH;
+  const intakes2027QuickAnswerHtml = isIntakes2027Route
+    ? `<aside aria-label="Quick Answer" data-intakes-2027-quick-answer="true" style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;padding:14px 18px;margin:0 0 18px 0;font-size:15px;color:#0f172a;line-height:1.6;">
+    <p style="margin:0;">${escapeHtml(INTAKES_2027_QUICK_ANSWER)}</p>
+  </aside>`
+    : '';
 
   return `<header style="max-width:1120px;margin:0 auto;padding:16px 16px 0;font-family:system-ui,sans-serif;">
   <nav aria-label="Primary navigation" style="display:flex;flex-wrap:wrap;gap:14px;font-size:13px;font-weight:700;padding-bottom:12px;border-bottom:1px solid #e2e8f0;">
@@ -3721,9 +3769,9 @@ function buildStaticDirectorySsrHtml(params: {
   </nav>
 </header>
 <main style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
-  ${cleanPath !== '/' ? `<nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:14px;color:#475569;"><a href="/">Home</a> &rsaquo; <span>${escapeHtml(isPetTravelRoute ? 'Pet Travel Hub' : title.replace(/\s*[–—|]\s*VisaApply\.org.*$/i, ''))}</span></nav>` : ''}
-  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(isPetTravelRoute ? PET_TRAVEL_H1 : title)}</h1>
-  ${homepageQuickAnswerHtml}${petTravelQuickAnswerHtml}
+  ${cleanPath !== '/' ? `<nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:14px;color:#475569;"><a href="/">Home</a> &rsaquo; <span>${escapeHtml(isPetTravelRoute ? 'Pet Travel Hub' : isIntakes2027Route ? INTAKES_2027_BREADCRUMB_NAME : title.replace(/\s*[–—|]\s*VisaApply\.org.*$/i, ''))}</span></nav>` : ''}
+  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(isPetTravelRoute ? PET_TRAVEL_H1 : isIntakes2027Route ? INTAKES_2027_H1 : title)}</h1>
+  ${homepageQuickAnswerHtml}${petTravelQuickAnswerHtml}${intakes2027QuickAnswerHtml}
   <p style="font-size:16px;color:#334155;margin:0 0 20px 0;">${escapeHtml(description)}</p>
   ${homepageTrendingHtml}
   ${standaloneToolSectionHtml}
@@ -3785,6 +3833,7 @@ function buildStaticDirectorySsrHtml(params: {
       <li><a href="/passport-seva-guide">Passport Seva Guide</a></li>
       <li><a href="/oci-pio-guide">OCI / PIO Card Guide</a></li>
       <li><a href="/pet-travel">Pet Travel &amp; Rabies Titer Hub (2026)</a></li>
+      <li><a href="/2027-pr-work-permit-intakes">2027 PR &amp; Work Permit Intakes Tracker</a></li>
       <li><a href="/flights">International Flight &amp; Hotel Search</a></li>
     </ul>
     <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Published Editorial Guides</h2>
