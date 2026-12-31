@@ -397,6 +397,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/2027-pr-work-permit-intakes" />
   </url>
   <url>
+    <loc>https://www.visaapply.org/tools/schengen-calculator</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/tools/schengen-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/tools/schengen-calculator" />
+  </url>
+  <url>
+    <loc>https://www.visaapply.org/customs-duty-guide</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.visaapply.org/customs-duty-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visaapply.org/customs-duty-guide" />
+  </url>
+  <url>
     <loc>https://www.visaapply.org/about</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>

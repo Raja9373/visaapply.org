@@ -48,4 +48,6 @@ export const HOMEPAGE_TRENDING_LINKS: ReadonlyArray<{
   { href: '/visa-rejection-appeal', label: 'Refusal & Appeal Guide', tag: 'Appeals' },
   { href: '/pet-travel', label: 'Pet Travel & Rabies Titer Hub', tag: 'Pets' },
   { href: '/2027-pr-work-permit-intakes', label: '2027 PR & Work Permit Intakes', tag: '2027' },
+  { href: '/tools/schengen-calculator', label: 'Schengen 90/180 Calculator', tag: 'Tool' },
+  { href: '/customs-duty-guide', label: 'Customs & Duty-Free Guide', tag: 'Customs' },
 ];

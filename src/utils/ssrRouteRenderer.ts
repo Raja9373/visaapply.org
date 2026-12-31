@@ -78,6 +78,26 @@ import {
   INTAKES_2027_ROUTE_PATH,
 } from '../data/intakes2027.js';
 import {
+  SCHENGEN_AREA_COUNTRIES,
+  SCHENGEN_BORDERS_CODE_URL,
+  SCHENGEN_CALC_BREADCRUMB_NAME,
+  SCHENGEN_CALC_FAQ_HEADING,
+  SCHENGEN_CALC_FAQS,
+  SCHENGEN_CALC_H1,
+  SCHENGEN_CALC_QUICK_ANSWER,
+  SCHENGEN_CALC_ROUTE_PATH,
+  SCHENGEN_OFFICIAL_CALCULATOR_URL,
+} from '../data/schengenCalculator.js';
+import {
+  CUSTOMS_DUTY_BREADCRUMB_NAME,
+  CUSTOMS_DUTY_FAQ_HEADING,
+  CUSTOMS_DUTY_FAQS,
+  CUSTOMS_DUTY_H1,
+  CUSTOMS_DUTY_QUICK_ANSWER,
+  CUSTOMS_DUTY_ROUTE_PATH,
+  CUSTOMS_DUTY_RULES,
+} from '../data/customsDutyRules.js';
+import {
   HOMEPAGE_FAQ_HEADING,
   HOMEPAGE_FAQS,
   HOMEPAGE_QUICK_ANSWER_TEXT,
@@ -2496,6 +2516,7 @@ const TOOL_SCHEMA_PATHS = new Set<string>([
   '/tools/visa-photo-resizer-300-dpi',
   '/tools/schengen-bank-statement-calculator',
   '/tools/visa-form-autofill',
+  '/tools/schengen-calculator',
   '/pet-travel',
   '/immigration-hub',
   '/photo-resizer',
@@ -2602,6 +2623,8 @@ function buildStaticRouteJsonLd(params: {
       graph.push(buildFaqPageSchemaNode(canonicalUrl, [...VISA_AUTOFILL_FAQS]));
     } else if (cleanPath === PET_TRAVEL_ROUTE_PATH) {
       graph.push(buildFaqPageSchemaNode(canonicalUrl, [...PET_TRAVEL_FAQS]));
+    } else if (cleanPath === SCHENGEN_CALC_ROUTE_PATH) {
+      graph.push(buildFaqPageSchemaNode(canonicalUrl, [...SCHENGEN_CALC_FAQS]));
     }
   } else if (!noindex && COLLECTION_SCHEMA_PATHS.has(cleanPath)) {
     graph.push({
@@ -2616,6 +2639,8 @@ function buildStaticRouteJsonLd(params: {
     });
   } else if (!noindex && cleanPath === INTAKES_2027_ROUTE_PATH) {
     graph.push(buildFaqPageSchemaNode(canonicalUrl, [...INTAKES_2027_FAQS]));
+  } else if (!noindex && cleanPath === CUSTOMS_DUTY_ROUTE_PATH) {
+    graph.push(buildFaqPageSchemaNode(canonicalUrl, [...CUSTOMS_DUTY_FAQS]));
   }
 
   return {
@@ -2832,6 +2857,11 @@ function buildPublishedEditorialSsrHtml(params: {
       ${refsHtml}
     </ul>
   </section>
+  ${editorial.slug === 'schengen-90-180-ees-etias-guide' ? `<aside aria-label="Interactive Schengen 90/180-Day Calculator" data-schengen-calc-promo="true" style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;padding:16px 18px;margin:0 0 24px 0;">
+    <h2 style="font-size:17px;font-weight:800;margin:0 0 6px 0;color:#0f172a;">Calculate Your Schengen 90/180-Day Balance</h2>
+    <p style="font-size:14px;color:#334155;margin:0 0 8px 0;">Enter past entry and exit dates to check days used, days remaining, overstay warnings, and your next legal entry date using DST-safe UTC math.</p>
+    <a href="/tools/schengen-calculator" style="color:#0B3D91;font-weight:700;">Open Schengen 90/180-Day Rolling Calculator &rarr;</a>
+  </aside>` : ''}
 
   <section aria-label="Frequently Asked Questions" style="margin-bottom:28px;">
     <h2 style="font-size:20px;font-weight:700;margin:0 0 12px 0;">3. Frequently Asked Questions (${isGlobalGuide ? 'Official Rules' : `${escapeHtml(fromName)} &rarr; ${escapeHtml(toName)}`})</h2>
@@ -3735,6 +3765,57 @@ function buildStandaloneToolSsrSection(cleanPath: string): string {
   </section>`;
   }
 
+  if (cleanPath === SCHENGEN_CALC_ROUTE_PATH) {
+    const memberLinks = SCHENGEN_AREA_COUNTRIES.map(
+      (c) => `<li><a href="/immigration/${escapeHtml(c.code)}">${escapeHtml(c.name)} (${escapeHtml(c.code.toUpperCase())}) Official Visa Hub</a></li>`
+    ).join('\n        ');
+    const faqSsr = buildFaqSectionSsrHtml(
+      SCHENGEN_CALC_FAQ_HEADING,
+      [...SCHENGEN_CALC_FAQS]
+    );
+    return `<section aria-label="Schengen 90/180-Day Rolling Calculator Overview" data-standalone-tool="schengen-calculator" style="border:1px solid #cbd5e1;background:#f8fafc;border-radius:12px;padding:18px;margin:0 0 22px 0;">
+    <h2 style="font-size:20px;font-weight:800;margin:0 0 10px 0;">How Our Zero-API-Key Schengen 90/180-Day Calculator Works</h2>
+    <p style="font-size:15px;color:#334155;margin:0 0 10px 0;">Enter past and planned Schengen entry and exit dates to compute exact days used inside the preceding 180-day rolling window, days remaining out of 90, overstay warnings, maximum continuous stay from your reference date, and your next earliest legal entry date. All date calculations run 100% locally in your browser using integer UTC day math so daylight-saving transitions never skew totals by &plusmn;1 day.</p>
+    <p style="font-size:14px;color:#334155;margin:0 0 14px 0;"><strong>Official EU Verification:</strong> Always double-check final admission limits on the <a href="${escapeHtml(SCHENGEN_OFFICIAL_CALCULATOR_URL)}" target="_blank" rel="noopener noreferrer">European Commission Short-Stay Calculator</a> and <a href="${escapeHtml(SCHENGEN_BORDERS_CODE_URL)}" target="_blank" rel="noopener noreferrer">Schengen Borders Code (Regulation (EU) 2016/399)</a>. Pair this tool with our <a href="/schengen-90-180-ees-etias-guide">Schengen 90/180 &amp; EES/ETIAS 2026 Guide</a> and <a href="/tools/schengen-bank-statement-calculator">Schengen Bank Statement Calculator</a>.</p>
+    <h2 style="font-size:18px;font-weight:700;margin:0 0 8px 0;">Schengen Area Member States (${SCHENGEN_AREA_COUNTRIES.length} Countries — Combined 90-Day Pool)</h2>
+    <ul style="padding-left:20px;margin:0 0 16px 0;columns:2;font-size:14px;">
+      ${memberLinks}
+    </ul>
+    ${faqSsr}
+  </section>`;
+  }
+
+  if (cleanPath === CUSTOMS_DUTY_ROUTE_PATH) {
+    const customsRows = CUSTOMS_DUTY_RULES.map(
+      (r) =>
+        `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 10px;"><strong>${escapeHtml(r.countryName)}</strong> (${escapeHtml(r.iso2.toUpperCase())})</td><td style="padding:8px 10px;">${escapeHtml(r.alcoholAllowance)}</td><td style="padding:8px 10px;">${escapeHtml(r.tobaccoAllowance)}</td><td style="padding:8px 10px;">${escapeHtml(r.cashDeclarationThreshold)}</td><td style="padding:8px 10px;"><a href="${escapeHtml(r.officialCustomsUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.officialCustomsAuthority)}</a> · <a href="/immigration/${escapeHtml(r.iso2)}">Visa Hub</a></td></tr>`
+    ).join('\n        ');
+    const faqSsr = buildFaqSectionSsrHtml(
+      CUSTOMS_DUTY_FAQ_HEADING,
+      [...CUSTOMS_DUTY_FAQS]
+    );
+    return `<section aria-label="Customs &amp; Duty-Free Baggage Allowances" data-standalone-tool="customs-duty-guide" style="border:1px solid #cbd5e1;background:#f8fafc;border-radius:12px;padding:18px;margin:0 0 22px 0;">
+    <h2 style="font-size:20px;font-weight:800;margin:0 0 10px 0;">Country-by-Country Duty-Free Baggage &amp; Cash Limits (${CUSTOMS_DUTY_RULES.length} Destinations)</h2>
+    <p style="font-size:15px;color:#334155;margin:0 0 10px 0;">Compare typical adult duty-free alcohol, tobacco, gift/electronics, and currency declaration thresholds across 30 major travel destinations. Use the interactive search and filter pills to check strict biosecurity, vape/tobacco rules, and major shopping hubs.</p>
+    <p style="font-size:13px;color:#475569;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:0 0 16px 0;"><strong>Official-Source Notice:</strong> Allowances vary by traveler age, origin (such as EU vs. non-EU arrivals), and residency status. Confirm current statutory rules, gold limits, and medication rules directly on the linked official HTTPS customs portal before travel.</p>
+    <table style="width:100%;border-collapse:collapse;border:1px solid #cbd5e1;font-size:13px;background:#fff;margin:0 0 16px 0;">
+      <thead>
+        <tr style="background:#f1f5f9;border-bottom:1px solid #cbd5e1;">
+          <th style="text-align:left;padding:8px 10px;">Country</th>
+          <th style="text-align:left;padding:8px 10px;">Alcohol</th>
+          <th style="text-align:left;padding:8px 10px;">Tobacco</th>
+          <th style="text-align:left;padding:8px 10px;">Cash Limit</th>
+          <th style="text-align:left;padding:8px 10px;">Official Portal &amp; Hub</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${customsRows}
+      </tbody>
+    </table>
+    ${faqSsr}
+  </section>`;
+  }
+
   return '';
 }
 
@@ -3803,6 +3884,18 @@ function buildStaticDirectorySsrHtml(params: {
     <p style="margin:0;">${escapeHtml(INTAKES_2027_QUICK_ANSWER)}</p>
   </aside>`
     : '';
+  const isSchengenCalcRoute = cleanPath === SCHENGEN_CALC_ROUTE_PATH;
+  const schengenCalcQuickAnswerHtml = isSchengenCalcRoute
+    ? `<aside aria-label="Quick Answer" data-schengen-calc-quick-answer="true" style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;padding:14px 18px;margin:0 0 18px 0;font-size:15px;color:#0f172a;line-height:1.6;">
+    <p style="margin:0;">${escapeHtml(SCHENGEN_CALC_QUICK_ANSWER)}</p>
+  </aside>`
+    : '';
+  const isCustomsDutyRoute = cleanPath === CUSTOMS_DUTY_ROUTE_PATH;
+  const customsDutyQuickAnswerHtml = isCustomsDutyRoute
+    ? `<aside aria-label="Quick Answer" data-customs-duty-quick-answer="true" style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;padding:14px 18px;margin:0 0 18px 0;font-size:15px;color:#0f172a;line-height:1.6;">
+    <p style="margin:0;">${escapeHtml(CUSTOMS_DUTY_QUICK_ANSWER)}</p>
+  </aside>`
+    : '';
 
   const isRoutesPage = cleanPath === '/routes';
   const routesIndiaQuickAnswersHtml = isRoutesPage
@@ -3829,9 +3922,9 @@ function buildStaticDirectorySsrHtml(params: {
   </nav>
 </header>
 <main style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
-  ${cleanPath !== '/' ? `<nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:14px;color:#475569;"><a href="/">Home</a> &rsaquo; <span>${escapeHtml(isPetTravelRoute ? 'Pet Travel Hub' : isIntakes2027Route ? INTAKES_2027_BREADCRUMB_NAME : title.replace(/\s*[–—|]\s*VisaApply\.org.*$/i, ''))}</span></nav>` : ''}
-  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(isPetTravelRoute ? PET_TRAVEL_H1 : isIntakes2027Route ? INTAKES_2027_H1 : title)}</h1>
-  ${homepageQuickAnswerHtml}${petTravelQuickAnswerHtml}${intakes2027QuickAnswerHtml}
+  ${cleanPath !== '/' ? `<nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:14px;color:#475569;"><a href="/">Home</a> &rsaquo; <span>${escapeHtml(isPetTravelRoute ? 'Pet Travel Hub' : isIntakes2027Route ? INTAKES_2027_BREADCRUMB_NAME : isSchengenCalcRoute ? SCHENGEN_CALC_BREADCRUMB_NAME : isCustomsDutyRoute ? CUSTOMS_DUTY_BREADCRUMB_NAME : title.replace(/\s*[–—|]\s*VisaApply\.org.*$/i, ''))}</span></nav>` : ''}
+  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(isPetTravelRoute ? PET_TRAVEL_H1 : isIntakes2027Route ? INTAKES_2027_H1 : isSchengenCalcRoute ? SCHENGEN_CALC_H1 : isCustomsDutyRoute ? CUSTOMS_DUTY_H1 : title)}</h1>
+  ${homepageQuickAnswerHtml}${petTravelQuickAnswerHtml}${intakes2027QuickAnswerHtml}${schengenCalcQuickAnswerHtml}${customsDutyQuickAnswerHtml}
   <p style="font-size:16px;color:#334155;margin:0 0 20px 0;">${escapeHtml(description)}</p>
   ${homepageTrendingHtml}
   ${routesIndiaQuickAnswersHtml}
@@ -3895,6 +3988,8 @@ function buildStaticDirectorySsrHtml(params: {
       <li><a href="/oci-pio-guide">OCI / PIO Card Guide</a></li>
       <li><a href="/pet-travel">Pet Travel &amp; Rabies Titer Hub (2026)</a></li>
       <li><a href="/2027-pr-work-permit-intakes">2027 PR &amp; Work Permit Intakes Tracker</a></li>
+      <li><a href="/tools/schengen-calculator">Schengen 90/180-Day Rolling Counter</a></li>
+      <li><a href="/customs-duty-guide">Customs &amp; Duty-Free Baggage Allowance Guide</a></li>
       <li><a href="/flights">International Flight &amp; Hotel Search</a></li>
     </ul>
     <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Published Editorial Guides</h2>

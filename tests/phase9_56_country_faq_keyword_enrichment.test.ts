@@ -109,7 +109,7 @@ test('Phase 9.56 (3): /routes surfaces India Passport Quick Visa Answers (Englis
   assert.ok(routesSrc.includes("fromLower === 'in'"));
 });
 
-test('Phase 9.56 (4): Homepage SEO metadata, /country/united-states locked CTR spec, and XML sitemap counts (2,036) remain completely untouched', () => {
+test('Phase 9.56 (4): Homepage SEO metadata, /country/united-states locked CTR spec, and XML sitemap counts (2,038) remain completely untouched', () => {
   const homeSsr = renderRouteSsrPayload('/');
   assert.equal(homeSsr.title, HOMEPAGE_SEO_TITLE);
   assert.equal(homeSsr.description, HOMEPAGE_SEO_DESCRIPTION);
@@ -121,6 +121,6 @@ test('Phase 9.56 (4): Homepage SEO metadata, /country/united-states locked CTR s
 
   const rootXml = fs.readFileSync('public/sitemap.xml', 'utf8');
   const locs = [...rootXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 2036, 'Sitemap count must remain untouched at 2,036');
-  assert.equal(new Set(locs).size, 2036);
+  assert.equal(locs.length, 2038, 'Sitemap count must remain untouched at 2,038');
+  assert.equal(new Set(locs).size, 2038);
 });

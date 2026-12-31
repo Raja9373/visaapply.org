@@ -134,7 +134,7 @@ test('Phase 9.55 (3): Dataset integrity (17 pathways, 9 active destinations, HTT
   }
 });
 
-test('Phase 9.55 (4): Homepage metadata untouched, Trending link wired, App/SSR nav wired, XML & HTML sitemaps synced to 2,036 (core=50)', () => {
+test('Phase 9.55 (4): Homepage metadata untouched, Trending link wired, App/SSR nav wired, XML & HTML sitemaps synced to 2,038 (core=52)', () => {
   const homeSsr = renderRouteSsrPayload('/');
   assert.equal(homeSsr.title, HOMEPAGE_SEO_TITLE);
   assert.equal(homeSsr.description, HOMEPAGE_SEO_DESCRIPTION);
@@ -152,8 +152,8 @@ test('Phase 9.55 (4): Homepage metadata untouched, Trending link wired, App/SSR 
   const rootXml = fs.readFileSync('public/sitemap.xml', 'utf8');
   const coreXml = fs.readFileSync('public/sitemaps-static/sitemap-static-core.xml', 'utf8');
   const locs = [...rootXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 2036);
-  assert.equal(new Set(locs).size, 2036);
+  assert.equal(locs.length, 2038);
+  assert.equal(new Set(locs).size, 2038);
   assert.ok(locs.includes(INTAKES_2027_CANONICAL_URL));
   assert.ok(coreXml.includes(INTAKES_2027_CANONICAL_URL));
 

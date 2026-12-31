@@ -728,6 +728,23 @@ export function BlogArticleView({
                   </p>
                 </button>
               )}
+              {slug === 'schengen-90-180-ees-etias-guide' && (
+                <a
+                  href="/tools/schengen-calculator"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate('/tools/schengen-calculator');
+                  }}
+                  className="p-3.5 rounded-xl border border-blue-300 hover:border-[#0B3D91] bg-blue-50 text-left transition-colors block"
+                >
+                  <div className="font-extrabold text-[#0B3D91]">
+                    Schengen 90/180-Day Rolling Calculator
+                  </div>
+                  <p className="text-slate-600 mt-0.5">
+                    Count days used, days remaining &amp; next legal entry date
+                  </p>
+                </a>
+              )}
               <button
                 type="button"
                 onClick={() => navigate('/immigration')}

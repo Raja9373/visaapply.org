@@ -231,6 +231,8 @@ export function generateStaticSitemaps(options: GenerateStaticSitemapsOptions = 
     { path: '/tools/visa-form-autofill', priority: '0.85', freq: 'weekly' },
     { path: '/pet-travel', priority: '0.85', freq: 'weekly' },
     { path: '/2027-pr-work-permit-intakes', priority: '0.85', freq: 'weekly' },
+    { path: '/tools/schengen-calculator', priority: '0.85', freq: 'weekly' },
+    { path: '/customs-duty-guide', priority: '0.85', freq: 'weekly' },
     { path: '/about', priority: '0.6', freq: 'monthly' },
     { path: '/contact', priority: '0.5', freq: 'monthly' },
     { path: '/privacy', priority: '0.4', freq: 'monthly' },

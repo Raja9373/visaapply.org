@@ -76,6 +76,8 @@ const PUBLIC_CONSULAR_TOOLS: ReadonlyArray<{ url: string; label: string; sub: st
   { url: '/oci-pio-guide', label: 'OCI / PIO Card Guide', sub: 'Eligibility and checklist for overseas applicants' },
   { url: '/pet-travel', label: 'Pet Travel & Rabies Titer Hub', sub: 'RNATT countdown calculator, 27-country import rules & 15 airline policies' },
   { url: '/2027-pr-work-permit-intakes', label: '2027 PR & Work Permit Intakes Tracker', sub: 'Open, rolling & upcoming 2027 pathways across 9 destinations' },
+  { url: '/tools/schengen-calculator', label: 'Schengen 90/180-Day Calculator', sub: 'UTC rolling stay counter with next legal entry date' },
+  { url: '/customs-duty-guide', label: 'Customs & Duty-Free Baggage Guide', sub: 'Alcohol, tobacco, cash limits & restrictions across 30 countries' },
   { url: '/flights', label: 'International Flight & Hotel Search', sub: 'Compare international flight and hotel availability' },
 ];
 

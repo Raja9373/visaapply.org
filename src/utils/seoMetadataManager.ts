@@ -29,6 +29,18 @@ import {
   INTAKES_2027_ROUTE_PATH,
   INTAKES_2027_TITLE,
 } from '../data/intakes2027.js';
+import {
+  SCHENGEN_CALC_BREADCRUMB_NAME,
+  SCHENGEN_CALC_DESCRIPTION,
+  SCHENGEN_CALC_ROUTE_PATH,
+  SCHENGEN_CALC_TITLE,
+} from '../data/schengenCalculator.js';
+import {
+  CUSTOMS_DUTY_BREADCRUMB_NAME,
+  CUSTOMS_DUTY_DESCRIPTION,
+  CUSTOMS_DUTY_ROUTE_PATH,
+  CUSTOMS_DUTY_TITLE,
+} from '../data/customsDutyRules.js';
 
 export interface SeoMetadataPayload {
   title: string;
@@ -712,6 +724,16 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
     title: INTAKES_2027_TITLE,
     description: INTAKES_2027_DESCRIPTION,
     breadcrumbName: INTAKES_2027_BREADCRUMB_NAME,
+  },
+  [SCHENGEN_CALC_ROUTE_PATH]: {
+    title: SCHENGEN_CALC_TITLE,
+    description: SCHENGEN_CALC_DESCRIPTION,
+    breadcrumbName: SCHENGEN_CALC_BREADCRUMB_NAME,
+  },
+  [CUSTOMS_DUTY_ROUTE_PATH]: {
+    title: CUSTOMS_DUTY_TITLE,
+    description: CUSTOMS_DUTY_DESCRIPTION,
+    breadcrumbName: CUSTOMS_DUTY_BREADCRUMB_NAME,
   },
   ...Object.fromEntries(
     ALL_PROGRAMMATIC_HUBS.map((hub) => [

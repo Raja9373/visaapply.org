@@ -70,6 +70,20 @@ import {
   INTAKES_2027_TITLE,
 } from './data/intakes2027';
 import {
+  SCHENGEN_CALC_BREADCRUMB_NAME,
+  SCHENGEN_CALC_DESCRIPTION,
+  SCHENGEN_CALC_FAQS,
+  SCHENGEN_CALC_ROUTE_PATH,
+  SCHENGEN_CALC_TITLE,
+} from './data/schengenCalculator';
+import {
+  CUSTOMS_DUTY_BREADCRUMB_NAME,
+  CUSTOMS_DUTY_DESCRIPTION,
+  CUSTOMS_DUTY_FAQS,
+  CUSTOMS_DUTY_ROUTE_PATH,
+  CUSTOMS_DUTY_TITLE,
+} from './data/customsDutyRules';
+import {
   HOMEPAGE_FAQ_HEADING,
   HOMEPAGE_FAQS,
   HOMEPAGE_QUICK_ANSWER_TEXT,
@@ -112,6 +126,8 @@ const CoverLetterGeneratorPage = React.lazy(() => import('./pages/CoverLetterGen
 const VisaFormAutofillPage = React.lazy(() => import('./pages/VisaFormAutofillPage').then(m => ({ default: m.VisaFormAutofillPage })));
 const PetTravelHubPage = React.lazy(() => import('./pages/PetTravelHubPage').then(m => ({ default: m.PetTravelHubPage })));
 const Intakes2027Page = React.lazy(() => import('./pages/Intakes2027Page').then(m => ({ default: m.Intakes2027Page })));
+const SchengenCalculatorPage = React.lazy(() => import('./pages/SchengenCalculatorPage').then(m => ({ default: m.SchengenCalculatorPage })));
+const CustomsDutyGuidePage = React.lazy(() => import('./pages/CustomsDutyGuidePage').then(m => ({ default: m.CustomsDutyGuidePage })));
 const EmbassySlotAlertPage = React.lazy(() => import('./pages/EmbassySlotAlertPage').then(m => ({ default: m.EmbassySlotAlertPage })));
 const PhotoResizerPage = React.lazy(() => import('./pages/PhotoResizerPage').then(m => ({ default: m.PhotoResizerPage })));
 const VisaRejectionAppealPage = React.lazy(() => import('./pages/VisaRejectionAppealPage').then(m => ({ default: m.VisaRejectionAppealPage })));
@@ -583,6 +599,8 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
   const isVisaFormAutofill = cleanNoQueryPath === '/tools/visa-form-autofill';
   const isPetTravel = cleanNoQueryPath === PET_TRAVEL_ROUTE_PATH;
   const isIntakes2027 = cleanNoQueryPath === INTAKES_2027_ROUTE_PATH;
+  const isSchengenCalculator = cleanNoQueryPath === SCHENGEN_CALC_ROUTE_PATH;
+  const isCustomsDutyGuide = cleanNoQueryPath === CUSTOMS_DUTY_ROUTE_PATH;
   const isSlotAlert = path === '/embassy-slot-alert' || path === '/embassy-slot-alert/';
   const isPhotoResizer =
     cleanNoQueryPath === '/photo-resizer' || cleanNoQueryPath === '/tools/visa-photo-resizer-300-dpi';
@@ -832,6 +850,12 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
   } else if (isIntakes2027) {
     title = INTAKES_2027_TITLE;
     description = INTAKES_2027_DESCRIPTION;
+  } else if (isSchengenCalculator) {
+    title = SCHENGEN_CALC_TITLE;
+    description = SCHENGEN_CALC_DESCRIPTION;
+  } else if (isCustomsDutyGuide) {
+    title = CUSTOMS_DUTY_TITLE;
+    description = CUSTOMS_DUTY_DESCRIPTION;
   } else if (isCoverLetter) {
     title = 'Free Cover Letter Generator for Visa – VisaApply.org';
     description = 'Auto-generate a proper formal visa cover letter in English for Schengen, USA, UK, Canada, and 249 nations. Free instant PDF download with ties to home country.';
@@ -1128,6 +1152,11 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": PET_TRAVEL_BREADCRUMB_NAME, "item": `${baseUrl}${PET_TRAVEL_ROUTE_PATH}` });
   } else if (isIntakes2027) {
     breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": INTAKES_2027_BREADCRUMB_NAME, "item": `${baseUrl}${INTAKES_2027_ROUTE_PATH}` });
+  } else if (isSchengenCalculator) {
+    breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "Free Visa Planning Tools", "item": `${baseUrl}/tools/intelligence-hub` });
+    breadcrumbItems.push({ "@type": "ListItem", "position": 3, "name": SCHENGEN_CALC_BREADCRUMB_NAME, "item": `${baseUrl}${SCHENGEN_CALC_ROUTE_PATH}` });
+  } else if (isCustomsDutyGuide) {
+    breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": CUSTOMS_DUTY_BREADCRUMB_NAME, "item": `${baseUrl}${CUSTOMS_DUTY_ROUTE_PATH}` });
   } else if (isPhotoResizer) {
     breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "Visa Photo Resizer", "item": `${baseUrl}/photo-resizer` });
   } else if (isRejectionAppeal) {
@@ -1595,6 +1624,52 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
         "@type": "FAQPage",
         "@id": `${canonicalHref}#faq`,
         "mainEntity": INTAKES_2027_FAQS.map((f) => ({
+          "@type": "Question",
+          "name": f.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": f.answer
+          }
+        }))
+      });
+    } else if (isSchengenCalculator) {
+      schemas.push(
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          "@id": `${canonicalHref}#webapp`,
+          "name": SCHENGEN_CALC_BREADCRUMB_NAME,
+          "description": SCHENGEN_CALC_DESCRIPTION,
+          "url": canonicalHref,
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Web Browser",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "@id": `${canonicalHref}#faq`,
+          "mainEntity": SCHENGEN_CALC_FAQS.map((f) => ({
+            "@type": "Question",
+            "name": f.question,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": f.answer
+            }
+          }))
+        }
+      );
+    } else if (isCustomsDutyGuide) {
+      schemas.push({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${canonicalHref}#faq`,
+        "mainEntity": CUSTOMS_DUTY_FAQS.map((f) => ({
           "@type": "Question",
           "name": f.question,
           "acceptedAnswer": {
@@ -3521,9 +3596,12 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
+  const [guidesDropdownOpen, setGuidesDropdownOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [isHydrated] = useState(true);
   const mobileMenuBtnRef = React.useRef<HTMLButtonElement>(null);
+  const servicesMenuRef = React.useRef<HTMLDivElement>(null);
+  const guidesMenuRef = React.useRef<HTMLDivElement>(null);
   const langMenuRef = React.useRef<HTMLDivElement>(null);
   const prevMobileMenuOpenRef = React.useRef(false);
 
@@ -3532,17 +3610,25 @@ export default function App() {
       mobileMenuBtnRef.current?.focus();
     }
     prevMobileMenuOpenRef.current = mobileMenuOpen;
-    if (!mobileMenuOpen && !servicesDropdownOpen && !langMenuOpen) return;
+    if (!mobileMenuOpen && !servicesDropdownOpen && !guidesDropdownOpen && !langMenuOpen) return;
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (servicesDropdownOpen) setServicesDropdownOpen(false);
+        if (guidesDropdownOpen) setGuidesDropdownOpen(false);
         if (langMenuOpen) setLangMenuOpen(false);
         if (mobileMenuOpen) setMobileMenuOpen(false);
       }
     };
     const handleOutsideClick = (e: MouseEvent) => {
-      if (langMenuOpen && langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      if (langMenuOpen && langMenuRef.current && !langMenuRef.current.contains(target)) {
         setLangMenuOpen(false);
+      }
+      if (servicesDropdownOpen && servicesMenuRef.current && !servicesMenuRef.current.contains(target)) {
+        setServicesDropdownOpen(false);
+      }
+      if (guidesDropdownOpen && guidesMenuRef.current && !guidesMenuRef.current.contains(target)) {
+        setGuidesDropdownOpen(false);
       }
     };
     window.addEventListener('keydown', handleEscape);
@@ -3551,7 +3637,7 @@ export default function App() {
       window.removeEventListener('keydown', handleEscape);
       document.removeEventListener('mousedown', handleOutsideClick);
     };
-  }, [mobileMenuOpen, servicesDropdownOpen, langMenuOpen]);
+  }, [mobileMenuOpen, servicesDropdownOpen, guidesDropdownOpen, langMenuOpen]);
 
   // Quiz state for /[from]-to-[to]
   const [quizStep, setQuizStep] = useState<1 | 2>(1);
@@ -3903,6 +3989,8 @@ export default function App() {
   const isVisaFormAutofill = cleanRoutePathname === '/tools/visa-form-autofill';
   const isPetTravel = cleanRoutePathname === PET_TRAVEL_ROUTE_PATH;
   const isIntakes2027 = cleanRoutePathname === INTAKES_2027_ROUTE_PATH;
+  const isSchengenCalculator = cleanRoutePathname === SCHENGEN_CALC_ROUTE_PATH;
+  const isCustomsDutyGuide = cleanRoutePathname === CUSTOMS_DUTY_ROUTE_PATH;
   const isSlotAlert = routePath === '/embassy-slot-alert' || routePath === '/embassy-slot-alert/';
   const isPhotoResizer =
     cleanRoutePathname === '/photo-resizer' || cleanRoutePathname === '/tools/visa-photo-resizer-300-dpi';
@@ -4064,7 +4152,7 @@ export default function App() {
     cleanPathSlug
   );
 
-  const isBlogMatch = !isHome && !isAnyAdminRoute && !isCanonicalPathway && !staticProgramRouteMatch && !isAtlysVsVisaApply && !isGoldenVisa && !isDummyTicket && !isCoverLetter && !isVisaFormAutofill && !isPetTravel && !isIntakes2027 && !isSlotAlert && !isPhotoResizer && !isRejectionAppeal && !isSopGenerator && !isVisaTracking && !isVisaMap && !isMultiCountryPlanner && !isBankStatementGuide && !isTravelInsuranceCompare && !isEsim249 && !isForexCardCompare && !isSponsorshipFinder && !isWorkPermitGuide && !isStudentVisaUniversity && !isPassportSevaGuide && !isOciPioGuide && !isScholarshipFinder && !isImmigrationHub && !isCountryDirectory && !immigrationDetailMatch && !countrySlugMatch && !rawCountrySlugMatch && !isRoutes && !corridorRouteMatch && !matchedProgrammaticHub && !cleanRoutePathname.startsWith('/passport/') && !isAbout && !isFlights && !isBlogs && !interviewMatch && !isAudit && !isContact && !isPrivacy && !isTerms && !isSitemap && !isVerification && !isCostCalculator && !isFundsCalculator && !isTimelinePlanner && !isDocumentChecklist && !isStayCalculator && !isReadinessChecker && !isEligibilityChecker && !isFamilyPlanner && !isVisaComparison && !isSourceVerifier && !isIntelligenceHub && !isGlobalDataCoverage && !isGlobalVerificationPilot && !isEvidenceTraceability && !isOfficialSourceMonitoring && !isGlobalVisaCoverageAudit &&
+  const isBlogMatch = !isHome && !isAnyAdminRoute && !isCanonicalPathway && !staticProgramRouteMatch && !isAtlysVsVisaApply && !isGoldenVisa && !isDummyTicket && !isCoverLetter && !isVisaFormAutofill && !isPetTravel && !isIntakes2027 && !isSchengenCalculator && !isCustomsDutyGuide && !isSlotAlert && !isPhotoResizer && !isRejectionAppeal && !isSopGenerator && !isVisaTracking && !isVisaMap && !isMultiCountryPlanner && !isBankStatementGuide && !isTravelInsuranceCompare && !isEsim249 && !isForexCardCompare && !isSponsorshipFinder && !isWorkPermitGuide && !isStudentVisaUniversity && !isPassportSevaGuide && !isOciPioGuide && !isScholarshipFinder && !isImmigrationHub && !isCountryDirectory && !immigrationDetailMatch && !countrySlugMatch && !rawCountrySlugMatch && !isRoutes && !corridorRouteMatch && !matchedProgrammaticHub && !cleanRoutePathname.startsWith('/passport/') && !isAbout && !isFlights && !isBlogs && !interviewMatch && !isAudit && !isContact && !isPrivacy && !isTerms && !isSitemap && !isVerification && !isCostCalculator && !isFundsCalculator && !isTimelinePlanner && !isDocumentChecklist && !isStayCalculator && !isReadinessChecker && !isEligibilityChecker && !isFamilyPlanner && !isVisaComparison && !isSourceVerifier && !isIntelligenceHub && !isGlobalDataCoverage && !isGlobalVerificationPilot && !isEvidenceTraceability && !isOfficialSourceMonitoring && !isGlobalVisaCoverageAudit &&
     !isLevel1Match && !isLevel2Match && !isLevel3Match && (
       isCanonicalPublishedEditorialSlug || Boolean(blogSlugMatch) || Boolean(matchedBlogArticle) || (
         !cleanPathSlug.includes('/') && (cleanPathSlug.includes('guide') || cleanPathSlug.includes('blog') || cleanPathSlug.includes('visa'))
@@ -4081,7 +4169,7 @@ export default function App() {
       </a>
       {/* Official VFS-Style Top Header */}
       <header className="sticky top-0 z-50 bg-[#0B3D91] text-white shadow-md">
-        <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-3 xl:px-6 2xl:px-8 h-20 flex items-center justify-between gap-1.5 sm:gap-3 lg:gap-1.5 xl:gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-4 xl:px-6 h-20 flex items-center justify-between gap-2 xl:gap-3">
           {/* Brand Zone */}
           <a
             href="/"
@@ -4089,20 +4177,20 @@ export default function App() {
               e.preventDefault();
               navigate('/');
             }}
-            className="flex items-center gap-2 xl:gap-2.5 cursor-pointer min-w-0 shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="flex items-center gap-2 xl:gap-2.5 cursor-pointer whitespace-nowrap shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 xl:w-10 xl:h-10 rounded-lg bg-white/10 flex items-center justify-center border border-white/20 shrink-0">
-              <Globe className="w-4 h-4 sm:w-5 sm:h-5 xl:w-6 xl:h-6 text-blue-200" aria-hidden="true" />
+            <div className="w-8 h-8 xl:w-9 xl:h-9 rounded-lg bg-white/10 flex items-center justify-center border border-white/20 shrink-0">
+              <Globe className="w-4 h-4 xl:w-5 xl:h-5 text-blue-200" aria-hidden="true" />
             </div>
-            <div className="min-w-0">
-              <span className="text-base sm:text-lg lg:text-base xl:text-xl font-bold tracking-tight text-white block truncate">VisaApply.org</span>
-              <span className="text-[11px] sm:text-xs text-blue-200 tracking-wide font-medium block truncate lg:hidden xl:block">61,752 Routes • 249 Countries</span>
+            <div className="shrink-0">
+              <span className="text-base xl:text-lg font-bold tracking-tight text-white block whitespace-nowrap">VisaApply.org</span>
+              <span className="text-[10px] text-blue-200 tracking-wide font-medium block whitespace-nowrap lg:hidden xl:block">61,752 Routes • 249 Countries</span>
             </div>
           </a>
 
-          {/* Nav Links */}
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 2xl:gap-2.5 text-[11px] xl:text-xs font-medium text-blue-100 whitespace-nowrap min-w-0 shrink">
-            <button type="button" aria-label="VisaApply.org Home" onClick={() => navigate('/')} className={`min-h-[32px] px-2 xl:px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isHome ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navHome}</button>
+          {/* Primary Nav Links — single-row flexbox with compact labels to prevent 1024px–1440px crowding */}
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 text-xs font-medium text-blue-100 whitespace-nowrap shrink-0">
+            <button type="button" aria-label="VisaApply.org Home" onClick={() => navigate('/')} className={`min-h-[32px] px-1.5 xl:px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isHome ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navHome}</button>
             <a
               href="/country"
               aria-label="All 249 Countries Directory"
@@ -4112,24 +4200,25 @@ export default function App() {
                   navigate('/country');
                 }
               }}
-              className={`min-h-[32px] inline-flex items-center px-2 xl:px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${isCountryDirectory || countrySlugMatch ? 'text-amber-300 font-bold' : 'text-amber-200 hover:text-white font-semibold'}`}
+              className={`min-h-[32px] inline-flex items-center px-1.5 xl:px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${isCountryDirectory || countrySlugMatch ? 'text-amber-300 font-bold' : 'text-amber-200 hover:text-white font-semibold'}`}
             >
-              All 249 Countries Directory
+              <span className="xl:hidden">Countries</span>
+              <span className="hidden xl:inline">249 Countries</span>
             </a>
-            <button type="button" aria-label="61,752 Global Visa Routes Directory" onClick={() => navigate('/routes')} className={`min-h-[32px] px-2 xl:px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isRoutes || corridorRouteMatch ? 'text-amber-300 font-bold' : 'text-amber-200 hover:text-white'}`}>{getUIString(uiLang).navRoutes}</button>
-            <button type="button" aria-label="International Flight Search" onClick={() => navigate('/flights')} className={`min-h-[32px] px-2 xl:px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isFlights ? 'text-emerald-300 font-bold' : 'text-emerald-200 hover:text-white'}`}>{getUIString(uiLang).navFlights}</button>
+            <button type="button" aria-label="61,752 Global Visa Routes Directory" onClick={() => navigate('/routes')} className={`min-h-[32px] px-1.5 xl:px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isRoutes || corridorRouteMatch ? 'text-amber-300 font-bold' : 'text-amber-200 hover:text-white'}`}>{getUIString(uiLang).navRoutes}</button>
+            <button type="button" aria-label="International Flight Search" onClick={() => navigate('/flights')} className={`min-h-[32px] px-1.5 xl:px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isFlights ? 'text-emerald-300 font-bold' : 'text-emerald-200 hover:text-white'}`}>{getUIString(uiLang).navFlights}</button>
             <button
               type="button"
               aria-label="Global Immigration Hub — 249 Countries"
               title="Global Immigration Hub (249 Countries)"
               onClick={() => navigate('/immigration')}
-              className={`min-h-[32px] flex items-center gap-1.5 transition-colors cursor-pointer px-2.5 py-1.5 rounded-full whitespace-nowrap shrink-0 ${
+              className={`min-h-[32px] flex items-center gap-1 xl:gap-1.5 transition-colors cursor-pointer px-2 xl:px-2.5 py-1.5 rounded-full whitespace-nowrap shrink-0 ${
                 isImmigrationHub || immigrationDetailMatch
                   ? 'bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/40'
                   : 'bg-emerald-600/15 text-emerald-200 hover:text-white font-semibold hover:bg-emerald-600/30 border border-emerald-500/20'
               }`}
             >
-              <Globe className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+              <Globe className="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
               <span>Immigration</span>
               <span className="hidden 2xl:inline-block ml-0.5 bg-emerald-800 text-white text-[10px] font-black uppercase px-1.5 py-0.5 rounded tracking-wide shadow-sm">
                 NEW
@@ -4139,54 +4228,42 @@ export default function App() {
               type="button"
               aria-label="Golden Visa & Sovereign Residency by Investment Directory"
               onClick={() => navigate('/golden-visa')}
-              className="golden-visa-premium-btn min-h-[32px] px-2 xl:px-2.5 py-1.5 text-[11px] xl:text-xs whitespace-nowrap shrink-0"
+              className="golden-visa-premium-btn min-h-[32px] px-2 xl:px-2.5 py-1.5 text-xs whitespace-nowrap shrink-0"
               title="Sovereign Residency by Investment Directory"
             >
               <span aria-hidden="true">✨</span>
               <span>Golden Visa</span>
             </button>
-            <a
-              href="/tools/visa-cover-letter-generator"
-              aria-label="Free Visa Tools & Calculators"
-              onClick={(e) => {
-                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
-                  e.preventDefault();
-                  navigate('/tools/visa-cover-letter-generator');
-                }
-              }}
-              className={`min-h-[32px] inline-flex items-center px-2 xl:px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 ${
-                isCoverLetter || isVisaFormAutofill || isPhotoResizer || isBankStatementGuide
-                  ? 'text-emerald-300 font-bold'
-                  : 'text-emerald-200 hover:text-white font-semibold'
-              }`}
-            >
-              Free Visa Tools
-            </a>
 
-            {/* Services Dropdown */}
+            {/* Tools Dropdown (consolidates Free Visa Tools & Services to prevent crowding) */}
             <div 
+              ref={servicesMenuRef}
               className="relative shrink-0"
-              onMouseEnter={() => setServicesDropdownOpen(true)}
+              onMouseEnter={() => { setServicesDropdownOpen(true); setGuidesDropdownOpen(false); }}
               onMouseLeave={() => setServicesDropdownOpen(false)}
             >
               <button 
                 type="button"
+                aria-label="Free Visa Tools & Calculators"
                 aria-expanded={servicesDropdownOpen}
                 aria-haspopup="true"
                 aria-controls={servicesDropdownOpen ? 'desktop-services-menu' : undefined}
-                onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
-                className={`min-h-[32px] flex items-center gap-0.5 xl:gap-1 transition-colors cursor-pointer px-1 xl:px-1.5 py-1.5 rounded-lg whitespace-nowrap ${
-                  isDummyTicket || isCoverLetter || isVisaFormAutofill || isPetTravel || isIntakes2027 || isSlotAlert || isPhotoResizer || isRejectionAppeal || isSopGenerator || isVisaTracking || isVisaMap || isMultiCountryPlanner || isBankStatementGuide || isTravelInsuranceCompare || isEsim249 || isForexCardCompare || isSponsorshipFinder || isWorkPermitGuide || isStudentVisaUniversity || isPassportSevaGuide || isOciPioGuide || isScholarshipFinder
-                    ? 'text-amber-300 font-bold' 
-                    : 'text-blue-100 hover:text-white'
+                onClick={() => { setServicesDropdownOpen(!servicesDropdownOpen); setGuidesDropdownOpen(false); setLangMenuOpen(false); }}
+                className={`min-h-[32px] flex items-center gap-1 transition-colors cursor-pointer px-1.5 xl:px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 ${
+                  isDummyTicket || isCoverLetter || isVisaFormAutofill || isPetTravel || isIntakes2027 || isSchengenCalculator || isCustomsDutyGuide || isSlotAlert || isPhotoResizer || isRejectionAppeal || isSopGenerator || isVisaTracking || isVisaMap || isMultiCountryPlanner || isBankStatementGuide || isTravelInsuranceCompare || isEsim249 || isForexCardCompare || isSponsorshipFinder || isWorkPermitGuide || isStudentVisaUniversity || isPassportSevaGuide || isOciPioGuide || isScholarshipFinder
+                    ? 'text-emerald-300 font-bold' 
+                    : 'text-emerald-200 hover:text-white font-semibold'
                 }`}
               >
-                <span>Services</span>
-                <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Tools</span>
+                <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </button>
 
               {servicesDropdownOpen && (
                 <div id="desktop-services-menu" className="absolute top-full start-0 w-72 max-w-[calc(100vw-2rem)] max-h-[80vh] overflow-y-auto bg-[#0B2A5B] border border-blue-800 rounded-xl shadow-2xl py-2 z-50">
+                  <div className="px-4 py-1 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
+                    Free Visa Tools &amp; Services
+                  </div>
                   <button
                     type="button"
                     onClick={() => { navigate('/immigration'); setServicesDropdownOpen(false); }}
@@ -4430,9 +4507,49 @@ export default function App() {
                       <div className="text-[10px] text-blue-200 font-normal">Open &amp; Upcoming 2027 Pathways</div>
                     </div>
                   </a>
-                  <button
-                    type="button"
-                    onClick={() => { navigate('/tools/visa-cover-letter-generator'); setServicesDropdownOpen(false); }}
+                  <a
+                    href="/tools/schengen-calculator"
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        navigate('/tools/schengen-calculator');
+                        setServicesDropdownOpen(false);
+                      }
+                    }}
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold"
+                  >
+                    <Globe className="w-4 h-4 text-amber-300 shrink-0" />
+                    <div>
+                      <div className="text-white">Schengen 90/180 Calculator</div>
+                      <div className="text-[10px] text-blue-200 font-normal">UTC Rolling Stay Counter</div>
+                    </div>
+                  </a>
+                  <a
+                    href="/customs-duty-guide"
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        navigate('/customs-duty-guide');
+                        setServicesDropdownOpen(false);
+                      }
+                    }}
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold"
+                  >
+                    <Shield className="w-4 h-4 text-amber-300 shrink-0" />
+                    <div>
+                      <div className="text-white">Customs &amp; Duty-Free Guide</div>
+                      <div className="text-[10px] text-blue-200 font-normal">30 Countries Baggage &amp; Cash Limits</div>
+                    </div>
+                  </a>
+                  <a
+                    href="/tools/visa-cover-letter-generator"
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        navigate('/tools/visa-cover-letter-generator');
+                        setServicesDropdownOpen(false);
+                      }
+                    }}
                     className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
                   >
                     <FileText className="w-4 h-4 text-emerald-300 shrink-0" />
@@ -4440,7 +4557,7 @@ export default function App() {
                       <div className="text-white">Cover Letter Generator</div>
                       <div className="text-[10px] text-blue-200 font-normal">100% Free PDF Download</div>
                     </div>
-                  </button>
+                  </a>
                   <button
                     type="button"
                     onClick={() => { navigate('/embassy-slot-alert'); setServicesDropdownOpen(false); }}
@@ -4501,13 +4618,120 @@ export default function App() {
               )}
             </div>
 
-            <button type="button" aria-label="Verified Visa Guides & Blogs" onClick={() => navigate('/blogs')} className={`min-h-[32px] px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isBlogs ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navBlogs}</button>
-            <button type="button" aria-label="Consular Visa Interview Preparation" onClick={() => navigate('/interview-prep/us')} className={`min-h-[32px] px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${interviewMatch ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navInterview}</button>
-            <button type="button" aria-label="About VisaApply.org & Free Embed Widget" onClick={() => navigate('/about')} className={`min-h-[32px] px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${isAbout ? 'text-white font-bold' : 'hover:text-white'}`}>{getUIString(uiLang).navAbout}</button>
+            {/* Guides Dropdown (groups secondary navigation items to keep desktop bar uncluttered) */}
+            <div
+              ref={guidesMenuRef}
+              className="relative shrink-0"
+              onMouseEnter={() => { setGuidesDropdownOpen(true); setServicesDropdownOpen(false); }}
+              onMouseLeave={() => setGuidesDropdownOpen(false)}
+            >
+              <button
+                type="button"
+                aria-label="Guides, Interview Prep & About"
+                aria-expanded={guidesDropdownOpen}
+                aria-haspopup="true"
+                aria-controls={guidesDropdownOpen ? 'desktop-guides-menu' : undefined}
+                onClick={() => { setGuidesDropdownOpen(!guidesDropdownOpen); setServicesDropdownOpen(false); setLangMenuOpen(false); }}
+                className={`min-h-[32px] flex items-center gap-1 transition-colors cursor-pointer px-1.5 xl:px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 ${
+                  isBlogs || interviewMatch || isAbout || isPetTravel || isIntakes2027 || isCustomsDutyGuide
+                    ? 'text-white font-bold'
+                    : 'text-blue-100 hover:text-white'
+                }`}
+              >
+                <span>{getUIString(uiLang).navBlogs}</span>
+                <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              </button>
+
+              {guidesDropdownOpen && (
+                <div id="desktop-guides-menu" className="absolute top-full end-0 w-64 max-w-[calc(100vw-2rem)] max-h-[80vh] overflow-y-auto bg-[#0B2A5B] border border-blue-800 rounded-xl shadow-2xl py-2 z-50">
+                  <button
+                    type="button"
+                    aria-label="Verified Visa Guides & Blogs"
+                    onClick={() => { navigate('/blogs'); setGuidesDropdownOpen(false); }}
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                  >
+                    <FileText className="w-4 h-4 text-amber-300 shrink-0" />
+                    <div>
+                      <div className="text-white">Verified Visa Guides &amp; News</div>
+                      <div className="text-[10px] text-blue-200 font-normal">Latest 2026 policy updates</div>
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { navigate('/2027-pr-work-permit-intakes'); setGuidesDropdownOpen(false); }}
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                  >
+                    <Compass className="w-4 h-4 text-emerald-300 shrink-0" />
+                    <div>
+                      <div className="text-white">2027 PR &amp; Work Permit Intakes</div>
+                      <div className="text-[10px] text-blue-200 font-normal">Open &amp; upcoming pathways</div>
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { navigate('/pet-travel'); setGuidesDropdownOpen(false); }}
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                  >
+                    <Globe className="w-4 h-4 text-cyan-300 shrink-0" />
+                    <div>
+                      <div className="text-white">Pet Travel &amp; RNATT Hub</div>
+                      <div className="text-[10px] text-blue-200 font-normal">Import rules &amp; titer timeline</div>
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { navigate('/customs-duty-guide'); setGuidesDropdownOpen(false); }}
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                  >
+                    <Shield className="w-4 h-4 text-amber-300 shrink-0" />
+                    <div>
+                      <div className="text-white">Customs &amp; Duty-Free Guide</div>
+                      <div className="text-[10px] text-blue-200 font-normal">Alcohol, tobacco &amp; cash limits</div>
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Consular Visa Interview Preparation"
+                    onClick={() => { navigate('/interview-prep/us'); setGuidesDropdownOpen(false); }}
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                  >
+                    <GraduationCap className="w-4 h-4 text-purple-300 shrink-0" />
+                    <div>
+                      <div className="text-white">{getUIString(uiLang).navInterview} Prep</div>
+                      <div className="text-[10px] text-blue-200 font-normal">Consular Q&amp;A practice</div>
+                    </div>
+                  </button>
+                  <div className="my-1 border-t border-blue-800/70" />
+                  <button
+                    type="button"
+                    aria-label="About VisaApply.org & Free Embed Widget"
+                    onClick={() => { navigate('/about'); setGuidesDropdownOpen(false); }}
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                  >
+                    <Shield className="w-4 h-4 text-blue-200 shrink-0" />
+                    <div>
+                      <div className="text-white">{getUIString(uiLang).navAbout} VisaApply.org</div>
+                      <div className="text-[10px] text-blue-200 font-normal">Methodology &amp; official sources</div>
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { navigate('/contact'); setGuidesDropdownOpen(false); }}
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                  >
+                    <Search className="w-4 h-4 text-blue-200 shrink-0" />
+                    <div>
+                      <div className="text-white">Contact &amp; Editorial Corrections</div>
+                      <div className="text-[10px] text-blue-200 font-normal">Report outdated portal links</div>
+                    </div>
+                  </button>
+                </div>
+              )}
+            </div>
           </nav>
 
           {/* Primary Action / 15-Language Switcher + Geo Indicator */}
-          <div className="flex items-center gap-2 xl:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 xl:gap-2 shrink-0 whitespace-nowrap">
             {/* Accessible 15-Language Popover Menu (persists via localStorage without pushing ?lang= URLs) */}
             <div ref={langMenuRef} className="relative shrink-0">
               {(() => {
@@ -4520,11 +4744,12 @@ export default function App() {
                       aria-haspopup="menu"
                       aria-expanded={langMenuOpen}
                       aria-controls={langMenuOpen ? 'desktop-language-menu' : undefined}
-                      onClick={() => setLangMenuOpen((prev) => !prev)}
-                      className="flex items-center gap-1.5 bg-[#072963] hover:bg-[#093278] px-2.5 py-1.5 rounded-xl border border-white/25 text-xs font-bold text-white min-h-[32px] shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                      onClick={() => { setLangMenuOpen((prev) => !prev); setServicesDropdownOpen(false); setGuidesDropdownOpen(false); }}
+                      className="flex items-center gap-1 xl:gap-1.5 bg-[#072963] hover:bg-[#093278] px-2 xl:px-2.5 py-1.5 rounded-xl border border-white/25 text-xs font-bold text-white min-h-[32px] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                       <span aria-hidden="true">{currentLangOpt.flag}</span>
-                      <span className="hidden sm:inline max-w-[96px] truncate">{currentLangOpt.nativeName}</span>
+                      <span className="hidden sm:inline xl:hidden uppercase">{currentLangOpt.code}</span>
+                      <span className="hidden xl:inline max-w-[84px] truncate">{currentLangOpt.nativeName}</span>
                       <ChevronDown className="w-3.5 h-3.5 text-blue-200 shrink-0" aria-hidden="true" />
                     </button>
                     {langMenuOpen && (
@@ -4562,7 +4787,7 @@ export default function App() {
             </div>
 
             {(selectedOrigin || detectedCountry) && (
-              <div className="hidden sm:flex lg:hidden xl:flex items-center gap-1 xl:gap-1.5 bg-[#072963] px-2.5 py-1.5 rounded-full text-xs text-white border border-white/20 min-h-[32px] shrink-0">
+              <div className="hidden sm:flex lg:hidden xl:flex items-center gap-1 xl:gap-1.5 bg-[#072963] px-2.5 py-1.5 rounded-full text-xs text-white border border-white/20 min-h-[32px] whitespace-nowrap shrink-0">
                 <span>{(selectedOrigin || detectedCountry)!.flag}</span>
                 <span className="font-bold">{(selectedOrigin || detectedCountry)!.code}</span>
                 <span className="hidden 2xl:inline truncate max-w-[100px]">{getLocalizedCountryName((selectedOrigin || detectedCountry)!.code, uiLang, (selectedOrigin || detectedCountry)!.name)}</span>
@@ -4703,6 +4928,12 @@ export default function App() {
                 <button onClick={() => { navigate('/2027-pr-work-permit-intakes'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
                   📅 2027 PR &amp; Work Permit Intakes
                 </button>
+                <button onClick={() => { navigate('/tools/schengen-calculator'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
+                  🧮 Schengen 90/180-Day Calculator
+                </button>
+                <button onClick={() => { navigate('/customs-duty-guide'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
+                  🛃 Customs &amp; Duty-Free Guide
+                </button>
                 <button onClick={() => { navigate('/tools/visa-cover-letter-generator'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
                   📄 Free Visa Cover Letter Generator (PDF)
                 </button>
@@ -4820,6 +5051,10 @@ export default function App() {
           <PetTravelHubPage onNavigate={navigate} />
         ) : isIntakes2027 ? (
           <Intakes2027Page onNavigate={navigate} />
+        ) : isSchengenCalculator ? (
+          <SchengenCalculatorPage onNavigate={navigate} />
+        ) : isCustomsDutyGuide ? (
+          <CustomsDutyGuidePage onNavigate={navigate} />
         ) : isCoverLetter ? (
           <CoverLetterGeneratorPage onNavigate={navigate} />
         ) : isSlotAlert ? (
@@ -5229,6 +5464,36 @@ export default function App() {
                 >
                   <span>📅</span>
                   <span>2027 PR &amp; Work Permit Intakes</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/tools/schengen-calculator"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      navigate('/tools/schengen-calculator');
+                    }
+                  }}
+                  className="text-blue-200 hover:text-white font-semibold transition-colors flex items-center gap-1.5"
+                >
+                  <span>🧮</span>
+                  <span>Schengen 90/180 Calculator</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/customs-duty-guide"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      navigate('/customs-duty-guide');
+                    }
+                  }}
+                  className="text-blue-200 hover:text-white font-semibold transition-colors flex items-center gap-1.5"
+                >
+                  <span>🛃</span>
+                  <span>Customs &amp; Duty-Free Guide</span>
                 </a>
               </li>
               <li>
