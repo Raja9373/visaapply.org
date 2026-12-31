@@ -8,6 +8,7 @@ import {
   Clock,
   ExternalLink,
   Plane,
+  Search,
   ShieldCheck,
   Stethoscope,
 } from 'lucide-react';
@@ -16,7 +17,6 @@ import {
   computePetTravelTimeline,
   formatHumanDate,
   getDefaultPetTravelDateIso,
-  OFFICIAL_PET_PORTALS,
   ORIGIN_RISK_OPTIONS,
   PET_TRAVEL_FAQ_HEADING,
   PET_TRAVEL_FAQS,
@@ -27,6 +27,14 @@ import {
   type PetOriginRiskCategory,
   type PetType,
 } from '../data/petTravelConfig';
+import {
+  AIRLINE_PET_POLICIES,
+  filterAirlinePetPolicies,
+  filterPetCountryRules,
+  PET_IMPORT_COUNTRY_RULES,
+  type AirlineCabinFilterKey,
+  type PetCountryFilterKey,
+} from '../data/petTravelRules';
 
 interface PetTravelHubPageProps {
   onNavigate: (path: string) => void;
@@ -39,6 +47,12 @@ export const PetTravelHubPage: React.FC<PetTravelHubPageProps> = ({ onNavigate }
   const [microchipStatus, setMicrochipStatus] = useState<MicrochipStatus>('needs_iso_microchip');
   const [waitStandard, setWaitStandard] = useState<DestinationWaitStandard>('standard_90');
 
+  const [countrySearch, setCountrySearch] = useState<string>('');
+  const [countryFilter, setCountryFilter] = useState<PetCountryFilterKey>('all');
+
+  const [airlineSearch, setAirlineSearch] = useState<string>('');
+  const [airlineFilter, setAirlineFilter] = useState<AirlineCabinFilterKey>('all');
+
   const timeline = useMemo(
     () =>
       computePetTravelTimeline({
@@ -49,6 +63,16 @@ export const PetTravelHubPage: React.FC<PetTravelHubPageProps> = ({ onNavigate }
         waitStandard,
       }),
     [travelDateIso, originRisk, petType, microchipStatus, waitStandard]
+  );
+
+  const filteredCountries = useMemo(
+    () => filterPetCountryRules(PET_IMPORT_COUNTRY_RULES, countrySearch, countryFilter),
+    [countrySearch, countryFilter]
+  );
+
+  const filteredAirlines = useMemo(
+    () => filterAirlinePetPolicies(AIRLINE_PET_POLICIES, airlineSearch, airlineFilter),
+    [airlineSearch, airlineFilter]
   );
 
   const handleInternalLink = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
@@ -395,55 +419,166 @@ export const PetTravelHubPage: React.FC<PetTravelHubPageProps> = ({ onNavigate }
           </div>
         </section>
 
-        {/* Official Government Pet Import Authorities */}
-        <section aria-labelledby="official-pet-portals-heading" className="mb-12 space-y-5">
-          <div className="space-y-1 max-w-3xl">
-            <h2
-              id="official-pet-portals-heading"
-              className="text-2xl font-extrabold text-slate-900 tracking-tight"
-            >
-              Official Government Pet Import Requirements (2026)
-            </h2>
-            <p className="text-sm text-slate-600">
-              Always confirm final import permits, laboratory lists, and health certificate formats
-              directly on the destination authority&apos;s primary website.
-            </p>
+        {/* Searchable & Filterable Country Pet Import Rules Directory (27 Destinations) */}
+        <section
+          aria-labelledby="country-pet-rules-heading"
+          className="mb-12 space-y-5"
+          data-country-pet-rules-section="true"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="space-y-1 max-w-3xl">
+              <h2
+                id="country-pet-rules-heading"
+                className="text-2xl font-extrabold text-slate-900 tracking-tight"
+              >
+                Country Pet Import Rules ({PET_IMPORT_COUNTRY_RULES.length} Top Destinations)
+              </h2>
+              <p className="text-sm text-slate-600">
+                Compare microchip standards, rabies titer (RNATT) requirements, routine quarantine
+                policies, and direct links to official agriculture and veterinary authorities.
+              </p>
+            </div>
+            <div className="text-xs text-slate-600 tabular-nums shrink-0">
+              Showing <strong className="text-slate-900">{filteredCountries.length}</strong> of{' '}
+              {PET_IMPORT_COUNTRY_RULES.length} destinations
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {OFFICIAL_PET_PORTALS.map((portal) => (
-              <a
-                key={portal.url}
-                href={portal.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group bg-white border border-slate-200 hover:border-[#0B3D91]/50 rounded-xl p-5 flex flex-col justify-between gap-3 transition-colors"
-              >
-                <div className="space-y-1.5">
-                  <div className="text-xs text-slate-500">
-                    {portal.region} · {portal.domain}
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-[#0B3D91] transition-colors">
-                    {portal.authority}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {portal.summary}
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0B3D91]">
-                  <span>View official guide</span>
-                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                </span>
-              </a>
-            ))}
+          {/* Search & Quick Filters */}
+          <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="relative flex-1 max-w-md">
+              <Search
+                className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={countrySearch}
+                onChange={(e) => setCountrySearch(e.target.value)}
+                placeholder="Search country or ISO code (e.g., Japan, GB, AU)"
+                aria-label="Search country pet import rules by name or ISO code"
+                className="w-full min-h-[40px] pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/30 focus:border-[#0B3D91]"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter countries by pet import rule">
+              {(
+                [
+                  { key: 'all', label: 'All' },
+                  { key: 'no_quarantine', label: 'No Routine Quarantine' },
+                  { key: 'titer_required', label: 'Titer Required' },
+                  { key: 'strict_rabies_free', label: 'Strict Rabies-Free' },
+                ] as ReadonlyArray<{ key: PetCountryFilterKey; label: string }>
+              ).map((item) => {
+                const active = countryFilter === item.key;
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setCountryFilter(item.key)}
+                    className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
+                      active
+                        ? 'bg-[#0B3D91] text-white border-[#0B3D91]'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
+
+          {/* Empty state */}
+          {filteredCountries.length === 0 ? (
+            <div className="bg-white border border-slate-200 rounded-xl p-8 text-center text-sm text-slate-600 space-y-2">
+              <p>No destinations match your current search and filter.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setCountrySearch('');
+                  setCountryFilter('all');
+                }}
+                className="text-xs font-semibold text-[#0B3D91] hover:underline cursor-pointer"
+              >
+                Reset filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filteredCountries.map((country) => (
+                <article
+                  key={country.iso2}
+                  className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <h3 className="text-base font-bold text-slate-900">
+                          {country.countryName}
+                        </h3>
+                        <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+                          {country.iso2.toUpperCase()} · {country.region} · {country.riskProfile}
+                        </p>
+                      </div>
+                    </div>
+
+                    <dl className="space-y-2 text-xs sm:text-[13px] border-t border-slate-100 pt-3">
+                      <div>
+                        <dt className="font-semibold text-slate-900">Microchip</dt>
+                        <dd className="text-slate-600">{country.microchipRequired}</dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-slate-900">Rabies Titer (RNATT) &amp; Wait</dt>
+                        <dd className="text-slate-600 leading-relaxed">{country.rabiesTiterSummary}</dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-slate-900">Quarantine</dt>
+                        <dd className="text-slate-600">{country.quarantineSummary}</dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-slate-900">Key Notes</dt>
+                        <dd className="text-slate-600 leading-relaxed">{country.notes}</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <a
+                      href={country.officialPortalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-semibold text-[#0B3D91] hover:underline"
+                    >
+                      <span>{country.officialAuthorityName}</span>
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    </a>
+                    <a
+                      href={`/immigration/${country.iso2}`}
+                      onClick={(e) => handleInternalLink(e, `/immigration/${country.iso2}`)}
+                      className="text-slate-500 hover:text-slate-900 hover:underline font-medium"
+                    >
+                      Human visa hub →
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+
+          <p className="text-xs text-slate-600 leading-relaxed">
+            <strong>Official Verification Notice:</strong> Always confirm final import permits,
+            approved serology labs, parasite windows, and banned-breed lists directly with the
+            destination&apos;s official agriculture or veterinary authority before booking flights.
+          </p>
         </section>
 
-        {/* Airline Pet Policies Overview: Cabin vs. Checked vs. Cargo */}
-        <section aria-labelledby="airline-policy-heading" className="mb-12 space-y-5">
+        {/* Transport Mode Overview (In-Cabin vs. Checked Baggage vs. Cargo) */}
+        <section aria-labelledby="airline-modes-heading" className="mb-10 space-y-4">
           <div className="space-y-1 max-w-3xl">
             <h2
-              id="airline-policy-heading"
+              id="airline-modes-heading"
               className="text-2xl font-extrabold text-slate-900 tracking-tight"
             >
               Airline Pet Transport Modes: In-Cabin vs. Checked Baggage vs. Cargo
@@ -475,6 +610,146 @@ export const PetTravelHubPage: React.FC<PetTravelHubPageProps> = ({ onNavigate }
                     <td className="py-3.5 px-4 text-xs sm:text-sm leading-relaxed">{row.notes}</td>
                   </tr>
                 ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Expanded Filterable 15-Airline Pet Policy Comparison Directory */}
+        <section
+          aria-labelledby="airline-directory-heading"
+          className="mb-12 space-y-4"
+          data-airline-pet-policies-section="true"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="space-y-1 max-w-3xl">
+              <h2
+                id="airline-directory-heading"
+                className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight"
+              >
+                Airline Pet Policy Comparison ({AIRLINE_PET_POLICIES.length} Major Carriers)
+              </h2>
+              <p className="text-sm text-slate-600">
+                Rules are indicative only and vary significantly by route, aircraft type, cabin
+                class, season, and breed. Acceptance is never guaranteed until confirmed directly
+                with the airline.
+              </p>
+            </div>
+            <div className="text-xs text-slate-600 tabular-nums shrink-0">
+              Showing <strong className="text-slate-900">{filteredAirlines.length}</strong> of{' '}
+              {AIRLINE_PET_POLICIES.length} airlines
+            </div>
+          </div>
+
+          <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="relative flex-1 max-w-md">
+              <Search
+                className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={airlineSearch}
+                onChange={(e) => setAirlineSearch(e.target.value)}
+                placeholder="Search airline or note (e.g., Lufthansa, BA, cargo)"
+                aria-label="Search airline pet policy directory"
+                className="w-full min-h-[40px] pl-9 pr-3 py-2 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0B3D91]/30 focus:border-[#0B3D91]"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter airlines by in-cabin pet policy">
+              {(
+                [
+                  { key: 'all', label: 'All Carriers' },
+                  { key: 'Yes', label: 'In-Cabin: Yes' },
+                  { key: 'Route-Dependent', label: 'Route-Dependent' },
+                  { key: 'No', label: 'Cargo Only / No Cabin' },
+                ] as ReadonlyArray<{ key: AirlineCabinFilterKey; label: string }>
+              ).map((item) => {
+                const active = airlineFilter === item.key;
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setAirlineFilter(item.key)}
+                    className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer border ${
+                      active
+                        ? 'bg-[#0B3D91] text-white border-[#0B3D91]'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="overflow-x-auto bg-white border border-slate-200 rounded-xl">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-700">
+                  <th className="py-3 px-4">Airline</th>
+                  <th className="py-3 px-4">In-Cabin Pet Allowed</th>
+                  <th className="py-3 px-4">Typical Cabin Weight Limit</th>
+                  <th className="py-3 px-4">Cargo / Manifested Option</th>
+                  <th className="py-3 px-4">Official Pet Policy</th>
+                  <th className="py-3 px-4">Key Notes (Breeds / Routes)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 text-slate-700">
+                {filteredAirlines.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} className="py-8 px-4 text-center text-slate-500">
+                      No airlines match your search filter.
+                    </td>
+                  </tr>
+                ) : (
+                  filteredAirlines.map((entry) => (
+                    <tr key={entry.code} className="align-top">
+                      <td className="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">
+                        {entry.airline}{' '}
+                        <span className="text-xs font-normal text-slate-500 tabular-nums">
+                          ({entry.code})
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4 whitespace-nowrap font-semibold">
+                        <span
+                          className={
+                            entry.inCabinAllowed === 'Yes'
+                              ? 'text-emerald-800'
+                              : entry.inCabinAllowed === 'No'
+                              ? 'text-slate-700'
+                              : 'text-amber-800'
+                          }
+                        >
+                          {entry.inCabinAllowed}
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4 tabular-nums text-xs sm:text-sm min-w-[170px]">
+                        {entry.cabinWeightLimit}
+                      </td>
+                      <td className="py-3.5 px-4 text-xs sm:text-sm min-w-[180px]">
+                        {entry.cargoOption}
+                      </td>
+                      <td className="py-3.5 px-4 whitespace-nowrap text-xs sm:text-sm">
+                        <a
+                          href={entry.officialPolicyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-semibold text-[#0B3D91] hover:underline"
+                        >
+                          <span>Official policy</span>
+                          <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        </a>
+                      </td>
+                      <td className="py-3.5 px-4 text-xs sm:text-sm leading-relaxed min-w-[230px]">
+                        {entry.notes}
+                      </td>
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
           </div>

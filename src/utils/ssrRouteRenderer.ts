@@ -51,14 +51,16 @@ import {
   VISA_AUTOFILL_TITLE,
 } from '../data/visaAutofillConfig.js';
 import {
-  AIRLINE_POLICY_COMPARISON,
-  OFFICIAL_PET_PORTALS,
   PET_TRAVEL_FAQ_HEADING,
   PET_TRAVEL_FAQS,
   PET_TRAVEL_H1,
   PET_TRAVEL_QUICK_ANSWER,
   PET_TRAVEL_ROUTE_PATH,
 } from '../data/petTravelConfig.js';
+import {
+  AIRLINE_PET_POLICIES,
+  PET_IMPORT_COUNTRY_RULES,
+} from '../data/petTravelRules.js';
 import {
   HOMEPAGE_FAQ_HEADING,
   HOMEPAGE_FAQS,
@@ -3581,13 +3583,13 @@ function buildStandaloneToolSsrSection(cleanPath: string): string {
   }
 
   if (cleanPath === PET_TRAVEL_ROUTE_PATH) {
-    const portalRows = OFFICIAL_PET_PORTALS.map(
-      (portal) =>
-        `<li><a href="${escapeHtml(portal.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(portal.region)} — ${escapeHtml(portal.authority)} (${escapeHtml(portal.domain)})</a>: ${escapeHtml(portal.summary)}</li>`
-    ).join('\n      ');
-    const airlineRows = AIRLINE_POLICY_COMPARISON.map(
-      (row) =>
-        `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 10px;"><strong>${escapeHtml(row.mode)}</strong></td><td style="padding:8px 10px;">${escapeHtml(row.typicalLimit)}</td><td style="padding:8px 10px;">${escapeHtml(row.carrierStandard)}</td><td style="padding:8px 10px;">${escapeHtml(row.notes)}</td></tr>`
+    const countrySummaryRows = PET_IMPORT_COUNTRY_RULES.map(
+      (c) =>
+        `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 10px;"><strong>${escapeHtml(c.countryName)}</strong> (${escapeHtml(c.iso2.toUpperCase())})</td><td style="padding:8px 10px;">${escapeHtml(c.riskProfile)}</td><td style="padding:8px 10px;">${escapeHtml(c.rabiesTiterSummary)}</td><td style="padding:8px 10px;">${escapeHtml(c.quarantineSummary)}</td><td style="padding:8px 10px;"><a href="${escapeHtml(c.officialPortalUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.officialAuthorityName)}</a> · <a href="/immigration/${escapeHtml(c.iso2)}">Visa Hub</a></td></tr>`
+    ).join('\n        ');
+    const airlinePolicyRows = AIRLINE_PET_POLICIES.map(
+      (a) =>
+        `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 10px;"><strong>${escapeHtml(a.airline)}</strong> (${escapeHtml(a.code)})</td><td style="padding:8px 10px;">${escapeHtml(a.inCabinAllowed)}</td><td style="padding:8px 10px;">${escapeHtml(a.cabinWeightLimit)}</td><td style="padding:8px 10px;">${escapeHtml(a.cargoOption)}</td><td style="padding:8px 10px;"><a href="${escapeHtml(a.officialPolicyUrl)}" target="_blank" rel="noopener noreferrer">Official Policy</a></td></tr>`
     ).join('\n        ');
     const faqSsr = buildFaqSectionSsrHtml(
       PET_TRAVEL_FAQ_HEADING,
@@ -3597,22 +3599,35 @@ function buildStandaloneToolSsrSection(cleanPath: string): string {
     <h2 style="font-size:20px;font-weight:800;margin:0 0 10px 0;">Rabies Titer (RNATT) &amp; Travel Countdown Calculator (2026)</h2>
     <p style="font-size:15px;color:#334155;margin:0 0 10px 0;">Use the interactive client-side calculator on this page to work backward from your planned departure date based on origin risk category (High-Risk / Unlisted, Rabies-Free / Listed Low-Risk, or EU/UK/US Domestic-Style Standard), species (dog or cat), and microchip status. Standard frameworks include ISO 11784/11785 15-digit microchipping before vaccination, rabies vaccination, RNATT titer blood draw (typically 30 days after vaccination for unlisted origins), mandatory waiting period (90 days for EU/UK listed rules or 180 days for strict rabies-free destinations like Japan and Australia), and official veterinary health certificate endorsement 5–10 days before departure.</p>
     <p style="font-size:13px;color:#475569;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:0 0 16px 0;"><strong>Planning Disclaimer:</strong> Timelines are planning estimates based on standard official frameworks. Always verify exact dates, approved laboratories, and permit requirements with an accredited veterinarian and the destination&apos;s official agriculture or veterinary authority.</p>
-    <h2 style="font-size:18px;font-weight:700;margin:0 0 8px 0;">Official Government Pet Import Requirements</h2>
-    <ul style="padding-left:20px;margin:0 0 16px 0;font-size:14px;color:#1e293b;">
-      ${portalRows}
-    </ul>
-    <h2 style="font-size:18px;font-weight:700;margin:0 0 8px 0;">Airline Pet Transport Modes: In-Cabin vs. Checked Baggage vs. Cargo</h2>
+    <h2 style="font-size:18px;font-weight:700;margin:0 0 8px 0;">Country Pet Import Rules (${PET_IMPORT_COUNTRY_RULES.length} Top Destinations)</h2>
     <table style="width:100%;border-collapse:collapse;border:1px solid #cbd5e1;font-size:13px;background:#fff;margin:0 0 16px 0;">
       <thead>
         <tr style="background:#f1f5f9;border-bottom:1px solid #cbd5e1;">
-          <th style="text-align:left;padding:8px 10px;">Transport Mode</th>
-          <th style="text-align:left;padding:8px 10px;">Typical Limit</th>
-          <th style="text-align:left;padding:8px 10px;">Carrier / Crate Standard</th>
-          <th style="text-align:left;padding:8px 10px;">Policy Notes</th>
+          <th style="text-align:left;padding:8px 10px;">Country</th>
+          <th style="text-align:left;padding:8px 10px;">Risk Profile</th>
+          <th style="text-align:left;padding:8px 10px;">Rabies Titer / Wait</th>
+          <th style="text-align:left;padding:8px 10px;">Quarantine</th>
+          <th style="text-align:left;padding:8px 10px;">Official Authority</th>
         </tr>
       </thead>
       <tbody>
-        ${airlineRows}
+        ${countrySummaryRows}
+      </tbody>
+    </table>
+    <h2 style="font-size:18px;font-weight:700;margin:0 0 8px 0;">Airline Pet Policy Comparison (${AIRLINE_PET_POLICIES.length} Major Carriers)</h2>
+    <p style="font-size:13px;color:#475569;margin:0 0 8px 0;">Policies vary by route, aircraft, season, and breed. Confirm directly with the airline before booking.</p>
+    <table style="width:100%;border-collapse:collapse;border:1px solid #cbd5e1;font-size:13px;background:#fff;margin:0 0 16px 0;">
+      <thead>
+        <tr style="background:#f1f5f9;border-bottom:1px solid #cbd5e1;">
+          <th style="text-align:left;padding:8px 10px;">Airline</th>
+          <th style="text-align:left;padding:8px 10px;">In-Cabin</th>
+          <th style="text-align:left;padding:8px 10px;">Cabin Weight Limit</th>
+          <th style="text-align:left;padding:8px 10px;">Cargo / Hold</th>
+          <th style="text-align:left;padding:8px 10px;">Policy</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${airlinePolicyRows}
       </tbody>
     </table>
     ${faqSsr}

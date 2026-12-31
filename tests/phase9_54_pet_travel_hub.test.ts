@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { CANONICAL_ACTIVE_COUNTRY_SET } from '../src/data/canonicalSsrCatalog.js';
 import {
   computePetTravelTimeline,
   PET_TRAVEL_CANONICAL_URL,
@@ -10,6 +11,12 @@ import {
   PET_TRAVEL_ROUTE_PATH,
   PET_TRAVEL_TITLE,
 } from '../src/data/petTravelConfig.js';
+import {
+  AIRLINE_PET_POLICIES,
+  filterAirlinePetPolicies,
+  filterPetCountryRules,
+  PET_IMPORT_COUNTRY_RULES,
+} from '../src/data/petTravelRules.js';
 import { HOMEPAGE_SEO_DESCRIPTION, HOMEPAGE_SEO_TITLE } from '../src/data/homepageSeoConfig.js';
 import { resolveStaticRouteSeoMetadata } from '../src/utils/seoMetadataManager.js';
 import { injectSsrPayloadIntoHtml, renderRouteSsrPayload } from '../src/utils/ssrRouteRenderer.js';
@@ -135,4 +142,63 @@ test('Phase 9.54 (4): Homepage SEO metadata & Organization/WebSite schemas remai
 
   const ssrSrc = fs.readFileSync('src/utils/ssrRouteRenderer.ts', 'utf8');
   assert.ok(ssrSrc.includes('<a href="/pet-travel">'), 'Expected /pet-travel anchor in SSR tools section');
+});
+
+test('Phase 9.54 (5): Phase 2 country pet import dataset (27 countries) has valid HTTPS portals, active /immigration/:iso2 links, and working filters', () => {
+  assert.ok(
+    PET_IMPORT_COUNTRY_RULES.length >= 25 && PET_IMPORT_COUNTRY_RULES.length <= 30,
+    `Expected 25-30 destinations, got ${PET_IMPORT_COUNTRY_RULES.length}`
+  );
+  const seenIso = new Set<string>();
+  for (const rule of PET_IMPORT_COUNTRY_RULES) {
+    assert.ok(!seenIso.has(rule.iso2), `Duplicate iso2: ${rule.iso2}`);
+    seenIso.add(rule.iso2);
+    assert.ok(CANONICAL_ACTIVE_COUNTRY_SET.has(rule.iso2), `Country ${rule.iso2} missing from active VisaApply catalog`);
+    assert.match(rule.officialPortalUrl, /^https:\/\//, `Non-HTTPS portal URL for ${rule.iso2}`);
+    assert.ok(rule.officialAuthorityName.length > 2);
+    assert.ok(rule.quarantineSummary.length > 4);
+    assert.ok(rule.rabiesTiterSummary.length > 4);
+  }
+
+  // Search & filter checks
+  assert.equal(filterPetCountryRules(PET_IMPORT_COUNTRY_RULES, 'jp', 'all').length, 1);
+  assert.equal(filterPetCountryRules(PET_IMPORT_COUNTRY_RULES, 'Japan', 'all')[0].iso2, 'jp');
+  const strict = filterPetCountryRules(PET_IMPORT_COUNTRY_RULES, '', 'strict_rabies_free');
+  assert.ok(strict.length >= 6 && strict.every((r) => r.riskProfile === 'Rabies-Free / Strict'));
+  const noQ = filterPetCountryRules(PET_IMPORT_COUNTRY_RULES, '', 'no_quarantine');
+  assert.ok(noQ.length >= 15 && noQ.every((r) => r.noRoutineQuarantine));
+  const titer = filterPetCountryRules(PET_IMPORT_COUNTRY_RULES, '', 'titer_required');
+  assert.ok(titer.length >= 15 && titer.every((r) => r.rabiesTiterRequired !== 'no'));
+
+  // Verify SSR includes all countries & internal /immigration/:iso2 links
+  const ssr = renderRouteSsrPayload(PET_TRAVEL_ROUTE_PATH);
+  for (const rule of PET_IMPORT_COUNTRY_RULES) {
+    assert.ok(ssr.ssrBodyHtml.includes(`href="/immigration/${rule.iso2}"`), `Missing SSR /immigration/${rule.iso2} link`);
+    assert.ok(ssr.ssrBodyHtml.includes(rule.officialPortalUrl), `Missing SSR official portal URL for ${rule.iso2}`);
+  }
+});
+
+test('Phase 9.54 (6): Phase 2 airline pet policy directory (15 carriers) has valid HTTPS official links and working cabin filters', () => {
+  assert.equal(AIRLINE_PET_POLICIES.length, 15, 'Expected exactly 15 major international carriers');
+  const seenCodes = new Set<string>();
+  for (const entry of AIRLINE_PET_POLICIES) {
+    assert.ok(!seenCodes.has(entry.code), `Duplicate airline code: ${entry.code}`);
+    seenCodes.add(entry.code);
+    assert.match(entry.officialPolicyUrl, /^https:\/\//, `Non-HTTPS airline URL for ${entry.airline}`);
+    assert.ok(entry.cabinWeightLimit.length > 3);
+    assert.ok(entry.cargoOption.length > 3);
+  }
+
+  assert.equal(filterAirlinePetPolicies(AIRLINE_PET_POLICIES, 'Lufthansa', 'all')[0].code, 'LH');
+  const noCabin = filterAirlinePetPolicies(AIRLINE_PET_POLICIES, '', 'No');
+  assert.ok(noCabin.length >= 4 && noCabin.every((a) => a.inCabinAllowed === 'No'));
+  const yesCabin = filterAirlinePetPolicies(AIRLINE_PET_POLICIES, '', 'Yes');
+  assert.ok(yesCabin.length >= 2 && yesCabin.every((a) => a.inCabinAllowed === 'Yes'));
+
+  // Verify SSR includes all 15 airline names and policy links
+  const ssr = renderRouteSsrPayload(PET_TRAVEL_ROUTE_PATH);
+  for (const entry of AIRLINE_PET_POLICIES) {
+    assert.ok(ssr.ssrBodyHtml.includes(escapeHtmlText(entry.airline)), `Missing SSR airline: ${entry.airline}`);
+    assert.ok(ssr.ssrBodyHtml.includes(entry.officialPolicyUrl), `Missing SSR airline URL for ${entry.airline}`);
+  }
 });
