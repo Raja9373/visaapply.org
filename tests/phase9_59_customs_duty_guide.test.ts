@@ -105,7 +105,7 @@ test('Phase 9.59 (2): /customs-duty-guide SEO metadata, self-canonical, Quick An
   }
 });
 
-test('Phase 9.59 (3): Cross-linking (Tools/Guides/footer/Trending), untouched homepage metadata, and XML/HTML sitemaps synced to 2,038 (core=52)', () => {
+test('Phase 9.59 (3): Cross-linking (Tools/Guides/footer/Trending), untouched homepage metadata, and XML/HTML sitemaps synced to 2,039 (core=53)', () => {
   const homeSsr = renderRouteSsrPayload('/');
   assert.equal(homeSsr.title, HOMEPAGE_SEO_TITLE);
   assert.equal(homeSsr.description, HOMEPAGE_SEO_DESCRIPTION);
@@ -118,8 +118,8 @@ test('Phase 9.59 (3): Cross-linking (Tools/Guides/footer/Trending), untouched ho
 
   const sitemapXml = fs.readFileSync(path.join(ROOT_DIR, 'public', 'sitemap.xml'), 'utf8');
   const locs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 2038);
-  assert.equal(new Set(locs).size, 2038);
+  assert.equal(locs.length, 2039);
+  assert.equal(new Set(locs).size, 2039);
   assert.ok(locs.includes(CUSTOMS_DUTY_CANONICAL_URL));
 
   const coreXml = fs.readFileSync(
@@ -127,7 +127,7 @@ test('Phase 9.59 (3): Cross-linking (Tools/Guides/footer/Trending), untouched ho
     'utf8'
   );
   const coreLocs = [...coreXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(coreLocs.length, 52);
+  assert.equal(coreLocs.length, 53);
   assert.ok(coreLocs.includes(CUSTOMS_DUTY_CANONICAL_URL));
 
   const sitemapPageSrc = fs.readFileSync(path.join(ROOT_DIR, 'src', 'pages', 'SitemapPage.tsx'), 'utf8');

@@ -184,10 +184,10 @@ test('Phase 9.48 (4): Legacy /countries/:slug and single-segment /visa/:slug 301
 test('Phase 9.48 (5): Every single <loc> URL in public/sitemap.xml resolves HTTP 200 with indexable directives and includes all 242 /country/[slug] URLs with <lastmod>', () => {
   const sitemapXml = fs.readFileSync(path.join(ROOT_DIR, 'public', 'sitemap.xml'), 'utf8');
   const locs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 2038, `Expected 2,038 URLs in public/sitemap.xml, got ${locs.length}`);
+  assert.equal(locs.length, 2039, `Expected 2,039 URLs in public/sitemap.xml, got ${locs.length}`);
 
   const urlBlocks = [...sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
-  assert.equal(urlBlocks.length, 2038);
+  assert.equal(urlBlocks.length, 2039);
   const lastmodByLoc = new Map<string, string>();
   for (const block of urlBlocks) {
     const locM = block.match(/<loc>([^<]+)<\/loc>/);

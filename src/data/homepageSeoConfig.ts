@@ -50,4 +50,5 @@ export const HOMEPAGE_TRENDING_LINKS: ReadonlyArray<{
   { href: '/2027-pr-work-permit-intakes', label: '2027 PR & Work Permit Intakes', tag: '2027' },
   { href: '/tools/schengen-calculator', label: 'Schengen 90/180 Calculator', tag: 'Tool' },
   { href: '/customs-duty-guide', label: 'Customs & Duty-Free Guide', tag: 'Customs' },
+  { href: '/international-driving-permit', label: 'International Driving Permit Guide', tag: 'Driving' },
 ];

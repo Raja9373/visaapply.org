@@ -84,6 +84,13 @@ import {
   CUSTOMS_DUTY_TITLE,
 } from './data/customsDutyRules';
 import {
+  IDP_BREADCRUMB_NAME,
+  IDP_DESCRIPTION,
+  IDP_FAQS,
+  IDP_ROUTE_PATH,
+  IDP_TITLE,
+} from './data/drivingPermitRules';
+import {
   HOMEPAGE_FAQ_HEADING,
   HOMEPAGE_FAQS,
   HOMEPAGE_QUICK_ANSWER_TEXT,
@@ -128,6 +135,7 @@ const PetTravelHubPage = React.lazy(() => import('./pages/PetTravelHubPage').the
 const Intakes2027Page = React.lazy(() => import('./pages/Intakes2027Page').then(m => ({ default: m.Intakes2027Page })));
 const SchengenCalculatorPage = React.lazy(() => import('./pages/SchengenCalculatorPage').then(m => ({ default: m.SchengenCalculatorPage })));
 const CustomsDutyGuidePage = React.lazy(() => import('./pages/CustomsDutyGuidePage').then(m => ({ default: m.CustomsDutyGuidePage })));
+const InternationalDrivingPermitPage = React.lazy(() => import('./pages/InternationalDrivingPermitPage').then(m => ({ default: m.InternationalDrivingPermitPage })));
 const EmbassySlotAlertPage = React.lazy(() => import('./pages/EmbassySlotAlertPage').then(m => ({ default: m.EmbassySlotAlertPage })));
 const PhotoResizerPage = React.lazy(() => import('./pages/PhotoResizerPage').then(m => ({ default: m.PhotoResizerPage })));
 const VisaRejectionAppealPage = React.lazy(() => import('./pages/VisaRejectionAppealPage').then(m => ({ default: m.VisaRejectionAppealPage })));
@@ -601,6 +609,7 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
   const isIntakes2027 = cleanNoQueryPath === INTAKES_2027_ROUTE_PATH;
   const isSchengenCalculator = cleanNoQueryPath === SCHENGEN_CALC_ROUTE_PATH;
   const isCustomsDutyGuide = cleanNoQueryPath === CUSTOMS_DUTY_ROUTE_PATH;
+  const isDrivingPermit = cleanNoQueryPath === IDP_ROUTE_PATH;
   const isSlotAlert = path === '/embassy-slot-alert' || path === '/embassy-slot-alert/';
   const isPhotoResizer =
     cleanNoQueryPath === '/photo-resizer' || cleanNoQueryPath === '/tools/visa-photo-resizer-300-dpi';
@@ -856,6 +865,9 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
   } else if (isCustomsDutyGuide) {
     title = CUSTOMS_DUTY_TITLE;
     description = CUSTOMS_DUTY_DESCRIPTION;
+  } else if (isDrivingPermit) {
+    title = IDP_TITLE;
+    description = IDP_DESCRIPTION;
   } else if (isCoverLetter) {
     title = 'Free Cover Letter Generator for Visa – VisaApply.org';
     description = 'Auto-generate a proper formal visa cover letter in English for Schengen, USA, UK, Canada, and 249 nations. Free instant PDF download with ties to home country.';
@@ -1157,6 +1169,8 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
     breadcrumbItems.push({ "@type": "ListItem", "position": 3, "name": SCHENGEN_CALC_BREADCRUMB_NAME, "item": `${baseUrl}${SCHENGEN_CALC_ROUTE_PATH}` });
   } else if (isCustomsDutyGuide) {
     breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": CUSTOMS_DUTY_BREADCRUMB_NAME, "item": `${baseUrl}${CUSTOMS_DUTY_ROUTE_PATH}` });
+  } else if (isDrivingPermit) {
+    breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": IDP_BREADCRUMB_NAME, "item": `${baseUrl}${IDP_ROUTE_PATH}` });
   } else if (isPhotoResizer) {
     breadcrumbItems.push({ "@type": "ListItem", "position": 2, "name": "Visa Photo Resizer", "item": `${baseUrl}/photo-resizer` });
   } else if (isRejectionAppeal) {
@@ -1670,6 +1684,20 @@ function generateMetadata(rawPath: string, countries: Country[], article?: Artic
         "@type": "FAQPage",
         "@id": `${canonicalHref}#faq`,
         "mainEntity": CUSTOMS_DUTY_FAQS.map((f) => ({
+          "@type": "Question",
+          "name": f.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": f.answer
+          }
+        }))
+      });
+    } else if (isDrivingPermit) {
+      schemas.push({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${canonicalHref}#faq`,
+        "mainEntity": IDP_FAQS.map((f) => ({
           "@type": "Question",
           "name": f.question,
           "acceptedAnswer": {
@@ -3991,6 +4019,7 @@ export default function App() {
   const isIntakes2027 = cleanRoutePathname === INTAKES_2027_ROUTE_PATH;
   const isSchengenCalculator = cleanRoutePathname === SCHENGEN_CALC_ROUTE_PATH;
   const isCustomsDutyGuide = cleanRoutePathname === CUSTOMS_DUTY_ROUTE_PATH;
+  const isDrivingPermit = cleanRoutePathname === IDP_ROUTE_PATH;
   const isSlotAlert = routePath === '/embassy-slot-alert' || routePath === '/embassy-slot-alert/';
   const isPhotoResizer =
     cleanRoutePathname === '/photo-resizer' || cleanRoutePathname === '/tools/visa-photo-resizer-300-dpi';
@@ -4152,7 +4181,7 @@ export default function App() {
     cleanPathSlug
   );
 
-  const isBlogMatch = !isHome && !isAnyAdminRoute && !isCanonicalPathway && !staticProgramRouteMatch && !isAtlysVsVisaApply && !isGoldenVisa && !isDummyTicket && !isCoverLetter && !isVisaFormAutofill && !isPetTravel && !isIntakes2027 && !isSchengenCalculator && !isCustomsDutyGuide && !isSlotAlert && !isPhotoResizer && !isRejectionAppeal && !isSopGenerator && !isVisaTracking && !isVisaMap && !isMultiCountryPlanner && !isBankStatementGuide && !isTravelInsuranceCompare && !isEsim249 && !isForexCardCompare && !isSponsorshipFinder && !isWorkPermitGuide && !isStudentVisaUniversity && !isPassportSevaGuide && !isOciPioGuide && !isScholarshipFinder && !isImmigrationHub && !isCountryDirectory && !immigrationDetailMatch && !countrySlugMatch && !rawCountrySlugMatch && !isRoutes && !corridorRouteMatch && !matchedProgrammaticHub && !cleanRoutePathname.startsWith('/passport/') && !isAbout && !isFlights && !isBlogs && !interviewMatch && !isAudit && !isContact && !isPrivacy && !isTerms && !isSitemap && !isVerification && !isCostCalculator && !isFundsCalculator && !isTimelinePlanner && !isDocumentChecklist && !isStayCalculator && !isReadinessChecker && !isEligibilityChecker && !isFamilyPlanner && !isVisaComparison && !isSourceVerifier && !isIntelligenceHub && !isGlobalDataCoverage && !isGlobalVerificationPilot && !isEvidenceTraceability && !isOfficialSourceMonitoring && !isGlobalVisaCoverageAudit &&
+  const isBlogMatch = !isHome && !isAnyAdminRoute && !isCanonicalPathway && !staticProgramRouteMatch && !isAtlysVsVisaApply && !isGoldenVisa && !isDummyTicket && !isCoverLetter && !isVisaFormAutofill && !isPetTravel && !isIntakes2027 && !isSchengenCalculator && !isCustomsDutyGuide && !isDrivingPermit && !isSlotAlert && !isPhotoResizer && !isRejectionAppeal && !isSopGenerator && !isVisaTracking && !isVisaMap && !isMultiCountryPlanner && !isBankStatementGuide && !isTravelInsuranceCompare && !isEsim249 && !isForexCardCompare && !isSponsorshipFinder && !isWorkPermitGuide && !isStudentVisaUniversity && !isPassportSevaGuide && !isOciPioGuide && !isScholarshipFinder && !isImmigrationHub && !isCountryDirectory && !immigrationDetailMatch && !countrySlugMatch && !rawCountrySlugMatch && !isRoutes && !corridorRouteMatch && !matchedProgrammaticHub && !cleanRoutePathname.startsWith('/passport/') && !isAbout && !isFlights && !isBlogs && !interviewMatch && !isAudit && !isContact && !isPrivacy && !isTerms && !isSitemap && !isVerification && !isCostCalculator && !isFundsCalculator && !isTimelinePlanner && !isDocumentChecklist && !isStayCalculator && !isReadinessChecker && !isEligibilityChecker && !isFamilyPlanner && !isVisaComparison && !isSourceVerifier && !isIntelligenceHub && !isGlobalDataCoverage && !isGlobalVerificationPilot && !isEvidenceTraceability && !isOfficialSourceMonitoring && !isGlobalVisaCoverageAudit &&
     !isLevel1Match && !isLevel2Match && !isLevel3Match && (
       isCanonicalPublishedEditorialSlug || Boolean(blogSlugMatch) || Boolean(matchedBlogArticle) || (
         !cleanPathSlug.includes('/') && (cleanPathSlug.includes('guide') || cleanPathSlug.includes('blog') || cleanPathSlug.includes('visa'))
@@ -4250,7 +4279,7 @@ export default function App() {
                 aria-controls={servicesDropdownOpen ? 'desktop-services-menu' : undefined}
                 onClick={() => { setServicesDropdownOpen(!servicesDropdownOpen); setGuidesDropdownOpen(false); setLangMenuOpen(false); }}
                 className={`min-h-[32px] flex items-center gap-1 transition-colors cursor-pointer px-1.5 xl:px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 ${
-                  isDummyTicket || isCoverLetter || isVisaFormAutofill || isPetTravel || isIntakes2027 || isSchengenCalculator || isCustomsDutyGuide || isSlotAlert || isPhotoResizer || isRejectionAppeal || isSopGenerator || isVisaTracking || isVisaMap || isMultiCountryPlanner || isBankStatementGuide || isTravelInsuranceCompare || isEsim249 || isForexCardCompare || isSponsorshipFinder || isWorkPermitGuide || isStudentVisaUniversity || isPassportSevaGuide || isOciPioGuide || isScholarshipFinder
+                  isDummyTicket || isCoverLetter || isVisaFormAutofill || isPetTravel || isIntakes2027 || isSchengenCalculator || isCustomsDutyGuide || isDrivingPermit || isSlotAlert || isPhotoResizer || isRejectionAppeal || isSopGenerator || isVisaTracking || isVisaMap || isMultiCountryPlanner || isBankStatementGuide || isTravelInsuranceCompare || isEsim249 || isForexCardCompare || isSponsorshipFinder || isWorkPermitGuide || isStudentVisaUniversity || isPassportSevaGuide || isOciPioGuide || isScholarshipFinder
                     ? 'text-emerald-300 font-bold' 
                     : 'text-emerald-200 hover:text-white font-semibold'
                 }`}
@@ -4542,6 +4571,23 @@ export default function App() {
                     </div>
                   </a>
                   <a
+                    href="/international-driving-permit"
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        navigate('/international-driving-permit');
+                        setServicesDropdownOpen(false);
+                      }
+                    }}
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold"
+                  >
+                    <Compass className="w-4 h-4 text-emerald-300 shrink-0" />
+                    <div>
+                      <div className="text-white">International Driving Permit</div>
+                      <div className="text-[10px] text-blue-200 font-normal">1949/1968 IDP &amp; 30-Country Road Rules</div>
+                    </div>
+                  </a>
+                  <a
                     href="/tools/visa-cover-letter-generator"
                     onClick={(e) => {
                       if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
@@ -4633,7 +4679,7 @@ export default function App() {
                 aria-controls={guidesDropdownOpen ? 'desktop-guides-menu' : undefined}
                 onClick={() => { setGuidesDropdownOpen(!guidesDropdownOpen); setServicesDropdownOpen(false); setLangMenuOpen(false); }}
                 className={`min-h-[32px] flex items-center gap-1 transition-colors cursor-pointer px-1.5 xl:px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 ${
-                  isBlogs || interviewMatch || isAbout || isPetTravel || isIntakes2027 || isCustomsDutyGuide
+                  isBlogs || interviewMatch || isAbout || isPetTravel || isIntakes2027 || isCustomsDutyGuide || isDrivingPermit
                     ? 'text-white font-bold'
                     : 'text-blue-100 hover:text-white'
                 }`}
@@ -4687,6 +4733,17 @@ export default function App() {
                     <div>
                       <div className="text-white">Customs &amp; Duty-Free Guide</div>
                       <div className="text-[10px] text-blue-200 font-normal">Alcohol, tobacco &amp; cash limits</div>
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { navigate('/international-driving-permit'); setGuidesDropdownOpen(false); }}
+                    className="w-full text-start px-4 py-2 hover:bg-white/10 transition-colors flex items-center gap-2.5 text-xs text-white font-bold cursor-pointer"
+                  >
+                    <Compass className="w-4 h-4 text-emerald-300 shrink-0" />
+                    <div>
+                      <div className="text-white">International Driving Permit</div>
+                      <div className="text-[10px] text-blue-200 font-normal">1949/1968 IDP &amp; road rules</div>
                     </div>
                   </button>
                   <button
@@ -4934,6 +4991,9 @@ export default function App() {
                 <button onClick={() => { navigate('/customs-duty-guide'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
                   🛃 Customs &amp; Duty-Free Guide
                 </button>
+                <button onClick={() => { navigate('/international-driving-permit'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
+                  🚗 International Driving Permit (IDP)
+                </button>
                 <button onClick={() => { navigate('/tools/visa-cover-letter-generator'); setMobileMenuOpen(false); }} className="block w-full text-start py-1.5 px-2 text-xs text-blue-100 hover:text-white font-semibold transition-colors">
                   📄 Free Visa Cover Letter Generator (PDF)
                 </button>
@@ -5055,6 +5115,8 @@ export default function App() {
           <SchengenCalculatorPage onNavigate={navigate} />
         ) : isCustomsDutyGuide ? (
           <CustomsDutyGuidePage onNavigate={navigate} />
+        ) : isDrivingPermit ? (
+          <InternationalDrivingPermitPage onNavigate={navigate} />
         ) : isCoverLetter ? (
           <CoverLetterGeneratorPage onNavigate={navigate} />
         ) : isSlotAlert ? (
@@ -5494,6 +5556,21 @@ export default function App() {
                 >
                   <span>🛃</span>
                   <span>Customs &amp; Duty-Free Guide</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/international-driving-permit"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      navigate('/international-driving-permit');
+                    }
+                  }}
+                  className="text-blue-200 hover:text-white font-semibold transition-colors flex items-center gap-1.5"
+                >
+                  <span>🚗</span>
+                  <span>International Driving Permit</span>
                 </a>
               </li>
               <li>

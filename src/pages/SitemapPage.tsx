@@ -78,6 +78,7 @@ const PUBLIC_CONSULAR_TOOLS: ReadonlyArray<{ url: string; label: string; sub: st
   { url: '/2027-pr-work-permit-intakes', label: '2027 PR & Work Permit Intakes Tracker', sub: 'Open, rolling & upcoming 2027 pathways across 9 destinations' },
   { url: '/tools/schengen-calculator', label: 'Schengen 90/180-Day Calculator', sub: 'UTC rolling stay counter with next legal entry date' },
   { url: '/customs-duty-guide', label: 'Customs & Duty-Free Baggage Guide', sub: 'Alcohol, tobacco, cash limits & restrictions across 30 countries' },
+  { url: '/international-driving-permit', label: 'International Driving Permit (IDP) Guide', sub: '1949/1968 conventions, driving side & road rules across 30 countries' },
   { url: '/flights', label: 'International Flight & Hotel Search', sub: 'Compare international flight and hotel availability' },
 ];
 

@@ -113,6 +113,6 @@ test('Phase 9.57 (3): React CountryImmigrationDetailPage & App client JSON-LD wi
 
   const rootXml = fs.readFileSync('public/sitemap.xml', 'utf8');
   const locs = [...rootXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 2038);
-  assert.equal(new Set(locs).size, 2038);
+  assert.equal(locs.length, 2039);
+  assert.equal(new Set(locs).size, 2039);
 });

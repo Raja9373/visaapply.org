@@ -188,8 +188,8 @@ test('Phase 9.46 (3): Static sitemaps & root public/sitemap.xml emit all 242 hub
   const rootSitemapXml = fs.readFileSync(path.join(ROOT_DIR, 'public', 'sitemap.xml'), 'utf8');
 
   const rootLocs = [...rootSitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(rootLocs.length, 2038);
-  assert.equal(new Set(rootLocs).size, 2038);
+  assert.equal(rootLocs.length, 2039);
+  assert.equal(new Set(rootLocs).size, 2039);
 
   for (const iso of BATCH7_COUNTRIES) {
     assert.ok(

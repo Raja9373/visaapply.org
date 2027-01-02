@@ -98,6 +98,15 @@ import {
   CUSTOMS_DUTY_RULES,
 } from '../data/customsDutyRules.js';
 import {
+  DRIVING_PERMIT_RULES,
+  IDP_BREADCRUMB_NAME,
+  IDP_FAQ_HEADING,
+  IDP_FAQS,
+  IDP_H1,
+  IDP_QUICK_ANSWER,
+  IDP_ROUTE_PATH,
+} from '../data/drivingPermitRules.js';
+import {
   HOMEPAGE_FAQ_HEADING,
   HOMEPAGE_FAQS,
   HOMEPAGE_QUICK_ANSWER_TEXT,
@@ -2641,6 +2650,8 @@ function buildStaticRouteJsonLd(params: {
     graph.push(buildFaqPageSchemaNode(canonicalUrl, [...INTAKES_2027_FAQS]));
   } else if (!noindex && cleanPath === CUSTOMS_DUTY_ROUTE_PATH) {
     graph.push(buildFaqPageSchemaNode(canonicalUrl, [...CUSTOMS_DUTY_FAQS]));
+  } else if (!noindex && cleanPath === IDP_ROUTE_PATH) {
+    graph.push(buildFaqPageSchemaNode(canonicalUrl, [...IDP_FAQS]));
   }
 
   return {
@@ -3816,6 +3827,34 @@ function buildStandaloneToolSsrSection(cleanPath: string): string {
   </section>`;
   }
 
+  if (cleanPath === IDP_ROUTE_PATH) {
+    const idpRows = DRIVING_PERMIT_RULES.map(
+      (r) =>
+        `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:8px 10px;"><strong>${escapeHtml(r.countryName)}</strong> (${escapeHtml(r.iso2.toUpperCase())})</td><td style="padding:8px 10px;">${escapeHtml(r.drivingSide)}</td><td style="padding:8px 10px;">${escapeHtml(r.convention)}</td><td style="padding:8px 10px;">${escapeHtml(r.idpRequired)}</td><td style="padding:8px 10px;"><a href="${escapeHtml(r.officialAuthorityUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.officialAuthorityName)}</a> · <a href="/immigration/${escapeHtml(r.iso2)}">Visa Hub</a></td></tr>`
+    ).join('\n        ');
+    const faqSsr = buildFaqSectionSsrHtml(IDP_FAQ_HEADING, [...IDP_FAQS]);
+    return `<section aria-label="International Driving Permit (IDP) Rules" data-standalone-tool="international-driving-permit" style="border:1px solid #cbd5e1;background:#f8fafc;border-radius:12px;padding:18px;margin:0 0 22px 0;">
+    <h2 style="font-size:20px;font-weight:800;margin:0 0 10px 0;">Country-by-Country IDP &amp; Foreign License Rules (${DRIVING_PERMIT_RULES.length} Destinations)</h2>
+    <p style="font-size:15px;color:#334155;margin:0 0 10px 0;">Compare driving side (left vs. right), 1949 Geneva vs. 1968 Vienna convention acceptance, and short-stay foreign license validity across 30 major travel and relocation destinations. Use the interactive search and filter pills to check left-hand traffic, right-hand traffic, or strict mandatory IDP destinations.</p>
+    <p style="font-size:13px;color:#475569;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:0 0 16px 0;"><strong>Official-Source Notice:</strong> VisaApply.org does not issue International Driving Permits. Only authorized national automobile associations or transport ministries issue valid IDPs. Confirm current rules, tolls, and rental insurance terms directly on the linked official HTTPS transport authority portal.</p>
+    <table style="width:100%;border-collapse:collapse;border:1px solid #cbd5e1;font-size:13px;background:#fff;margin:0 0 16px 0;">
+      <thead>
+        <tr style="background:#f1f5f9;border-bottom:1px solid #cbd5e1;">
+          <th style="text-align:left;padding:8px 10px;">Country</th>
+          <th style="text-align:left;padding:8px 10px;">Driving Side</th>
+          <th style="text-align:left;padding:8px 10px;">Convention</th>
+          <th style="text-align:left;padding:8px 10px;">IDP Status</th>
+          <th style="text-align:left;padding:8px 10px;">Official Portal &amp; Hub</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${idpRows}
+      </tbody>
+    </table>
+    ${faqSsr}
+  </section>`;
+  }
+
   return '';
 }
 
@@ -3896,6 +3935,12 @@ function buildStaticDirectorySsrHtml(params: {
     <p style="margin:0;">${escapeHtml(CUSTOMS_DUTY_QUICK_ANSWER)}</p>
   </aside>`
     : '';
+  const isIdpRoute = cleanPath === IDP_ROUTE_PATH;
+  const idpQuickAnswerHtml = isIdpRoute
+    ? `<aside aria-label="Quick Answer" data-idp-quick-answer="true" style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:12px;padding:14px 18px;margin:0 0 18px 0;font-size:15px;color:#0f172a;line-height:1.6;">
+    <p style="margin:0;">${escapeHtml(IDP_QUICK_ANSWER)}</p>
+  </aside>`
+    : '';
 
   const isRoutesPage = cleanPath === '/routes';
   const routesIndiaQuickAnswersHtml = isRoutesPage
@@ -3922,9 +3967,9 @@ function buildStaticDirectorySsrHtml(params: {
   </nav>
 </header>
 <main style="max-width:1120px;margin:0 auto;padding:24px 16px;font-family:system-ui,sans-serif;color:#0f172a;line-height:1.6;">
-  ${cleanPath !== '/' ? `<nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:14px;color:#475569;"><a href="/">Home</a> &rsaquo; <span>${escapeHtml(isPetTravelRoute ? 'Pet Travel Hub' : isIntakes2027Route ? INTAKES_2027_BREADCRUMB_NAME : isSchengenCalcRoute ? SCHENGEN_CALC_BREADCRUMB_NAME : isCustomsDutyRoute ? CUSTOMS_DUTY_BREADCRUMB_NAME : title.replace(/\s*[–—|]\s*VisaApply\.org.*$/i, ''))}</span></nav>` : ''}
-  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(isPetTravelRoute ? PET_TRAVEL_H1 : isIntakes2027Route ? INTAKES_2027_H1 : isSchengenCalcRoute ? SCHENGEN_CALC_H1 : isCustomsDutyRoute ? CUSTOMS_DUTY_H1 : title)}</h1>
-  ${homepageQuickAnswerHtml}${petTravelQuickAnswerHtml}${intakes2027QuickAnswerHtml}${schengenCalcQuickAnswerHtml}${customsDutyQuickAnswerHtml}
+  ${cleanPath !== '/' ? `<nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:14px;color:#475569;"><a href="/">Home</a> &rsaquo; <span>${escapeHtml(isPetTravelRoute ? 'Pet Travel Hub' : isIntakes2027Route ? INTAKES_2027_BREADCRUMB_NAME : isSchengenCalcRoute ? SCHENGEN_CALC_BREADCRUMB_NAME : isCustomsDutyRoute ? CUSTOMS_DUTY_BREADCRUMB_NAME : isIdpRoute ? IDP_BREADCRUMB_NAME : title.replace(/\s*[–—|]\s*VisaApply\.org.*$/i, ''))}</span></nav>` : ''}
+  <h1 style="font-size:28px;font-weight:800;margin:0 0 12px 0;">${escapeHtml(isPetTravelRoute ? PET_TRAVEL_H1 : isIntakes2027Route ? INTAKES_2027_H1 : isSchengenCalcRoute ? SCHENGEN_CALC_H1 : isCustomsDutyRoute ? CUSTOMS_DUTY_H1 : isIdpRoute ? IDP_H1 : title)}</h1>
+  ${homepageQuickAnswerHtml}${petTravelQuickAnswerHtml}${intakes2027QuickAnswerHtml}${schengenCalcQuickAnswerHtml}${customsDutyQuickAnswerHtml}${idpQuickAnswerHtml}
   <p style="font-size:16px;color:#334155;margin:0 0 20px 0;">${escapeHtml(description)}</p>
   ${homepageTrendingHtml}
   ${routesIndiaQuickAnswersHtml}
@@ -3990,6 +4035,7 @@ function buildStaticDirectorySsrHtml(params: {
       <li><a href="/2027-pr-work-permit-intakes">2027 PR &amp; Work Permit Intakes Tracker</a></li>
       <li><a href="/tools/schengen-calculator">Schengen 90/180-Day Rolling Counter</a></li>
       <li><a href="/customs-duty-guide">Customs &amp; Duty-Free Baggage Allowance Guide</a></li>
+      <li><a href="/international-driving-permit">International Driving Permit (IDP) &amp; Road Rules Guide</a></li>
       <li><a href="/flights">International Flight &amp; Hotel Search</a></li>
     </ul>
     <h2 style="font-size:20px;font-weight:700;margin:0 0 10px 0;">Verified Published Editorial Guides</h2>

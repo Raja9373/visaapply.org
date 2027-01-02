@@ -222,7 +222,7 @@ test('Phase 9.50 (4): XML s-maxage=86400 headers, scripts/generate-sitemaps.mjs,
 
   const rootSitemapXml = fs.readFileSync(path.join(ROOT_DIR, 'public', 'sitemap.xml'), 'utf8');
   const locs = [...rootSitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 2038);
-  assert.equal(new Set(locs).size, 2038);
+  assert.equal(locs.length, 2039);
+  assert.equal(new Set(locs).size, 2039);
   assert.equal(locs.some((u) => u.includes('?lang=')), false);
 });

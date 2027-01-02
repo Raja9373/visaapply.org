@@ -41,6 +41,12 @@ import {
   CUSTOMS_DUTY_ROUTE_PATH,
   CUSTOMS_DUTY_TITLE,
 } from '../data/customsDutyRules.js';
+import {
+  IDP_BREADCRUMB_NAME,
+  IDP_DESCRIPTION,
+  IDP_ROUTE_PATH,
+  IDP_TITLE,
+} from '../data/drivingPermitRules.js';
 
 export interface SeoMetadataPayload {
   title: string;
@@ -734,6 +740,11 @@ export const STATIC_ROUTE_SEO_REGISTRY: Record<string, StaticRouteSeoEntry> = {
     title: CUSTOMS_DUTY_TITLE,
     description: CUSTOMS_DUTY_DESCRIPTION,
     breadcrumbName: CUSTOMS_DUTY_BREADCRUMB_NAME,
+  },
+  [IDP_ROUTE_PATH]: {
+    title: IDP_TITLE,
+    description: IDP_DESCRIPTION,
+    breadcrumbName: IDP_BREADCRUMB_NAME,
   },
   ...Object.fromEntries(
     ALL_PROGRAMMATIC_HUBS.map((hub) => [

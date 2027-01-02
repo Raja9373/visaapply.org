@@ -169,7 +169,7 @@ test('Phase 9.58 (2): /tools/schengen-calculator SEO metadata, canonical, Quick 
   }
 });
 
-test('Phase 9.58 (3): Cross-linking on /schengen-90-180-ees-etias-guide, homepage Trending, untouched homepage metadata, and XML/HTML sitemaps synced to 2,038 (core=52)', () => {
+test('Phase 9.58 (3): Cross-linking on /schengen-90-180-ees-etias-guide, homepage Trending, untouched homepage metadata, and XML/HTML sitemaps synced to 2,039 (core=53)', () => {
   const guideSsr = renderRouteSsrPayload('/schengen-90-180-ees-etias-guide');
   assert.ok(guideSsr.ssrBodyHtml.includes('href="/tools/schengen-calculator"'));
 
@@ -186,8 +186,8 @@ test('Phase 9.58 (3): Cross-linking on /schengen-90-180-ees-etias-guide, homepag
   const rootXml = fs.readFileSync('public/sitemap.xml', 'utf8');
   const coreXml = fs.readFileSync('public/sitemaps-static/sitemap-static-core.xml', 'utf8');
   const locs = [...rootXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 2038);
-  assert.equal(new Set(locs).size, 2038);
+  assert.equal(locs.length, 2039);
+  assert.equal(new Set(locs).size, 2039);
   assert.ok(locs.includes(SCHENGEN_CALC_CANONICAL_URL));
   assert.ok(coreXml.includes(SCHENGEN_CALC_CANONICAL_URL));
 

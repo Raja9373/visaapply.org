@@ -40,10 +40,10 @@ function extractInternalLinks(html: string): string[] {
   return Array.from(out);
 }
 
-test('Phase 9.53 (1): Zero orphan pages across all 2,038 canonical sitemap URLs in SSR link graph', () => {
+test('Phase 9.53 (1): Zero orphan pages across all 2,039 canonical sitemap URLs in SSR link graph', () => {
   const sitemapXml = fs.readFileSync(path.join(ROOT_DIR, 'public', 'sitemap.xml'), 'utf8');
   const locs = Array.from(sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
-  assert.equal(locs.length, 2038, `Expected 2038 canonical URLs in public/sitemap.xml, got ${locs.length}`);
+  assert.equal(locs.length, 2039, `Expected 2039 canonical URLs in public/sitemap.xml, got ${locs.length}`);
 
   const sitemapPaths = locs.map((u) => {
     const p = new URL(u).pathname;
